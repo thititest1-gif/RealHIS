@@ -1847,3 +1847,29 @@
     border-radius: 6px !important;
     font-size: 12px !important;
 }
+
+/* Neutral gray hover for the logout action */
+.topbar-user-menu .user-menu-logout:hover,
+.topbar-user-menu .user-menu-logout:focus-visible {
+    background: #f1f3f5 !important;
+    color: #475d6c !important;
+    outline: none !important;
+}
+
+/* Keep the topbar aligned with the refined expanded sidebar width */
+@media (min-width: 1101px) {
+    .topbar-mount .topbar,
+    .topbar-mount .toolbar-panel {
+        left: 222px !important;
+    }
+    #nav-toggle:checked ~ .topbar-mount .topbar,
+    #nav-toggle:checked ~ .topbar-mount .toolbar-panel {
+        left: 70px !important;
+    }
+}
+@media (min-width: 621px) and (max-width: 900px) {
+    #nav-toggle:checked ~ .topbar-mount .topbar,
+    #nav-toggle:checked ~ .topbar-mount .toolbar-panel {
+        left: 222px !important;
+    }
+}

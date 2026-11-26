@@ -1935,3 +1935,16 @@
         transform: translateY(4px) !important;
     }
 }
+
+/* Slightly narrower expanded desktop sidebar */
+@media (min-width: 1101px) {
+    .sidebar.module-sidebar {
+        width: 222px !important;
+    }
+}
+@media (min-width: 621px) and (max-width: 900px) {
+    #nav-toggle:checked ~ .sidebar-mount .sidebar.module-sidebar {
+        width: 222px !important;
+        min-width: 222px !important;
+    }
+}
