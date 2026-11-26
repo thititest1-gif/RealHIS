@@ -1849,3 +1849,43 @@
     visibility: visible;
     transform: translateY(-50%) translateX(0);
 }
+
+/* Keep the full ward menu tooltip inside the sidebar clipping boundary */
+.module-sidebar .ward-submenu-link::after {
+    left: 0 !important;
+    right: 0 !important;
+    width: auto !important;
+    max-width: none !important;
+    box-sizing: border-box !important;
+    overflow-wrap: anywhere !important;
+    z-index: 10030 !important;
+}
+
+/* Match the full-label tooltip to the existing light blue sidebar palette */
+.module-sidebar .ward-submenu-link::after {
+    background: #ffffff !important;
+    color: #334155 !important;
+    border: 1px solid #dbe7ef !important;
+    box-shadow: 0 4px 12px rgba(36, 123, 178, .10) !important;
+}
+
+/* Use black text for the expanded level-2 description tooltip */
+.module-sidebar .ward-submenu-link::after {
+    color: #000000 !important;
+}
+
+/* Clean level-2 tooltip: solid border, no shadow */
+.module-sidebar .ward-submenu-link::after {
+    border: 1px solid #cbd5e1 !important;
+    box-shadow: none !important;
+    outline: none !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+}
+
+/* Remove tooltip border completely */
+.module-sidebar .ward-submenu-link::after {
+    border: 0 !important;
+    outline: 0 !important;
+    box-shadow: none !important;
+}

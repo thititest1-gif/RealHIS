@@ -1656,3 +1656,194 @@
         left: 0 !important;
     }
 }
+
+/* User account dropdown */
+.topbar-user-menu { position: relative; display: flex; align-items: center; flex: 0 0 auto; }
+.topbar-user-menu .topbar-user { display: flex; align-items: center; gap: 8px; padding: 4px 7px; border: 0; border-radius: 8px; background: transparent; color: #405b6d; font: inherit; cursor: pointer; transition: background .15s ease, color .15s ease; }
+.topbar-user-menu .topbar-user:hover, .topbar-user-menu .topbar-user[aria-expanded="true"] { background: #f0f6fa; color: #247bb2; }
+.user-menu-chevron { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; transition: transform .18s ease; }
+.topbar-user[aria-expanded="true"] .user-menu-chevron { transform: rotate(180deg); }
+.user-menu-dropdown { position: absolute; top: calc(100% + 9px); right: 0; z-index: 1200; min-width: 176px; padding: 5px; border: 1px solid #dce7ee; border-radius: 9px; background: #fff; box-shadow: 0 8px 24px rgba(35, 65, 85, .14); }
+.user-menu-logout { display: flex; align-items: center; gap: 10px; width: 100%; padding: 9px 11px; border: 0; border-radius: 6px; background: transparent; color: #475d6c; font: inherit; font-size: 12px; text-align: left; cursor: pointer; }
+.user-menu-logout:hover { background: #fff1f0; color: #c0392b; }
+.user-menu-logout svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; flex: 0 0 auto; }
+@media (max-width: 620px) { .topbar-user-menu .topbar-user { gap: 4px; padding: 3px; } .user-menu-chevron { width: 13px; height: 13px; } }
+/* Keep the account control at the far right and preserve the original user style */
+.topbar-user-menu {
+    margin-left: auto !important;
+}
+.topbar-user-menu .topbar-user {
+    margin-left: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    color: #405b6d !important;
+    font-family: inherit !important;
+    font-size: inherit !important;
+    font-weight: 500 !important;
+}
+.topbar-user-menu .topbar-user:hover,
+.topbar-user-menu .topbar-user[aria-expanded="true"] {
+    background: transparent !important;
+    color: #405b6d !important;
+}
+.topbar-user-menu .user-icon {
+    background: #eaf3f9 !important;
+    color: #397eae !important;
+}
+.user-menu-chevron {
+    color: #718797;
+}/* Match the original compact account label typography */
+.topbar-user-menu .topbar-user,
+.topbar-user-menu .user-name {
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    line-height: 1.4 !important;
+}/* Reduce only the account name label */
+.topbar-user-menu .topbar-user .user-name {
+    font-size: 11px !important;
+    font-weight: 400 !important;
+    line-height: 1.3 !important;
+}
+/* Make the account dropdown match the user control width */
+.topbar-user-menu .user-menu-dropdown {
+    width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+}
+/* Bring the dropdown visually closer to the account control */
+.topbar-user-menu .user-menu-dropdown {
+    top: calc(100% + 2px) !important;
+    padding: 3px !important;
+    border-radius: 7px !important;
+    box-shadow: 0 3px 10px rgba(35, 65, 85, .10) !important;
+}
+.topbar-user-menu .user-menu-logout {
+    padding: 7px 8px !important;
+    border-radius: 5px !important;
+}
+
+/* Attach the account menu to the user control instead of floating below it */
+.topbar-user-menu:has(.topbar-user[aria-expanded="true"]) {
+    background: #fff !important;
+    border: 1px solid #dce7ee !important;
+    border-radius: 8px !important;
+    box-shadow: 0 1px 3px rgba(35, 65, 85, .05) !important;
+}
+.topbar-user-menu:has(.topbar-user[aria-expanded="true"]) .topbar-user {
+    padding: 5px 7px !important;
+}
+.topbar-user-menu .user-menu-dropdown {
+    top: calc(100% - 1px) !important;
+    right: -1px !important;
+    width: calc(100% + 2px) !important;
+    min-width: 0 !important;
+    padding: 2px 4px 4px !important;
+    border: 0 !important;
+    border-top: 1px solid #edf2f5 !important;
+    border-radius: 0 0 8px 8px !important;
+    background: #fff !important;
+    box-shadow: none !important;
+}
+.topbar-user-menu .user-menu-logout {
+    justify-content: flex-start !important;
+    padding: 7px 8px !important;
+    font-size: 11px !important;
+}
+
+/* Add breathing room around the account icon inside the joined menu */
+.topbar-user-menu:has(.topbar-user[aria-expanded="true"]) .topbar-user {
+    padding: 7px 12px !important;
+    gap: 9px !important;
+}
+.topbar-user-menu .user-menu-dropdown {
+    padding: 5px 8px 7px !important;
+}
+.topbar-user-menu .user-menu-logout {
+    padding: 8px 12px !important;
+    gap: 11px !important;
+}
+
+/* Expanded account menu: one compact panel, aligned to the topbar */
+.topbar-user-menu:has(.topbar-user[aria-expanded="true"]) {
+    width: 176px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    overflow: hidden !important;
+    border: 1px solid #dce7ee !important;
+    border-radius: 9px !important;
+    background: #fff !important;
+    box-shadow: 0 4px 12px rgba(35, 65, 85, .08) !important;
+}
+.topbar-user-menu:has(.topbar-user[aria-expanded="true"]) .topbar-user {
+    width: 100% !important;
+    min-height: 40px !important;
+    box-sizing: border-box !important;
+    padding: 7px 11px !important;
+    gap: 9px !important;
+    justify-content: flex-start !important;
+}
+.topbar-user-menu .user-menu-dropdown {
+    position: static !important;
+    inset: auto !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+    padding: 4px 6px 6px !important;
+    border: 0 !important;
+    border-top: 1px solid #edf2f5 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+.topbar-user-menu .user-menu-logout {
+    min-height: 34px !important;
+    padding: 7px 9px !important;
+    gap: 9px !important;
+    border-radius: 6px !important;
+}
+
+/* Restore the original standalone account dropdown */
+.topbar-user-menu:has(.topbar-user[aria-expanded="true"]) {
+    width: auto !important;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    overflow: visible !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+.topbar-user-menu:has(.topbar-user[aria-expanded="true"]) .topbar-user {
+    width: auto !important;
+    min-height: 0 !important;
+    box-sizing: border-box !important;
+    padding: 0 !important;
+    gap: 8px !important;
+    justify-content: flex-start !important;
+}
+.topbar-user-menu .user-menu-dropdown {
+    position: absolute !important;
+    top: calc(100% + 9px) !important;
+    right: 0 !important;
+    left: auto !important;
+    inset-block-start: calc(100% + 9px) !important;
+    width: auto !important;
+    min-width: 176px !important;
+    box-sizing: border-box !important;
+    padding: 5px !important;
+    border: 1px solid #dce7ee !important;
+    border-radius: 9px !important;
+    background: #fff !important;
+    box-shadow: 0 8px 24px rgba(35, 65, 85, .14) !important;
+}
+.topbar-user-menu .user-menu-logout {
+    min-height: 0 !important;
+    padding: 9px 11px !important;
+    gap: 10px !important;
+    border-radius: 6px !important;
+    font-size: 12px !important;
+}

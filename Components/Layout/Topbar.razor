@@ -90,9 +90,21 @@
                 </div>
             </div>
         </div>
-        <div class="topbar-user">
-            <span class="user-icon" aria-hidden="true"><NavIcon Icon="user-round" /></span>
-            <span class="user-name">ผู้ใช้งาน</span>
+        <div class="topbar-user-menu">
+            <button type="button" class="topbar-user" aria-expanded="@userMenuOpen" aria-haspopup="menu" @onclick="ToggleUserMenu">
+                <span class="user-icon" aria-hidden="true"><NavIcon Icon="user-round" /></span>
+                <span class="user-name">ผู้ใช้งาน</span>
+                <svg class="user-menu-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 6 4.5 4 4.5-4" /></svg>
+            </button>
+            @if (userMenuOpen)
+            {
+                <div class="user-menu-dropdown" role="menu">
+                    <button type="button" class="user-menu-logout" role="menuitem" @onclick="Logout">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5M15 12H3M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6" /></svg>
+                        <span>Logout</span>
+                    </button>
+                </div>
+            }
         </div>
     </header>
 </div>
@@ -100,6 +112,7 @@
     [Parameter] public string PageTitle { get; set; } = "ตรวจผู้ป่วยใน";
     private string searchValue = "";
     private bool toolsOpen;
+    private bool userMenuOpen;
     private bool toolsPinned;
     private bool printMenuOpen;
     private string selectedPrintType = "";
@@ -108,6 +121,8 @@
     private void PreventSearch() { }
     private async Task ClearSearch() { searchValue = ""; await JS.InvokeVoidAsync("hisShell.focusSearch"); }
     private void ToggleTools() => toolsOpen = !toolsOpen;
+    private void ToggleUserMenu() => userMenuOpen = !userMenuOpen;
+    private async Task Logout() { userMenuOpen = false; await JS.InvokeVoidAsync("alert", "ระบบ Logout ยังไม่ได้เชื่อมต่อกับระบบยืนยันตัวตน"); }
     private void TogglePin() { toolsPinned = !toolsPinned; toolsOpen = true; }
     private void TogglePrintMenu() => printMenuOpen = !printMenuOpen;
     private void SelectPrintType(string value) { selectedPrintType = value; printMenuOpen = false; }
