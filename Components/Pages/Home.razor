@@ -1,0 +1,103 @@
+@page "/"
+@using Microsoft.AspNetCore.Components
+<PageTitle>หน้าหลัก - Doctor Station</PageTitle>
+<main class="dashboard-page dashboard-reference-layout">
+    <section class="dashboard-top-grid">
+        <div class="dashboard-welcome">
+            <span class="dashboard-eyebrow">SOFTCON · DOCTOR STATION</span>
+            <h1>ภาพรวมการดูแล<br />ผู้ป่วย</h1>
+            <p>ติดตามผู้ป่วยในและงานที่ต้องดำเนินการประจำวัน</p>
+            <div class="welcome-image" aria-hidden="true"><img src="/images/doctor-care-banner.jpg" alt="" /></div>
+            <span class="welcome-watermark">DS</span>
+        </div>
+        @foreach (var metric in Metrics)
+        {
+            <article class="dashboard-metric">
+                <div class="metric-icon @metric.Tone"><svg viewBox="0 0 24 24" aria-hidden="true">
+                    @if (metric.Icon == "users") { <><circle cx="9" cy="8" r="3" /><path d="M3 20a6 6 0 0 1 12 0M16 5a3 3 0 0 1 0 6M17 14a5 5 0 0 1 4 5" /></> }
+                    else if (metric.Icon == "user-plus") { <><circle cx="9" cy="8" r="3" /><path d="M3 20a6 6 0 0 1 12 0M19 8v6M16 11h6" /></> }
+                    else if (metric.Icon == "clipboard") { <><rect x="5" y="4" width="14" height="17" rx="2" /><path d="M9 4V2h6v2M8 10h8M8 14h8M8 18h4" /></> }
+                    else { <path d="M14 4h5a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-5M10 16l4-4-4-4M14 12H3" /> }
+                </svg></div>
+                <div class="metric-copy"><span>@metric.Label</span><strong>@metric.Value</strong><small>@metric.Note</small></div>
+            </article>
+        }
+    </section>
+    <section class="dashboard-middle-grid">
+        <section class="dashboard-panel schedule-panel">
+            <div class="panel-heading"><div class="panel-title-wrap"><span class="dash-panel-icon"><svg class="dashboard-icon" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" /></svg></span><div><h2>รายการผู้ป่วยที่ต้องดูแล</h2></div></div><button type="button" class="text-action">ดูทั้งหมด</button></div>
+            <div class="schedule-date-strip"><div class="selected"><b>วันนี้</b><span>รายการล่าสุด</span></div><div><b>รับเข้าใหม่</b><span>12 ราย</span></div><div><b>รอตรวจ</b><span>08 ราย</span></div><div><b>จำหน่าย</b><span>06 ราย</span></div></div>
+            <div class="dashboard-table-wrap"><table class="dashboard-table">
+                <thead><tr><th>HN</th><th>ชื่อผู้ป่วย</th><th>หอผู้ป่วย / เตียง</th><th>สถานะ</th><th></th></tr></thead>
+                <tbody>
+                    @foreach (var patient in Patients.Take(3))
+                    {
+                        <tr><td>@patient.Hn</td><td><strong>@patient.Name</strong><small>AN @patient.An</small></td><td><span>@patient.Ward</span><small>เตียง @patient.Bed</small></td><td><span class="patient-status @patient.Tone">@patient.Status</span></td><td><button class="row-open" type="button">เปิด</button></td></tr>
+                    }
+                </tbody>
+            </table></div>
+        </section>
+        <section class="dashboard-panel status-panel">
+            <div class="panel-heading"><div class="panel-title-wrap"><span class="dash-panel-icon"><svg class="dashboard-icon" viewBox="0 0 24 24"><path d="M4 19V5M4 19h17m-14-4 4-4 3 2 6-7" /></svg></span><div><h2>สถานะงานดูแลผู้ป่วย</h2></div></div><button class="text-action" type="button">ดูทั้งหมด</button></div>
+            <div class="status-plain-list"><div><span>ผู้ป่วยในทั้งหมด</span><strong>128 ราย</strong></div><div><span>กำลังรักษา</span><strong>114 ราย</strong></div><div><span>รอตรวจ / ประเมิน</span><strong>08 ราย</strong></div><div><span>เตรียมจำหน่าย</span><strong>06 ราย</strong></div></div>
+            <div class="status-foot"><span>รับเข้าใหม่วันนี้</span><b>12 ราย</b></div>
+        </section>
+        <section class="dashboard-panel quick-panel">
+            <div class="panel-heading"><div class="panel-title-wrap"><span class="dash-panel-icon"><svg class="dashboard-icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="3" width="7" height="7" rx="1" /><rect x="3" y="14" width="7" height="7" rx="1" /><rect x="14" y="14" width="7" height="7" rx="1" /></svg></span><div><h2>เมนูด่วน</h2><p>ทางลัดการทำงาน</p></div></div></div>
+            <div class="quick-grid">
+                <button type="button" @onclick="OpenWorkspace"><span><svg class="dashboard-icon" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" /></svg></span><b>ข้อมูลผู้ป่วย</b></button>
+                <button type="button" @onclick="OpenAssessment"><span><svg class="dashboard-icon" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2" /><path d="M9 4V2h6v2M8 10h8M8 14h8" /></svg></span><b>ฟอร์มประเมิน</b></button>
+                <button type="button" @onclick="OpenDocuments"><span><svg class="dashboard-icon" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" /><path d="M14 2v6h6M8 13h8m-8 4h8" /></svg></span><b>เอกสารผู้ป่วย</b></button>
+                <button type="button" @onclick="OpenNursing"><span><svg class="dashboard-icon" viewBox="0 0 24 24"><path d="M7 3h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z" /><path d="M8 8h8m-8 4h3m2 0 3 4m0-4-3 4" /></svg></span><b>บันทึกการพยาบาล</b></button>
+            </div>
+        </section>
+    </section>    <section class="dashboard-bottom-grid">
+        <section class="dashboard-panel trend-panel">
+            <div class="panel-heading"><div class="panel-title-wrap"><span class="dash-panel-icon"><svg class="dashboard-icon" viewBox="0 0 24 24"><path d="M4 19V5M4 19h16" /><rect x="7" y="11" width="3" height="5" rx="1" /><rect x="13" y="7" width="3" height="9" rx="1" /></svg></span><div><h2>สรุปงานประจำวัน</h2></div></div></div>
+            <div class="daily-work-list"><div><span>รับผู้ป่วยใหม่</span><strong>12 ราย</strong></div><div><span>ตรวจเยี่ยมผู้ป่วย</span><strong>24 ราย</strong></div><div><span>ทบทวนผลตรวจ</span><strong>05 รายการ</strong></div><div><span>เตรียมจำหน่าย</span><strong>06 ราย</strong></div></div>
+        </section>
+        <section class="dashboard-panel latest-panel">
+            <div class="panel-heading"><div class="panel-title-wrap"><span class="dash-panel-icon"><svg class="dashboard-icon" viewBox="0 0 24 24"><circle cx="11" cy="8" r="4" /><path d="M3 21a8 8 0 0 1 16 0M19 8v6M16 11h6" /></svg></span><div><h2>ผู้ป่วยล่าสุด</h2></div></div><button class="text-action" type="button">ดูทั้งหมด</button></div>
+            <div class="latest-list">
+                @foreach (var patient in Patients.Take(3))
+                {
+                    <button class="latest-row" type="button"><span class="patient-avatar">@patient.Name[..1]</span><span class="latest-name"><b>@patient.Name</b><small>HN: @patient.Hn</small></span><span class="patient-status @patient.Tone">@patient.Status</span></button>
+                }
+            </div>
+        </section>
+        <section class="dashboard-panel alerts-panel">
+            <div class="panel-heading"><div class="panel-title-wrap"><span class="dash-panel-icon"><svg class="dashboard-icon" viewBox="0 0 24 24"><path d="M10.3 3.9 2.6 17.2A2 2 0 0 0 4.3 20h15.4a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0Z" /><path d="M12 9v4m0 4h.01" /></svg></span><div><h2>งานที่ต้องติดตาม</h2></div></div></div>
+            <div class="alert-list">
+                <div><i class="orange"><svg class="dashboard-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg></i><span><b>รอตรวจผู้ป่วย</b><small>มีผู้ป่วยรอประเมิน 8 ราย</small></span></div>
+                <div><i class="blue"><svg class="dashboard-icon" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2" /><path d="M9 4V2h6v2M8 10h8M8 14h8" /></svg></i><span><b>คำสั่งการรักษา</b><small>มีรายการที่ต้องตรวจสอบ 5 รายการ</small></span></div>
+                <div><i class="green"><svg class="dashboard-icon" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6" /></svg></i><span><b>เตรียมจำหน่าย</b><small>มีผู้ป่วย 6 ราย</small></span></div>
+            </div>
+        </section>
+    </section>
+    <footer class="dashboard-footer">Doctor Station <span>ระบบต้นแบบสำหรับการทำงานของแพทย์</span></footer>
+</main>
+
+@code {
+    [Inject] private NavigationManager Navigation { get; set; } = default!;
+    private void OpenWorkspace() => Navigation.NavigateTo("/workspace");
+    private void OpenAssessment() => Navigation.NavigateTo("/assessment");
+    private void OpenDocuments() => Navigation.NavigateTo("/documents");
+    private void OpenNursing() => Navigation.NavigateTo("/nursing-care");
+
+    private sealed record Metric(string Label, string Value, string Note, string Tone, string Icon);
+    private sealed record Patient(string Hn, string An, string Name, string Ward, string Bed, string Status, string Tone);
+    private readonly Metric[] Metrics =
+    {
+        new("ผู้ป่วยในทั้งหมด", "128", "ผู้ป่วยที่ Admit อยู่", "blue", "users"),
+        new("รับเข้าใหม่วันนี้", "12", "รายการรับเข้าวันนี้", "cyan", "user-plus"),
+        new("รอตรวจ / ประเมิน", "08", "รอการดำเนินการ", "orange", "clipboard"),
+        new("เตรียมจำหน่าย", "06", "รอขั้นตอนจำหน่าย", "green", "log-out")
+    };
+    private readonly Patient[] Patients =
+    {
+        new("690003621", "690006033", "จ้า ใจดี", "อายุรกรรมชาย", "A-12", "กำลังรักษา", "blue"),
+        new("690003622", "690006034", "สมชาย ทดสอบ", "อายุรกรรมหญิง", "B-04", "รอตรวจ", "orange"),
+        new("690003623", "690006035", "สมหญิง ตัวอย่าง", "ศัลยกรรม", "C-08", "เตรียมจำหน่าย", "green"),
+        new("690003624", "690006036", "วิชัย ทดสอบระบบ", "อายุรกรรมชาย", "A-16", "กำลังรักษา", "blue")
+    };
+}

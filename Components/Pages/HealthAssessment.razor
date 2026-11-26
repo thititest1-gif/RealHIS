@@ -1,0 +1,298 @@
+@page "/health-assessment"
+@inject IJSRuntime JS
+<PageTitle>Health Assessment</PageTitle>
+<main class="patient-workspace health-assessment-workspace">
+    <PatientProfile />
+    <section class="health-assessment-panel">
+        <div class="ha-page-tabs" role="tablist" aria-label="เลือกหน้าแบบประเมิน">
+            <button type="button" role="tab" aria-selected="@(activePage == "gordon")" class="@(activePage == "gordon" ? "active" : "")" @onclick="ShowGordon">Gordon's Functional</button>
+            <button type="button" role="tab" aria-selected="@(activePage == "fall")" class="@(activePage == "fall" ? "active" : "")" @onclick="ShowFall">ความเสี่ยงพลัดตกหกล้ม (Fall)</button>
+            <button type="button" role="tab" aria-selected="@(activePage == "pressure-injury")" class="@(activePage == "pressure-injury" ? "active" : "")" @onclick="ShowPressureInjury">PI (Pressure Injury)</button>
+        </div>
+        @if (activePage == "gordon")
+        {
+            <div class="ha-top-layout">
+                <section class="ha-document-area">
+                    <div class="ha-document-toolbar">
+                        <strong>เอกสาร</strong>
+                        <label>วันที่ <span class="ha-required-mark">*</span><input type="datetime-local" @bind="documentDate" /></label>
+                        <div class="ha-icon-tools">
+                            <button type="button" title="เพิ่มเอกสาร" @onclick="AddDocument"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14M5 3h10l4 4v14H5z" /></svg></button>
+                            <button type="button" title="ลบเอกสาร" @onclick="DeleteDocument"><svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6m4-6v6M6 7l1 14h10l1-14M9 7V4h6v3" /></svg></button>
+                            <button type="button" title="บันทึก" aria-label="@SaveStatus" @onclick="Save"><svg viewBox="0 0 24 24"><path d="M5 3h12l4 4v14H3V3h2zm2 2v5h10V5H7z" /></svg></button>
+                            <button type="button" title="ย้อนกลับ" @onclick="Undo"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5M4 9h9a7 7 0 0 1 0 14h-2" /></svg></button>
+                            <i></i>
+                            <button type="button" title="โหลดใหม่" @onclick="Reload"><svg viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5M5 9a7 7 0 0 1 12-2l3 5M4 12l3 5a7 7 0 0 0 12-2" /></svg></button>
+                            <button type="button" title="พิมพ์" @onclick="Print"><svg viewBox="0 0 24 24"><path d="M7 8V3h10v5M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14v8h-2M7 14h10v7H7z" /></svg></button>
+                        </div>
+                    </div>
+                    <div class="ha-document-content">
+                        <div class="ha-document-list">
+                            @foreach (var item in documents)
+                            {
+                                <div class="ha-document-item @(selectedDocument == item.Id ? "selected" : "")">
+                                    <input aria-label="เลขที่เอกสาร" value="@item.Text" @onfocus="() => selectedDocument = item.Id" @oninput="e => UpdateDocument(item.Id, e)" />
+                                </div>
+                            }
+                        </div>
+                        <textarea aria-label="คำอธิบายเอกสาร" @bind="description" @bind:event="oninput" placeholder="คำอธิบายที่จะใส่ลงไป"></textarea>
+                    </div>
+                </section>
+                <aside class="ha-score-list">
+                    @foreach (var label in ScoreLabels) { <button type="button" @onclick="() => AddScore(label)">@label=</button> }
+                </aside>
+            </div>
+            <section class="ha-pain-section">
+                <div class="ha-pain-heading">
+                    <div class="ha-pain-title"><span><svg viewBox="0 0 24 24"><path d="M5 3h14v18H5zM8 8h8M8 12h8M8 16h5" /></svg></span><strong>บันทึกความเจ็บปวด</strong></div>
+                    <div class="ha-pain-tools">
+                        <button type="button" title="เพิ่ม" aria-label="เพิ่ม" @onclick="AddPain"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></svg></button>
+                        <button type="button" title="แก้ไข" aria-label="แก้ไข" @onclick="TouchPain"><svg viewBox="0 0 24 24"><path d="m4 16-.8 4.8L8 20l11-11-4-4L4 16z" /></svg></button>
+                        <button type="button" title="ยกเลิก" aria-label="ยกเลิก" @onclick="ResetPain"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" /></svg></button>
+                    </div>
+                </div>
+                <div class="ha-pain-table">
+                    <div class="ha-pain-labels"><label>เวร</label><label>วันที่สังเกต</label><label>Pain Score</label><label>การจัดการความเจ็บปวด</label><span></span></div>
+                    <div class="ha-pain-list">
+                        @foreach (var row in painRows)
+                        {
+                            <div class="ha-pain-entry"><div class="ha-pain-fields">
+                                <select aria-label="เวร" @bind="row.Shift"><option>เช้า</option><option>บ่าย</option><option>ดึก</option></select>
+                                <input aria-label="วันที่สังเกต" @bind="row.Date" />
+                                <input aria-label="Pain Score" type="number" min="0" max="10" @bind="row.Score" />
+                                <input aria-label="การจัดการความเจ็บปวด" @bind="row.Care" />
+                                <button type="button" class="ha-pain-delete" title="ลบรายการนี้" aria-label="ลบรายการนี้" @onclick="() => DeletePain(row.Id)"><svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6m4-6v6M6 7l1 14h10l1-14M9 7V4h6v3" /></svg></button>
+                            </div></div>
+                        }
+                    </div>
+                </div>
+            </section>            <div class="ha-tabs" role="tablist" aria-label="ส่วนของ Gordon's Functional">
+                @for (var part = 1; part <= 3; part++)
+                {
+                    var partValue = part;
+                    <button type="button" role="tab" aria-selected="@(activeSection == partValue)" class="@(activeSection == partValue ? "active" : "")" @onclick="() => activeSection = partValue">ส่วนที่ @partValue</button>
+                }
+            </div>
+            <section class="ha-assessment-sheet">
+                <div class="ha-assessment-grid">
+                    @if (activeSection == 1)
+                    {
+                        @for (var groupIndex = 0; groupIndex < Groups.Length; groupIndex++)
+                        {
+                            var group = Groups[groupIndex];
+                            <section class="ha-assessment-group ha-assessment-group-@groupIndex">
+                                <h3>@group.Title</h3>
+                                @for (var fieldIndex = 0; fieldIndex < group.Fields.Length; fieldIndex++)
+                                {
+                                    var field = group.Fields[fieldIndex];
+                                    var key = $"{groupIndex}-{fieldIndex}";
+                                    <div class="ha-field">
+                                        <label>@field.Label</label>
+                                        @if (field.Type == "radio")
+                                        {
+                                            <div class="ha-options">
+                                                @foreach (var option in field.Options)
+                                                {
+                                                    <label><input type="radio" name="@key" checked="@(GetValue(key) == option)" @onchange="() => SetChoice(key, option)" />@option</label>
+                                                }
+                                            </div>
+                                        }
+                                        else if (field.Type == "searchable")
+                                        {
+                                            <SearchableAssessmentField Label="@field.Label" Value="@GetValue(key)" Options="@field.Options" ValueChanged="value => SetValue(key, value)" />
+                                        }
+                                        else if (field.Type == "select")
+                                        {
+                                            <select aria-label="@field.Label" value="@GetValue(key)" @onchange="e => SetField(key, e)">
+                                                @foreach (var option in field.Options) { <option value="@option">@option</option> }
+                                            </select>
+                                        }
+                                        else if (field.Type == "textarea")
+                                        {
+                                            <textarea rows="2" aria-label="@field.Label" value="@GetValue(key)" @oninput="e => SetField(key, e)"></textarea>
+                                        }
+                                        else if (field.Type == "check")
+                                        {
+                                            <input type="checkbox" checked="@GetBool(key)" @onchange="e => SetCheck(key, e)" aria-label="@field.Label" />
+                                        }
+                                        else if (field.Type == "nutrition-problems")
+                                        {
+                                            <div class="ha-nutrition-problems">
+                                                <div class="ha-options">
+                                                    <label><input type="radio" name="presence-@key" checked="@IsPresenceNone(key)" @onchange="() => SetPresence(key, false)" />ไม่มี</label>
+                                                    <label><input type="radio" name="presence-@key" checked="@IsPresenceYes(key)" @onchange="() => SetPresence(key, true)" />มี</label>
+                                                </div>
+                                                <div class="ha-options ha-nutrition-problem-options">
+                                                    @foreach (var option in field.Options)
+                                                    {
+                                                        <label><input type="checkbox" checked="@GetBool(key + option)" disabled="@(!IsPresenceYes(key))" @onchange="e => SetCheck(key + option, e)" />@option</label>
+                                                    }
+                                                    <input type="text" value="@GetOtherProblem(key)" disabled="@(!IsPresenceYes(key) || !GetOtherProblemChecked(key))" @oninput="e => SetOtherProblem(key, e)" aria-label="ระบุปัญหาอื่น ๆ" />
+                                                </div>
+                                            </div>
+                                        }
+                                        else if (field.Type == "nutrition-habit")
+                                        {
+                                            <div class="ha-nutrition-habit"><input type="text" value="@GetValue(key)" @oninput="e => SetField(key, e)" aria-label="จำนวนมื้ออาหาร" /><span>/วัน</span><label class="ha-nutrition-inline-check"><input type="checkbox" checked="@GetLowIntake(key)" @onchange="e => SetLowIntake(key, e)" />รับประทานอาหารได้ &lt;50% ติดต่อกัน 7 วัน</label></div>
+                                        }
+                                        else if (field.Type == "lab-result")
+                                        {
+                                            <div class="ha-lab-result">
+                                                <div class="ha-options">
+                                                    <label><input type="radio" name="lab-@key" checked="@IsLabNormal(key)" @onchange="() => SetLabStatus(key, true)" />NL</label>
+                                                    <label><input type="radio" name="lab-@key" checked="@IsLabAbnormal(key)" @onchange="() => SetLabStatus(key, false)" />Ab NL</label>
+                                                </div>
+                                                <input type="text" value="@GetLabResult(key)" @oninput="e => SetLabResult(key, e)" aria-label="@field.Label รายละเอียดผลตรวจ" />
+                                            </div>
+                                        }
+                                        else if (field.Type == "frequency")
+                                        {
+                                            <div class="ha-frequency-fields"><input aria-label="จำนวนครั้ง" value="@GetValue(key)" @oninput="e => SetField(key, e)" /><span>ครั้ง/วัน</span><input aria-label="ระยะห่าง" value="@GetFrequencyInterval(key)" @oninput="e => SetFrequencyInterval(key, e)" /><span>วัน/ครั้ง</span></div>
+                                        }
+                                        else
+                                        {
+                                            <input type="text" aria-label="@field.Label" value="@GetValue(key)" @oninput="e => SetField(key, e)" />
+                                        }
+                                    </div>
+                                }
+                            </section>
+                        }
+                    }
+                </div>
+            </section>
+        }
+        else
+        {
+            <section class="ha-assessment-sheet" aria-label="แบบประเมินที่เลือก"></section>
+        }
+    </section>
+</main>
+
+@code {
+    private sealed record FieldDef(string Label, string Type, string[] Options);
+    private sealed record GroupDef(string Title, FieldDef[] Fields);
+    private sealed class PainRow { public int Id { get; set; } public string Shift { get; set; } = "เช้า"; public string Date { get; set; } = ""; public int Score { get; set; } public string Care { get; set; } = ""; }
+    private sealed class DocumentItem { public int Id { get; set; } public string Text { get; set; } = ""; }
+    private readonly string[] ScoreLabels = { "SOS", "PPS", "Nutrition", "Shld Func", "Sunny", "2Q", "9Q", "EQ-5D", "ESAS", "SVD-Risk" };
+    private readonly GroupDef[] Groups =
+    {
+        new("การรับรู้ต่อสุขภาพและการดูแล", new[]
+        {
+            new FieldDef("รับรู้เรื่องโรคและแผนการรักษา","radio",new[]{"รู้","ไม่รู้"}),
+            new FieldDef("ผลกระทบต่อการดำเนินชีวิต","select",new[]{"ทำงานไม่ได้","ทำงานได้ลดลง","ไม่มีผลกระทบ"}),
+            new FieldDef("รายได้","select",new[]{"เพียงพอ","ไม่เพียงพอ"}),
+            new FieldDef("อาการที่เกิดขึ้นหลังได้รับการรักษา","textarea",Array.Empty<string>()),
+            new FieldDef("การจัดการ","select",new[]{"พบแพทย์","ดูแลตนเอง","อื่น ๆ"}),
+            new FieldDef("ปัญหาการรับรู้","radio",new[]{"ไม่พบ","พบ"})
+        }),
+        new("การโภชนาการและการเผาผลาญอาหาร", new[]
+        {
+            new FieldDef("ปัญหาแรกรับ","radio",new[]{"ไม่พบ","พบ"}),
+            new FieldDef("อุปนิสัยการรับประทานอาหาร","nutrition-habit",Array.Empty<string>()),
+            new FieldDef("ประเภทอาหาร","select",new[]{"อาหารธรรมดา","อาหารอ่อน","อาหารเหลว","อาหารเฉพาะโรค [I10]"}),
+            new FieldDef("ปัญหาในการรับประทานอาหาร","nutrition-problems",new[]{"เบื่ออาหาร","อาเจียน","สำลัก","คลื่นไส้","กลืนลำบาก","อื่น ๆ"}),
+            new FieldDef("การเปลี่ยนแปลงของน้ำหนักตัวใน 6 เดือน (ก่อนเข้ารับการรักษาครั้งนี้)","text",Array.Empty<string>()),
+            new FieldDef("ผล Albumin","lab-result",Array.Empty<string>()),
+            new FieldDef("ผล Electrolyte","lab-result",Array.Empty<string>())
+        }),        new("การขับถ่าย", new[]
+        {
+            new FieldDef("ปัญหาแรกรับ","radio",new[]{"ไม่พบ","พบ"}),
+            new FieldDef("N/A ไม่ประเมิน","check",Array.Empty<string>()),
+            new FieldDef("ถ่ายอุจจาระ","frequency",Array.Empty<string>()),
+            new FieldDef("ลักษณะ","searchable",new[]{"I14 : ปรกติ","I15.1 : ผิดปรกติ_ท้องผูก","I15.2 : ผิดปรกติ_ท้องเสีย","I15.3 : ผิดปรกติ_ต้องใช้ยาระบาย","I15.4 : ผิดปรกติ_กลั้นไม่ได้"}),
+            new FieldDef("ขับถ่ายผ่าน Colostomy","searchable",new[]{"I16 : ปรกติ","I17 : ผิดปรกติ"}),
+            new FieldDef("ถ่ายปัสสาวะ","searchable",new[]{"I18 : ปรกติ","I19 : ผิดปรกติ"}),
+            new FieldDef("ลักษณะ","searchable",new[]{"I19.1 : ผิดปกติ_กลั้นไม่ได้","I19.2 : ผิดปกติ_แสบขัดเวลาถ่าย","I19.3 : ผิดปกติ_ปัสสาวะลำบาก","I19.4 : ผิดปกติ_ใส่สาย Foley'scath"}),
+            new FieldDef("ปัสสาวะหน้าท้อง","searchable",new[]{"I20.1 : Urostomy","I20.2 : Ilialconduit","I20.3 : Cystostomy","I20.4 : PCN"})
+        }),
+        new("สัญญาณการรับรู้และการทำหน้าที่", new[]
+        {
+            new FieldDef("ปัญหาแรกรับ","radio",new[]{"ไม่พบ","พบ"}),
+            new FieldDef("ระดับความรู้สึกตัว","select",new[]{"Full conscious [I21.1]"}),
+            new FieldDef("การรับรู้ บุคคล/เวลา/สถานที่","select",new[]{"ปรกติ [I22]"}),
+            new FieldDef("การตัดสินใจ","select",new[]{"ปรกติ [I24]"}),
+            new FieldDef("การมองเห็น","select",new[]{"ปรกติ [I26]"}),
+            new FieldDef("การสัมผัส","select",new[]{"ปรกติ [I28]"}),
+            new FieldDef("การรับรส","select",new[]{"ปรกติ [I30]"}),
+            new FieldDef("การจำ","select",new[]{"ปรกติ [I32]"}),
+            new FieldDef("การได้กลิ่น","select",new[]{"ปรกติ [I34]"}),
+            new FieldDef("การพูด","select",new[]{"ปรกติ [I36]"}),
+            new FieldDef("ภาษาที่ใช้ (ไม่ใช่ภาษาไทย)","text",Array.Empty<string>())
+        })
+    };    protected override void OnInitialized()
+    {
+        for (var groupIndex = 0; groupIndex < Groups.Length; groupIndex++)
+        {
+            for (var fieldIndex = 0; fieldIndex < Groups[groupIndex].Fields.Length; fieldIndex++)
+            {
+                var field = Groups[groupIndex].Fields[fieldIndex];
+                var key = $"{groupIndex}-{fieldIndex}";
+                if (field.Type == "radio" || field.Type == "select") values[key] = field.Options.FirstOrDefault() ?? "";
+                if (field.Type == "nutrition-habit") values[key] = "3";
+                if (field.Type == "nutrition-problems") values[key] = "ไม่มี";
+                if (field.Type == "lab-result") values[key] = "NL";
+            }
+        }
+        values["1-2"] = "อาหารเฉพาะโรค [I10]";
+    }
+    private string activePage = "gordon";
+    private int activeSection = 1;
+    private DateTime documentDate = new(2026, 10, 21, 10, 54, 0);
+    private string description = "";
+    private bool saved;
+    private string SaveStatus => saved ? "บันทึกแล้ว" : "ยังไม่ได้บันทึก";
+    private int nextPainId = 4, nextDocumentId = 3, selectedDocument = 1;
+    private List<DocumentItem> documents = new() { new() { Id=1, Text="6136/69 — 18/11/2569 08:30" }, new() { Id=2, Text="5816/69 — 21/10/2569 10:54" } };
+    private List<PainRow> painRows = new()
+    {
+        new() { Id=1, Shift="เช้า", Date="21/10/2569 14:00", Score=3, Care="Reposition" },
+        new() { Id=2, Shift="บ่าย", Date="22/10/2569 16:21", Score=2, Care="Rest/Sleep" },
+        new() { Id=3, Shift="เช้า", Date="24/10/2569 11:01", Score=2, Care="Rest/Sleep" }
+    };
+    private Dictionary<string,string> values = new();
+    private HashSet<string> checks = new();
+    private string GetValue(string key) => values.TryGetValue(key, out var value) ? value : "";
+    private void SetValue(string key, string value) { values[key] = value; saved = false; }
+    private bool GetBool(string key) => checks.Contains(key);
+    private void SetBool(string key, bool value) { if (value) checks.Add(key); else checks.Remove(key); saved = false; }
+    private void SetField(string key, ChangeEventArgs e) => SetValue(key, e.Value?.ToString() ?? "");
+    private void SetCheck(string key, ChangeEventArgs e) => SetBool(key, e.Value is bool b && b);
+    private void SetChoice(string key, string value) => SetValue(key, value);
+    private bool IsPresenceNone(string key) => GetValue(key) == "ไม่มี";
+    private bool IsPresenceYes(string key) => GetValue(key) == "มี";
+    private void SetPresence(string key, bool hasProblems)
+    {
+        SetValue(key, hasProblems ? "มี" : "ไม่มี");
+        if (!hasProblems)
+        {
+            foreach (var option in Groups[1].Fields[3].Options) checks.Remove(key + option);
+            values.Remove(key + "other");
+        }
+    }
+    private string GetOtherProblem(string key) => GetValue(key + "other");
+    private bool GetOtherProblemChecked(string key) => GetBool(key + "อื่น ๆ");
+    private void SetOtherProblem(string key, ChangeEventArgs e) => SetField(key + "other", e);
+    private bool IsLabNormal(string key) => GetValue(key) == "NL";
+    private bool IsLabAbnormal(string key) => GetValue(key) == "Ab NL";
+    private void SetLabStatus(string key, bool normal) => SetValue(key, normal ? "NL" : "Ab NL");
+    private bool GetLowIntake(string key) => GetBool(key + "low");
+    private void SetLowIntake(string key, ChangeEventArgs e) => SetCheck(key + "low", e);
+    private string GetLabResult(string key) => GetValue(key + "result");
+    private void SetLabResult(string key, ChangeEventArgs e) => SetField(key + "result", e);
+    private string GetFrequencyInterval(string key) => GetValue(key + "interval");
+    private void SetFrequencyInterval(string key, ChangeEventArgs e) => SetField(key + "interval", e);
+    private void ShowGordon() => activePage = "gordon";
+    private void ShowFall() => activePage = "fall";
+    private void ShowPressureInjury() => activePage = "pressure-injury";
+    private void AddPain() => painRows.Add(new PainRow { Id=nextPainId++, Date="18/11/2569 08:00" });    private void DeletePain(int id) => painRows.RemoveAll(x => x.Id == id);
+    private void TouchPain() { }
+    private void ResetPain() { painRows = new() { new() { Id=1, Shift="เช้า", Date="21/10/2569 14:00", Score=3, Care="Reposition" }, new() { Id=2, Shift="บ่าย", Date="22/10/2569 16:21", Score=2, Care="Rest/Sleep" }, new() { Id=3, Shift="เช้า", Date="24/10/2569 11:01", Score=2, Care="Rest/Sleep" } }; saved = false; }
+    private void AddDocument() { var item = new DocumentItem { Id=nextDocumentId++ }; documents.Add(item); selectedDocument = item.Id; }
+    private void DeleteDocument() { if (documents.Count <= 1) return; documents.RemoveAll(x => x.Id == selectedDocument); selectedDocument = documents[0].Id; }
+    private void UpdateDocument(int id, ChangeEventArgs e) { var item = documents.FirstOrDefault(x => x.Id == id); if (item is not null) item.Text = e.Value?.ToString() ?? ""; }
+    private void Save() => saved = true;
+    private void Undo() { }
+    private void Reload() { }
+    private void AddScore(string label) => description += (description.Length > 0 ? "\n" : "") + label + "=";
+    private async Task Print() => await JS.InvokeVoidAsync("window.print");
+}

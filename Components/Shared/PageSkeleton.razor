@@ -1,0 +1,59 @@
+<main class="page-skeleton @(Page == "dashboard" ? "page-skeleton-dashboard" : IsPatientPage ? "page-skeleton-patient" : Page == "assessment" ? "page-skeleton-content page-skeleton-assessment" : Page == "documents" ? "page-skeleton-content page-skeleton-documents" : "page-skeleton-content")" aria-label="กำลังโหลดหน้า" aria-busy="true">
+    @if (Page == "dashboard")
+    {
+        <div class="skeleton-dashboard-top">
+            <div class="skeleton-block skeleton-welcome"></div>
+            @for (var i = 0; i < 4; i++) { <div class="skeleton-block skeleton-metric"></div> }
+        </div>
+        <div class="skeleton-dashboard-grid">
+            <div class="skeleton-panel"><div class="skeleton-line wide"></div><div class="skeleton-line medium"></div><div class="skeleton-table"><i></i><i></i><i></i><i></i></div></div>
+            <div class="skeleton-panel"><div class="skeleton-line wide"></div>@for (var i = 0; i < 5; i++) { <div class="skeleton-line"></div> }</div>
+            <div class="skeleton-panel"><div class="skeleton-line wide"></div>@for (var i = 0; i < 4; i++) { <div class="skeleton-line medium"></div> }</div>
+        </div>
+        <div class="skeleton-dashboard-bottom">
+            @for (var i = 0; i < 3; i++) { <div class="skeleton-panel"><div class="skeleton-line wide"></div><div class="skeleton-line"></div><div class="skeleton-line medium"></div></div> }
+        </div>
+    }
+    else if (IsPatientPage)
+    {
+        <aside class="skeleton-profile">
+            <div class="skeleton-avatar"></div><div class="skeleton-line medium"></div>
+            <div class="skeleton-tags"><i></i><i></i></div>
+            @for (var i = 0; i < 10; i++) { <div class="skeleton-line"></div> }
+        </aside>
+        <section class="skeleton-patient-main">
+            <div class="skeleton-heading"><div class="skeleton-line medium"></div><div class="skeleton-actions"><i></i><i></i><i></i></div></div>
+            <div class="skeleton-card-grid">
+                @for (var i = 0; i < (Page == "health-assessment" ? 4 : 3); i++)
+                {
+                    <div class="skeleton-panel skeleton-form-card">
+                        <div class="skeleton-line wide"></div>
+                        @for (var j = 0; j < 6; j++) { <div class="skeleton-form-row"><i></i><span></span></div> }
+                    </div>
+                }
+            </div>
+        </section>
+    }
+    else if (Page == "assessment")
+    {
+        <div class="skeleton-assessment-layout">
+            <div class="skeleton-panel"><div class="skeleton-line wide"></div>@for (var i = 0; i < 9; i++) { <div class="skeleton-line"></div> }</div>
+            <div class="skeleton-panel"><div class="skeleton-line wide"></div>@for (var i = 0; i < 8; i++) { <div class="skeleton-form-row"><i></i><span></span></div> }</div>
+        </div>
+    }
+    else
+    {
+        <div class="skeleton-documents-layout">
+            <div class="skeleton-panel"><div class="skeleton-line wide"></div>@for (var i = 0; i < 14; i++) { <div class="skeleton-line"></div> }</div>
+            <div class="skeleton-panel">
+                <div class="skeleton-heading"><div class="skeleton-line medium"></div><div class="skeleton-actions"><i></i><i></i></div></div>
+                <div class="skeleton-line wide"></div>
+                <div class="skeleton-table"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            </div>
+        </div>
+    }
+</main>
+@code {
+    [Parameter] public string Page { get; set; } = "dashboard";
+    private bool IsPatientPage => Page is "workspace" or "nursing-care" or "health-assessment";
+}

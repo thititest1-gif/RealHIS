@@ -1,0 +1,281 @@
+.assessment-page {
+  margin-left: 190px;
+  padding: 12px 14px 24px;
+  min-height: calc(100vh - 54px);
+  display: grid;
+  grid-template-columns: 270px minmax(0, 1fr);
+  gap: 10px;
+  color: #263746;
+  font-family: 'Sarabun', sans-serif;
+}
+#nav-toggle:checked ~ .assessment-page { margin-left: 70px; }
+.assessment-list-panel, .assessment-workspace {
+  min-width: 0;
+  background: #fff;
+  border: 1px solid #dce4eb;
+  box-shadow: 0 2px 8px rgba(25, 45, 65, .06);
+}
+.assessment-list-title {
+  background: #172d91;
+  color: #fff;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 8px;
+}
+.assessment-list-columns, .assessment-record {
+  display: grid;
+  grid-template-columns: 1.05fr 1.55fr 38px;
+  gap: 6px;
+  align-items: center;
+}
+.assessment-list-columns {
+  padding: 8px 7px;
+  border-bottom: 1px solid #d7dfe7;
+  font-size: 11px;
+  color: #405365;
+}
+.assessment-record {
+  width: 100%;
+  padding: 8px 7px;
+  border: 0;
+  border-bottom: 1px solid #dfe5eb;
+  background: #fff;
+  text-align: left;
+  font: 11px 'Sarabun', sans-serif;
+  cursor: pointer;
+}
+.assessment-record.active { color: #d73535; background: #fff; }
+.assessment-record span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.assessment-record strong { text-align: center; }
+.assessment-list-empty { padding: 12px; color: #94a2ae; font-size: 11px; }
+.assessment-workspace { display: flex; flex-direction: column; overflow: hidden; }
+.assessment-toolbar {
+  min-height: 38px;
+  padding: 4px 9px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #dce3e9;
+}
+.assessment-tool-group { display: flex; align-items: center; gap: 4px; }
+.assessment-tool-group button {
+  width: 27px; height: 27px; display: grid; place-items: center;
+  border: 1px solid transparent; border-radius: 4px; background: #fff; color: #536879; cursor: pointer;
+}
+.assessment-tool-group button:hover { background: #eef4f8; border-color: #d5e0e8; }
+.assessment-tool-group svg { width: 16px; height: 16px; stroke-width: 1.8; }
+.assessment-tool-divider { height: 22px; border-left: 1px solid #d8e0e7; margin: 0 4px; }
+.assessment-save-state { color: #9a6c22; font-size: 10px; }
+.assessment-save-state.saved { color: #16805d; }
+.assessment-tabs { display: flex; padding: 0 8px; border-bottom: 1px solid #d9e1e8; }
+.assessment-tabs button {
+  border: 1px solid transparent; border-bottom: 0; background: transparent;
+  padding: 7px 12px; font: 11px 'Sarabun', sans-serif; color: #526575; cursor: pointer;
+}
+.assessment-tabs button.active { background: #fff; border-color: #d9e1e8; color: #1d3447; font-weight: 700; }
+.assessment-document-scroll { flex: 1; min-height: 0; overflow: auto; background: #788b9d; padding: 24px; }
+.assessment-paper {
+  width: min(100%, 900px); min-height: 700px; margin: 0 auto; padding: 30px 34px;
+  background: #fff; color: #111; box-shadow: 0 2px 8px rgba(0,0,0,.12);
+}
+.assessment-paper-heading { text-align: center; margin: 4px 0 24px; font-size: 17px; font-weight: 600; }
+.assessment-paper-heading small { display: block; margin-top: 5px; color: #66717a; font-size: 10px; font-weight: 400; }
+.assessment-table-wrap { overflow-x: auto; }
+.assessment-table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 12px; }
+.assessment-table th, .assessment-table td { border: 1.5px solid #222; padding: 7px 8px; }
+.assessment-table th { text-align: center; font-weight: 600; }
+.assessment-table th:first-child { width: 7%; }
+.assessment-table th:nth-child(2) { width: 49%; }
+.assessment-table td:nth-child(3), .assessment-table td:nth-child(4) { width: 22%; }
+.assessment-number { text-align: center; }
+.assessment-question { line-height: 1.65; }
+.assessment-question strong { display: block; font-weight: 600; }
+.assessment-radio { display: flex; align-items: center; justify-content: flex-start; gap: 8px; cursor: pointer; }
+.assessment-radio input { width: 15px; height: 15px; accent-color: #1672c5; margin: 0; }
+.assessment-total { display: flex; justify-content: flex-end; align-items: center; gap: 22px; margin-top: 16px; padding: 10px 14px; background: #f2f5f7; font-size: 13px; }
+.assessment-total strong { min-width: 32px; text-align: center; font-size: 18px; }
+.assessment-note { margin-top: 16px; color: #7c8790; font-size: 10px; }
+.assessment-detail { min-height: 260px; max-width: 680px; padding: 22px 26px; }
+.assessment-detail h2 { margin: 2px 0 18px; font-size: 16px; }
+.assessment-detail-field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 14px; max-width: 420px; }
+.assessment-detail-field label { color: #35495b; font-size: 12px; font-weight: 600; }
+.assessment-detail-field input, .assessment-detail-field textarea {
+  width: 100%; border: 1px solid #cfd9e1; border-radius: 4px; padding: 7px 9px;
+  color: #263746; background: #fff; font: 12px 'Sarabun', sans-serif; outline: none;
+}
+.assessment-detail-field input:focus, .assessment-detail-field textarea:focus {
+  border-color: #4b91b7; box-shadow: 0 0 0 2px rgba(75,145,183,.12);
+}
+.assessment-detail-field textarea { resize: vertical; min-height: 76px; }
+@media (max-width: 900px) {
+  .assessment-page { margin-left: 70px; grid-template-columns: 270px minmax(0,1fr); padding: 10px; }
+  .assessment-document-scroll { padding: 14px; }
+  .assessment-paper { padding: 22px 18px; }
+}
+@media (max-width: 620px) {
+  .assessment-page, #nav-toggle:checked ~ .assessment-page { margin-left: 0; padding: 8px; grid-template-columns: 1fr; }
+  .assessment-list-panel { max-height: 155px; overflow: auto; }
+  .assessment-document-scroll { padding: 10px; }
+  .assessment-paper { padding: 18px 12px; min-width: 620px; }
+  .assessment-paper-heading { font-size: 14px; }
+  .assessment-table { font-size: 10px; }
+}
+@media print {
+  .sidebar, .topbar, .nav-toggle, .assessment-list-panel, .assessment-toolbar, .assessment-tabs { display: none !important; }
+  .assessment-page { margin: 0 !important; padding: 0 !important; display: block; }
+  .assessment-workspace { border: 0; }
+  .assessment-document-scroll { background: #fff; padding: 0; overflow: visible; }
+  .assessment-paper { box-shadow: none; width: 100%; }
+}
+
+.assessment-risk-summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, .9fr);
+  gap: 10px;
+  margin-top: 12px;
+  font-size: 11px;
+}
+.assessment-risk-score, .assessment-va-warning {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 10px 12px;
+  border: 1px solid #d7e0e7;
+  border-radius: 4px;
+  background: #fbfcfd;
+}
+.assessment-risk-score > strong, .assessment-va-warning > strong {
+  color: #35495b;
+  font-size: 11px;
+}
+.assessment-risk-levels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.assessment-risk-levels span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 5px 8px;
+  border: 1px solid #dce4e9;
+  border-radius: 3px;
+  color: #526575;
+  background: #fff;
+}
+.assessment-risk-levels span.current {
+  border-color: #3b9b79;
+  background: #edf8f3;
+  color: #176849;
+}
+.assessment-risk-levels span.current.high {
+  border-color: #d65b5b;
+  background: #fff0f0;
+  color: #b52f2f;
+}
+.assessment-risk-levels b { font-weight: 700; }
+.assessment-va-warning {
+  justify-content: center;
+  border-color: #e8d5a9;
+  background: #fffaf0;
+  color: #79551b;
+  line-height: 1.55;
+}
+@media (max-width: 700px) {
+  .assessment-risk-summary { grid-template-columns: 1fr; }
+}
+
+.assessment-result-section {
+  margin-top: 14px;
+  border: 1px solid #cbd5df;
+  border-radius: 4px;
+  overflow: hidden;
+  background: #fff;
+}
+.assessment-result-section .assessment-total {
+  margin: 0;
+  padding: 9px 14px;
+  border-bottom: 1px solid #d8e0e7;
+  background: #eef2f6;
+  color: #263746;
+}
+.assessment-risk-summary {
+  padding: 10px;
+  background: #fff;
+}
+.assessment-risk-score, .assessment-va-warning {
+  border: 1px solid #d4dde5;
+  border-radius: 3px;
+  background: #fff;
+  padding: 10px 12px;
+}
+.assessment-risk-score h3, .assessment-va-warning h3 {
+  margin: 0 0 7px;
+  color: #263e52;
+  font-size: 12px;
+  font-weight: 700;
+}
+.assessment-risk-levels { gap: 7px; }
+.assessment-risk-levels span {
+  min-width: 115px;
+  flex: 1;
+  border-radius: 2px;
+  padding: 7px 9px;
+  font-size: 11px;
+}
+.assessment-risk-levels span.current {
+  border-color: #527c9b;
+  background: #edf3f8;
+  color: #234d6b;
+  box-shadow: inset 3px 0 0 #527c9b;
+}
+.assessment-risk-levels span.current.high {
+  border-color: #a64c4c;
+  background: #fbefef;
+  color: #873333;
+  box-shadow: inset 3px 0 0 #a64c4c;
+}
+.assessment-va-warning {
+  border-color: #d4dde5;
+  background: #f7f9fb;
+  color: #35495b;
+}
+.assessment-va-warning p {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.65;
+}
+.assessment-note { font-style: normal; }
+
+.assessment-result-section,
+.assessment-result-section .assessment-total,
+.assessment-risk-summary,
+.assessment-risk-score,
+.assessment-va-warning,
+.assessment-risk-levels span,
+.assessment-risk-levels span.current,
+.assessment-risk-levels span.current.high {
+  color: #111 !important;
+  background: #fff !important;
+  border-color: #222 !important;
+  box-shadow: none !important;
+}
+.assessment-result-section .assessment-total {
+  border-bottom: 1px solid #222;
+}
+
+.assessment-group-heading {
+  padding: 8px 10px !important;
+  text-align: left;
+  font-weight: 700;
+  background: #fff;
+  color: #111;
+}
+
+.assessment-group-heading {
+  font-weight: 400 !important;
+}
+
+
+

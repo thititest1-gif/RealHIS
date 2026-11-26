@@ -1,0 +1,269 @@
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    font-family: 'Sarabun', sans-serif;
+    color: #263b4a;
+    background: #f5f8fb;
+}
+
+html,
+body {
+    font-family: 'Sarabun', sans-serif;
+}
+
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding-top: 54px;
+    transition: padding-top .22s ease;
+}
+
+/* พื้นที่ผู้ป่วย */
+
+/* ปุ่มดำเนินการบริเวณหัวข้อ */
+@media (max-width: 1250px) {
+    .heading-actions {
+        max-width: 58%;
+        justify-content: flex-end;
+    }
+}
+
+@media (max-width: 900px) {
+    .heading-actions {
+        max-width: 100%;
+        justify-content: flex-start;
+    }
+}
+
+@media (max-width: 620px) {
+    body {
+        padding-top: 50px;
+    }
+
+    .heading-actions {
+        max-width: 100%;
+        margin-top: 9px;
+        flex-wrap: wrap;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px;
+    }
+
+    .heading-actions button {
+        min-width: 0;
+        min-height: 34px;
+        padding: 6px 7px;
+        line-height: 1.3;
+        white-space: normal;
+    }
+}
+
+@media (max-width: 359px) {
+    .heading-actions {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* สีข้อความและ placeholder ในส่วนที่กำหนด */
+.patient-workspace,
+.patient-workspace *,
+.sidebar,
+.sidebar *,
+.topbar,
+.topbar *,
+.patient-actions,
+.patient-actions *,
+.topbar-search,
+.topbar-search * {
+    color: #000 !important;
+}
+
+.patient-workspace input::placeholder,
+.patient-workspace textarea::placeholder,
+.topbar-search input::placeholder {
+    color: #000 !important;
+    opacity: 1;
+}
+
+/* การย่อ/ขยายตามขนาดหน้าจอ */
+@media (min-width: 621px) and (max-width: 1100px) {
+    .heading-actions {
+        max-width: 100%;
+        justify-content: flex-start;
+    }
+}
+
+
+/* ระยะเมื่อเปิดแถบเครื่องมือ */
+body:has(.toolbar-panel.is-visible) {
+    padding-top: 132px;
+}
+
+body:has(.toolbar-panel.is-visible) .patient-profile {
+    top: 142px;
+}
+
+@media (max-width: 620px) {
+    body:has(.toolbar-panel.is-visible) {
+        padding-top: 126px;
+    }
+
+    body:has(.toolbar-panel.is-visible) .patient-profile {
+        top: 136px;
+    }
+}
+
+/* Responsive foundation shared by every application page */
+#root,
+#root > * {
+    min-width: 0;
+}
+
+img,
+svg,
+video,
+canvas {
+    max-width: 100%;
+}
+
+input,
+select,
+textarea,
+button {
+    max-width: 100%;
+}
+
+@media (min-width: 901px) and (max-width: 1100px) {
+    .dashboard-page,
+    .patient-workspace,
+    .assessment-page,
+    .patient-documents,
+    .nursing-care-workspace {
+        margin-left: 70px !important;
+        width: calc(100% - 70px);
+        min-width: 0;
+    }
+}
+
+@media (min-width: 621px) and (max-width: 900px) {
+    .dashboard-page,
+    .patient-workspace,
+    .assessment-page,
+    .patient-documents,
+    .nursing-care-workspace {
+        margin-left: 70px !important;
+        width: calc(100% - 70px);
+        min-width: 0;
+    }
+
+    .assessment-page {
+        grid-template-columns: minmax(180px, 220px) minmax(0, 1fr);
+    }
+
+    .patient-documents {
+        grid-template-columns: minmax(180px, 220px) minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 620px) {
+    html,
+    body,
+    #root {
+        width: 100%;
+        min-width: 0;
+    }
+
+    body {
+        overflow-x: hidden;
+    }
+
+    .dashboard-page,
+    .patient-workspace,
+    .assessment-page,
+    .patient-documents,
+    .nursing-care-workspace,
+    #nav-toggle:checked ~ .patient-workspace-mount .patient-workspace,
+    #nav-toggle:checked ~ .assessment-page,
+    #nav-toggle:checked ~ .patient-documents {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin-left: 0 !important;
+        min-width: 0;
+    }
+
+    .assessment-page,
+    .patient-documents,
+    .nursing-care-workspace,
+    .patient-workspace {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .dashboard-top-grid,
+    .dashboard-middle-grid,
+    .dashboard-bottom-grid,
+    .assessment-risk-summary {
+        min-width: 0;
+    }
+
+    .assessment-paper {
+        max-width: none;
+    }
+
+    .assessment-document-scroll,
+    .documents-gallery-panel,
+    .nursing-record-list,
+    .dashboard-table-wrap {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .patient-columns {
+        min-width: 0;
+    }
+
+    .patient-column,
+    .data-card,
+    .dashboard-panel,
+    .assessment-workspace {
+        min-width: 0;
+    }
+}
+
+/* Required-field asterisks use red consistently across the project */
+label em,
+.required-mark,
+.required-asterisk,
+.ha-required-mark {
+    color: #dc2626 !important;
+    font-style: normal;
+    font-weight: 700;
+}
+
+@media (max-width: 380px) {
+    .dashboard-page,
+    .assessment-page,
+    .patient-documents,
+    .patient-workspace {
+        padding-left: 7px !important;
+        padding-right: 7px !important;
+    }
+
+    .assessment-paper {
+        padding-left: 8px;
+        padding-right: 8px;
+    }
+
+    .patient-details,
+    .patient-admit-summary {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

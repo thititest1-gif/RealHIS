@@ -1,0 +1,79 @@
+@import url('https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap');
+@import url('/css/his/base.css');
+@import url('/css/his/sidebar.css');
+@import url('/css/his/topbar.css');
+@import url('/css/his/dashboard.css');
+@import url('/css/his/patient-workspace.css');
+@import url('/css/his/patient-profile.css');
+@import url('/css/his/assessment-form.css');
+@import url('/css/his/patient-documents.css');
+@import url('/css/his/nursing-care.css');
+@import url('/css/his/health-assessment.css');
+@import url('/css/his/page-skeleton.css');
+
+.nav-toggle { position: absolute; opacity: 0; pointer-events: none; }
+.his-main-content { min-height: calc(100vh - 54px); margin-left: 190px; padding: 0; background: #f5f8fb; transition: margin-left .32s ease; }
+.sidebar .nav i svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+@media (min-width: 621px) {
+  #nav-toggle:checked ~ .sidebar-mount .sidebar { width: 70px; padding-left: 10px; padding-right: 10px; }
+  #nav-toggle:checked ~ .sidebar-mount .sidebar .brand-logo { width: 44px; }
+  #nav-toggle:checked ~ .sidebar-mount .sidebar .nav-caption,
+  #nav-toggle:checked ~ .sidebar-mount .sidebar .nav span,
+  #nav-toggle:checked ~ .sidebar-mount .sidebar .sidebar-foot { display: none; }
+  #nav-toggle:checked ~ .sidebar-mount .sidebar .nav { justify-content: center; padding: 0; }
+  #nav-toggle:checked ~ .his-main-content { margin-left: 70px; }
+}
+@media (max-width: 620px) {
+  .his-main-content { margin-left: 0; padding: 0; }
+}
+.dashboard-page { margin-left: 0; }
+.his-main-content:has(.dashboard-page) { background: #f5f6f8; }
+.his-main-content:has(.patient-workspace) { padding: 0; background: #f5f8fb; }
+.his-main-content .patient-workspace { margin-left: 0; }
+.his-main-content:has(.assessment-page), .his-main-content:has(.patient-documents) { padding: 0; }
+.his-main-content .assessment-page, .his-main-content .patient-documents { margin-left: 0; }
+@media (max-width: 620px) {
+  .his-main-content:has(.patient-workspace), .his-main-content:has(.assessment-page), .his-main-content:has(.patient-documents) { padding: 0; }
+  .his-main-content .patient-workspace, .his-main-content .assessment-page, .his-main-content .patient-documents { margin-left: 0; }
+}
+.nursing-note-tools button svg { width: 15px; height: 15px; }
+
+.his-main-content .page-skeleton, .his-main-content .page-skeleton-dashboard, .his-main-content .page-skeleton-patient, .his-main-content .page-skeleton-content { margin-left: 0; }
+
+@media (max-width: 900px) {
+  .his-main-content:has(.dashboard-page),
+  .his-main-content:has(.assessment-page) { margin-left: 70px; }
+}
+@media (min-width: 621px) and (max-width: 1100px) {
+  .his-main-content:has(.patient-workspace),
+  .his-main-content:has(.patient-documents) { margin-left: 70px; }
+  .his-main-content .patient-workspace { margin-left: 0 !important; }
+}
+
+@media (max-width: 900px) {
+  .his-main-content:has(.page-skeleton-dashboard),
+  .his-main-content:has(.page-skeleton-assessment) { margin-left: 70px; }
+}
+@media (min-width: 621px) and (max-width: 1100px) {
+  .his-main-content:has(.page-skeleton-patient),
+  .his-main-content:has(.page-skeleton-documents) { margin-left: 70px; }
+}
+
+.lucide-icon {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  background-color: currentColor;
+  -webkit-mask: var(--lucide-icon) center / contain no-repeat;
+  mask: var(--lucide-icon) center / contain no-repeat;
+}
+.sidebar .nav i .lucide-icon {
+  width: 17px;
+  height: 17px;
+  flex-basis: 17px;
+}
+.hamburger .lucide-icon { width: 19px; height: 19px; flex-basis: 19px; }
+.topbar-search .lucide-icon { width: 16px; height: 16px; flex-basis: 16px; }
+.user-icon .lucide-icon { width: 16px; height: 16px; flex-basis: 16px; }

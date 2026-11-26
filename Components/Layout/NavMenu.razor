@@ -1,0 +1,167 @@
+﻿@inject NavigationManager Navigation
+<aside class="sidebar module-sidebar">
+    <a class="brand" href="/" aria-label="SOFTCON">
+        <img class="brand-logo" src="/images/softcon-logo.png" alt="SOFTCON" />
+    </a>
+    <div class="module-nav-heading">เน€เธกเธเธนเธฃเธฐเธเธ</div>
+    <nav class="module-nav-list" aria-label="เน€เธกเธเธนเธฃเธฐเธเธ">
+        @foreach (var module in Modules)
+        {
+            if (module == "เธซเธญเธเธนเนเธเนเธงเธข")
+            {
+                <div class="module-nav-item ward-module @(IsWardActive ? "active" : "") @(IsWardSubmenuVisible ? "hover-open" : "")" @onmouseenter="OnWardMouseEnter" @onmouseleave="OnWardMouseLeave">
+                    <div class="module-nav-link ward-module-heading">
+                        <a class="ward-module-main" href="/workspace">
+                            <i class="module-nav-icon"><NavIcon Icon="@GetModuleIcon(module)" /></i>
+                            <span class="module-nav-label">@module</span>
+                        </a>
+                        <span class="module-nav-toggle" aria-hidden="true">
+                            <span class="module-nav-chevron"></span>
+                        </span>
+                    </div>
+                    <div class="ward-submenu">
+                        @foreach (var item in WardItems)
+                        {
+                            <a class="ward-submenu-link @(IsActive(item.Route) ? "active" : "")" href="@item.Route">
+                                <span>@item.Label</span>
+                            </a>
+                        }
+                    </div>
+                </div>
+            }
+            else
+            {
+                <a class="module-nav-item module-nav-link" href="#">
+                    <i class="module-nav-icon"><NavIcon Icon="@GetModuleIcon(module)" /></i>
+                    <span class="module-nav-label">@module</span>
+                </a>
+            }
+        }
+    </nav>
+</aside>
+@code {
+    private string CurrentPath => new Uri(Navigation.Uri).AbsolutePath;
+    private string CurrentPathAndQuery => new Uri(Navigation.Uri).PathAndQuery;
+    private bool IsActive(string path) => CurrentPathAndQuery.Equals(path, StringComparison.OrdinalIgnoreCase);
+    private bool IsWardActive => WardItems.Any(item => IsActive(item.Route));
+    private bool IsWardSubmenuVisible { get; set; }
+    private CancellationTokenSource? _wardHoverCts;
+    private async Task OnWardMouseEnter()
+    {
+        _wardHoverCts?.Cancel();
+        _wardHoverCts?.Dispose();
+        _wardHoverCts = new CancellationTokenSource();
+        try
+        {
+            await Task.Delay(250, _wardHoverCts.Token);
+            IsWardSubmenuVisible = true;
+        }
+        catch (OperationCanceledException)
+        {
+        }
+    }
+    private void OnWardMouseLeave()
+    {
+        _wardHoverCts?.Cancel();
+        IsWardSubmenuVisible = false;
+    }
+    private static string GetModuleIcon(string module) => module switch
+    {
+        "เธเธฃเธฐเธเธฒเธชเธฑเธกเธเธฑเธเธเน" => "megaphone",
+        "เน€เธงเธเธฃเธฐเน€เธเธตเธขเธ" => "folder",
+        "เธชเธงเธฑเธชเธ”เธดเธเธฒเธฃเธชเธฑเธเธเธกเนเธฅเธฐเธเธฃเธฐเธเธฑเธเธชเธธเธเธ เธฒเธ" => "hand-heart",
+        "เธซเธเนเธงเธขเธเธฃเธดเธเธฒเธฃเธเธเธกเธ เธนเธกเธด" => "hospital",
+        "เธเธนเนเธเนเธงเธขเธเธญเธ" => "user-round",
+        "เธ—เธฑเธเธ•เธเธฃเธฃเธก" => "syringe",
+        "เธเธฒเธเธชเนเธเธเธฃเธถเธเธฉเธฒ" => "message-circle",
+        "เธจเธนเธเธขเนเธเธนเนเธเนเธงเธขเนเธ" => "bed",
+        "เธซเธญเธเธนเนเธเนเธงเธข" => "heart-pulse",
+        "เธจเธนเธเธขเนเธเธนเนเธเธตเธ" => "ambulance",
+        "เน€เธงเธฃเน€เธเธฅ" => "accessibility",
+        "เธซเนเธญเธเธขเธฒเนเธฅเธฐเธเธฒเธเน€เธ เธชเธฑเธเธเธฃเธฃเธก" => "pill",
+        "เธเธฅเธฑเธเธขเธฒเนเธฅเธฐเน€เธงเธเธ เธฑเธ“เธ‘เน" => "package",
+        "เธเธฅเธฑเธเธเธฑเธชเธ”เธธ" => "boxes",
+        "เธซเนเธญเธเธเธเธดเธเธฑเธ•เธดเธเธฒเธฃ" => "test-tube",
+        "เธเธเธฒเธเธฒเธฃเน€เธฅเธทเธญเธ”" => "droplet",
+        "เธฃเธฑเธเธชเธตเธงเธดเธ—เธขเธฒ" => "radiation",
+        "เน€เธงเธเธเธฃเธฃเธกเธเธทเนเธเธเธน" => "bone",
+        "เธซเนเธญเธเธเนเธฒเธ•เธฑเธ”เนเธฅเธฐเธงเธดเธชเธฑเธเธเธต" => "scissors",
+        "เธฃเธฑเธเธเธณเธฃเธฐเน€เธเธดเธ" => "wallet",
+        "เธเธฑเธ”เน€เธเนเธเน€เธเธดเธเน€เธเธทเนเธญ" => "receipt",
+        "เธเธฒเธฃเน€เธเธดเธเนเธฅเธฐเธเธฑเธเธเธต" => "calculator",
+        "เธ—เธฃเธฑเธเธขเธฒเธเธฃเธเธธเธเธเธฅ" => "user-cog",
+        "เธเธฑเธ”เธซเธกเธฒเธข" => "calendar-clock",
+        "เธชเนเธเธญเธญเธเธเนเธญเธกเธนเธฅเธเธฑเธ”เน€เธเนเธเน€เธเธดเธเน€เธเธทเนเธญ" => "file-check-2",
+        "เนเธ เธเธเธฒเธเธฒเธฃ" => "apple",
+        "เธเธฃเธธเธ เธฑเธ“เธ‘เน" => "warehouse",
+        "เธเธเธเธฃเธฐเธกเธฒเธ“" => "banknote",
+        "เธเธฒเธเน€เธงเธเธเธดเธ—เธฑเธจเธเน" => "monitor",
+        "เธเนเธญเธกเธเธณเธฃเธธเธ" => "wrench",
+        "เธเธดเธเธเธฃเธฃเธก" => "calendar-days",
+        "เธเธฒเธเธชเธธเธเธจเธถเธเธฉเธฒเนเธฅเธฐเน€เธเธขเนเธเธฃเน" => "megaphone",
+        "เธเธฒเธเธซเธเนเธงเธขเธเนเธฒเธขเธเธฅเธฒเธ" => "package",
+        "เนเธเนเธญเน€เธญเนเธเธเธตเน€เธเธตเธขเธฃเธดเนเธ" => "activity",
+        "MG" => "layout-grid",
+        "เธกเธฐเน€เธฃเนเธเธงเธดเธ—เธขเธฒ" => "ribbon",
+        "เธเธฒเธเธงเธดเธเธฑเธข" => "microscope",
+        "เธเธฒเธเธงเธดเธชเธฑเธเธเธต" => "activity",
+        "เธฃเธฐเธเธเธเธฒเธเธ–เนเธฒเธขเธ—เธญเธ”" => "monitor",
+        "เธเธฃเธดเธซเธฒเธฃเธเธงเธฒเธกเน€เธชเธตเนเธขเธ" => "alert-triangle",
+        "เธฃเธฐเธเธเธเธฃเธดเธซเธฒเธฃเธเธฒเธเธ—เธฑเนเธงเนเธ" => "hospital",
+        "เธเธฒเธเธ—เธฑเนเธงเนเธ" => "clipboard",
+        "เนเธเธเธเธฒเธเนเธฅเธฐเธเธฃเธฐเน€เธกเธดเธเธเธฅ" => "chart-no-axes-combined",
+        "เธฃเธฐเธเธเธเธฒเธเธซเนเธญเธเธชเธกเธธเธ”" => "book-open",
+        "เธฃเธฐเธเธเธชเธฒเธฃเธเธฃเธฃเธ“" => "files",
+        "เธเนเธญเธกเธนเธฅเธซเธฅเธฑเธ" => "database",
+        "เธฃเธฒเธขเธเธฒเธ" => "chart-no-axes-combined",
+        "Settings" => "settings",
+        "Phoenix Tool" => "wrench",
+        "Window" => "maximize",
+        "Help" => "info",
+        "Log Out" => "log-out",
+        _ => "layout-grid"
+    };    private static readonly string[] Modules =
+    {
+        "เธเธฃเธฐเธเธฒเธชเธฑเธกเธเธฑเธเธเน", "เน€เธงเธเธฃเธฐเน€เธเธตเธขเธ", "เธชเธงเธฑเธชเธ”เธดเธเธฒเธฃเธชเธฑเธเธเธกเนเธฅเธฐเธเธฃเธฐเธเธฑเธเธชเธธเธเธ เธฒเธ", "เธซเธเนเธงเธขเธเธฃเธดเธเธฒเธฃเธเธเธกเธ เธนเธกเธด",
+        "เธเธนเนเธเนเธงเธขเธเธญเธ", "เธ—เธฑเธเธ•เธเธฃเธฃเธก", "เธเธฒเธเธชเนเธเธเธฃเธถเธเธฉเธฒ", "เธจเธนเธเธขเนเธเธนเนเธเนเธงเธขเนเธ", "เธซเธญเธเธนเนเธเนเธงเธข", "เธจเธนเธเธขเนเธเธนเนเธเธตเธ",
+        "เน€เธงเธฃเน€เธเธฅ", "เธซเนเธญเธเธขเธฒเนเธฅเธฐเธเธฒเธเน€เธ เธชเธฑเธเธเธฃเธฃเธก", "เธเธฅเธฑเธเธขเธฒเนเธฅเธฐเน€เธงเธเธ เธฑเธ“เธ‘เน", "เธเธฅเธฑเธเธเธฑเธชเธ”เธธ", "เธซเนเธญเธเธเธเธดเธเธฑเธ•เธดเธเธฒเธฃ",
+        "เธเธเธฒเธเธฒเธฃเน€เธฅเธทเธญเธ”", "เธฃเธฑเธเธชเธตเธงเธดเธ—เธขเธฒ", "เน€เธงเธเธเธฃเธฃเธกเธเธทเนเธเธเธน", "เธซเนเธญเธเธเนเธฒเธ•เธฑเธ”เนเธฅเธฐเธงเธดเธชเธฑเธเธเธต", "เธฃเธฑเธเธเธณเธฃเธฐเน€เธเธดเธ",
+        "เธเธฑเธ”เน€เธเนเธเน€เธเธดเธเน€เธเธทเนเธญ", "เธเธฒเธฃเน€เธเธดเธเนเธฅเธฐเธเธฑเธเธเธต", "เธ—เธฃเธฑเธเธขเธฒเธเธฃเธเธธเธเธเธฅ", "เธเธฑเธ”เธซเธกเธฒเธข",
+        "เธชเนเธเธญเธญเธเธเนเธญเธกเธนเธฅเธเธฑเธ”เน€เธเนเธเน€เธเธดเธเน€เธเธทเนเธญ", "เนเธ เธเธเธฒเธเธฒเธฃ", "เธเธฃเธธเธ เธฑเธ“เธ‘เน", "เธเธเธเธฃเธฐเธกเธฒเธ“", "เธเธฒเธเน€เธงเธเธเธดเธ—เธฑเธจเธเน",
+        "เธเนเธญเธกเธเธณเธฃเธธเธ", "เธเธดเธเธเธฃเธฃเธก", "เธเธฒเธเธชเธธเธเธจเธถเธเธฉเธฒเนเธฅเธฐเน€เธเธขเนเธเธฃเน", "เธเธฒเธเธซเธเนเธงเธขเธเนเธฒเธขเธเธฅเธฒเธ",
+        "เนเธเนเธญเน€เธญเนเธเธเธตเน€เธเธตเธขเธฃเธดเนเธ", "MG", "เธกเธฐเน€เธฃเนเธเธงเธดเธ—เธขเธฒ", "เธเธฒเธเธงเธดเธเธฑเธข", "เธเธฒเธเธงเธดเธชเธฑเธเธเธต",
+        "เธฃเธฐเธเธเธเธฒเธเธ–เนเธฒเธขเธ—เธญเธ”", "เธเธฃเธดเธซเธฒเธฃเธเธงเธฒเธกเน€เธชเธตเนเธขเธ", "เธฃเธฐเธเธเธเธฃเธดเธซเธฒเธฃเธเธฒเธเธ—เธฑเนเธงเนเธ", "เธเธฒเธเธ—เธฑเนเธงเนเธ",
+        "เนเธเธเธเธฒเธเนเธฅเธฐเธเธฃเธฐเน€เธกเธดเธเธเธฅ", "เธฃเธฐเธเธเธเธฒเธเธซเนเธญเธเธชเธกเธธเธ”", "เธฃเธฐเธเธเธชเธฒเธฃเธเธฃเธฃเธ“", "เธเนเธญเธกเธนเธฅเธซเธฅเธฑเธ", "เธฃเธฒเธขเธเธฒเธ",
+        "Settings", "Phoenix Tool", "Window", "Help", "Log Out"
+    };
+    private sealed record NavItem(string Label, string Route);
+    private static readonly NavItem[] WardItems =
+    {
+        new("เธเธขเธฒเธเธฒเธฅ", "/workspace"),
+        new("เธเธญเธฃเนเธกเธเธฃเธฐเน€เธกเธดเธ", "/assessment"),
+        new("เน€เธญเธเธชเธฒเธฃเธเธนเนเธเนเธงเธข", "/documents"),
+        new("Health Assessment", "/health-assessment"),
+        new("PI, PE", "/workspace?module=pi-pe"),
+        new("Focus Note", "/workspace?module=focus-note"),
+        new("เธเธฒเธฃเธเธขเธฒเธเธฒเธฅ", "/nursing-care"),
+        new("เธชเธฑเธเธเธฒเธ“เธเธตเธ", "/workspace?module=vitals"),
+        new("DX", "/workspace?module=diagnosis"),
+        new("Progress Note", "/workspace?module=progress-note"),
+        new("Doctor Order", "/workspace?module=doctor-order"),
+        new("Doctor Order View", "/workspace?module=doctor-order-view"),
+        new("Med Order", "/workspace?module=med-order"),
+        new("Med Reconcile", "/workspace?module=med-reconcile"),
+        new("เน€เธงเธเธ เธฑเธ“เธ‘เน / เธขเธฒ", "/workspace?module=medical-supplies"),
+        new("LAB", "/workspace?module=lab"),
+        new("X-RAY", "/workspace?module=xray"),
+        new("เธซเธฑเธ•เธ–เธเธฒเธฃ/เธญเธทเนเธเน", "/workspace?module=procedures"),
+        new("เธเนเธฒเธ•เธฑเธ”/เธงเธดเธชเธฑเธเธเธต", "/workspace?module=surgery-anesthesia"),
+        new("Rehab Assessment", "/workspace?module=rehab-assessment"),
+        new("Rehab Request", "/workspace?module=rehab-request"),
+        new("CONSULT", "/workspace?module=consult"),
+        new("เนเธเธเธเธฃเธฐเน€เธกเธดเธ", "/workspace?module=forms"),
+        new("Hospital Summary", "/workspace?module=hospital-summary"),
+        new("เธเธณเธซเธเนเธฒเธข", "/workspace?module=discharge")
+    };
+}
+

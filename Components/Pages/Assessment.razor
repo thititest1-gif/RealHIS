@@ -1,0 +1,116 @@
+@page "/assessment"
+@inject IJSRuntime JS
+<PageTitle>ฟอร์มประเมิน</PageTitle>
+<main class="assessment-page">
+    <aside class="assessment-list-panel">
+        <div class="assessment-list-title">ฟอร์มประเมิน</div>
+        <div class="assessment-list-columns"><span>วันที่ประเมิน</span><span>ชื่อฟอร์ม</span><span>คะแนน</span></div>
+        <button type="button" class="assessment-record active" @onclick="SelectForm">
+            <span>17/11/2569 08:40</span><span>IPD แบบประเมินความเสี่ยง...</span><strong>@Total</strong>
+        </button>
+        <div class="assessment-list-empty">รายการแบบประเมินของผู้ป่วย</div>
+    </aside>
+    <section class="assessment-workspace">
+        <div class="assessment-toolbar">
+            <div class="assessment-tool-group">
+                <button type="button" title="สร้างแบบประเมิน" @onclick="ResetForm"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14M4 4h7v7H4z" /></svg></button>
+                <button type="button" title="ล้างแบบประเมิน" @onclick="ResetForm"><svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6m4-6v6M6 7l1 14h10l1-14M9 7V4h6v3" /></svg></button>
+                <button type="button" title="บันทึก" @onclick="() => saved = true"><svg viewBox="0 0 24 24"><path d="M5 3h12l4 4v14H3V3h2zm2 2v5h10V5H7z" /></svg></button>
+                <button type="button" title="ย้อนกลับ" @onclick="ResetForm"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5M4 9h9a7 7 0 0 1 0 14h-2" /></svg></button>
+                <span class="assessment-tool-divider"></span>
+                <button type="button" title="โหลดใหม่" @onclick="() => saved = false"><svg viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5M5 9a7 7 0 0 1 12-2l3 5M4 12l3 5a7 7 0 0 0 12-2" /></svg></button>
+                <button type="button" title="พิมพ์" @onclick="Print"><svg viewBox="0 0 24 24"><path d="M7 8V3h10v5M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4h-2M7 14h10v7H7z" /></svg></button>
+            </div>
+            <span class="assessment-save-state @(saved ? "saved" : "")">@(saved ? "บันทึกแล้ว" : "ยังไม่ได้บันทึก")</span>
+        </div>
+        <div class="assessment-tabs">
+            <button type="button" class="@(selectedTab == "form" ? "active" : "")" @onclick="SelectForm">ฟอร์มประเมิน</button>
+            <button type="button" class="@(selectedTab == "detail" ? "active" : "")" @onclick="SelectDetail">รายละเอียด</button>
+        </div>
+        <div class="assessment-document-scroll">
+            @if (selectedTab == "form")
+            {
+                <article class="assessment-paper">
+                    <div class="assessment-paper-heading"><span>แบบประเมินความเสี่ยงต่อการพลัดตกหกล้ม (HFRM II) (IPD)</span><small>วันที่ประเมิน 17/11/2569</small></div>
+                    <div class="assessment-table-wrap">
+                        <table class="assessment-table">
+                            <thead><tr><th rowspan="2">ลำดับ</th><th rowspan="2">หัวข้อ</th><th colspan="2">คะแนนความเสี่ยง</th></tr><tr><th>ถ้ามีได้คะแนน</th><th>ถ้าไม่มีได้คะแนน</th></tr></thead>
+                            <tbody>
+                                @for (var i = 0; i < Questions.Length; i++)
+                                {
+                                    var item = Questions[i];
+                                    @if (!string.IsNullOrEmpty(item.Group))
+                                    {
+                                        <tr><td colspan="4" class="assessment-group-heading">@item.Group</td></tr>
+                                    }
+                                    <tr>
+                                        <td class="assessment-number">@(item.Number ?? (i < 7 ? (i + 1).ToString() : ""))</td>
+                                        <td class="assessment-question">@item.Label</td>
+                                        <td><label class="assessment-radio"><input type="radio" name="@item.Id" checked="@answers[item.Id]" @onchange="() => SetAnswer(item.Id, true)" /><span>@item.Score</span></label></td>
+                                        <td><label class="assessment-radio"><input type="radio" name="@item.Id" checked="@(!answers[item.Id])" @onchange="() => SetAnswer(item.Id, false)" /><span>0</span></label></td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="assessment-total"><span>คะแนนรวม</span><strong>@Total</strong></div>                    <section class="assessment-risk-summary">
+                        <div class="assessment-risk-score">
+                            <h3>เกณฑ์การแปลผลคะแนนความเสี่ยง</h3>
+                            <div class="assessment-risk-levels">
+                                <span class="@(Total == 0 ? "current" : "")">ไม่มีความเสี่ยง <b>0 คะแนน</b></span>
+                                <span class="@(Total >= 1 && Total <= 4 ? "current" : "")">ระดับความเสี่ยงต่ำ <b>1–4 คะแนน</b></span>
+                                <span class="@(Total >= 5 ? "current high" : "")">ระดับความเสี่ยงสูง <b>ตั้งแต่ 5 คะแนนขึ้นไป</b></span>
+                            </div>
+                        </div>
+                        <div class="assessment-va-warning">
+                            <h3>เกณฑ์การประเมินด้านการมองเห็น (Visual Acuity: VA)</h3>
+                            <p>กรณีค่าการมองเห็นของตาข้างที่ดีที่สุด ≤ 5/200 ให้จัดอยู่ในกลุ่มผู้มีความเสี่ยงต่อการพลัดตกหกล้มระดับสูง</p>
+                        </div>
+                    </section>
+                    <p class="assessment-note">หมายเหตุ: การแปลผลเป็นไปตามเกณฑ์ที่กำหนดในแบบประเมิน</p>
+                </article>
+            }
+            else
+            {
+                <article class="assessment-paper assessment-detail">
+                    <h2>รายละเอียดแบบประเมิน</h2>
+                    <div class="assessment-detail-field"><label for="assessment-evaluator">ชื่อผู้ประเมิน</label><input id="assessment-evaluator" @bind="evaluatorName" @bind:event="oninput" @bind:after="MarkUnsaved" placeholder="กรอกชื่อผู้ประเมิน" /></div>
+                    <div class="assessment-detail-field"><label for="assessment-note">หมายเหตุ</label><textarea id="assessment-note" rows="5" @bind="assessmentNote" @bind:event="oninput" @bind:after="MarkUnsaved" placeholder="กรอกหมายเหตุเพิ่มเติม"></textarea></div>
+                    <div class="assessment-detail-field"><label for="assessment-date">วันที่</label><input id="assessment-date" type="date" @bind="assessmentDate" @bind:after="MarkUnsaved" /></div>
+                </article>
+            }
+        </div>
+    </section>
+</main>
+
+@code {
+    private sealed record Question(string Id, string Label, int Score, string? Number = null, string? Group = null);
+    private readonly Question[] Questions =
+    {
+        new("q1", "สับสน / ไม่รู้วัน เวลา สถานที่", 4),
+        new("q2", "ซึมเศร้า", 2),
+        new("q3", "การขับถ่ายปกติ", 1),
+        new("q4", "วิงเวียน / บ้านหมุน", 1),
+        new("q5", "เพศชาย", 1),
+        new("q6", "ได้รับยากันชัก เช่น Tegretol®, Rivotril®, Dilantin®, Depakine Chrono®, Phenobarbital", 2),
+        new("q7", "ได้รับยาประเภท Benzodiazepines เช่น Valium®, Ativan®, Xanax®, Tranxene®", 1),
+        new("q8a", "หากสามารถยืนได้เองทันที", 0, "8.1", "8 การทดสอบด้วยการให้ลุกขึ้นจากเก้าอี้ (เลือกข้อใดข้อหนึ่ง)"),
+        new("q8b", "ต้องใช้แรงมากในการพยุงตัวเองขึ้น", 1, "8.2"),
+        new("q8c", "ต้องพยายามหลายครั้งจึงยืนได้สำเร็จ", 3, "8.3")
+    };
+    private Dictionary<string, bool> answers = new();
+    private string selectedTab = "form";
+    private bool saved;
+    private string evaluatorName = "";
+    private string assessmentNote = "";
+    private DateTime assessmentDate = new(2026, 11, 17);
+    private int Total => Questions.Sum(q => answers.TryGetValue(q.Id, out var value) && value ? q.Score : 0);
+    protected override void OnInitialized() => ResetAnswers();
+    private void ResetAnswers() { answers = Questions.ToDictionary(q => q.Id, _ => false); saved = false; }
+    private void ResetForm() => ResetAnswers();
+    private void SetAnswer(string id, bool value) { answers[id] = value; saved = false; }
+    private void SelectForm() => selectedTab = "form";
+    private void SelectDetail() => selectedTab = "detail";
+    private void MarkUnsaved() => saved = false;
+    private async Task Print() => await JS.InvokeVoidAsync("window.print");
+}

@@ -1,0 +1,38 @@
+<div class="cc-input-wrap ha-search-select">
+        <input class="cc-main-input" type="text" value="@(isOpen ? searchQuery : Value)" placeholder="เลือกหรือพิมพ์ค้นหา@Label" @onfocus="Open" @onblur="Close" @onkeydown="HandleKeyDown" @oninput="UpdateSearch" aria-label="ค้นหา@Label" aria-expanded="@isOpen" />
+        <button type="button" class="cc-arrow-button" @onclick="Toggle" aria-label="แสดงรายการตัวเลือก"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></button>
+        @if (isOpen)
+        {
+            <div class="ha-search-results">
+                <table>
+                    <thead><tr><th>รหัส</th><th>รายการ</th></tr></thead>
+                    <tbody>
+                        @foreach (var option in Matches)
+                        {
+                            <tr @onmousedown:preventDefault="true" @onclick="() => SelectOption(option)"><td>@GetCode(option)</td><td>@GetLabel(option)</td></tr>
+                        }
+                        @if (!Matches.Any()) { <tr><td colspan="2" class="ha-search-empty">ไม่พบรายการที่ตรงกัน</td></tr> }
+                    </tbody>
+                </table>
+            </div>
+        }
+</div>
+
+@code {
+    [Parameter] public string Label { get; set; } = "";
+    [Parameter] public string Value { get; set; } = "";
+    [Parameter] public string[] Options { get; set; } = Array.Empty<string>();
+    [Parameter] public EventCallback<string> ValueChanged { get; set; }
+    private bool isOpen;
+    private string searchQuery = "";
+    private static string Normalize(string value) => new string(value.Where(char.IsLetterOrDigit).Select(char.ToLowerInvariant).ToArray());
+    private IEnumerable<string> Matches => Options.Where(x => string.IsNullOrWhiteSpace(searchQuery) || Normalize(x).Contains(Normalize(searchQuery)));
+    private void Open() { isOpen = true; searchQuery = ""; }
+    private void Close() => isOpen = false;
+    private void HandleKeyDown(KeyboardEventArgs e) { if (e.Key == "Escape") isOpen = false; }
+    private void Toggle() { isOpen = !isOpen; if (isOpen) searchQuery = ""; }
+    private void UpdateSearch(ChangeEventArgs e) { searchQuery = e.Value?.ToString() ?? ""; isOpen = true; }
+    private async Task SelectOption(string option) { await ValueChanged.InvokeAsync(option); isOpen = false; searchQuery = ""; }
+    private static string GetCode(string option) => option.Contains(':') ? option.Split(':', 2)[0].Trim() : "";
+    private static string GetLabel(string option) => option.Contains(':') ? option.Split(':', 2)[1].Trim() : option;
+}

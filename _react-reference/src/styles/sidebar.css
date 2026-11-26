@@ -1,0 +1,384 @@
+/* Sidebar layout */
+.sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 1101;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    width: 190px;
+    height: 100vh;
+    padding: 22px 14px 16px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    background: #fff;
+    border-right: 1px solid #e4ebf0;
+    scrollbar-width: thin;
+    scrollbar-color: #d8e4eb transparent;
+    transition:
+        width .32s cubic-bezier(.22, 1, .36, 1),
+        padding .32s cubic-bezier(.22, 1, .36, 1),
+        transform .32s cubic-bezier(.22, 1, .36, 1);
+}
+
+/* Brand */
+.sidebar .brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    flex: 0 0 auto;
+    box-sizing: border-box;
+    padding: 0 0 18px;
+    color: #233c50;
+    text-decoration: none;
+}
+
+.sidebar .brand-logo {
+    display: block;
+    width: 160px;
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 442 / 158;
+    object-fit: contain;
+    flex: 0 1 auto;
+}
+
+.sidebar .brand-con {
+    flex: 0 0 auto;
+    margin-left: -3px;
+    color: #080c82;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .4px;
+}
+
+.sidebar .brand-mark {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: #dceafb;
+    color: #fff;
+    font-size: 19px;
+    font-weight: 700;
+    transition: width .28s ease, height .28s ease, transform .28s ease;
+}
+
+/* Navigation groups and links */
+.sidebar .nav-caption {
+    flex: 0 0 auto;
+    margin-top: 3px;
+    padding: 5px 10px 3px;
+    color: #8298a5;
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: .7px;
+    line-height: 1.3;
+}
+
+.sidebar .nav {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    flex: 0 0 34px;
+    min-height: 34px;
+    height: 34px;
+    margin: 0;
+    padding: 0 8px;
+    gap: 9px;
+    border-radius: 7px;
+    background: transparent;
+    color: #536b7b;
+    font-size: 10px;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color .15s ease;
+}
+
+.sidebar .nav::before {
+    position: absolute;
+    inset: 2px 5px;
+    z-index: -1;
+    border-radius: 7px;
+    background: transparent;
+    content: '';
+    transition: background .15s ease;
+}
+
+.sidebar .nav:hover,
+.sidebar .nav.active {
+    background: transparent;
+}
+
+.sidebar .nav:hover::before {
+    background: #f2f7fa;
+}
+
+.sidebar .nav.active::before {
+    background: #eaf4fb;
+}
+
+.sidebar .nav.active {
+    color: #247bb2;
+    font-weight: 600;
+}
+
+.sidebar .nav i {
+    display: grid;
+    place-items: center;
+    flex: 0 0 23px;
+    width: 23px;
+    height: 23px;
+    border-radius: 6px;
+    background: #f1f5f8;
+    color: #78909e;
+    font-style: normal;
+    transition: width .28s ease, height .28s ease, flex-basis .28s ease, transform .28s ease;
+}
+
+.sidebar .nav i svg {
+    display: block;
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.sidebar .nav.active i {
+    background: #d7ebf8;
+    color: #247bb2;
+}
+
+.sidebar .nav + .nav-caption {
+    margin-top: 5px;
+    padding-top: 5px;
+}
+
+/* Footer */
+.sidebar .sidebar-foot {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex: 0 0 auto;
+    gap: 7px;
+    margin: 14px 0 0;
+    padding: 12px 8px;
+    border-top: 1px solid #edf2f5;
+    color: #718797;
+    font-size: 9px;
+    text-align: left;
+}
+
+.sidebar .sidebar-foot small {
+    margin-left: auto;
+    color: #a0afb9;
+}
+
+.sidebar .online {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #35ad78;
+}
+
+/* Collapsed desktop/tablet sidebar */
+#nav-toggle:checked ~ .sidebar-mount .sidebar {
+    width: 70px;
+    padding-right: 9px;
+    padding-left: 9px;
+}
+
+#nav-toggle:checked ~ .sidebar-mount .sidebar .brand {
+    justify-content: center;
+    padding: 0 0 20px;
+}
+
+#nav-toggle:checked ~ .sidebar-mount .sidebar .brand-logo {
+    width: 48px;
+}
+
+#nav-toggle:checked ~ .sidebar-mount .sidebar .brand > span:last-child,
+#nav-toggle:checked ~ .sidebar-mount .sidebar .nav-caption,
+#nav-toggle:checked ~ .sidebar-mount .sidebar .nav span,
+#nav-toggle:checked ~ .sidebar-mount .sidebar .sidebar-foot {
+    display: none;
+}
+
+#nav-toggle:checked ~ .sidebar-mount .sidebar .nav {
+    justify-content: center;
+    padding: 0;
+}
+
+#nav-toggle:checked ~ .sidebar-mount .sidebar .nav i {
+    flex-basis: 34px;
+    width: 34px;
+    height: 34px;
+}
+
+#nav-toggle:checked ~ .sidebar-mount .sidebar .nav i svg {
+    width: 18px;
+    height: 18px;
+}
+
+/* Tablet: compact icon rail */
+@media (min-width: 621px) and (max-width: 1100px) {
+    .sidebar {
+        width: 70px;
+        padding: 18px 9px 14px;
+    }
+
+    .sidebar .brand {
+        justify-content: center;
+        padding: 0 0 20px;
+    }
+
+    .sidebar .brand-logo {
+        width: 48px;
+    }
+
+    .sidebar .brand > span:last-child,
+    .sidebar .nav-caption,
+    .sidebar .nav span,
+    .sidebar .sidebar-foot {
+        display: none;
+    }
+
+    .sidebar .nav {
+        justify-content: center;
+        padding: 0;
+    }
+
+    .sidebar .nav i {
+        flex-basis: 34px;
+        width: 34px;
+        height: 34px;
+    }
+}
+
+/* Mobile: slide-in drawer */
+@media (max-width: 620px) {
+    .sidebar {
+        z-index: 1101;
+        width: 220px;
+        max-width: calc(100vw - 52px);
+        padding: 18px 11px 14px;
+        transform: translateX(-100%);
+        transition: transform .32s cubic-bezier(.22, 1, .36, 1);
+    }
+
+    .sidebar .brand {
+        justify-content: flex-start;
+        padding: 0 7px 18px;
+    }
+
+    .sidebar .brand-logo {
+        width: 160px;
+    }
+
+    .sidebar .brand > span:last-child,
+    .sidebar .nav-caption,
+    .sidebar .nav span,
+    .sidebar .sidebar-foot {
+        display: block;
+    }
+
+    .sidebar .nav {
+        justify-content: flex-start;
+        padding: 0 6px;
+    }
+
+    .sidebar .nav i {
+        flex-basis: 23px;
+        width: 23px;
+        height: 23px;
+    }
+
+    #nav-toggle:checked ~ .sidebar-mount .sidebar {
+        width: 220px;
+        max-width: calc(100vw - 52px);
+        padding: 18px 11px 14px;
+        transform: translateX(0);
+    }
+
+    #nav-toggle:checked ~ .sidebar-mount .sidebar .brand {
+        justify-content: flex-start;
+        padding: 0 7px 18px;
+    }
+
+    #nav-toggle:checked ~ .sidebar-mount .sidebar .brand-logo {
+        width: 160px;
+    }
+
+    #nav-toggle:checked ~ .sidebar-mount .sidebar .brand > span:last-child,
+    #nav-toggle:checked ~ .sidebar-mount .sidebar .nav-caption,
+    #nav-toggle:checked ~ .sidebar-mount .sidebar .nav span,
+    #nav-toggle:checked ~ .sidebar-mount .sidebar .sidebar-foot {
+        display: block;
+    }
+
+    #nav-toggle:checked ~ .sidebar-mount .sidebar .nav {
+        justify-content: flex-start;
+        padding: 0 6px;
+    }
+
+    #nav-toggle:checked ~ .sidebar-mount .sidebar .nav i {
+        flex-basis: 23px;
+        width: 23px;
+        height: 23px;
+    }
+}
+
+/* Short landscape screens: always use the drawer interaction */
+@media (orientation: landscape) and (max-height: 500px) {
+    .sidebar {
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        z-index: 1105;
+        width: 220px !important;
+        max-width: min(78vw, 300px);
+        height: 100dvh;
+        padding: 12px 10px;
+        overflow-x: hidden;
+        overflow-y: auto;
+        transform: translateX(-105%);
+        background: #fff;
+        box-shadow: 8px 0 24px rgba(20, 40, 60, .16);
+    }
+
+    #nav-toggle:checked ~ .sidebar-mount .sidebar {
+        width: 220px !important;
+        max-width: min(78vw, 300px);
+        transform: translateX(0);
+    }
+
+    .sidebar .brand {
+        justify-content: flex-start;
+        padding: 0 8px 12px;
+    }
+
+    .sidebar .brand > span:last-child,
+    .sidebar .nav-caption,
+    .sidebar .nav span,
+    .sidebar .sidebar-foot {
+        display: block;
+    }
+
+    .sidebar .nav {
+        justify-content: flex-start;
+        padding: 0 8px;
+    }
+
+    .sidebar .nav i {
+        flex-basis: 22px;
+        width: 22px;
+        height: 22px;
+    }
+}

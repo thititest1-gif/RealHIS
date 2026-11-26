@@ -1,0 +1,26 @@
+@inherits LayoutComponentBase
+<input type="checkbox" id="nav-toggle" class="nav-toggle" />
+<Topbar PageTitle="@PageTitle" />
+<div class="sidebar-mount" style="display: contents;"><NavMenu /></div>
+<div class="his-main-content"></div>
+@code {
+    private string CurrentPage => new Uri(Navigation.Uri).AbsolutePath switch
+    {
+        "/" => "dashboard",
+        "/assessment" => "assessment",
+        "/documents" => "documents",
+        "/nursing-care" => "nursing-care",
+        "/health-assessment" => "health-assessment",
+        _ => "workspace"
+    };
+    private string PageTitle => CurrentPage switch
+    {
+        "dashboard" => "หน้าหลัก",
+        "assessment" => "ฟอร์มประเมิน",
+        "documents" => "เอกสารผู้ป่วย",
+        "nursing-care" => "การพยาบาล",
+        "health-assessment" => "Health Assessment",
+        _ => "ตรวจผู้ป่วยใน"
+    };
+    [Inject] private NavigationManager Navigation { get; set; } = default!;
+}

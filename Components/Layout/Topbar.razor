@@ -1,0 +1,182 @@
+@implements IAsyncDisposable
+@inject IJSRuntime JS
+<div class="topbar-mount" style="display: contents;">
+    <header class="topbar">
+        <label class="hamburger" for="nav-toggle" aria-label="เปิดหรือปิดแถบด้านข้าง">
+            <NavIcon Icon="menu" />
+        </label>
+        <div class="topbar-title">@PageTitle <span>(Doctor Station)</span></div>
+        <form class="topbar-search @(string.IsNullOrEmpty(searchValue) ? "" : "has-value")" role="search" @onsubmit="PreventSearch" @onsubmit:preventDefault="true">
+            <NavIcon Icon="search" />
+            <input type="text" placeholder="HN, AN, ชื่อ*, ~อายุ*..." aria-label="HN, AN, ชื่อ*, ~อายุ*" @bind="searchValue" @bind:event="oninput" />
+            @if (!string.IsNullOrEmpty(searchValue))
+            {
+                <button class="search-clear" type="button" aria-label="ล้างข้อความ" @onclick="ClearSearch">×</button>
+            }
+        </form>
+        <div class="topbar-tools">
+            <button class="tools-trigger @(toolsOpen ? "is-open" : "")" type="button" aria-expanded="@toolsOpen" aria-controls="topbar-tools-panel" @onclick="ToggleTools">
+                เครื่องมือ <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 6 4.5 4 4.5-4" /></svg>
+            </button>
+            <div class="toolbar-panel @(toolsOpen ? "is-visible" : "")" id="topbar-tools-panel" aria-hidden="@(!toolsOpen)">
+                <button type="button" class="toolbar-pin toolbar-pin-corner @(toolsPinned ? "is-pinned" : "")" aria-label="@(toolsPinned ? "ยกเลิกปักหมุดแถบเครื่องมือ" : "ปักหมุดแถบเครื่องมือ")" aria-pressed="@toolsPinned" title="@(toolsPinned ? "ยกเลิกปักหมุด" : "ปักหมุดแถบเครื่องมือ")" @onclick="TogglePin">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8l-1 6 3 3v2H6v-2l3-3-1-6ZM12 15v6" /></svg>
+                </button>
+                <div class="toolbar-groups">
+                    <section class="toolbar-group">
+                        <span class="toolbar-group-title">ทั่วไป</span>
+                        <div class="toolbar-items">
+                            <button type="button" class="toolbar-item" title="บันทึกการรักษา">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5M12 10v7M8.5 13.5h7" /></svg><span>บันทึก</span>
+                            </button>
+                            <button type="button" class="toolbar-item" title="คำสั่งการรักษา">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5M12 10v7M8.5 13.5h7" /></svg><span>คำสั่งยา</span>
+                            </button>
+                            <button type="button" class="toolbar-item" title="ประวัติการรักษา">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 11v5" /><circle cx="12" cy="7.5" r=".8" fill="currentColor" stroke="none" /></svg><span>ประวัติ</span>
+                            </button>
+                            <div class="toolbar-print-menu">
+                                <button type="button" class="toolbar-item toolbar-print-trigger" title="เลือกเอกสารเพื่อพิมพ์" aria-haspopup="menu" aria-expanded="@printMenuOpen" @onclick="TogglePrintMenu">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3h10v5M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2M7 14h10v7H7z" /></svg>
+                                    <span>พิมพ์</span><svg class="toolbar-dropdown-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5" /></svg>
+                                </button>
+                                @if (printMenuOpen)
+                                {
+                                    <div class="toolbar-print-dropdown" role="menu">
+                                        <div class="toolbar-print-category">พิมพ์สติกเกอร์</div>
+                                        <button type="button" role="menuitem" class="@(selectedPrintType == "ward" ? "is-selected" : "")" aria-pressed="@(selectedPrintType == "ward")" @onclick='() => SelectPrintType("ward")'>พิมพ์สติกเกอร์ผู้ป่วยสำหรับหอ</button>
+                                        <button type="button" role="menuitem" class="@(selectedPrintType == "folder" ? "is-selected" : "")" aria-pressed="@(selectedPrintType == "folder")" @onclick='() => SelectPrintType("folder")'>พิมพ์สติกเกอร์ปกแฟ้มผู้ป่วยใน</button>
+                                        <div class="toolbar-print-category">พิมพ์เอกสาร</div>
+                                        @for (var i = 0; i < PrintDocuments.Length; i++)
+                                        {
+                                            var index = i;
+                                            var documentId = $"document-{index}";
+                                            <button type="button" role="menuitem" class="@(selectedPrintType == documentId ? "is-selected" : "")" aria-pressed="@(selectedPrintType == documentId)" @onclick="() => SelectPrintType(documentId)">@PrintDocuments[index]</button>
+                                        }
+                                    </div>
+                                }
+                            </div>
+                            <button type="button" class="toolbar-item" title="บันทึกการตรวจ Round">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7" /></svg><span>บันทึกการตรวจ Round</span>
+                            </button>
+                            <button type="button" class="toolbar-item" title="ประวัติการตรวจ Round">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="currentColor" stroke="none" /></svg><span>ประวัติการตรวจ Round</span>
+                            </button>
+                            <button type="button" class="toolbar-item" title="ดูข้อมูลเพิ่มเติม">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 11v5" /><circle cx="12" cy="7.5" r=".8" fill="currentColor" stroke="none" /></svg><span>ดูข้อมูลเพิ่มเติม</span>
+                            </button>
+                            <button type="button" class="toolbar-item" title="Health Link">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 11v5" /><circle cx="12" cy="7.5" r=".8" fill="currentColor" stroke="none" /></svg><span>Health Link</span>
+                            </button>
+                        </div>
+                    </section>
+                    <section class="toolbar-group toolbar-view-group">
+                        <span class="toolbar-group-title">มุมมอง</span>
+                        <div class="toolbar-items toolbar-view-controls">
+                            <button type="button" class="toolbar-item" title="@(isFullscreen ? "ออกจากเต็มหน้าจอ" : "เต็มหน้าจอ")" aria-label="@(isFullscreen ? "ออกจากเต็มหน้าจอ" : "เต็มหน้าจอ")" aria-pressed="@isFullscreen" @onclick="ToggleFullscreen">
+                                @if (isFullscreen) { <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3v5H3M16 3v5h5M8 21v-5H3M16 21v-5h5" /></svg> }
+                                else { <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8V3h5M16 3h5v5M21 16v5h-5M8 21H3v-5" /></svg> }
+                                <span>@(isFullscreen ? "ออกจากเต็มหน้าจอ" : "เต็มหน้าจอ")</span>
+                            </button>
+                            <button type="button" class="toolbar-item" title="ขยายหน้าจอ" aria-label="ขยายหน้าจอ" disabled="@(zoomLevel >= 130)" @onclick="() => ChangeZoom(10)">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" /><path d="m16 16 4.5 4.5M10.8 7.8v6M7.8 10.8h6" /></svg><span>ขยายหน้าจอ</span>
+                            </button>
+                            <button type="button" class="toolbar-item" title="ลดขนาดหน้าจอ" aria-label="ลดขนาดหน้าจอ" disabled="@(zoomLevel <= 80)" @onclick="() => ChangeZoom(-10)">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" /><path d="m16 16 4.5 4.5M7.8 10.8h6" /></svg><span>ลดขนาดหน้าจอ</span>
+                            </button>
+                            <span class="toolbar-zoom-value" aria-live="polite">@zoomLevel%</span>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </div>
+        <div class="topbar-user">
+            <span class="user-icon" aria-hidden="true"><NavIcon Icon="user-round" /></span>
+            <span class="user-name">ผู้ใช้งาน</span>
+        </div>
+    </header>
+</div>
+@code {
+    [Parameter] public string PageTitle { get; set; } = "ตรวจผู้ป่วยใน";
+    private string searchValue = "";
+    private bool toolsOpen;
+    private bool toolsPinned;
+    private bool printMenuOpen;
+    private string selectedPrintType = "";
+    private bool isFullscreen;
+    private int zoomLevel = 100;
+    private void PreventSearch() { }
+    private async Task ClearSearch() { searchValue = ""; await JS.InvokeVoidAsync("hisShell.focusSearch"); }
+    private void ToggleTools() => toolsOpen = !toolsOpen;
+    private void TogglePin() { toolsPinned = !toolsPinned; toolsOpen = true; }
+    private void TogglePrintMenu() => printMenuOpen = !printMenuOpen;
+    private void SelectPrintType(string value) { selectedPrintType = value; printMenuOpen = false; }
+    private DotNetObjectReference<Topbar>? dotNetReference;
+    private bool fullscreenRegistered;
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            dotNetReference = DotNetObjectReference.Create(this);
+            await JS.InvokeVoidAsync("hisShell.registerFullscreen", dotNetReference);
+            await JS.InvokeVoidAsync("hisShell.registerTools", dotNetReference);
+            fullscreenRegistered = true;
+        }
+    }
+    [JSInvokable]
+    public void OnFullscreenChanged(bool value) { isFullscreen = value; StateHasChanged(); }
+    [JSInvokable]
+    public void OnToolsOutside() { if (!toolsPinned) { toolsOpen = false; StateHasChanged(); } }
+    [JSInvokable]
+    public void OnToolsEscape() { if (!toolsPinned) { toolsOpen = false; StateHasChanged(); } }
+    private async Task ToggleFullscreen()
+    {
+        isFullscreen = await JS.InvokeAsync<bool>("hisShell.toggleFullscreen");
+    }
+    public async ValueTask DisposeAsync()
+    {
+        if (fullscreenRegistered)
+        {
+            try { await JS.InvokeVoidAsync("hisShell.unregisterFullscreen"); await JS.InvokeVoidAsync("hisShell.unregisterTools"); } catch (JSDisconnectedException) { }
+        }
+        dotNetReference?.Dispose();
+    }
+    private async Task ChangeZoom(int amount)
+    {
+        zoomLevel = Math.Clamp(zoomLevel + amount, 80, 130);
+        await JS.InvokeVoidAsync("hisShell.setZoom", zoomLevel);
+    }
+    private readonly string[] PrintDocuments =
+    {
+        "ใบยินยอมรักษา ทั่วไป",
+        "ใบยินยอมรักษา ให้เคมี",
+        "ใบยินยอมรักษา รังสีรักษา แบบที่ 1",
+        "ใบยินยอมรักษา รังสีรักษา แบบที่ 2",
+        "ใบยินยอมรักษา ผ่าตัด",
+        "ใบยินยอมรักษา ส่องกล้อง หู คอ จมูก",
+        "แบบฟอร์มคำยินยอมรับการรักษาของผู้ป่วย (ผู้แทน)",
+        "แบบแสดงความยินยอมรับการผ่าตัดชิ้นเนื้อเพื่อส่งตรวจ",
+        "แบบแสดงความยินยอมรับการรักษาของผู้ป่วย (หรือผู้แทน)",
+        "แบบแสดงความยินยอมรับการรักษาด้วยเคมีบำบัดของผู้ป่วย (ผู้แทน)",
+        "แบบแสดงความยินยอมรับการรักษาด้วยรังสีรักษาของผู้ป่วย (ผู้แทน)",
+        "แบบแสดงความยินยอมรับการส่องกล้องตรวจทางเดินอาหารส่วนต้น",
+        "แบบแสดงความยินยอมรับการส่องกล้องตรวจลำไส้ใหญ่",
+        "แบบแสดงความยินยอมรับผ่าตัดเนื้องอกที่เต้านม",
+        "แบบแสดงความยินยอมรับผ่าตัดเต้านมแบบสงวนเต้านม",
+        "แบบแสดงความยินยอมรับผ่าตัดเต้านมออกทั้งข้าง",
+        "แบบแสดงความยินยอมรับผ่าตัดสำรวจช่องท้อง",
+        "แบบแสดงความยินยอมรับการผ่าตัดลำไส้ใหญ่",
+        "แบบแสดงความยินยอมรับการผ่าตัดทำทวารเทียม",
+        "แบบแสดงความยินยอมรับการผ่าตัดปิดทวารเทียม",
+        "หนังสือรับทราบข้อมูลการให้ยาระงับความรู้สึกขณะผ่าตัด",
+        "ใบยินยอมให้ทำการฉีดสารทึบรังสีเพื่อตรวจพิเศษ",
+        "แบบแสดงความยินยอมรับการตรวจเจาะชิ้นเนื้อเต้านมด้วยเครื่อง Stereotactic",
+        "หนังสือแสดงความยินยอม (Brachytherapy)",
+        "ใบประกอบการใช้ยาต้านจุลชีพ (DUE 1)",
+        "ใบประกอบการใช้ยาต้านจุลชีพ (DUE 2)",
+        "ใบรับรองรายการยาและอวัยวะเทียมไม่มีจำหน่ายในสถานพยาบาล",
+        "หนังสือแสดงเจตนายินยอมการเข้าถึงข้อมูลสุขภาพส่วนบุคคล",
+        "บันทึกสำหรับหน่วยตรวจคัดกรองเพื่อส่งตรวจทางห้องปฏิบัติการ COVID 19",
+        "ใบสั่งยา สำหรับสั่งยาไม่มีจำหน่าย"
+    };
+}

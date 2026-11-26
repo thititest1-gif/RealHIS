@@ -1,0 +1,321 @@
+
+
+.patient-profile {
+    background: #fff;
+    border: 1px solid #e7edf3;
+    border-radius: 14px;
+    box-shadow: 0 4px 12px rgba(39, 67, 91, .045);
+    overflow: hidden
+}
+
+.patient-profile {
+    position: sticky;
+    top: 68px
+}
+
+.patient-photo {
+    height: 242px;
+    background: #dceafb;
+    display: grid;
+    place-items: center
+}
+
+.patient-photo svg {
+    width: 100%;
+    height: 100%;
+    fill: #80a8d7
+}
+
+.patient-details {
+    margin: 0;
+    padding: 0 13px 10px
+}
+
+.patient-details div {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 7px 0;
+    border-bottom: 1px solid #e8edf2;
+    font-size: 11px
+}
+
+.patient-details div:last-child {
+    border: 0
+}
+
+.patient-details dt {
+    color: #71869a
+}
+
+.patient-details dd {
+    margin: 0;
+    text-align: right;
+    color: #2c4054;
+    font-weight: 500
+}
+
+@media(max-width:620px) {
+
+    .patient-profile {
+        position: static
+    }
+
+    .patient-photo {
+        height: 150px
+    }
+
+    .patient-photo {
+        height: 145px
+    }
+
+    .patient-photo {
+        height: 125px
+    }
+}
+
+.patient-profile {
+    border-radius: 12px
+}
+
+.patient-photo {
+    height: 190px
+}
+
+.patient-details {
+    padding: 0 11px 8px
+}
+
+.patient-details div {
+    padding: 5px 0;
+    font-size: 10px
+}
+
+@media(max-width:900px) {
+
+    .patient-photo {
+        height: 165px
+    }
+
+    .patient-photo {
+        height: 140px
+    }
+}
+
+.patient-photo {
+    height: 160px
+}
+
+.patient-details {
+    padding: 0 10px 7px
+}
+
+.patient-details div {
+    padding: 4px 0;
+    font-size: 9px
+}
+
+.patient-admit-summary {
+    margin: 0 0 0;
+    padding: 9px 10px;
+    background: #e5f7fa;
+    color: #31566b;
+    border-top: 1px solid #d6edf1
+}
+
+.patient-admit-summary>div {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 3px 0;
+    font-size: 9px;
+    line-height: 1.35
+}
+
+.patient-admit-summary span {
+    color: #63859a
+}
+
+.patient-admit-summary strong {
+    font-weight: 500;
+    text-align: right;
+    color: #25485e
+}
+
+.patient-workspace .patient-details div {
+    font-size: 9px
+}
+
+.patient-workspace .patient-admit-summary>div,
+.patient-workspace .patient-admit-summary input,
+.patient-workspace .patient-admit-summary select {
+    font-size: 9px !important
+}
+@media (min-width: 621px) and (max-width: 1100px) {
+    .patient-profile { position: sticky; top: 72px; }
+    .patient-photo { height: 145px; }
+
+    .patient-profile {
+        position: sticky;
+        top: 66px;
+    }
+}
+
+@media (min-width: 621px) and (max-width: 820px) {
+    .patient-profile { position: static; }
+    .patient-photo { height: 120px; }
+}
+
+@media (max-width: 620px) {
+    .patient-profile { position: static; }
+    .patient-photo { height: 105px; }
+
+    .patient-profile {
+        display: grid;
+        grid-template-columns: 66px minmax(0, 1fr);
+        align-items: center;
+        gap: 0 10px;
+        margin-bottom: 12px;
+        border-radius: 12px;
+    }
+
+    .patient-photo {
+        grid-column: 1;
+        grid-row: 1;
+        width: 66px;
+        height: 72px;
+        margin: 10px 0 10px 10px;
+        border-radius: 9px;
+        overflow: hidden;
+    }
+
+    .patient-details {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0 12px;
+        padding: 0 11px 8px;
+    }
+
+    .patient-details div {
+        min-width: 0;
+        padding: 5px 0;
+        font-size: 10px;
+    }
+
+    .patient-admit-summary {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0 12px;
+        padding: 8px 11px;
+    }
+
+    .patient-admit-summary > div {
+        min-width: 0;
+        align-items: flex-start;
+        font-size: 10px;
+        gap: 5px;
+    }
+
+    .patient-admit-summary strong {
+        overflow-wrap: anywhere;
+    }
+
+    .patient-profile {
+        position: static;
+        width: 100%;
+    }
+
+    .patient-photo {
+        height: 120px;
+    }
+}
+
+@media (max-width: 359px) {
+
+    .patient-admit-summary {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 900px) and (min-width: 621px) {
+
+    .patient-photo {
+        height: 135px;
+    }
+
+    .patient-details div {
+        flex-wrap: wrap;
+    }
+
+    .patient-admit-summary > div {
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 380px) {
+
+    .patient-details div,
+.patient-admit-summary > div {
+        gap: 4px;
+    }
+}
+
+
+@media (orientation: landscape) and (max-height: 500px) {
+
+    .patient-profile {
+        position: static;
+    }
+}
+
+/* ????????????????????????????????? */
+
+.patient-identity {
+    padding: 8px 10px 6px;
+}
+
+.patient-identity strong {
+    font-size: 13px;
+}
+
+.patient-tags {
+    display: flex;
+    gap: 5px;
+    margin-top: 5px;
+}
+
+.patient-tags span {
+    padding: 2px 7px;
+    border-radius: 20px;
+    font-size: 9px;
+    font-weight: 600;
+}
+
+.tag-pink {
+    color: #e91e63;
+    background: #ffe0eb;
+}
+
+.tag-blue {
+    color: #245b9b;
+    background: #e7f1ff;
+}
+
+    .patient-identity {
+        grid-column: 2;
+        grid-row: 1;
+        min-width: 0;
+        padding: 8px 10px 8px 0;
+    }
+
+    .patient-identity strong {
+        font-size: 14px;
+    }
+
+    .patient-tags {
+        flex-wrap: wrap;
+        gap: 5px;
+        margin-top: 5px;
+    }
