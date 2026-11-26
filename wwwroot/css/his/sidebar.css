@@ -1889,3 +1889,49 @@
     outline: 0 !important;
     box-shadow: none !important;
 }
+
+/* Center SOFTCON brand within the full sidebar content width */
+.sidebar.module-sidebar > a.brand {
+    display: flex !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    align-self: stretch !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-sizing: border-box !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+}
+
+.sidebar.module-sidebar > a.brand > img.brand-logo {
+    display: block !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    object-position: center !important;
+}
+
+/* Center SOFTCON logo when the desktop sidebar is collapsed */
+@media (min-width: 901px) {
+    #nav-toggle:checked ~ .sidebar-mount .sidebar.module-sidebar > a.brand {
+        display: flex !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        align-self: stretch !important;
+        justify-content: center !important;
+        align-items: center !important;
+        margin: 0 0 20px !important;
+        padding: 0 !important;
+        box-sizing: border-box !important;
+    }
+    #nav-toggle:checked ~ .sidebar-mount .sidebar.module-sidebar > a.brand > img.brand-logo {
+        width: 48px !important;
+        max-width: 48px !important;
+        margin: 0 auto !important;
+    }
+}
+
+@media (min-width: 901px) {
+    #nav-toggle:checked ~ .sidebar-mount .sidebar.module-sidebar > a.brand > img.brand-logo {
+        transform: translateY(4px) !important;
+    }
+}
