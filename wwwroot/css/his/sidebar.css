@@ -1777,3 +1777,75 @@
     border-right-color: #555 !important;
     border-bottom-color: #555 !important;
 }
+
+/* Keep long ward level-2 labels within the sidebar width */
+.module-sidebar .ward-submenu {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+    overflow-x: hidden !important;
+}
+.module-sidebar .ward-submenu-link {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+}
+.module-sidebar .ward-submenu-link > span {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    overflow: hidden !important;
+    white-space: nowrap !important;
+    text-overflow: ellipsis !important;
+}
+
+
+/* Full-label hover tooltip for ward level-2 menu items */
+.module-sidebar .ward-module,
+.module-sidebar .ward-submenu {
+    overflow: visible !important;
+}
+.module-sidebar .ward-submenu-link {
+    position: relative !important;
+    overflow: visible !important;
+}
+.module-sidebar .ward-submenu-link > span {
+    overflow: hidden !important;
+    white-space: nowrap !important;
+    text-overflow: ellipsis !important;
+}
+.module-sidebar .ward-submenu-link:hover {
+    z-index: 10020 !important;
+}
+.module-sidebar .ward-submenu-link::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    left: calc(100% + 10px);
+    top: 50%;
+    transform: translateY(-50%) translateX(-4px);
+    width: max-content;
+    max-width: 320px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    padding: 9px 12px;
+    border-radius: 7px;
+    background: #263449;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.5;
+    box-shadow: 0 5px 18px rgba(15, 23, 42, .2);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    z-index: 10021;
+    transition: opacity .12s ease, transform .12s ease, visibility .12s ease;
+}
+.module-sidebar .ward-submenu-link:hover::after {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(-50%) translateX(0);
+}

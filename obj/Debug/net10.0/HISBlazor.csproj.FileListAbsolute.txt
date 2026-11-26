@@ -185,4 +185,5 @@ D:\153\HospitalSystem\obj\Debug\net10.0\compressed\wx9hwf7lhc-{0}-f3aaxzyvdq-f3a
 D:\153\HospitalSystem\obj\Debug\net10.0\compressed\5xv7nnm8zb-{0}-qgrybr8rrc-qgrybr8rrc.gz
 D:\153\HospitalSystem\obj\Debug\net10.0\compressed\t5dpjsbt28-{0}-cpalu68lt4-cpalu68lt4.gz
 D:\153\HospitalSystem\obj\Debug\net10.0\compressed\lm66uiivvf-{0}-n580j4u650-n580j4u650.gz
-D:\153\HospitalSystem\obj\Debug\net10.0\compressed\zq48ntyboz-{0}-k2llm345e4-k2llm345e4.gz
+D:\153\HospitalSystem\obj\Debug\net10.0\HISBlazor.sourcelink.json
+D:\153\HospitalSystem\obj\Debug\net10.0\compressed\zq48ntyboz-{0}-r96up9yhzc-r96up9yhzc.gz

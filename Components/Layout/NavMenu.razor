@@ -1,15 +1,15 @@
-﻿@inject NavigationManager Navigation
+@inject NavigationManager Navigation
 <aside class="sidebar module-sidebar">
     <a class="brand" href="/" aria-label="SOFTCON">
         <img class="brand-logo" src="/images/softcon-logo.png" alt="SOFTCON" />
     </a>
-    <div class="module-nav-heading">เน€เธกเธเธนเธฃเธฐเธเธ</div>
-    <nav class="module-nav-list" aria-label="เน€เธกเธเธนเธฃเธฐเธเธ">
+    <div class="module-nav-heading">เมนูระบบ</div>
+    <nav class="module-nav-list" aria-label="เมนูระบบ">
         @foreach (var module in Modules)
         {
-            if (module == "เธซเธญเธเธนเนเธเนเธงเธข")
+            if (module == "หอผู้ป่วย")
             {
-                <div class="module-nav-item ward-module @(IsWardActive ? "active" : "") @(IsWardSubmenuVisible ? "hover-open" : "")" @onmouseenter="OnWardMouseEnter" @onmouseleave="OnWardMouseLeave">
+                <div class="module-nav-item ward-module @(IsWardSubmenuVisible ? "hover-open" : "")" @onmouseenter="OnWardMouseEnter" @onmouseleave="OnWardMouseLeave">
                     <div class="module-nav-link ward-module-heading">
                         <a class="ward-module-main" href="/workspace">
                             <i class="module-nav-icon"><NavIcon Icon="@GetModuleIcon(module)" /></i>
@@ -22,9 +22,9 @@
                     <div class="ward-submenu">
                         @foreach (var item in WardItems)
                         {
-                            <a class="ward-submenu-link @(IsActive(item.Route) ? "active" : "")" href="@item.Route">
+                            <div class="ward-submenu-link" data-tooltip="@item.Label">
                                 <span>@item.Label</span>
-                            </a>
+                            </div>
                         }
                     </div>
                 </div>
@@ -40,12 +40,9 @@
     </nav>
 </aside>
 @code {
-    private string CurrentPath => new Uri(Navigation.Uri).AbsolutePath;
-    private string CurrentPathAndQuery => new Uri(Navigation.Uri).PathAndQuery;
-    private bool IsActive(string path) => CurrentPathAndQuery.Equals(path, StringComparison.OrdinalIgnoreCase);
-    private bool IsWardActive => WardItems.Any(item => IsActive(item.Route));
     private bool IsWardSubmenuVisible { get; set; }
     private CancellationTokenSource? _wardHoverCts;
+
     private async Task OnWardMouseEnter()
     {
         _wardHoverCts?.Cancel();
@@ -60,108 +57,121 @@
         {
         }
     }
+
     private void OnWardMouseLeave()
     {
         _wardHoverCts?.Cancel();
         IsWardSubmenuVisible = false;
     }
+
     private static string GetModuleIcon(string module) => module switch
     {
-        "เธเธฃเธฐเธเธฒเธชเธฑเธกเธเธฑเธเธเน" => "megaphone",
-        "เน€เธงเธเธฃเธฐเน€เธเธตเธขเธ" => "folder",
-        "เธชเธงเธฑเธชเธ”เธดเธเธฒเธฃเธชเธฑเธเธเธกเนเธฅเธฐเธเธฃเธฐเธเธฑเธเธชเธธเธเธ เธฒเธ" => "hand-heart",
-        "เธซเธเนเธงเธขเธเธฃเธดเธเธฒเธฃเธเธเธกเธ เธนเธกเธด" => "hospital",
-        "เธเธนเนเธเนเธงเธขเธเธญเธ" => "user-round",
-        "เธ—เธฑเธเธ•เธเธฃเธฃเธก" => "syringe",
-        "เธเธฒเธเธชเนเธเธเธฃเธถเธเธฉเธฒ" => "message-circle",
-        "เธจเธนเธเธขเนเธเธนเนเธเนเธงเธขเนเธ" => "bed",
-        "เธซเธญเธเธนเนเธเนเธงเธข" => "heart-pulse",
-        "เธจเธนเธเธขเนเธเธนเนเธเธตเธ" => "ambulance",
-        "เน€เธงเธฃเน€เธเธฅ" => "accessibility",
-        "เธซเนเธญเธเธขเธฒเนเธฅเธฐเธเธฒเธเน€เธ เธชเธฑเธเธเธฃเธฃเธก" => "pill",
-        "เธเธฅเธฑเธเธขเธฒเนเธฅเธฐเน€เธงเธเธ เธฑเธ“เธ‘เน" => "package",
-        "เธเธฅเธฑเธเธเธฑเธชเธ”เธธ" => "boxes",
-        "เธซเนเธญเธเธเธเธดเธเธฑเธ•เธดเธเธฒเธฃ" => "test-tube",
-        "เธเธเธฒเธเธฒเธฃเน€เธฅเธทเธญเธ”" => "droplet",
-        "เธฃเธฑเธเธชเธตเธงเธดเธ—เธขเธฒ" => "radiation",
-        "เน€เธงเธเธเธฃเธฃเธกเธเธทเนเธเธเธน" => "bone",
-        "เธซเนเธญเธเธเนเธฒเธ•เธฑเธ”เนเธฅเธฐเธงเธดเธชเธฑเธเธเธต" => "scissors",
-        "เธฃเธฑเธเธเธณเธฃเธฐเน€เธเธดเธ" => "wallet",
-        "เธเธฑเธ”เน€เธเนเธเน€เธเธดเธเน€เธเธทเนเธญ" => "receipt",
-        "เธเธฒเธฃเน€เธเธดเธเนเธฅเธฐเธเธฑเธเธเธต" => "calculator",
-        "เธ—เธฃเธฑเธเธขเธฒเธเธฃเธเธธเธเธเธฅ" => "user-cog",
-        "เธเธฑเธ”เธซเธกเธฒเธข" => "calendar-clock",
-        "เธชเนเธเธญเธญเธเธเนเธญเธกเธนเธฅเธเธฑเธ”เน€เธเนเธเน€เธเธดเธเน€เธเธทเนเธญ" => "file-check-2",
-        "เนเธ เธเธเธฒเธเธฒเธฃ" => "apple",
-        "เธเธฃเธธเธ เธฑเธ“เธ‘เน" => "warehouse",
-        "เธเธเธเธฃเธฐเธกเธฒเธ“" => "banknote",
-        "เธเธฒเธเน€เธงเธเธเธดเธ—เธฑเธจเธเน" => "monitor",
-        "เธเนเธญเธกเธเธณเธฃเธธเธ" => "wrench",
-        "เธเธดเธเธเธฃเธฃเธก" => "calendar-days",
-        "เธเธฒเธเธชเธธเธเธจเธถเธเธฉเธฒเนเธฅเธฐเน€เธเธขเนเธเธฃเน" => "megaphone",
-        "เธเธฒเธเธซเธเนเธงเธขเธเนเธฒเธขเธเธฅเธฒเธ" => "package",
-        "เนเธเนเธญเน€เธญเนเธเธเธตเน€เธเธตเธขเธฃเธดเนเธ" => "activity",
+        "ประชาสัมพันธ์" => "megaphone",
+        "เวชระเบียน" => "folder",
+        "สวัสดิการสังคมและประกันสุขภาพ" => "hand-heart",
+        "หน่วยบริการปฐมภูมิ" => "hospital",
+        "ผู้ป่วยนอก" => "user-round",
+        "ทันตกรรม" => "syringe",
+        "งานส่งปรึกษา" => "message-circle",
+        "ศูนย์ผู้ป่วยใน" => "bed",
+        "หอผู้ป่วย" => "heart-pulse",
+        "ศูนย์กู้ชีพ" => "ambulance",
+        "เวรเปล" => "accessibility",
+        "ห้องยาและงานเภสัชกรรม" => "pill",
+        "คลังยาและเวชภัณฑ์" => "package",
+        "คลังพัสดุ" => "boxes",
+        "ห้องปฏิบัติการ" => "test-tube",
+        "ธนาคารเลือด" => "droplet",
+        "รังสีวิทยา" => "radiation",
+        "เวชกรรมฟื้นฟู" => "bone",
+        "ห้องผ่าตัดและวิสัญญี" => "scissors",
+        "รับชำระเงิน" => "wallet",
+        "จัดเก็บเงินเชื่อ" => "receipt",
+        "การเงินและบัญชี" => "calculator",
+        "ทรัพยากรบุคคล" => "user-cog",
+        "นัดหมาย" => "calendar-clock",
+        "ส่งออกข้อมูลจัดเก็บเงินเชื่อ" => "file-check-2",
+        "โภชนาการ" => "apple",
+        "ครุภัณฑ์" => "warehouse",
+        "งบประมาณ" => "banknote",
+        "งานเวชนิทัศน์" => "monitor",
+        "ซ่อมบำรุง" => "wrench",
+        "กิจกรรม" => "calendar-days",
+        "งานสุขศึกษาและเผยแพร่" => "megaphone",
+        "งานหน่วยจ่ายกลาง" => "package",
+        "ไบโอเอ็นจีเนียริ่ง" => "activity",
         "MG" => "layout-grid",
-        "เธกเธฐเน€เธฃเนเธเธงเธดเธ—เธขเธฒ" => "ribbon",
-        "เธเธฒเธเธงเธดเธเธฑเธข" => "microscope",
-        "เธเธฒเธเธงเธดเธชเธฑเธเธเธต" => "activity",
-        "เธฃเธฐเธเธเธเธฒเธเธ–เนเธฒเธขเธ—เธญเธ”" => "monitor",
-        "เธเธฃเธดเธซเธฒเธฃเธเธงเธฒเธกเน€เธชเธตเนเธขเธ" => "alert-triangle",
-        "เธฃเธฐเธเธเธเธฃเธดเธซเธฒเธฃเธเธฒเธเธ—เธฑเนเธงเนเธ" => "hospital",
-        "เธเธฒเธเธ—เธฑเนเธงเนเธ" => "clipboard",
-        "เนเธเธเธเธฒเธเนเธฅเธฐเธเธฃเธฐเน€เธกเธดเธเธเธฅ" => "chart-no-axes-combined",
-        "เธฃเธฐเธเธเธเธฒเธเธซเนเธญเธเธชเธกเธธเธ”" => "book-open",
-        "เธฃเธฐเธเธเธชเธฒเธฃเธเธฃเธฃเธ“" => "files",
-        "เธเนเธญเธกเธนเธฅเธซเธฅเธฑเธ" => "database",
-        "เธฃเธฒเธขเธเธฒเธ" => "chart-no-axes-combined",
+        "มะเร็งวิทยา" => "ribbon",
+        "งานวิจัย" => "microscope",
+        "งานวิสัญญี" => "activity",
+        "ระบบงานถ่ายทอด" => "monitor",
+        "บริหารความเสี่ยง" => "alert-triangle",
+        "ระบบบริหารงานทั่วไป" => "hospital",
+        "งานทั่วไป" => "clipboard",
+        "แผนงานและประเมินผล" => "chart-no-axes-combined",
+        "ระบบงานห้องสมุด" => "book-open",
+        "ระบบสารบรรณ" => "files",
+        "ข้อมูลหลัก" => "database",
+        "รายงาน" => "chart-no-axes-combined",
         "Settings" => "settings",
         "Phoenix Tool" => "wrench",
         "Window" => "maximize",
         "Help" => "info",
         "Log Out" => "log-out",
         _ => "layout-grid"
-    };    private static readonly string[] Modules =
+    };
+
+    private static readonly string[] Modules =
     {
-        "เธเธฃเธฐเธเธฒเธชเธฑเธกเธเธฑเธเธเน", "เน€เธงเธเธฃเธฐเน€เธเธตเธขเธ", "เธชเธงเธฑเธชเธ”เธดเธเธฒเธฃเธชเธฑเธเธเธกเนเธฅเธฐเธเธฃเธฐเธเธฑเธเธชเธธเธเธ เธฒเธ", "เธซเธเนเธงเธขเธเธฃเธดเธเธฒเธฃเธเธเธกเธ เธนเธกเธด",
-        "เธเธนเนเธเนเธงเธขเธเธญเธ", "เธ—เธฑเธเธ•เธเธฃเธฃเธก", "เธเธฒเธเธชเนเธเธเธฃเธถเธเธฉเธฒ", "เธจเธนเธเธขเนเธเธนเนเธเนเธงเธขเนเธ", "เธซเธญเธเธนเนเธเนเธงเธข", "เธจเธนเธเธขเนเธเธนเนเธเธตเธ",
-        "เน€เธงเธฃเน€เธเธฅ", "เธซเนเธญเธเธขเธฒเนเธฅเธฐเธเธฒเธเน€เธ เธชเธฑเธเธเธฃเธฃเธก", "เธเธฅเธฑเธเธขเธฒเนเธฅเธฐเน€เธงเธเธ เธฑเธ“เธ‘เน", "เธเธฅเธฑเธเธเธฑเธชเธ”เธธ", "เธซเนเธญเธเธเธเธดเธเธฑเธ•เธดเธเธฒเธฃ",
-        "เธเธเธฒเธเธฒเธฃเน€เธฅเธทเธญเธ”", "เธฃเธฑเธเธชเธตเธงเธดเธ—เธขเธฒ", "เน€เธงเธเธเธฃเธฃเธกเธเธทเนเธเธเธน", "เธซเนเธญเธเธเนเธฒเธ•เธฑเธ”เนเธฅเธฐเธงเธดเธชเธฑเธเธเธต", "เธฃเธฑเธเธเธณเธฃเธฐเน€เธเธดเธ",
-        "เธเธฑเธ”เน€เธเนเธเน€เธเธดเธเน€เธเธทเนเธญ", "เธเธฒเธฃเน€เธเธดเธเนเธฅเธฐเธเธฑเธเธเธต", "เธ—เธฃเธฑเธเธขเธฒเธเธฃเธเธธเธเธเธฅ", "เธเธฑเธ”เธซเธกเธฒเธข",
-        "เธชเนเธเธญเธญเธเธเนเธญเธกเธนเธฅเธเธฑเธ”เน€เธเนเธเน€เธเธดเธเน€เธเธทเนเธญ", "เนเธ เธเธเธฒเธเธฒเธฃ", "เธเธฃเธธเธ เธฑเธ“เธ‘เน", "เธเธเธเธฃเธฐเธกเธฒเธ“", "เธเธฒเธเน€เธงเธเธเธดเธ—เธฑเธจเธเน",
-        "เธเนเธญเธกเธเธณเธฃเธธเธ", "เธเธดเธเธเธฃเธฃเธก", "เธเธฒเธเธชเธธเธเธจเธถเธเธฉเธฒเนเธฅเธฐเน€เธเธขเนเธเธฃเน", "เธเธฒเธเธซเธเนเธงเธขเธเนเธฒเธขเธเธฅเธฒเธ",
-        "เนเธเนเธญเน€เธญเนเธเธเธตเน€เธเธตเธขเธฃเธดเนเธ", "MG", "เธกเธฐเน€เธฃเนเธเธงเธดเธ—เธขเธฒ", "เธเธฒเธเธงเธดเธเธฑเธข", "เธเธฒเธเธงเธดเธชเธฑเธเธเธต",
-        "เธฃเธฐเธเธเธเธฒเธเธ–เนเธฒเธขเธ—เธญเธ”", "เธเธฃเธดเธซเธฒเธฃเธเธงเธฒเธกเน€เธชเธตเนเธขเธ", "เธฃเธฐเธเธเธเธฃเธดเธซเธฒเธฃเธเธฒเธเธ—เธฑเนเธงเนเธ", "เธเธฒเธเธ—เธฑเนเธงเนเธ",
-        "เนเธเธเธเธฒเธเนเธฅเธฐเธเธฃเธฐเน€เธกเธดเธเธเธฅ", "เธฃเธฐเธเธเธเธฒเธเธซเนเธญเธเธชเธกเธธเธ”", "เธฃเธฐเธเธเธชเธฒเธฃเธเธฃเธฃเธ“", "เธเนเธญเธกเธนเธฅเธซเธฅเธฑเธ", "เธฃเธฒเธขเธเธฒเธ",
+        "ประชาสัมพันธ์", "เวชระเบียน", "สวัสดิการสังคมและประกันสุขภาพ", "หน่วยบริการปฐมภูมิ",
+        "ผู้ป่วยนอก", "ทันตกรรม", "งานส่งปรึกษา", "ศูนย์ผู้ป่วยใน", "หอผู้ป่วย", "ศูนย์กู้ชีพ",
+        "เวรเปล", "ห้องยาและงานเภสัชกรรม", "คลังยาและเวชภัณฑ์", "คลังพัสดุ", "ห้องปฏิบัติการ",
+        "ธนาคารเลือด", "รังสีวิทยา", "เวชกรรมฟื้นฟู", "ห้องผ่าตัดและวิสัญญี", "รับชำระเงิน",
+        "จัดเก็บเงินเชื่อ", "การเงินและบัญชี", "ทรัพยากรบุคคล", "นัดหมาย",
+        "ส่งออกข้อมูลจัดเก็บเงินเชื่อ", "โภชนาการ", "ครุภัณฑ์", "งบประมาณ", "งานเวชนิทัศน์",
+        "ซ่อมบำรุง", "กิจกรรม", "งานสุขศึกษาและเผยแพร่", "งานหน่วยจ่ายกลาง",
+        "ไบโอเอ็นจีเนียริ่ง", "MG", "มะเร็งวิทยา", "งานวิจัย", "งานวิสัญญี",
+        "ระบบงานถ่ายทอด", "บริหารความเสี่ยง", "ระบบบริหารงานทั่วไป", "งานทั่วไป",
+        "แผนงานและประเมินผล", "ระบบงานห้องสมุด", "ระบบสารบรรณ", "ข้อมูลหลัก", "รายงาน",
         "Settings", "Phoenix Tool", "Window", "Help", "Log Out"
     };
-    private sealed record NavItem(string Label, string Route);
+
+    private sealed record NavItem(string Label);
+
     private static readonly NavItem[] WardItems =
     {
-        new("เธเธขเธฒเธเธฒเธฅ", "/workspace"),
-        new("เธเธญเธฃเนเธกเธเธฃเธฐเน€เธกเธดเธ", "/assessment"),
-        new("เน€เธญเธเธชเธฒเธฃเธเธนเนเธเนเธงเธข", "/documents"),
-        new("Health Assessment", "/health-assessment"),
-        new("PI, PE", "/workspace?module=pi-pe"),
-        new("Focus Note", "/workspace?module=focus-note"),
-        new("เธเธฒเธฃเธเธขเธฒเธเธฒเธฅ", "/nursing-care"),
-        new("เธชเธฑเธเธเธฒเธ“เธเธตเธ", "/workspace?module=vitals"),
-        new("DX", "/workspace?module=diagnosis"),
-        new("Progress Note", "/workspace?module=progress-note"),
-        new("Doctor Order", "/workspace?module=doctor-order"),
-        new("Doctor Order View", "/workspace?module=doctor-order-view"),
-        new("Med Order", "/workspace?module=med-order"),
-        new("Med Reconcile", "/workspace?module=med-reconcile"),
-        new("เน€เธงเธเธ เธฑเธ“เธ‘เน / เธขเธฒ", "/workspace?module=medical-supplies"),
-        new("LAB", "/workspace?module=lab"),
-        new("X-RAY", "/workspace?module=xray"),
-        new("เธซเธฑเธ•เธ–เธเธฒเธฃ/เธญเธทเนเธเน", "/workspace?module=procedures"),
-        new("เธเนเธฒเธ•เธฑเธ”/เธงเธดเธชเธฑเธเธเธต", "/workspace?module=surgery-anesthesia"),
-        new("Rehab Assessment", "/workspace?module=rehab-assessment"),
-        new("Rehab Request", "/workspace?module=rehab-request"),
-        new("CONSULT", "/workspace?module=consult"),
-        new("เนเธเธเธเธฃเธฐเน€เธกเธดเธ", "/workspace?module=forms"),
-        new("Hospital Summary", "/workspace?module=hospital-summary"),
-        new("เธเธณเธซเธเนเธฒเธข", "/workspace?module=discharge")
+        new("ตรวจผู้ป่วยใน (Doctor Station)"),
+        new("คีย์ผู้ป่วยที่ไม่ได้บันทึก DIAGNOSIS"),
+        new("ตรวจผู้ป่วยใน"),
+        new("Surveillance Form"),
+        new("คิวขอ consult"),
+        new("คิว Med Order (พยาบาล)"),
+        new("ย้ายหอ/ย้ายเตียง"),
+        new("ผู้ป่วยที่พักอยู่ในหอ"),
+        new("ยอดผู้ป่วยคงพยาบาล"),
+        new("ข้อมูลส่งเวรพยาบาล"),
+        new("สรุปค่าใช้จ่ายผู้ป่วย"),
+        new("ประวัติการตรวจรักษาผู้ป่วย"),
+        new("สืบค้นข้อมูลการตรวจผู้ป่วยใน"),
+        new("บันทึก Nursing Need"),
+        new("บันทึกอัตรากำลังพยาบาลของผู้ป่วยใน"),
+        new("บันทึกอัตรากำลังพยาบาลของผู้ป่วยใน (เวอร์ชัน 2)"),
+        new("บันทึกอัตรากำลังพยาบาลของผู้ป่วยใน (Nurse Aid)"),
+        new("บรรจุยาเข้าระบบ"),
+        new("EMAR Schedule"),
+        new("EMAR Schedule (OPD)"),
+        new("หนังสือรับรองการเกิด"),
+        new("เอกสารสแกน"),
+        new("Audit เวชระเบียนผู้ป่วยใน"),
+        new("เวชระเบียนผู้ป่วยใน ที่ยังไม่ได้ Audit"),
+        new("คิวคำนวณ DRG"),
+        new("คำนวณ DRG (เวอร์ชัน 5)"),
+        new("คำนวณ DRG (เวอร์ชัน 5.1 - 103)"),
+        new("คำนวณ DRG (เวอร์ชัน 6.2 - 203)"),
+        new("คำนวณ DRG (เวอร์ชัน 6.2.1 - 205)"),
+        new("คำนวณ DRG (เวอร์ชัน 6.3 - 303)"),
+        new("คำนวณ DRG (เวอร์ชัน 6.3.3 - 304)"),
+        new("คำนวณ DRG (เวอร์ชัน 6.3.4 - 305)"),
+        new("พิมพ์เอกสารผู้ป่วยใน")
     };
 }
-
