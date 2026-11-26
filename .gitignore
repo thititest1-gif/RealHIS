@@ -1,0 +1,15 @@
+﻿# Build output
+bin/
+obj/
+_build-check/
+
+# IDE and user-specific files
+.vs/
+.vscode/*
+!.vscode/extensions.json
+*.user
+*.suo
+
+# Logs and temporary files
+*.log
+*.tmp
