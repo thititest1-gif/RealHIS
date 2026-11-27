@@ -1,9 +1,70 @@
 @inherits LayoutComponentBase
+@implements IDisposable
 <input type="checkbox" id="nav-toggle" class="nav-toggle" />
 <Topbar PageTitle="@PageTitle" />
 <div class="sidebar-mount" style="display: contents;"><NavMenu /></div>
-<main class="his-main-content">@Body</main>
+<main class="his-main-content">
+    @if (_isNavigating)
+    {
+        <PageSkeleton Page="@CurrentPage" />
+    }
+    else
+    {
+        @Body
+    }
+</main>
 @code {
+    private bool _isNavigating = true;
+    private int _navigationVersion;
+
+    protected override void OnInitialized()
+    {
+        Navigation.LocationChanged += HandleLocationChanged;
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            await HideInitialSkeletonAsync();
+        }
+    }
+
+    private async void HandleLocationChanged(object? sender, Microsoft.AspNetCore.Components.Routing.LocationChangedEventArgs e)
+    {
+        var version = Interlocked.Increment(ref _navigationVersion);
+        await InvokeAsync(() =>
+        {
+            _isNavigating = true;
+            StateHasChanged();
+        });
+        await Task.Delay(280);
+        if (version == _navigationVersion)
+        {
+            await InvokeAsync(() =>
+            {
+                _isNavigating = false;
+                StateHasChanged();
+            });
+        }
+    }
+
+    private async Task HideInitialSkeletonAsync()
+    {
+        var version = _navigationVersion;
+        await Task.Delay(280);
+        if (version == _navigationVersion)
+        {
+            _isNavigating = false;
+            StateHasChanged();
+        }
+    }
+
+    public void Dispose()
+    {
+        Navigation.LocationChanged -= HandleLocationChanged;
+    }
+
     private string CurrentPage => new Uri(Navigation.Uri).AbsolutePath switch
     {
         "/" => "dashboard",
@@ -11,7 +72,8 @@
         "/documents" => "documents",
         "/nursing-care" => "nursing-care",
         "/health-assessment" => "health-assessment",
-        _ => "workspace"
+        "/workspace" => "workspace",
+        _ => "content"
     };
     private string PageTitle => CurrentPage switch
     {

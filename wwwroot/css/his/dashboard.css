@@ -1,4 +1,4 @@
-.dashboard-page {
+﻿.dashboard-page {
   box-sizing: border-box;
   min-height: calc(100vh - 54px);
   margin-left: 190px;
@@ -103,7 +103,7 @@
   border: 1px solid #cfd5dc;
   border-radius: 9px;
   background: #f4f6f8;
-  color: #263746;
+  color: #111111;
 }
 .metric-icon svg {
   width: 17px;
@@ -114,9 +114,9 @@
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.metric-icon.cyan { color: #263746; background: #f4f6f8; }
-.metric-icon.orange { color: #263746; background: #f4f6f8; }
-.metric-icon.green { color: #263746; background: #f4f6f8; }
+.metric-icon.cyan { color: #111111; background: #f4f6f8; }
+.metric-icon.orange { color: #111111; background: #f4f6f8; }
+.metric-icon.green { color: #111111; background: #f4f6f8; }
 .metric-copy { display: flex; min-width: 0; flex-direction: column; }
 .metric-copy span { color: #222; font-size: 10px; line-height: 1.4; }
 .metric-copy strong { margin: 3px 0 1px; color: #111; font-size: 27px; font-weight: 600; line-height: 1.1; }
@@ -147,7 +147,7 @@
   background: #fff;
 }
 .panel-title-wrap { display: flex; min-width: 0; align-items: center; gap: 8px; }
-.dash-panel-icon { display: grid; width: 28px; height: 28px; flex: 0 0 28px; place-items: center; border-radius: 6px; background: #edf1f5; color: #263746; }
+.dash-panel-icon { display: grid; width: 28px; height: 28px; flex: 0 0 28px; place-items: center; border-radius: 6px; background: #edf1f5; color: #111111; }
 .dash-panel-icon .dashboard-icon { display: block; }
 .panel-heading h2 { margin: 0 0 1px; color: #111; font-size: 12px; font-weight: 600; }
 .panel-heading p { margin: 0; color: #555; font-size: 9px; }
@@ -157,7 +157,7 @@
   border: 1px solid #cbd3dc;
   border-radius: 7px;
   background: #fff;
-  color: #263746;
+  color: #111111;
   font: 500 10px 'Sarabun', sans-serif;
   cursor: pointer;
 }
@@ -237,7 +237,7 @@
   border: 1px solid #cbd6de;
   border-radius: 7px;
   background: #fff;
-  color: #263746;
+  color: #111111;
   font: 500 9px 'Sarabun', sans-serif;
   cursor: pointer;
 }
@@ -296,7 +296,7 @@
   border: 1px solid #dce4e9;
   border-radius: 7px;
   background: #fff;
-  color: #263746;
+  color: #111111;
 }
 .quick-grid button b { font-size: 10px; font-weight: 600; line-height: 1.35; }
 .daily-work-list { padding: 4px 12px 8px; }
@@ -325,7 +325,7 @@
   border: 1px solid #cfd5dc;
   border-radius: 50%;
   background: #f4f6f8;
-  color: #263746;
+  color: #111111;
   font-size: 11px;
 }
 .latest-name { display: flex; min-width: 0; flex: 1; flex-direction: column; }
@@ -349,14 +349,14 @@
   border: 1px solid #cfd5dc;
   border-radius: 8px;
   background: #f4f6f8;
-  color: #263746;
+  color: #111111;
   font-size: 10px;
   font-style: normal;
   font-weight: 600;
 }
-.alert-list i.orange { background: #edf1f5; color: #263746; }
-.alert-list i.blue { background: #edf1f5; color: #263746; }
-.alert-list i.green { background: #edf1f5; color: #263746; }
+.alert-list i.orange { background: #edf1f5; color: #111111; }
+.alert-list i.blue { background: #edf1f5; color: #111111; }
+.alert-list i.green { background: #edf1f5; color: #111111; }
 .alert-list span { display: flex; min-width: 0; flex-direction: column; }
 .alert-list b { color: #111; font-size: 10px; font-weight: 600; }
 .alert-list small { margin-top: 2px; color: #555; font-size: 9px; }
@@ -411,4 +411,102 @@
   .alert-list { display: block; }
   .dashboard-footer { display: block; }
   .dashboard-footer span { display: block; margin-top: 3px; }
+}
+
+
+/* Dashboard icon sizing and alignment refinement */
+.metric-icon {
+  width: 38px;
+  height: 38px;
+  flex-basis: 38px;
+  border: 1px solid #cfd7e0;
+  border-radius: 11px;
+  background: #f4f6f8;
+  color: #111111;
+}
+.metric-icon svg {
+  width: 20px;
+  height: 20px;
+  stroke-width: 1.8;
+}
+.metric-icon.cyan,
+.metric-icon.orange,
+.metric-icon.green {
+  background: #f4f6f8;
+  color: #111111;
+}
+.dash-panel-icon {
+  width: 34px;
+  height: 34px;
+  flex-basis: 34px;
+  border: 1px solid #e1e6ec;
+  border-radius: 9px;
+  background: #eef2f6;
+  color: #111111;
+}
+.dash-panel-icon .dashboard-icon {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.quick-grid button span {
+  width: 36px;
+  height: 36px;
+  flex-basis: 36px;
+  border: 1px solid #d8e0e8;
+  border-radius: 9px;
+  background: #fff;
+  color: #111111;
+}
+.quick-grid button span .dashboard-icon {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.alert-list i {
+  width: 34px;
+  height: 34px;
+  flex-basis: 34px;
+  border: 1px solid #d3dce5;
+  border-radius: 9px;
+  background: #eef2f6;
+  color: #111111;
+}
+.alert-list i.orange,
+.alert-list i.blue,
+.alert-list i.green {
+  background: #eef2f6;
+  color: #111111;
+}
+.alert-list i .dashboard-icon {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.patient-avatar {
+  width: 35px;
+  height: 35px;
+  flex-basis: 35px;
+  border-color: #d3dce5;
+  background: #f1f4f7;
+  color: #111111;
+  font-size: 12px;
+}
+@media (max-width: 620px) {
+  .metric-icon { width: 34px; height: 34px; flex-basis: 34px; }
+  .metric-icon svg { width: 18px; height: 18px; }
+  .dash-panel-icon { width: 32px; height: 32px; flex-basis: 32px; }
+  .quick-grid button span { width: 32px; height: 32px; flex-basis: 32px; }
 }

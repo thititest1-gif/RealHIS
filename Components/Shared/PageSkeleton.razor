@@ -41,6 +41,18 @@
             <div class="skeleton-panel"><div class="skeleton-line wide"></div>@for (var i = 0; i < 8; i++) { <div class="skeleton-form-row"><i></i><span></span></div> }</div>
         </div>
     }
+    else if (Page == "content")
+    {
+        <div class="skeleton-generic-grid">
+            <div class="skeleton-panel"><div class="skeleton-line wide"></div>@for (var i = 0; i < 5; i++) { <div class="skeleton-line"></div> }</div>
+            <div class="skeleton-generic-main">
+                <div class="skeleton-heading"><div class="skeleton-line medium"></div><div class="skeleton-actions"><i></i><i></i></div></div>
+                <div class="skeleton-card-grid">
+                    @for (var i = 0; i < 4; i++) { <div class="skeleton-panel skeleton-form-card"><div class="skeleton-line wide"></div><div class="skeleton-line"></div><div class="skeleton-line medium"></div></div> }
+                </div>
+            </div>
+        </div>
+    }
     else
     {
         <div class="skeleton-documents-layout">

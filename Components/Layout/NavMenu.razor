@@ -14,7 +14,123 @@
     <nav class="module-nav-list" aria-label="เมนูระบบ">
         @foreach (var module in Modules)
         {
-            if (module == "หอผู้ป่วย")
+            if (module == "หน่วยบริการปฐมภูมิ")
+            {
+                <div class="module-nav-item ward-module primary-care-module @(IsPrimaryCareSubmenuVisible ? "hover-open" : "")" @onmouseenter="OnPrimaryCareMouseEnter" @onmouseleave="OnPrimaryCareMouseLeave">
+                    <div class="module-nav-link ward-module-heading primary-care-module-heading">
+                        <div class="ward-module-main" role="button" aria-expanded="@IsPrimaryCareSubmenuVisible" @onclick="TogglePrimaryCareSubmenu">
+                            <i class="module-nav-icon"><NavIcon Icon="@GetModuleIcon(module)" /></i>
+                            <span class="module-nav-label">@module</span>
+                        </div>
+                        <span class="module-nav-toggle" aria-hidden="true"><span class="module-nav-chevron"></span></span>
+                    </div>
+                    <div class="ward-submenu primary-care-submenu">
+                        @foreach (var item in PrimaryCareItems)
+                        {
+                            <div class="ward-submenu-link" data-tooltip="@item.Label"><span>@item.Label</span></div>
+                        }
+                    </div>
+                </div>
+            }
+            else if (module == "ทันตกรรม")
+            {
+                <div class="module-nav-item ward-module dentistry-module @(IsDentistrySubmenuVisible ? "hover-open" : "")" @onmouseenter="OnDentistryMouseEnter" @onmouseleave="OnDentistryMouseLeave">
+                    <div class="module-nav-link ward-module-heading dentistry-module-heading">
+                        <div class="ward-module-main" role="button" aria-expanded="@IsDentistrySubmenuVisible" @onclick="ToggleDentistrySubmenu">
+                            <i class="module-nav-icon"><NavIcon Icon="@GetModuleIcon(module)" /></i>
+                            <span class="module-nav-label">@module</span>
+                        </div>
+                        <span class="module-nav-toggle" aria-hidden="true"><span class="module-nav-chevron"></span></span>
+                    </div>
+                    <div class="ward-submenu dentistry-submenu">
+                        @foreach (var item in DentistryItems)
+                        {
+                            <div class="ward-submenu-link" data-tooltip="@item.Label"><span>@item.Label</span></div>
+                        }
+                    </div>
+                </div>
+            }
+            else if (module == "ศูนย์ผู้ป่วยใน")
+            {
+                <div class="module-nav-item ward-module inpatient-center-module @(IsInpatientCenterSubmenuVisible ? "hover-open" : "")" @onmouseenter="OnInpatientCenterMouseEnter" @onmouseleave="OnInpatientCenterMouseLeave">
+                    <div class="module-nav-link ward-module-heading inpatient-center-module-heading">
+                        <div class="ward-module-main" role="button" aria-expanded="@IsInpatientCenterSubmenuVisible" @onclick="ToggleInpatientCenterSubmenu">
+                            <i class="module-nav-icon"><NavIcon Icon="@GetModuleIcon(module)" /></i>
+                            <span class="module-nav-label">@module</span>
+                        </div>
+                        <span class="module-nav-toggle" aria-hidden="true"><span class="module-nav-chevron"></span></span>
+                    </div>
+                    <div class="ward-submenu inpatient-center-submenu">
+                        @foreach (var item in InpatientCenterItems)
+                        {
+                            <div class="ward-submenu-link" data-tooltip="@item.Label"><span>@item.Label</span></div>
+                        }
+                    </div>
+                </div>
+            }
+            else if (module == "สวัสดิการสังคมและประกันสุขภาพ")
+            {
+                <div class="module-nav-item ward-module social-welfare-module @(IsSocialWelfareSubmenuVisible ? "hover-open" : "")" @onmouseenter="OnSocialWelfareMouseEnter" @onmouseleave="OnSocialWelfareMouseLeave">
+                    <div class="module-nav-link ward-module-heading social-welfare-module-heading">
+                        <div class="ward-module-main" role="button" aria-expanded="@IsSocialWelfareSubmenuVisible" @onclick="ToggleSocialWelfareSubmenu">
+                            <i class="module-nav-icon"><NavIcon Icon="@GetModuleIcon(module)" /></i>
+                            <span class="module-nav-label">@module</span>
+                        </div>
+                        <span class="module-nav-toggle" aria-hidden="true"><span class="module-nav-chevron"></span></span>
+                    </div>
+                    <div class="ward-submenu social-welfare-submenu">
+                        @foreach (var item in SocialWelfareItems)
+                        {
+                            <div class="ward-submenu-link" data-tooltip="@item.Label"><span>@item.Label</span></div>
+                        }
+                    </div>
+                </div>
+            }
+            else if (module == "เวชระเบียน")
+            {
+                <div class="module-nav-item ward-module medical-records-module @(IsMedicalRecordsSubmenuVisible ? "hover-open" : "")" @onmouseenter="OnMedicalRecordsMouseEnter" @onmouseleave="OnMedicalRecordsMouseLeave">
+                    <div class="module-nav-link ward-module-heading medical-records-module-heading">
+                        <div class="ward-module-main" role="button" aria-expanded="@IsMedicalRecordsSubmenuVisible" @onclick="ToggleMedicalRecordsSubmenu">
+                            <i class="module-nav-icon"><NavIcon Icon="@GetModuleIcon(module)" /></i>
+                            <span class="module-nav-label">@module</span>
+                        </div>
+                        <span class="module-nav-toggle" aria-hidden="true">
+                            <span class="module-nav-chevron"></span>
+                        </span>
+                    </div>
+                    <div class="ward-submenu medical-records-submenu">
+                        @foreach (var item in MedicalRecordsItems)
+                        {
+                            <div class="ward-submenu-link" data-tooltip="@item.Label">
+                                <span>@item.Label</span>
+                            </div>
+                        }
+                    </div>
+                </div>
+            }
+            else if (module == "ประชาสัมพันธ์")
+            {
+                <div class="module-nav-item ward-module public-relations-module @(IsPublicRelationsSubmenuVisible ? "hover-open" : "")" @onmouseenter="OnPublicRelationsMouseEnter" @onmouseleave="OnPublicRelationsMouseLeave">
+                    <div class="module-nav-link ward-module-heading public-relations-module-heading">
+                        <div class="ward-module-main" role="button" aria-expanded="@IsPublicRelationsSubmenuVisible" @onclick="TogglePublicRelationsSubmenu">
+                            <i class="module-nav-icon"><NavIcon Icon="@GetModuleIcon(module)" /></i>
+                            <span class="module-nav-label">@module</span>
+                        </div>
+                        <span class="module-nav-toggle" aria-hidden="true">
+                            <span class="module-nav-chevron"></span>
+                        </span>
+                    </div>
+                    <div class="ward-submenu public-relations-submenu">
+                        @foreach (var item in PublicRelationsItems)
+                        {
+                            <div class="ward-submenu-link" data-tooltip="@item.Label">
+                                <span>@item.Label</span>
+                            </div>
+                        }
+                    </div>
+                </div>
+            }
+            else if (module == "หอผู้ป่วย")
             {
                 <div class="module-nav-item ward-module @(IsWardSubmenuVisible ? "hover-open" : "")" @onmouseenter="OnWardMouseEnter" @onmouseleave="OnWardMouseLeave">
                     <div class="module-nav-link ward-module-heading">
@@ -57,7 +173,181 @@
 </aside>
 @code {
     private bool IsWardSubmenuVisible { get; set; }
+    private bool IsPrimaryCareSubmenuVisible { get; set; }
+    private CancellationTokenSource? _primaryCareHoverCts;
+    private bool IsDentistrySubmenuVisible { get; set; }
+    private CancellationTokenSource? _dentistryHoverCts;
+    private bool IsInpatientCenterSubmenuVisible { get; set; }
+    private CancellationTokenSource? _inpatientCenterHoverCts;
+    private bool IsSocialWelfareSubmenuVisible { get; set; }
+    private CancellationTokenSource? _socialWelfareHoverCts;
+    private bool IsPublicRelationsSubmenuVisible { get; set; }
+    private bool IsMedicalRecordsSubmenuVisible { get; set; }
     private CancellationTokenSource? _wardHoverCts;
+    private CancellationTokenSource? _publicRelationsHoverCts;
+    private CancellationTokenSource? _medicalRecordsHoverCts;
+
+    private void TogglePrimaryCareSubmenu()
+    {
+        _primaryCareHoverCts?.Cancel();
+        IsPrimaryCareSubmenuVisible = !IsPrimaryCareSubmenuVisible;
+    }
+
+    private async Task OnPrimaryCareMouseEnter()
+    {
+        _primaryCareHoverCts?.Cancel();
+        _primaryCareHoverCts?.Dispose();
+        _primaryCareHoverCts = new CancellationTokenSource();
+        try
+        {
+            await Task.Delay(250, _primaryCareHoverCts.Token);
+            IsPrimaryCareSubmenuVisible = true;
+        }
+        catch (OperationCanceledException)
+        {
+        }
+    }
+
+    private void OnPrimaryCareMouseLeave()
+    {
+        _primaryCareHoverCts?.Cancel();
+        IsPrimaryCareSubmenuVisible = false;
+    }
+
+    private void ToggleDentistrySubmenu()
+    {
+        _dentistryHoverCts?.Cancel();
+        IsDentistrySubmenuVisible = !IsDentistrySubmenuVisible;
+    }
+
+    private async Task OnDentistryMouseEnter()
+    {
+        _dentistryHoverCts?.Cancel();
+        _dentistryHoverCts?.Dispose();
+        _dentistryHoverCts = new CancellationTokenSource();
+        try
+        {
+            await Task.Delay(250, _dentistryHoverCts.Token);
+            IsDentistrySubmenuVisible = true;
+        }
+        catch (OperationCanceledException)
+        {
+        }
+    }
+
+    private void OnDentistryMouseLeave()
+    {
+        _dentistryHoverCts?.Cancel();
+        IsDentistrySubmenuVisible = false;
+    }
+
+    private void ToggleInpatientCenterSubmenu()
+    {
+        _inpatientCenterHoverCts?.Cancel();
+        IsInpatientCenterSubmenuVisible = !IsInpatientCenterSubmenuVisible;
+    }
+
+    private async Task OnInpatientCenterMouseEnter()
+    {
+        _inpatientCenterHoverCts?.Cancel();
+        _inpatientCenterHoverCts?.Dispose();
+        _inpatientCenterHoverCts = new CancellationTokenSource();
+        try
+        {
+            await Task.Delay(250, _inpatientCenterHoverCts.Token);
+            IsInpatientCenterSubmenuVisible = true;
+        }
+        catch (OperationCanceledException)
+        {
+        }
+    }
+
+    private void OnInpatientCenterMouseLeave()
+    {
+        _inpatientCenterHoverCts?.Cancel();
+        IsInpatientCenterSubmenuVisible = false;
+    }
+
+    private void ToggleSocialWelfareSubmenu()
+    {
+        _socialWelfareHoverCts?.Cancel();
+        IsSocialWelfareSubmenuVisible = !IsSocialWelfareSubmenuVisible;
+    }
+
+    private async Task OnSocialWelfareMouseEnter()
+    {
+        _socialWelfareHoverCts?.Cancel();
+        _socialWelfareHoverCts?.Dispose();
+        _socialWelfareHoverCts = new CancellationTokenSource();
+        try
+        {
+            await Task.Delay(250, _socialWelfareHoverCts.Token);
+            IsSocialWelfareSubmenuVisible = true;
+        }
+        catch (OperationCanceledException)
+        {
+        }
+    }
+
+    private void OnSocialWelfareMouseLeave()
+    {
+        _socialWelfareHoverCts?.Cancel();
+        IsSocialWelfareSubmenuVisible = false;
+    }
+
+    private void ToggleMedicalRecordsSubmenu()
+    {
+        _medicalRecordsHoverCts?.Cancel();
+        IsMedicalRecordsSubmenuVisible = !IsMedicalRecordsSubmenuVisible;
+    }
+
+    private async Task OnMedicalRecordsMouseEnter()
+    {
+        _medicalRecordsHoverCts?.Cancel();
+        _medicalRecordsHoverCts?.Dispose();
+        _medicalRecordsHoverCts = new CancellationTokenSource();
+        try
+        {
+            await Task.Delay(250, _medicalRecordsHoverCts.Token);
+            IsMedicalRecordsSubmenuVisible = true;
+        }
+        catch (OperationCanceledException)
+        {
+        }
+    }
+
+    private void OnMedicalRecordsMouseLeave()
+    {
+        _medicalRecordsHoverCts?.Cancel();
+        IsMedicalRecordsSubmenuVisible = false;
+    }
+
+    private void TogglePublicRelationsSubmenu()
+    {
+        _publicRelationsHoverCts?.Cancel();
+        IsPublicRelationsSubmenuVisible = !IsPublicRelationsSubmenuVisible;
+    }
+
+    private async Task OnPublicRelationsMouseEnter()
+    {
+        _publicRelationsHoverCts?.Cancel();
+        _publicRelationsHoverCts?.Dispose();
+        _publicRelationsHoverCts = new CancellationTokenSource();
+        try
+        {
+            await Task.Delay(250, _publicRelationsHoverCts.Token);
+            IsPublicRelationsSubmenuVisible = true;
+        }
+        catch (OperationCanceledException)
+        {
+        }
+    }
+
+    private void OnPublicRelationsMouseLeave()
+    {
+        _publicRelationsHoverCts?.Cancel();
+        IsPublicRelationsSubmenuVisible = false;
+    }
 
     private void ToggleWardSubmenu()
     {
@@ -157,6 +447,102 @@
     };
 
     private sealed record NavItem(string Label);
+
+    private static readonly NavItem[] PrimaryCareItems =
+    {
+        new("ชุมชนในเขต"),
+        new("หมู่บ้านในเขต"),
+        new("ครัวเรือนในเขต")
+    };
+
+    private static readonly NavItem[] DentistryItems =
+    {
+        new("คิวซักประวัติ"),
+        new("ตรวจผู้ป่วยนอก (ซักประวัติทันตกรรม)"),
+        new("ตรวจผู้ป่วยนอก (Dentist Station)"),
+        new("จำหน่ายผู้ป่วยนอก"),
+        new("คิวจำหน่ายผู้ป่วยนอก"),
+        new("คิวติดตามผู้ป่วย"),
+        new("บันทึกตรวจติดตามผู้ป่วย"),
+        new("ตรวจสอบคิวผู้ป่วย (คิวกลาง)"),
+        new("จัดการคิวกลาง"),
+        new("Audit เวชระเบียนผู้ป่วยนอก"),
+        new("เวชระเบียนผู้ป่วยนอก ที่ยังไม่ได้ Audit"),
+        new("สั่งทันตกรรมประดิษฐ์"),
+        new("คิวสั่งทันตกรรมประดิษฐ์"),
+        new("ทันตกรรมประดิษฐ์ (ช่างทันตกรรม)"),
+        new("เบิก/ฝาก รายการ Lab")
+    };
+
+    private static readonly NavItem[] InpatientCenterItems =
+    {
+        new("ลงทะเบียนผู้ป่วยใน"),
+        new("แจ้งขอ Admit"),
+        new("คิวขอ Admit"),
+        new("จองเตียง"),
+        new("ติดตามสถานะผู้ป่วยใน"),
+        new("ข้อมูลหอ/เตียง"),
+        new("ขอยืมแฟ้มผู้ป่วยใน"),
+        new("แก้ไขวันที่ Admit")
+    };
+
+    private static readonly NavItem[] SocialWelfareItems =
+    {
+        new("คิวขออนุมัติสิทธิ"),
+        new("คิวตรวจสอบเอกสาร"),
+        new("อนุมัติสิทธิ"),
+        new("บริการสังคมสงเคราะห์"),
+        new("Upload ข้อมูลผู้มีสิทธิประกันสังคมโรงพยาบาล"),
+        new("ปรับปรุง/เพิ่มสิทธิผู้ป่วยแบบเป็นกลุ่ม")
+    };
+
+    private static readonly NavItem[] MedicalRecordsItems =
+    {
+        new("ลงทะเบียน / แก้ไขข้อมูล ตรวจผู้ป่วยนอก"),
+        new("ผู้ป่วยใหม่ / แก้ไขข้อมูลผู้ป่วย"),
+        new("บุคคลใหม่ / แก้ไขข้อมูลบุคคล"),
+        new("ผู้ป่วยนัดทางเว็บไซต์และโทรศัพท์"),
+        new("คิวแจ้งเปิด visit ในวันใหม่เพื่อรักษาต่อเนื่อง (ห้องฉุกเฉิน)"),
+        new("ตรวจสอบสิทธิ์จากฐานข้อมูลกลาง"),
+        new("สืบค้นข้อมูลผู้ป่วยจากข้อมูลประกันสังคมในโรงพยาบาล"),
+        new("กลุ่มของคิว"),
+        new("ปรับปรุงข้อมูลที่อยู่ของผู้ป่วย"),
+        new("พิมพ์ที่อยู่ส่งไปรษณีย์"),
+        new("เอกสารของผู้ป่วย"),
+        new("จัดการข้อมูลบุคคลVIP"),
+        new("รอรับแฟ้มหน้าห้องตรวจ"),
+        new("รายละเอียดยืมแฟ้มห้องตรวจ"),
+        new("คิวยืมแฟ้มโดยห้องตรวจ"),
+        new("พิมพ์สติ๊กเกอร์เอกสาร"),
+        new("บันทึกส่งแฟ้ม ให้หน่วยงานจากนัด"),
+        new("หน่วยงานยืมแฟ้ม"),
+        new("ส่งแฟ้มให้หน่วยงาน"),
+        new("หน่วยงานรับแฟ้ม"),
+        new("สร้างใบคืนแฟ้ม (หน่วยงานและห้องตรวจ)"),
+        new("ห้องบัตรรับคืนแฟ้ม"),
+        new("ใบแทนแฟ้มเวชระเบียน"),
+        new("รวม HN"),
+        new("ซ่อมแซมข้อมูลเจ้าหน้าที่ ที่มี HN เป็นคนละบุคคลกัน"),
+        new("ติดตามแฟ้มเวชระเบียน"),
+        new("ทำลายแฟ้มเวชระเบียน"),
+        new("ทำลายแฟ้มเวชระเบียน (ระบุ HN)"),
+        new("ยกเลิกทำลายแฟ้มเวชระเบียน"),
+        new("หนังสือรับรองการตาย"),
+        new("บันทึกการเสียชีวิต"),
+        new("ค้นหาผู้ป่วยด้วยชื่อบิดามารดา"),
+        new("HN ที่ไม่รวมในระบบรายงาน"),
+        new("สืบค้นประวัติการตรวจรักษา จากระบบเก่า"),
+        new("การให้ข้อมูลประวัติเสี่ยง COVID-19"),
+        new("หมายเลข RN ผู้ป่วย")
+    };
+
+    private static readonly NavItem[] PublicRelationsItems =
+    {
+        new("ขอรับบริการเสียงตามสาย"),
+        new("คิวการให้บริการเสียงตามสาย"),
+        new("บันทึกข้อมูลการใช้โทรศัพท์"),
+        new("ข่าวประชาสัมพันธ์")
+    };
 
     private static readonly NavItem[] WardItems =
     {

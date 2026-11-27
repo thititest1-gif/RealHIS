@@ -2030,3 +2030,19 @@
         min-width: 218px !important;
     }
 }
+
+
+/* Public relations second-level navigation */
+.module-sidebar .public-relations-module { display: flex; flex-direction: column; align-items: stretch; }
+.module-sidebar .public-relations-module > .public-relations-module-heading { flex: 0 0 auto; }
+.module-sidebar .public-relations-module .public-relations-submenu { display: none; }
+.module-sidebar .public-relations-module.hover-open > .public-relations-submenu,
+.module-sidebar .public-relations-module:hover > .public-relations-submenu,
+.module-sidebar .public-relations-module:focus-within > .public-relations-submenu { display: flex; }
+.module-sidebar .public-relations-module.hover-open > .public-relations-module-heading,
+.module-sidebar .public-relations-module:hover > .public-relations-module-heading,
+.module-sidebar .public-relations-module:focus-within > .public-relations-module-heading { background: #eaf4fb; color: #247bb2; }
+.module-sidebar .public-relations-module > .public-relations-module-heading .module-nav-chevron { transition: transform .15s ease; }
+.module-sidebar .public-relations-module.hover-open > .public-relations-module-heading .module-nav-chevron,
+.module-sidebar .public-relations-module:hover > .public-relations-module-heading .module-nav-chevron,
+.module-sidebar .public-relations-module:focus-within > .public-relations-module-heading .module-nav-chevron { transform: rotate(180deg); }
