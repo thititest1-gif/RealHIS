@@ -103,24 +103,7 @@ body {
 }
 
 
-/* ระยะเมื่อเปิดแถบเครื่องมือ */
-body:has(.toolbar-panel.is-visible) {
-    padding-top: 132px;
-}
 
-body:has(.toolbar-panel.is-visible) .patient-profile {
-    top: 142px;
-}
-
-@media (max-width: 620px) {
-    body:has(.toolbar-panel.is-visible) {
-        padding-top: 126px;
-    }
-
-    body:has(.toolbar-panel.is-visible) .patient-profile {
-        top: 136px;
-    }
-}
 
 /* Responsive foundation shared by every application page */
 #root,

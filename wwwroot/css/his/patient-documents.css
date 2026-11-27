@@ -1,6 +1,6 @@
  .patient-documents {
   margin-left: 190px;
-  padding: 14px 14px 28px;
+  padding: 12px 14px 28px;
   display: grid;
   grid-template-columns: 190px 294px minmax(0, 1fr);
   gap: 10px;

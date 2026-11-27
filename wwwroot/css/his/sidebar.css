@@ -1456,6 +1456,7 @@
     gap: 12px !important;
     color: inherit !important;
     text-decoration: none !important;
+    cursor: pointer !important;
 }
 .module-sidebar .module-nav-toggle {
     display: grid !important;
@@ -1946,5 +1947,86 @@
     #nav-toggle:checked ~ .sidebar-mount .sidebar.module-sidebar {
         width: 222px !important;
         min-width: 222px !important;
+    }
+}
+
+
+/* Expanded sidebar width: 202px */
+@media (min-width: 1101px) {
+    .sidebar.module-sidebar {
+        width: 202px !important;
+    }
+}
+@media (min-width: 621px) and (max-width: 900px) {
+    #nav-toggle:checked ~ .sidebar-mount .sidebar.module-sidebar {
+        width: 202px !important;
+        min-width: 202px !important;
+    }
+}
+
+
+/* Fine-tune expanded sidebar width to 209px */
+@media (min-width: 1101px) {
+    .sidebar.module-sidebar {
+        width: 209px !important;
+    }
+}
+@media (min-width: 621px) and (max-width: 900px) {
+    #nav-toggle:checked ~ .sidebar-mount .sidebar.module-sidebar {
+        width: 209px !important;
+        min-width: 209px !important;
+    }
+}
+
+
+/* Small width adjustment: 212px */
+@media (min-width: 1101px) {
+    .sidebar.module-sidebar {
+        width: 212px !important;
+    }
+}
+@media (min-width: 621px) and (max-width: 900px) {
+    #nav-toggle:checked ~ .sidebar-mount .sidebar.module-sidebar {
+        width: 212px !important;
+        min-width: 212px !important;
+    }
+}
+
+
+/* Set expanded sidebar width to 222px */
+@media (min-width: 1101px) {
+    .sidebar.module-sidebar {
+        width: 222px !important;
+    }
+}
+@media (min-width: 621px) and (max-width: 900px) {
+    #nav-toggle:checked ~ .sidebar-mount .sidebar.module-sidebar {
+        width: 222px !important;
+        min-width: 222px !important;
+    }
+}
+
+
+/* Set expanded sidebar width to 222px */
+@media (min-width: 1101px) {
+    .sidebar.module-sidebar { width: 222px !important; }
+}
+@media (min-width: 621px) and (max-width: 900px) {
+    #nav-toggle:checked ~ .sidebar-mount .sidebar.module-sidebar {
+        width: 222px !important;
+        min-width: 222px !important;
+    }
+}
+
+/* Set expanded sidebar width to 218px */
+@media (min-width: 1101px) {
+    .sidebar.module-sidebar {
+        width: 218px !important;
+    }
+}
+@media (min-width: 621px) and (max-width: 900px) {
+    #nav-toggle:checked ~ .sidebar-mount .sidebar.module-sidebar {
+        width: 218px !important;
+        min-width: 218px !important;
     }
 }

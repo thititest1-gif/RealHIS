@@ -1,0 +1,34 @@
+<div class="doctor-station-tabs-shell">
+    <button class="doctor-station-scroll-button is-left" type="button" data-scroll-direction="-1" aria-label="เลื่อนเมนูไปทางซ้าย">‹</button>
+    <nav class="doctor-station-tabs" aria-label="เมนูตรวจผู้ป่วยใน">
+    <a class="doctor-station-tab @(Active == "workspace" ? "active" : "")" href="/workspace">พยาบาล</a>
+    <a class="doctor-station-tab @(Active == "assessment" ? "active" : "")" href="/assessment">ฟอร์มประเมิน</a>
+    <a class="doctor-station-tab @(Active == "documents" ? "active" : "")" href="/documents">เอกสารผู้ป่วย</a>
+    <a class="doctor-station-tab @(Active == "health-assessment" ? "active" : "")" href="/health-assessment">Health Assessment</a>
+    <span class="doctor-station-tab">PI, PE</span>
+    <span class="doctor-station-tab">Focus Note</span>
+    <span class="doctor-station-tab">การพยาบาล</span>
+    <span class="doctor-station-tab">สัญญาณชีพ</span>
+    <span class="doctor-station-tab">DX</span>
+    <span class="doctor-station-tab">Progress Note</span>
+    <span class="doctor-station-tab">Doctor Order</span>
+    <span class="doctor-station-tab">Doctor Order View</span>
+    <span class="doctor-station-tab">Med Order</span>
+    <span class="doctor-station-tab">Med Reconcile</span>
+    <span class="doctor-station-tab">เวชภัณฑ์/ยา</span>
+    <span class="doctor-station-tab">LAB</span>
+    <span class="doctor-station-tab">X-RAY</span>
+    <span class="doctor-station-tab">หัตถการ/อื่นๆ</span>
+    <span class="doctor-station-tab">ผ่าตัด/วิสัญญี</span>
+    <span class="doctor-station-tab">Rehab Assessment</span>
+    <span class="doctor-station-tab">Rehab Request</span>
+    <span class="doctor-station-tab">CONSULT</span>
+    <span class="doctor-station-tab">แบบประเมิน</span>
+    <span class="doctor-station-tab">Hospital Summary</span>
+    <span class="doctor-station-tab">จำหน่าย</span>
+    </nav>
+    <button class="doctor-station-scroll-button is-right" type="button" data-scroll-direction="1" aria-label="เลื่อนเมนูไปทางขวา">›</button>
+</div>
+@code {
+    [Parameter] public string Active { get; set; } = "";
+}

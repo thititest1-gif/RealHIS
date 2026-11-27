@@ -3,7 +3,14 @@
     <a class="brand" href="/" aria-label="SOFTCON">
         <img class="brand-logo" src="/images/softcon-logo.png" alt="SOFTCON" />
     </a>
-    <div class="module-nav-heading">เมนูระบบ</div>
+    <div class="module-nav-heading">หน้าหลัก</div>
+    <nav class="module-nav-list" aria-label="หน้าหลัก">
+        <a class="module-nav-item module-nav-link dashboard-nav-link @(Navigation.ToBaseRelativePath(Navigation.Uri).TrimEnd('/') == string.Empty ? "active" : "")" href="/">
+            <i class="module-nav-icon"><NavIcon Icon="layout-dashboard" /></i>
+            <span class="module-nav-label">Dashboard</span>
+        </a>
+    </nav>
+    <div class="module-nav-heading module-nav-heading-system">เมนูระบบ</div>
     <nav class="module-nav-list" aria-label="เมนูระบบ">
         @foreach (var module in Modules)
         {
@@ -11,10 +18,10 @@
             {
                 <div class="module-nav-item ward-module @(IsWardSubmenuVisible ? "hover-open" : "")" @onmouseenter="OnWardMouseEnter" @onmouseleave="OnWardMouseLeave">
                     <div class="module-nav-link ward-module-heading">
-                        <a class="ward-module-main" href="/workspace">
+                        <div class="ward-module-main" role="button" aria-expanded="@IsWardSubmenuVisible" @onclick="ToggleWardSubmenu">
                             <i class="module-nav-icon"><NavIcon Icon="@GetModuleIcon(module)" /></i>
                             <span class="module-nav-label">@module</span>
-                        </a>
+                        </div>
                         <span class="module-nav-toggle" aria-hidden="true">
                             <span class="module-nav-chevron"></span>
                         </span>
@@ -22,9 +29,18 @@
                     <div class="ward-submenu">
                         @foreach (var item in WardItems)
                         {
-                            <div class="ward-submenu-link" data-tooltip="@item.Label">
-                                <span>@item.Label</span>
-                            </div>
+                            if (item.Label == "ตรวจผู้ป่วยใน (Doctor Station)")
+                            {
+                                <a class="ward-submenu-link" href="/workspace" data-tooltip="@item.Label">
+                                    <span>@item.Label</span>
+                                </a>
+                            }
+                            else
+                            {
+                                <div class="ward-submenu-link" data-tooltip="@item.Label">
+                                    <span>@item.Label</span>
+                                </div>
+                            }
                         }
                     </div>
                 </div>
@@ -42,6 +58,12 @@
 @code {
     private bool IsWardSubmenuVisible { get; set; }
     private CancellationTokenSource? _wardHoverCts;
+
+    private void ToggleWardSubmenu()
+    {
+        _wardHoverCts?.Cancel();
+        IsWardSubmenuVisible = !IsWardSubmenuVisible;
+    }
 
     private async Task OnWardMouseEnter()
     {
@@ -115,9 +137,7 @@
         "รายงาน" => "chart-no-axes-combined",
         "Settings" => "settings",
         "Phoenix Tool" => "wrench",
-        "Window" => "maximize",
         "Help" => "info",
-        "Log Out" => "log-out",
         _ => "layout-grid"
     };
 
@@ -133,7 +153,7 @@
         "ไบโอเอ็นจีเนียริ่ง", "MG", "มะเร็งวิทยา", "งานวิจัย", "งานวิสัญญี",
         "ระบบงานถ่ายทอด", "บริหารความเสี่ยง", "ระบบบริหารงานทั่วไป", "งานทั่วไป",
         "แผนงานและประเมินผล", "ระบบงานห้องสมุด", "ระบบสารบรรณ", "ข้อมูลหลัก", "รายงาน",
-        "Settings", "Phoenix Tool", "Window", "Help", "Log Out"
+        "Settings", "Phoenix Tool", "Help"
     };
 
     private sealed record NavItem(string Label);

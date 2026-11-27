@@ -2217,30 +2217,16 @@
 
 
 
-/* Slightly lift the patient body while the tools ribbon is expanded */
-.patient-workspace {
-    transition: transform .18s ease;
-}
-body:has(.toolbar-panel.is-visible) .patient-workspace {
-    transform: translateY(-10px);
-}
-
-/* Increase upward shift while the tools ribbon is expanded */
-body:has(.toolbar-panel.is-visible) .patient-workspace {
-    transform: translateY(-20px);
-}
 
 
-/* Keep nurse-page Save/Cancel actions visible above the expanded tools ribbon */
+
+/* Keep nurse-page Save/Cancel actions visible above workspace content */
 .patient-form-actions {
     z-index: 1600 !important;
 }
 
 
-/* Keep the fixed action bar anchored to the viewport when the tools ribbon opens. */
-body:has(.toolbar-panel.is-visible) .patient-workspace {
-    transform: none !important;
-}
+
 .patient-workspace .patient-form-actions,
 .patient-form-actions {
     position: fixed !important;

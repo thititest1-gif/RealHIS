@@ -2,7 +2,7 @@
 <input type="checkbox" id="nav-toggle" class="nav-toggle" />
 <Topbar PageTitle="@PageTitle" />
 <div class="sidebar-mount" style="display: contents;"><NavMenu /></div>
-<div class="his-main-content"></div>
+<main class="his-main-content">@Body</main>
 @code {
     private string CurrentPage => new Uri(Navigation.Uri).AbsolutePath switch
     {

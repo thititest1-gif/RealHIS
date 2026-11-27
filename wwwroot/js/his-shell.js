@@ -1,69 +1,23 @@
 window.hisShell = {
-    fullscreenRef: null,
-    fullscreenHandler: null,
-    toolsRef: null,
-    toolsPointerHandler: null,
-    toolsKeyHandler: null,
-    async toggleFullscreen() {
-        try {
-            if (document.fullscreenElement) {
-                await document.exitFullscreen();
-            } else {
-                await document.documentElement.requestFullscreen();
-            }
-        } catch (error) {
-            console.error("ไม่สามารถเปลี่ยนโหมดเต็มหน้าจอได้", error);
-        }
-        return Boolean(document.fullscreenElement);
-    },
-    setZoom(level) {
-        document.body.style.zoom = level + "%";
-    },
     focusSearch() {
         document.querySelector(".topbar-search input")?.focus();
-    },
-    registerFullscreen(dotnetRef) {
-        window.hisShell.unregisterFullscreen();
-        window.hisShell.fullscreenRef = dotnetRef;
-        window.hisShell.fullscreenHandler = () => {
-            window.hisShell.fullscreenRef?.invokeMethodAsync("OnFullscreenChanged", Boolean(document.fullscreenElement));
-        };
-        document.addEventListener("fullscreenchange", window.hisShell.fullscreenHandler);
-        dotnetRef.invokeMethodAsync("OnFullscreenChanged", Boolean(document.fullscreenElement));
-    },
-    unregisterFullscreen() {
-        if (window.hisShell.fullscreenHandler) {
-            document.removeEventListener("fullscreenchange", window.hisShell.fullscreenHandler);
-        }
-        window.hisShell.fullscreenHandler = null;
-        window.hisShell.fullscreenRef = null;
-    },
-    registerTools(dotnetRef) {
-        window.hisShell.unregisterTools();
-        window.hisShell.toolsRef = dotnetRef;
-        window.hisShell.toolsPointerHandler = (event) => {
-            const root = document.querySelector(".topbar-tools");
-            if (root && !root.contains(event.target)) {
-                window.hisShell.toolsRef?.invokeMethodAsync("OnToolsOutside");
-            }
-        };
-        window.hisShell.toolsKeyHandler = (event) => {
-            if (event.key === "Escape") {
-                window.hisShell.toolsRef?.invokeMethodAsync("OnToolsEscape");
-            }
-        };
-        document.addEventListener("pointerdown", window.hisShell.toolsPointerHandler);
-        document.addEventListener("keydown", window.hisShell.toolsKeyHandler);
-    },
-    unregisterTools() {
-        if (window.hisShell.toolsPointerHandler) {
-            document.removeEventListener("pointerdown", window.hisShell.toolsPointerHandler);
-        }
-        if (window.hisShell.toolsKeyHandler) {
-            document.removeEventListener("keydown", window.hisShell.toolsKeyHandler);
-        }
-        window.hisShell.toolsPointerHandler = null;
-        window.hisShell.toolsKeyHandler = null;
-        window.hisShell.toolsRef = null;
     }
 };
+
+document.addEventListener("click", event => {
+    const button = event.target.closest(".doctor-station-scroll-button");
+    if (!button) return;
+    const shell = button.closest(".doctor-station-tabs-shell");
+    const tabs = shell?.querySelector(".doctor-station-tabs");
+    if (!tabs) return;
+    const direction = Number(button.dataset.scrollDirection || 1);
+    tabs.scrollBy({ left: direction * Math.max(220, tabs.clientWidth * 0.7), behavior: "smooth" });
+});
+
+document.addEventListener("wheel", event => {
+    const tabs = event.target.closest(".doctor-station-tabs");
+    if (!tabs || Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
+    if (tabs.scrollWidth <= tabs.clientWidth) return;
+    event.preventDefault();
+    tabs.scrollLeft += event.deltaY;
+}, { passive: false });

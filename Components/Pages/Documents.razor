@@ -1,52 +1,7 @@
 @page "/documents"
 <PageTitle>เอกสารผู้ป่วย</PageTitle>
-<main class="patient-documents">
-    <section class="documents-category-panel">
-        <label class="documents-date-label">วันที่ลงทะเบียนตรวจ</label>
-        <select @bind="dateRange">
-            <option>21/10/2569 06:28</option><option>16/11/2569 08:13</option><option>17/11/2569 08:40</option>
-        </select>
-        <div class="documents-category-title">ประเภทเอกสาร</div>
-        <div class="documents-category-list">
-            @foreach (var item in Categories)
-            {
-                <button type="button" class="@(category == item.Name ? "active" : "")" @onclick="() => SelectCategory(item.Name)"><span>@item.Name</span><b>@item.Count</b></button>
-            }
-        </div>
-        <div class="documents-category-title documents-all-title">ดูทั้งหมด</div>
-        <button type="button" class="documents-all-row" @onclick="SelectAll"><span>OPD</span><b>28</b></button>
-    </section>
-    <section class="documents-gallery-panel">
-        <div class="documents-gallery-toolbar">
-            <div><h1>เอกสารผู้ป่วย</h1><span>@category · @Filtered.Count รายการ</span></div>
-            <div class="documents-gallery-actions">
-                <button type="button" class="documents-sort-button" @onclick="ToggleSort"><svg viewBox="0 0 24 24"><path d="M8 5v14m-4-4 4 4 4-4M16 19V5m-4 4 4-4 4 4" /></svg>@(sortOrder == "newest" ? "วันที่ล่าสุด" : "วันที่เก่าสุด")</button>
-                <label class="documents-search"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8" /><path d="m16 16 5 5" /></svg><input @bind="query" @bind:event="oninput" placeholder="ค้นหาเอกสาร" /></label>
-            </div>
-        </div>
-        <div class="documents-gallery">
-            @for (var index = 0; index < Filtered.Count; index++)
-            {
-                var doc = Filtered[index];
-                <button type="button" class="document-item @(selectedIndex == index ? "selected" : "")" @onclick="() => SelectDocument(index)">
-                    <div class="document-preview preview-@doc.Type">
-                        <div class="preview-paper"><b></b><i></i><i></i><i></i><i></i><i></i><i></i>
-                            @if (doc.Type == "lab") { <div class="preview-chart"><i></i><i></i><i></i><i></i></div> }
-                            @if (doc.Type == "image") { <div class="preview-photo"></div> }
-                            <i></i><i></i><i></i>
-                        </div>
-                    </div>
-                    <span class="document-item-date">@doc.Date-@doc.Time</span>
-                    <span class="document-item-title">@doc.Title</span>
-                </button>
-            }
-        </div>        @if (selectedIndex.HasValue && selectedIndex.Value < Filtered.Count)
-        {
-            var selected = Filtered[selectedIndex.Value];
-            <div class="document-selection"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM15 3v5h5M9 13h7M9 17h7" /></svg><span>@selected.Date · @selected.Title</span><button type="button" @onclick="() => selectedIndex = null">ปิด</button></div>
-        }
-        @if (Filtered.Count == 0) { <div class="documents-empty">ไม่พบเอกสาร</div> }
-    </section>
+<main class="doctor-station-page">
+    <DoctorStationTabs Active="documents" />
 </main>
 
 @code {
@@ -110,3 +65,4 @@
     private void ToggleSort() { sortOrder = sortOrder == "newest" ? "oldest" : "newest"; selectedIndex = null; }
     private void SelectDocument(int index) => selectedIndex = index;
 }
+
