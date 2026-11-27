@@ -279,3 +279,44 @@
 
 
 
+
+
+/* Assessment page: keep the form below the fixed Doctor Station tabs */
+.doctor-station-page:has(> .assessment-page) {
+  padding-top: 88px;
+}
+
+.doctor-station-page > .assessment-page {
+  box-sizing: border-box;
+  height: calc(100vh - 54px - 88px - 28px);
+  min-height: 0;
+  overflow: hidden;
+  padding-top: 12px;
+  padding-bottom: 0;
+}
+
+.doctor-station-page > .assessment-page .assessment-list-panel {
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.doctor-station-page > .assessment-page .assessment-workspace {
+  min-height: 0;
+}
+
+.doctor-station-page > .assessment-page .assessment-document-scroll {
+  min-height: 0;
+  overscroll-behavior: contain;
+}
+
+@media (max-width: 620px) {
+  .doctor-station-page:has(> .assessment-page) {
+    padding-top: 88px;
+    padding-bottom: 12px;
+  }
+
+  .doctor-station-page > .assessment-page {
+    height: calc(100vh - 54px - 88px - 12px);
+    padding-top: 8px;
+  }
+}

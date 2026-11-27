@@ -229,17 +229,7 @@
     gap: 4px;
 }
 
-.patient-workspace .patient-form-actions {
-    position: sticky;
-    bottom: 0;
-    z-index: 5;
-    display: flex;
-    justify-content: flex-end;
-    gap: 6px;
-    padding: 7px;
-    border: 1px solid #d8dde1;
-    background: #f8f9fa;
-}
+/* Patient form action bar removed */
 
 @media (min-width: 621px) and (max-width: 1100px) {
     .his-main-content:has(.patient-workspace) {

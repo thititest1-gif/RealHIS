@@ -1639,124 +1639,16 @@
     }
 
     .patient-columns {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-}
-
-
-.patient-form-actions {
-    display: flex;
-    justify-content: flex-end;
-    align-items: center;
-    gap: 9px;
-    margin-top: 12px;
-    padding: 12px 2px 4px;
-    border-top: 1px solid #e5ebf2;
-}
-
-.patient-form-actions button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 7px;
-    min-width: 104px;
-    min-height: 36px;
-    padding: 7px 15px;
-    border-radius: 8px;
-    font: 500 11px 'Sarabun', sans-serif;
-    cursor: pointer;
-    transition: background .18s ease, border-color .18s ease;
-}
-
-.patient-form-actions .cancel-button {
-    color: #536477;
-    background: #fff;
-    border: 1px solid #d7e0e9;
-}
-
-.patient-form-actions .cancel-button:hover {
-    background: #f4f6f8;
-    border-color: #b9c5d1;
-}
-
-.patient-form-actions .save-button {
-    color: #fff;
-    background: #1976d2;
-    border: 1px solid #1976d2;
-    font-weight: 600;
-}
-
-.patient-form-actions .save-button:hover {
-    background: #1565b5;
-    border-color: #1565b5;
-}
-
-.patient-form-actions .save-button svg {
-    width: 15px;
-    height: 15px;
-    fill: currentColor;
-}
 
 @media (max-width: 620px) {
-    .patient-form-actions {
-        position: sticky;
-        bottom: 0;
-        z-index: 20;
-        margin: 10px -8px -8px;
-        padding: 10px 8px max(10px, env(safe-area-inset-bottom));
-        background: rgba(255, 255, 255, .97);
-        border-top: 1px solid #dfe7ef;
-        box-shadow: 0 -4px 14px rgba(30, 55, 80, .07);
-    }
-
-    .patient-form-actions button {
-        flex: 1;
-        min-height: 40px;
-    }
 }
 
 @media (orientation: landscape) and (max-height: 500px) {
-    .patient-form-actions {
-        position: static;
-        margin-bottom: 4px;
-    }
-}
-
-
-.patient-form-actions {
-    position: fixed !important;
-    left: 190px;
-    right: 0;
-    bottom: 0;
-    z-index: 1200;
-    min-height: 62px;
-    box-sizing: border-box;
-    margin: 0 !important;
-    padding: 10px 20px;
-    background: rgba(255, 255, 255, .98);
-    border-top: 1px solid #dfe7ef;
-    box-shadow: 0 -3px 14px rgba(30, 55, 80, .08);
-    backdrop-filter: blur(8px);
-}
-
-#nav-toggle:checked ~ .patient-workspace .patient-form-actions {
-    left: 70px;
-}
 
 @media (max-width: 900px) {
-    .patient-form-actions {
-        left: 70px;
-    }
 }
 
 @media (max-width: 620px) {
-    .patient-form-actions,
-    #nav-toggle:checked ~ .patient-workspace .patient-form-actions {
-        left: 0;
-        right: 0;
-        padding: 9px 10px max(9px, env(safe-area-inset-bottom));
-        min-height: 58px;
-    }
 
     .patient-workspace {
         padding-bottom: 90px !important;
@@ -1764,115 +1656,16 @@
 }
 
 @media (orientation: landscape) and (max-height: 500px) {
-    .patient-form-actions {
-        left: 0;
-        right: 0;
-        min-height: 50px;
-        padding: 6px 10px;
-    }
 
     .patient-workspace {
-        padding-bottom: 68px !important;
-    }
-}
-
-.patient-form-actions .save-button,
-.patient-form-actions .save-button:hover,
-.patient-form-actions .save-button:focus-visible {
-    color: #fff !important;
-    -webkit-text-fill-color: #fff !important;
-    background: #1976d2;
-    border-color: #1976d2;
-}
-
-.patient-form-actions .save-button svg,
-.patient-form-actions .save-button svg path {
-    color: #fff !important;
-    fill: #fff !important;
-    stroke: #fff !important;
-}
-
-.patient-form-actions .cancel-button,
-.patient-form-actions .cancel-button:hover,
-.patient-form-actions .cancel-button:focus-visible {
-    color: #dc2626 !important;
-    -webkit-text-fill-color: #dc2626 !important;
-    background: #fff;
-    border: 1px solid #dc2626;
-}
-
-.patient-form-actions .cancel-button:hover {
-    background: #fef2f2;
-}
-
-.patient-form-actions {
-    min-height: 52px;
-    padding: 7px 16px;
-    gap: 8px;
-}
-.patient-form-actions button {
-    min-width: 88px;
-    min-height: 32px;
-    padding: 5px 12px;
-    gap: 6px;
-    border-radius: 7px;
-    font-size: 10px;
-    line-height: 1.2;
-}
-.patient-form-actions .save-button svg {
-    width: 13px;
-    height: 13px;
-}
 @media (max-width: 620px) {
-    .patient-form-actions,
-    #nav-toggle:checked ~ .patient-workspace .patient-form-actions {
-        min-height: 48px;
-        padding: 6px 10px max(6px, env(safe-area-inset-bottom));
-        gap: 7px;
-    }
-    .patient-form-actions button { min-height: 34px; }
     .patient-workspace { padding-bottom: 76px !important; }
 }
 @media (orientation: landscape) and (max-height: 500px) {
-    .patient-form-actions { min-height: 44px; padding: 5px 10px; }
-    .patient-form-actions button { min-height: 30px; }
-}
-
-.patient-form-actions {
-    min-height: 42px;
-    padding: 5px 12px;
-    gap: 6px;
-}
-.patient-form-actions button {
-    min-width: 76px;
-    min-height: 27px;
-    padding: 3px 9px;
-    gap: 5px;
-    border-radius: 6px;
-    font-size: 9px;
-    line-height: 1.1;
-}
-.patient-form-actions .save-button svg {
-    width: 11px;
-    height: 11px;
-}
 @media (max-width: 620px) {
-    .patient-form-actions,
-    #nav-toggle:checked ~ .patient-workspace .patient-form-actions {
-        min-height: 40px;
-        padding: 4px 8px max(4px, env(safe-area-inset-bottom));
-        gap: 6px;
-    }
-    .patient-form-actions button {
-        min-height: 28px;
-        min-width: 70px;
-        font-size: 9px;
-    }
     .patient-workspace { padding-bottom: 66px !important; }
 }
 @media (orientation: landscape) and (max-height: 500px) {
-    .patient-form-actions { min-height: 38px; padding: 4px 8px; }
-    .patient-form-actions button { min-height: 26px; }
 }
 
 .doctor-actions button {
@@ -2210,29 +2003,6 @@
         text-align: left;
     }
     .patient-workspace .patient-heading .heading-actions {
-        margin-left: auto;
-        justify-content: flex-end;
-    }
-}
-
-
-
-
-
-
-/* Keep nurse-page Save/Cancel actions visible above workspace content */
-.patient-form-actions {
-    z-index: 1600 !important;
-}
-
-
-
-.patient-workspace .patient-form-actions,
-.patient-form-actions {
-    position: fixed !important;
-    z-index: 1600 !important;
-    bottom: 0 !important;
-}
 
 
 /* Red trash controls at the right edge of equipment and doctor card headings. */
@@ -2632,3 +2402,44 @@
   background: transparent !important;
 }
 
+
+/* Workspace form layout matching the established Patient Workspace reference */
+.patient-workspace.patient-form-area {
+    display: block;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 8px 10px 72px;
+}
+.patient-form-area .patient-main { width: 100%; }
+.patient-form-area .patient-columns {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.22fr);
+    align-items: start;
+}
+.patient-form-area .heading-actions > span {
+    display: inline-flex;
+    align-items: center;
+    min-height: 28px;
+    padding: 5px 9px;
+    border: 1px solid #e1eaf3;
+    border-radius: 8px;
+    background: #fff;
+    font-size: 9px;
+    white-space: nowrap;
+}
+.patient-form-area .heading-actions .action-info { color: #276da9; }
+.patient-form-area .heading-actions .action-success { color: #16805d; }
+.patient-form-area .history-choice-group { display: grid; grid-template-columns: 42px 1fr 1fr; gap: 6px; align-items: center; min-width: 0; }
+.patient-form-area .history-pair-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.patient-form-area .history-choice-group label { font-size: 9px; }
+.patient-form-area .equipment-row { grid-template-columns: 1.2fr 1fr 1fr .6fr 28px; }
+.patient-form-area .doctor-row { grid-template-columns: 1.2fr 1.15fr 1.15fr .8fr 28px; }
+.patient-form-area .row-trash-button { color: #fff; background: #dc3545; border-color: #dc3545; }
+@media (max-width: 1100px) {
+    .patient-form-area .patient-columns { grid-template-columns: 1fr; }
+}
+@media (max-width: 620px) {
+    .patient-workspace.patient-form-area { padding: 8px 7px 78px; }
+    .patient-form-area .history-pair-row { grid-template-columns: 1fr; }
+    .patient-form-area .heading-actions { gap: 4px; }
+}
