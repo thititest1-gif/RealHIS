@@ -297,10 +297,10 @@
     }
 }
 
-/* Keep Doctor Station navigation below the topbar and its account dropdown */
+/* Keep Doctor Station tabs below the persistent action bar */
 .doctor-station-tabs-shell {
     position: fixed;
-    top: 62px;
+    top: 102px;
     left: 218px;
     z-index: 900;
     width: calc(100% - 218px);
@@ -327,14 +327,14 @@
 
 @media (max-width: 620px) {
     .doctor-station-tabs-shell {
-        top: 64px;
+        top: 104px;
         left: 0;
         width: 100%;
     }
 }
 
 .his-main-content:has(.doctor-station-tabs) > main {
-    padding-top: 56px !important;
+    padding-top: 96px !important;
 }
 
 
@@ -345,7 +345,7 @@
     min-width: 0;
     min-height: calc(100vh - 54px);
     margin-left: 0 !important;
-    padding: 56px 14px 28px;
+    padding: 96px 14px 28px;
     color: #263746;
     background: #f4f6f7;
 }
@@ -362,7 +362,7 @@
         width: 100%;
         min-height: calc(100vh - 54px);
         margin-left: 0 !important;
-        padding: 56px 8px 20px;
+        padding: 96px 8px 20px;
     }
 }
 
@@ -946,4 +946,475 @@
 /* Nursing patient card: slightly larger profile photo */
 .nursing-workspace-page .nursing-patient-only .patient-photo {
     height: 140px;
+}
+
+/* Persistent Doctor Station action bar */
+.doctor-station-actions-shell {
+    position: static;
+    z-index: auto;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: 38px;
+    min-height: 38px;
+    padding: 0 8px;
+    overflow: hidden;
+    border-top: 1px solid #edf0f2;
+    border-bottom: 0;
+    background: #ffffff;
+}
+
+.doctor-station-actions {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    white-space: nowrap;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.doctor-station-actions::-webkit-scrollbar {
+    display: none;
+}
+
+.doctor-action-button {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-height: 28px;
+    padding: 0 8px;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    background: transparent;
+    color: #20272b;
+    font-size: 11px;
+    font-weight: 550;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.doctor-action-button:hover {
+    border-color: #d8dee3;
+    background: #f2f4f5;
+    color: #111111;
+}
+
+.doctor-action-button .lucide-icon {
+    width: 15px;
+    height: 15px;
+    flex: 0 0 15px;
+    background-color: #111111;
+}
+
+.doctor-action-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 17px;
+    height: 17px;
+    padding: 0 4px;
+    border-radius: 9px;
+    background: #edf1f3;
+    color: #20272b;
+    font-size: 10px;
+    font-weight: 650;
+}
+
+.doctor-action-divider {
+    flex: 0 0 1px;
+    height: 20px;
+    margin: 0 4px;
+    background: #e1e5e8;
+}
+
+.his-main-content:has(.doctor-station-tabs) > main {
+    padding-top: 140px !important;
+}
+
+.doctor-station-page {
+    padding-top: 140px;
+}
+
+@media (min-width: 1101px) {
+    #nav-toggle:checked ~ .doctor-station-actions-shell {
+        left: 70px;
+        width: calc(100% - 70px);
+    }
+}
+
+@media (min-width: 621px) and (max-width: 1100px) {
+    .doctor-station-actions-shell {
+        left: 70px;
+        width: calc(100% - 70px);
+    }
+
+    #nav-toggle:checked ~ .doctor-station-actions-shell {
+        left: 218px;
+        width: calc(100% - 218px);
+    }
+}
+
+@media (max-width: 620px) {
+    .doctor-station-actions-shell {
+        top: 64px;
+        left: 0;
+        width: 100%;
+        height: 40px;
+        padding: 0 5px;
+    }
+
+    .doctor-station-page {
+        padding-top: 144px !important;
+    }
+}
+
+
+/* Doctor Station actions integrated into the topbar */
+.topbar.topbar-with-doctor-actions {
+    height: 92px !important;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 0;
+    padding: 0 20px 0 14px;
+}
+
+.topbar-with-doctor-actions .topbar-main-row {
+    display: flex;
+    align-items: center;
+    flex: 0 0 54px;
+    width: 100%;
+    min-width: 0;
+    gap: 13px;
+}
+
+.topbar-with-doctor-actions .doctor-station-actions-shell {
+    flex: 0 0 38px;
+    margin: 0;
+}
+
+.topbar-with-doctor-actions .doctor-station-actions {
+    justify-content: flex-start;
+}
+
+.doctor-station-tabs-shell {
+    top: 92px !important;
+}
+
+.doctor-station-page {
+    padding-top: 130px !important;
+}
+
+@media (max-width: 620px) {
+    .topbar.topbar-with-doctor-actions {
+        height: 88px !important;
+        padding: 0 8px;
+    }
+
+    .topbar-with-doctor-actions .topbar-main-row {
+        flex-basis: 50px;
+        gap: 8px;
+    }
+
+    .topbar-with-doctor-actions .doctor-station-actions-shell {
+        flex-basis: 38px;
+        padding: 0 5px;
+    }
+
+    .doctor-station-tabs-shell {
+        top: 88px !important;
+    }
+
+    .doctor-station-page {
+        padding-top: 126px !important;
+    }
+}
+
+
+/* Slightly increase spacing below the integrated Topbar */
+.doctor-station-tabs-shell {
+    top: 98px !important;
+}
+
+.doctor-station-page {
+    padding-top: 136px !important;
+}
+
+@media (max-width: 620px) {
+    .doctor-station-tabs-shell {
+        top: 94px !important;
+    }
+
+    .doctor-station-page {
+        padding-top: 132px !important;
+    }
+}
+
+
+/* Fine-tune Doctor Station tabs vertical position */
+.doctor-station-tabs-shell {
+    top: 102px !important;
+}
+
+.doctor-station-page {
+    padding-top: 140px !important;
+}
+
+@media (max-width: 620px) {
+    .doctor-station-tabs-shell {
+        top: 98px !important;
+    }
+
+    .doctor-station-page {
+        padding-top: 136px !important;
+    }
+}
+
+
+/* Keep the nursing patient card at its previous vertical position */
+.nursing-workspace-page {
+    padding-top: 130px !important;
+}
+
+@media (max-width: 620px) {
+    .nursing-workspace-page {
+        padding-top: 126px !important;
+    }
+}
+
+
+/* Align the patient card immediately below the Doctor Station tabs */
+.nursing-workspace-page {
+    padding-top: 142px !important;
+}
+
+.nursing-workspace-page .nursing-patient-only {
+    padding-top: 0 !important;
+}
+
+@media (max-width: 620px) {
+    .nursing-workspace-page {
+        padding-top: 138px !important;
+    }
+}
+
+
+/* Tighten the gap between Doctor Station tabs and patient card */
+.nursing-workspace-page {
+    padding-top: 87px !important;
+}
+
+@media (max-width: 620px) {
+    .nursing-workspace-page {
+        padding-top: 83px !important;
+    }
+}
+
+
+/* Position only the patient card closer to the Doctor Station tabs */
+.nursing-workspace-page .nursing-patient-only {
+    margin-top: -55px !important;
+    padding-top: 0 !important;
+}
+
+
+/* Fine adjustment: move patient card down another 10px */
+.nursing-workspace-page .nursing-patient-only {
+    margin-top: -40px !important;
+}
+
+/* Doctor Station print documents dropdown */
+.doctor-print-menu {
+    position: relative;
+    flex: 0 0 auto;
+}
+
+.doctor-print-trigger {
+    white-space: nowrap;
+}
+
+.doctor-print-trigger .lucide-icon:last-child {
+    width: 12px;
+    height: 12px;
+    flex-basis: 12px;
+    margin-left: 1px;
+}
+
+.doctor-print-dropdown {
+    position: fixed;
+    top: 92px;
+    left: 250px;
+    z-index: 1600;
+    display: flex;
+    flex-direction: column;
+    width: min(430px, calc(100vw - 24px));
+    max-height: calc(100vh - 108px);
+    overflow-y: auto;
+    padding: 8px;
+    border: 1px solid #d9e0e5;
+    border-radius: 9px;
+    background: #ffffff;
+    box-shadow: 0 8px 24px rgba(20, 32, 42, 0.16);
+}
+
+.doctor-print-group + .doctor-print-group {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid #e8ecef;
+}
+
+.doctor-print-group h4 {
+    margin: 0 0 5px;
+    padding: 3px 8px;
+    color: #53616b;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.doctor-print-item {
+    display: block;
+    width: 100%;
+    padding: 7px 9px;
+    border: 0;
+    border-radius: 5px;
+    background: transparent;
+    color: #20272d;
+    font-size: 12px;
+    line-height: 1.45;
+    text-align: left;
+    cursor: pointer;
+}
+
+.doctor-print-item:hover {
+    background: #f1f4f6;
+    color: #111111;
+}
+
+@media (max-width: 620px) {
+    .doctor-print-dropdown {
+        top: 88px;
+        left: 12px;
+        width: min(430px, calc(100vw - 24px));
+        max-height: calc(100vh - 100px);
+    }
+}
+
+/* Truncate long print menu labels like the level-two navigation */
+.doctor-print-item {
+    display: block;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+/* Narrow the print dropdown by 40px */
+.doctor-print-dropdown {
+    width: min(390px, calc(100vw - 24px));
+}
+@media (max-width: 620px) {
+    .doctor-print-dropdown {
+        width: min(390px, calc(100vw - 24px));
+    }
+}
+.doctor-print-dropdown {
+    width: min(340px, calc(100vw - 24px));
+}
+@media (max-width: 620px) {
+    .doctor-print-dropdown {
+        width: min(340px, calc(100vw - 24px));
+    }
+}
+
+/* Anchor the print dropdown directly below its trigger */
+.doctor-print-trigger {
+    anchor-name: --doctor-print-trigger;
+}
+
+.doctor-print-dropdown {
+    position: fixed;
+    position-anchor: --doctor-print-trigger;
+    inset: auto;
+    top: anchor(bottom);
+    left: anchor(left);
+    margin-top: 6px;
+    width: min(340px, calc(100vw - 24px));
+}
+
+@media (max-width: 620px) {
+    .doctor-print-dropdown {
+        top: anchor(bottom);
+        left: anchor(left);
+        width: min(340px, calc(100vw - 24px));
+        max-height: calc(100vh - 110px);
+    }
+}
+
+/* Additional information dropdown, aligned with its own trigger */
+.doctor-more-menu {
+    position: relative;
+    flex: 0 0 auto;
+}
+
+.doctor-more-trigger {
+    anchor-name: --doctor-more-trigger;
+    white-space: nowrap;
+}
+
+.doctor-more-trigger .lucide-icon:last-child {
+    width: 12px;
+    height: 12px;
+    flex-basis: 12px;
+    margin-left: 1px;
+}
+
+.doctor-more-dropdown {
+    position: fixed;
+    position-anchor: --doctor-more-trigger;
+    inset: auto;
+    top: anchor(bottom);
+    left: anchor(left);
+    z-index: 1600;
+    display: flex;
+    flex-direction: column;
+    width: min(160px, calc(100vw - 24px));
+    max-height: calc(100vh - 110px);
+    margin-top: 6px;
+    padding: 8px;
+    overflow-y: auto;
+    border: 1px solid #d9e0e5;
+    border-radius: 9px;
+    background: #ffffff;
+    box-shadow: 0 8px 24px rgba(20, 32, 42, 0.16);
+}
+
+.doctor-more-item {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    padding: 8px 9px;
+    overflow: hidden;
+    border: 0;
+    border-radius: 5px;
+    background: transparent;
+    color: #20272d;
+    font-size: 12px;
+    line-height: 1.45;
+    text-align: left;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.doctor-more-item:hover {
+    background: #f1f4f6;
+    color: #111111;
 }

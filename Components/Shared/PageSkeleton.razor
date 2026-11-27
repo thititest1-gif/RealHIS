@@ -1,4 +1,4 @@
-<main class="page-skeleton @(Page == "dashboard" ? "page-skeleton-dashboard" : IsPatientPage ? "page-skeleton-patient" : Page == "assessment" ? "page-skeleton-content page-skeleton-assessment" : Page == "documents" ? "page-skeleton-content page-skeleton-documents" : "page-skeleton-content")" aria-label="กำลังโหลดหน้า" aria-busy="true">
+<main class="page-skeleton @(Page == "dashboard" ? "page-skeleton-dashboard" : Page == "workspace" ? "page-skeleton-nursing" : IsPatientPage ? "page-skeleton-patient" : Page == "assessment" ? "page-skeleton-content page-skeleton-assessment" : Page == "documents" ? "page-skeleton-content page-skeleton-documents" : "page-skeleton-content")" aria-label="กำลังโหลดหน้า" aria-busy="true">
     @if (Page == "dashboard")
     {
         <div class="skeleton-dashboard-top">
@@ -13,6 +13,33 @@
         <div class="skeleton-dashboard-bottom">
             @for (var i = 0; i < 3; i++) { <div class="skeleton-panel"><div class="skeleton-line wide"></div><div class="skeleton-line"></div><div class="skeleton-line medium"></div></div> }
         </div>
+    }
+    else if (Page == "workspace")
+    {
+        <div class="skeleton-nursing-tabs">
+            @for (var i = 0; i < 6; i++) { <i></i> }
+        </div>
+        <section class="skeleton-nursing-content">
+            <div class="skeleton-nursing-patient">
+                <div class="skeleton-nursing-photo"></div>
+                <div class="skeleton-nursing-identity">
+                    <div class="skeleton-line medium"></div>
+                    <div class="skeleton-nursing-tag"></div>
+                </div>
+                <div class="skeleton-nursing-details">
+                    @for (var i = 0; i < 4; i++)
+                    {
+                        <div><i></i><span></span></div>
+                    }
+                </div>
+                <div class="skeleton-nursing-admit">
+                    @for (var i = 0; i < 7; i++)
+                    {
+                        <div><i></i><span></span></div>
+                    }
+                </div>
+            </div>
+        </section>
     }
     else if (IsPatientPage)
     {

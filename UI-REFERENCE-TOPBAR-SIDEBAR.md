@@ -299,3 +299,65 @@ CSS: `wwwroot/css/his/doctor-station.css`
 - Build โปรเจกต์หลังแก้ไข และรายงานผลตามจริง
 
 **กฎสำคัญ:** เมื่อผู้ใช้กล่าวถึง “การ์ดผู้ป่วย” ในหน้า Workspace ให้ยึดมาตรฐานนี้เป็นจุดเริ่มต้น โดยใช้ความกว้าง Desktop 200px และจัดชิดซ้าย เว้นแต่ผู้ใช้จะระบุค่าใหม่
+
+## 12. แถบปุ่ม Action กลางของ Doctor Station
+
+### ตำแหน่งและพฤติกรรม
+- ใช้แถบ Action แบบ A: ปุ่มทั้งหมดอยู่ในแถวเดียวและเลื่อนแนวนอนได้
+- รวม Action Bar เข้าเป็นส่วนหนึ่งของ Topbar โดยอยู่ภายใน `header.topbar` ไม่แยกเป็นแถบ fixed อีกชั้น
+- Topbar มี 2 แถว: แถวบนเป็น Hamburger/ชื่อหน้า/Search/ผู้ใช้งาน และแถวล่างเป็น Action Bar
+- แสดง Action Bar เฉพาะหน้าภายใน Doctor Station ผ่านพารามิเตอร์ `ShowDoctorActions` ของ `Topbar.razor`
+- แถบ Action ต้องคงตำแหน่งเดิมเมื่อสลับหน้าภายใน Doctor Station
+- Topbar ขยายความสูงตาม 2 แถว และ Doctor Station Tabs อยู่ถัดลงมาด้านล่าง
+- Desktop ต้องปรับตำแหน่ง Topbar ตาม Sidebar ทั้งสถานะขยายและย่อ ส่วน Mobile ให้ปุ่มเลื่อนแนวนอนได้
+- เนื้อหาของหน้าต้องเริ่มต่ำกว่า Topbar และ Tabs ไม่ให้ถูกแถบทับ
+
+### กลุ่มปุ่มและลำดับ
+- แพ้ยา
+- โรคประจำตัว
+- ประวัติ
+- พิมพ์เอกสาร
+- Consult In IPD พร้อมตัวเลขจำนวนรายการ
+- บันทึกการ Round
+- ประวัติการ Round
+- ดูข้อมูลเพิ่มเติม
+- Health Link
+
+### รูปแบบ
+- ปุ่มอยู่ในแถวเดียว ขนาดกะทัดรัด สูงประมาณ 28px
+- ไอคอนและข้อความใช้สีดำ/เทาเข้ม ไม่ใช้สีน้ำเงินเป็นสีไอคอน
+- Hover ใช้พื้นหลังเทาอ่อนและเส้นขอบเทาอ่อน
+- ใช้เส้นแบ่งกลุ่มแบบบาง ไม่ใช้กรอบใหญ่หรือพื้นหลังสีจัด
+- ไม่ซ่อนปุ่มบนหน้าจอแคบ ให้เลื่อนแนวนอนแทน
+
+### ไฟล์ที่เกี่ยวข้อง
+- `Components/Layout/MainLayout.razor`
+- `Components/Shared/DoctorStationActions.razor`
+- `wwwroot/css/his/doctor-station.css`
+
+**หมายเหตุ:** ขณะนี้เป็นการจัดวางส่วนติดต่อผู้ใช้ ปุ่มยังไม่ได้เชื่อมต่อการทำงานจริงของระบบ
+
+## 13. Skeleton หน้า พยาบาล (Workspace) — 27 พฤศจิกายน 2026
+
+หน้าอ้างอิง: `/workspace`
+ไฟล์ Component: `Components/Shared/PageSkeleton.razor`
+ไฟล์ CSS: `wwwroot/css/his/page-skeleton.css`
+
+- เพิ่ม Skeleton เฉพาะสำหรับหน้า `workspace` แยกจาก Patient Page Skeleton แบบฟอร์มทั่วไป
+- จำลองโครงสร้างที่ตรงกับหน้าพยาบาลจริง: Doctor Station Tabs และการ์ดผู้ป่วย
+- การ์ด Skeleton กว้าง 200px จัดชิดซ้าย โดยเว้นจากพื้นที่เนื้อหาประมาณ 12px
+- จำลองพื้นที่รูปผู้ป่วยสูง 140px, ส่วนชื่อและ HN, รายละเอียดผู้ป่วย 4 แถว และข้อมูล Admit 7 แถว
+- พื้นที่ Admit ใช้โทนฟ้าอ่อนให้สอดคล้องกับการ์ดจริง
+- ใช้ Shimmer animation และปิด animation เมื่อผู้ใช้ตั้งค่า prefers-reduced-motion
+- ปรับตำแหน่ง Tabs และเนื้อหาให้สอดคล้องกับ Topbar, Sidebar และระยะของการ์ดจริง ทั้ง Desktop และ Mobile
+- เพิ่ม CSS เฉพาะด้วย class `page-skeleton-nursing` และ `skeleton-nursing-*` เพื่อไม่กระทบ Skeleton หน้าอื่น
+- Mapping หน้า workspace ใน PageSkeleton ต้องกำหนด class `page-skeleton-nursing` และ render Nursing Skeleton ก่อนเงื่อนไข IsPatientPage
+
+## 14. Dropdown ของ Doctor Station Action Bar — 27 พฤศจิกายน 2026
+
+- ปุ่ม “พิมพ์เอกสาร” เปิด Dropdown ใต้ปุ่มของตัวเอง และคงรายการพิมพ์เดิม
+- ปุ่ม “ดูข้อมูลเพิ่มเติม” เปิด Dropdown แยกของตัวเอง มีรายการ EMR-OPD, EMR-IPD, ENDO Review, GYNAE Review, ENT Review, URO Review, IC, Nutri และ แบบประเมิน
+- Dropdown “ดูข้อมูลเพิ่มเติม” กำหนดความกว้าง 160px ตามค่าที่ผู้ใช้เลือก
+- Dropdown ทั้งสองจัดตำแหน่งอิง Anchor ของปุ่มตัวเอง และจำกัดความกว้างตาม viewport
+- รายการที่ยาวใช้การตัดข้อความ ไม่ขยายกรอบเมนู
+- รายการใน Dropdown ยังเป็น UI แสดงรายการ ยังไม่เชื่อม Navigation/การทำงานจริง

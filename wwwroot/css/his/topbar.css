@@ -707,3 +707,21 @@
         left: 218px !important;
     }
 }
+
+
+/* Keep the original single-row layout on non-Doctor Station pages */
+.topbar:not(.topbar-with-doctor-actions) .topbar-main-row {
+    display: flex;
+    align-items: center;
+    flex: 1 1 auto;
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+    gap: 13px;
+}
+
+@media (max-width: 620px) {
+    .topbar:not(.topbar-with-doctor-actions) .topbar-main-row {
+        gap: 8px;
+    }
+}

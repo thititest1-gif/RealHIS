@@ -84,3 +84,168 @@
 @media (max-width: 620px) {
   .skeleton-generic-grid, .skeleton-generic-main .skeleton-card-grid { grid-template-columns: 1fr; }
 }
+
+/* Nursing workspace skeleton mirrors the compact patient profile card */
+.page-skeleton-nursing {
+    position: relative;
+    min-height: calc(100vh - 92px);
+    margin-left: 0 !important;
+    padding: 140px 14px 28px !important;
+    background: #f4f6f7;
+}
+
+.skeleton-nursing-tabs {
+    position: fixed;
+    top: 102px;
+    left: 218px;
+    z-index: 890;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: calc(100% - 232px);
+    height: 30px;
+    overflow: hidden;
+}
+
+.skeleton-nursing-tabs i {
+    display: block;
+    flex: 0 0 82px;
+    height: 25px;
+    border: 1px solid #e1e5e9;
+    border-radius: 4px;
+    background: linear-gradient(100deg, #e9edf1 25%, #f7f9fb 45%, #e9edf1 65%);
+    background-size: 220% 100%;
+    animation: doctor-skeleton-shimmer 1.35s ease-in-out infinite;
+}
+
+.skeleton-nursing-content {
+    display: flex;
+    align-items: flex-start;
+    width: 100%;
+    margin-top: -40px;
+    padding: 0 0 0 12px;
+}
+
+.skeleton-nursing-patient {
+    flex: 0 0 200px;
+    width: 200px;
+    overflow: hidden;
+    border: 1px solid #dce3e9;
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: 0 3px 10px rgba(25, 45, 60, 0.045);
+}
+
+.skeleton-nursing-photo {
+    height: 140px;
+    background: linear-gradient(100deg, #e4ebf2 25%, #f5f8fb 45%, #e4ebf2 65%);
+    background-size: 220% 100%;
+    animation: doctor-skeleton-shimmer 1.35s ease-in-out infinite;
+}
+
+.skeleton-nursing-identity {
+    padding: 9px 9px 7px;
+}
+
+.skeleton-nursing-identity .skeleton-line {
+    height: 11px;
+    margin: 1px 0 8px;
+}
+
+.skeleton-nursing-tag {
+    width: 82px;
+    height: 16px;
+    border-radius: 4px;
+    background: linear-gradient(100deg, #e9edf1 25%, #f7f9fb 45%, #e9edf1 65%);
+    background-size: 220% 100%;
+    animation: doctor-skeleton-shimmer 1.35s ease-in-out infinite;
+}
+
+.skeleton-nursing-details {
+    padding: 0 9px 7px;
+}
+
+.skeleton-nursing-details > div,
+.skeleton-nursing-admit > div {
+    display: grid;
+    grid-template-columns: 1fr 48%;
+    align-items: center;
+    gap: 6px;
+    min-height: 25px;
+    border-bottom: 1px solid #f0f2f4;
+}
+
+.skeleton-nursing-details i,
+.skeleton-nursing-details span,
+.skeleton-nursing-admit i,
+.skeleton-nursing-admit span {
+    display: block;
+    height: 8px;
+    border-radius: 3px;
+    background: linear-gradient(100deg, #e9edf1 25%, #f7f9fb 45%, #e9edf1 65%);
+    background-size: 220% 100%;
+    animation: doctor-skeleton-shimmer 1.35s ease-in-out infinite;
+}
+
+.skeleton-nursing-admit {
+    display: grid;
+    gap: 1px;
+    padding: 8px 9px 9px;
+    border-top: 1px solid #d6e7f3;
+    background: #eaf4fb;
+}
+
+.skeleton-nursing-admit > div {
+    grid-template-columns: 68px minmax(0, 1fr);
+    min-height: 22px;
+    border-bottom-color: #d9e8f2;
+}
+
+.skeleton-nursing-admit > div:last-child {
+    border-bottom: 0;
+}
+
+@media (min-width: 1101px) {
+    #nav-toggle:checked ~ .sidebar-mount ~ .his-main-content .skeleton-nursing-tabs {
+        left: 70px;
+        width: calc(100% - 84px);
+    }
+}
+
+@media (max-width: 1100px) {
+    .skeleton-nursing-tabs {
+        left: 70px;
+        width: calc(100% - 84px);
+    }
+}
+
+@media (max-width: 620px) {
+    .page-skeleton-nursing {
+        padding: 136px 8px 20px !important;
+    }
+    .skeleton-nursing-tabs {
+        top: 98px;
+        left: 8px;
+        width: calc(100% - 16px);
+    }
+    .skeleton-nursing-content {
+        margin-top: -40px;
+        padding-left: 12px;
+    }
+    .skeleton-nursing-patient {
+        flex-basis: 200px;
+        width: min(200px, 100%);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .skeleton-nursing-tabs i,
+    .skeleton-nursing-photo,
+    .skeleton-nursing-tag,
+    .skeleton-nursing-details i,
+    .skeleton-nursing-details span,
+    .skeleton-nursing-admit i,
+    .skeleton-nursing-admit span {
+        animation: none;
+    }
+}

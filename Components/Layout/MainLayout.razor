@@ -1,7 +1,7 @@
 @inherits LayoutComponentBase
 @implements IDisposable
 <input type="checkbox" id="nav-toggle" class="nav-toggle" />
-<Topbar PageTitle="@PageTitle" />
+<Topbar PageTitle="@PageTitle" ShowDoctorActions="@IsDoctorStationPage" />
 <div class="sidebar-mount" style="display: contents;"><NavMenu /></div>
 <main class="his-main-content">
     @if (_isNavigating)
@@ -75,6 +75,8 @@
         "/workspace" => "workspace",
         _ => "content"
     };
+    private bool IsDoctorStationPage => CurrentPage is "workspace" or "assessment" or "documents" or "health-assessment" or "nursing-care";
+
     private string PageTitle => CurrentPage switch
     {
         "dashboard" => "หน้าหลัก",

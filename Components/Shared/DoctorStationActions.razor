@@ -1,0 +1,115 @@
+@using Microsoft.AspNetCore.Components
+
+<div class="doctor-station-actions-shell" aria-label="เครื่องมือผู้ป่วย">
+    <div class="doctor-station-actions">
+        <button type="button" class="doctor-action-button"><NavIcon Icon="alert-triangle" />แพ้ยา</button>
+        <button type="button" class="doctor-action-button"><NavIcon Icon="clipboard-list" />โรคประจำตัว</button>
+        <button type="button" class="doctor-action-button"><NavIcon Icon="history" />ประวัติ</button>
+        <span class="doctor-action-divider"></span>
+        <div class="doctor-print-menu">
+            <button type="button" class="doctor-action-button doctor-print-trigger"
+                    aria-haspopup="true" aria-expanded="@_showPrintMenu"
+                    @onclick="TogglePrintMenu">
+                <NavIcon Icon="printer" />
+                พิมพ์เอกสาร
+                <NavIcon Icon="chevron-down" />
+            </button>
+            @if (_showPrintMenu)
+            {
+                <div class="doctor-print-dropdown">
+                    <section class="doctor-print-group">
+                        <h4>พิมพ์สติกเกอร์</h4>
+                        <button type="button" class="doctor-print-item">พิมพ์สติกเกอร์ผู้ป่วยสำหรับหอ</button>
+                        <button type="button" class="doctor-print-item">พิมพ์สติกเกอร์ปกแฟ้มผู้ป่วยใน</button>
+                    </section>
+                    <section class="doctor-print-group">
+                        <h4>พิมพ์เอกสาร</h4>
+                        @foreach (var document in PrintDocuments)
+                        {
+                            <button type="button" class="doctor-print-item" title="@document">@document</button>
+                        }
+                    </section>
+                </div>
+            }
+        </div>
+        <span class="doctor-action-divider"></span>
+        <button type="button" class="doctor-action-button"><NavIcon Icon="stethoscope" />Consult In IPD <span class="doctor-action-count">0</span></button>
+        <button type="button" class="doctor-action-button"><NavIcon Icon="notebook-pen" />บันทึกการ Round</button>
+        <button type="button" class="doctor-action-button"><NavIcon Icon="history" />ประวัติการ Round</button>
+        <span class="doctor-action-divider"></span>
+        <div class="doctor-more-menu">
+            <button type="button" class="doctor-action-button doctor-more-trigger"
+                    aria-haspopup="true" aria-expanded="@_showMoreMenu"
+                    @onclick="ToggleMoreMenu">
+                <NavIcon Icon="info" />
+                ดูข้อมูลเพิ่มเติม
+                <NavIcon Icon="chevron-down" />
+            </button>
+            @if (_showMoreMenu)
+            {
+                <div class="doctor-more-dropdown">
+                    @foreach (var item in MoreInformationItems)
+                    {
+                        <button type="button" class="doctor-more-item" title="@item">@item</button>
+                    }
+                </div>
+            }
+        </div>
+        <button type="button" class="doctor-action-button"><NavIcon Icon="heart-pulse" />Health Link</button>
+    </div>
+</div>
+
+@code {
+    private bool _showPrintMenu;
+    private bool _showMoreMenu;
+
+    private void TogglePrintMenu() => _showPrintMenu = !_showPrintMenu;
+    private void ToggleMoreMenu() => _showMoreMenu = !_showMoreMenu;
+
+    private static readonly string[] MoreInformationItems =
+    [
+        "EMR-OPD",
+        "EMR-IPD",
+        "ENDO Review",
+        "GYNAE Review",
+        "ENT Review",
+        "URO Review",
+        "IC",
+        "Nutri",
+        "แบบประเมิน"
+    ];
+
+    private static readonly string[] PrintDocuments =
+    [
+        "ใบยินยอมรักษา ทั่วไป",
+        "ใบยินยอมรักษา ให้เคมี",
+        "ใบยินยอมรักษา รังสีรักษา แบบที่ 1",
+        "ใบยินยอมรักษา รังสีรักษา แบบที่ 2",
+        "ใบยินยอมรักษา ผ่าตัด",
+        "ใบยินยอมรักษา ส่องกล้อง หู คอ จมูก",
+        "แบบฟอร์มคำยินยอมรับการรักษาของผู้ป่วย (ผู้แทน)",
+        "แบบแสดงความยินยอมรับการผ่าตัดชิ้นเนื้อเพื่อส่งตรวจ",
+        "แบบแสดงความยินยอมรับการรักษาของผู้ป่วย (หรือผู้แทน)",
+        "แบบแสดงความยินยอมรับการรักษาด้วยเคมีบำบัดของผู้ป่วย (ผู้แทน)",
+        "แบบแสดงความยินยอมรับการรักษาด้วยรังสีรักษาของผู้ป่วย (ผู้แทน)",
+        "แบบแสดงความยินยอมรับการส่องกล้องตรวจทางเดินอาหารส่วนต้น",
+        "แบบแสดงความยินยอมรับการส่องกล้องตรวจลำไส้ใหญ่",
+        "แบบแสดงความยินยอมรับผ่าตัดเนื้องอกที่เต้านม",
+        "แบบแสดงความยินยอมรับผ่าตัดเต้านมแบบสงวนเต้านม",
+        "แบบแสดงความยินยอมรับผ่าตัดเต้านมออกทั้งข้าง",
+        "แบบแสดงความยินยอมรับผ่าตัดสำรวจช่องท้อง",
+        "แบบแสดงความยินยอมรับการผ่าตัดลำไส้ใหญ่",
+        "แบบแสดงความยินยอมรับการผ่าตัดทำทวารเทียม",
+        "แบบแสดงความยินยอมรับการผ่าตัดปิดทวารเทียม",
+        "หนังสือรับทราบข้อมูลการให้ยาระงับความรู้สึกขณะผ่าตัด",
+        "ใบยินยอมให้ทำการฉีดสารทึบรังสีเพื่อตรวจพิเศษ",
+        "แบบแสดงความยินยอมรับการตรวจเจาะชิ้นเนื้อเต้านมด้วยเครื่อง Stereotactic",
+        "หนังสือแสดงความยินยอม (Brachytherapy)",
+        "ใบประกอบการใช้ยาต้านจุลชีพ (DUE 1)",
+        "ใบประกอบการใช้ยาต้านจุลชีพ (DUE 2)",
+        "ใบรับรองรายการยาและอวัยวะเทียมไม่มีจำหน่ายในสถานพยาบาล",
+        "หนังสือแสดงเจตนายินยอมการเข้าถึงข้อมูลสุขภาพส่วนบุคคล",
+        "บันทึกสำหรับหน่วยตรวจคัดกรองเพื่อส่งตรวจทางห้องปฏิบัติการ COVID 19",
+        "ใบสั่งยา สำหรับสั่งยาไม่มีจำหน่าย"
+    ];
+}
