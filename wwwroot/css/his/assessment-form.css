@@ -283,15 +283,15 @@
 
 /* Assessment page: keep the form below the fixed Doctor Station tabs */
 .doctor-station-page:has(> .assessment-page) {
-  padding-top: 88px;
+  padding-top: 48px;
 }
 
 .doctor-station-page > .assessment-page {
   box-sizing: border-box;
-  height: calc(100vh - 54px - 88px - 28px);
+  height: calc(100vh - 54px - 48px - 28px);
   min-height: 0;
   overflow: hidden;
-  padding-top: 12px;
+  padding-top: 7px;
   padding-bottom: 0;
 }
 
@@ -318,5 +318,224 @@
   .doctor-station-page > .assessment-page {
     height: calc(100vh - 54px - 88px - 12px);
     padding-top: 8px;
+  }
+}
+
+
+
+
+/* Assessment page: reduce the blank top area and use normal page scrolling */
+.doctor-station-page:has(> .assessment-page) {
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  overflow: visible !important;
+}
+
+.doctor-station-page > .assessment-page {
+  height: auto !important;
+  min-height: calc(100vh - 92px) !important;
+  overflow: visible !important;
+  padding-top: 0 !important;
+  padding-bottom: 24px !important;
+  align-items: start;
+}
+
+.doctor-station-page > .assessment-page .assessment-workspace {
+  min-height: 0;
+  overflow: visible !important;
+}
+
+.doctor-station-page > .assessment-page .assessment-list-panel {
+  position: sticky !important;
+  top: 146px !important;
+  align-self: start;
+  min-height: calc(100vh - 160px);
+  height: auto;
+  overflow: visible !important;
+}
+
+.doctor-station-page > .assessment-page .assessment-document-scroll {
+  flex: initial !important;
+  min-height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+  overscroll-behavior: auto !important;
+}
+
+@media (max-width: 620px) {
+  .doctor-station-page:has(> .assessment-page) {
+    padding-top: 0 !important;
+  }
+  .doctor-station-page > .assessment-page {
+    min-height: calc(100vh - 88px) !important;
+    padding-top: 0 !important;
+  }
+  .doctor-station-page > .assessment-page .assessment-list-panel {
+    top: 142px !important;
+    min-height: auto;
+  }
+}
+
+
+/* Raise the Assessment content closer to the fixed Doctor Station tabs */
+.doctor-station-page > .assessment-page {
+  margin-top: -60px !important;
+}
+
+.doctor-station-page > .assessment-page .assessment-list-panel {
+  top: 86px !important;
+}
+
+@media (max-width: 620px) {
+  .doctor-station-page > .assessment-page {
+    margin-top: -60px !important;
+  }
+  .doctor-station-page > .assessment-page .assessment-list-panel {
+    top: 82px !important;
+  }
+}
+
+
+/* Move Assessment content 10px below the Doctor Station tab strip */
+.doctor-station-page > .assessment-page {
+  margin-top: -50px !important;
+}
+.doctor-station-page > .assessment-page .assessment-list-panel {
+  top: 96px !important;
+}
+@media (max-width: 620px) {
+  .doctor-station-page > .assessment-page {
+    margin-top: -50px !important;
+  }
+  .doctor-station-page > .assessment-page .assessment-list-panel {
+    top: 92px !important;
+  }
+}
+
+
+/* Move Assessment content another 20px lower */
+.doctor-station-page > .assessment-page {
+  margin-top: -30px !important;
+}
+.doctor-station-page > .assessment-page .assessment-list-panel {
+  top: 116px !important;
+}
+@media (max-width: 620px) {
+  .doctor-station-page > .assessment-page {
+    margin-top: -30px !important;
+  }
+  .doctor-station-page > .assessment-page .assessment-list-panel {
+    top: 112px !important;
+  }
+}
+
+
+/* Keep the entire Assessment list panel fixed while the page scrolls */
+.doctor-station-page > .assessment-page .assessment-list-panel {
+  position: fixed !important;
+  top: 116px !important;
+  left: 14px !important;
+  width: 270px !important;
+  max-height: calc(100vh - 128px) !important;
+  height: auto !important;
+  min-height: calc(100vh - 128px) !important;
+  overflow-y: auto !important;
+  z-index: 1100 !important;
+  align-self: auto !important;
+}
+
+@media (max-width: 620px) {
+  .doctor-station-page > .assessment-page .assessment-list-panel {
+    top: 112px !important;
+    left: 10px !important;
+    width: min(270px, calc(100vw - 20px)) !important;
+    max-height: calc(100vh - 124px) !important;
+    min-height: calc(100vh - 124px) !important;
+  }
+}
+
+
+/* Restore the Assessment list to its original grid column while keeping it sticky */
+.doctor-station-page > .assessment-page .assessment-list-panel {
+  position: sticky !important;
+  top: 116px !important;
+  left: auto !important;
+  width: auto !important;
+  max-height: none !important;
+  height: auto !important;
+  min-height: calc(100vh - 128px) !important;
+  overflow: visible !important;
+  z-index: 2 !important;
+  align-self: start !important;
+}
+
+@media (max-width: 620px) {
+  .doctor-station-page > .assessment-page .assessment-list-panel {
+    top: 112px !important;
+    left: auto !important;
+    width: auto !important;
+    max-height: none !important;
+    min-height: auto !important;
+  }
+}
+
+
+/* Lock the Assessment list in the viewport and reserve its original grid column */
+.doctor-station-page > .assessment-page {
+  grid-template-columns: 270px minmax(0, 1fr) !important;
+}
+
+.doctor-station-page > .assessment-page .assessment-list-panel {
+  position: fixed !important;
+  top: 116px !important;
+  left: 232px !important;
+  width: 270px !important;
+  height: calc(100vh - 128px) !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  overflow: hidden !important;
+  z-index: 1100 !important;
+}
+
+.doctor-station-page > .assessment-page .assessment-workspace {
+  grid-column: 2 !important;
+  min-width: 0;
+}
+
+@media (max-width: 620px) {
+  .doctor-station-page > .assessment-page .assessment-list-panel {
+    top: 112px !important;
+    left: 10px !important;
+    width: min(270px, calc(100vw - 20px)) !important;
+    height: calc(100vh - 124px) !important;
+  }
+}
+
+
+/* Revert the misplaced fixed-panel experiment; restore the original two-column layout */
+.doctor-station-page > .assessment-page {
+  grid-template-columns: 270px minmax(0, 1fr) !important;
+}
+.doctor-station-page > .assessment-page .assessment-list-panel {
+  position: sticky !important;
+  top: 116px !important;
+  left: auto !important;
+  width: auto !important;
+  height: auto !important;
+  min-height: calc(100vh - 128px) !important;
+  max-height: none !important;
+  overflow: visible !important;
+  z-index: 2 !important;
+  align-self: start !important;
+}
+.doctor-station-page > .assessment-page .assessment-workspace {
+  grid-column: auto !important;
+}
+@media (max-width: 620px) {
+  .doctor-station-page > .assessment-page .assessment-list-panel {
+    top: 112px !important;
+    width: auto !important;
+    height: auto !important;
+    min-height: auto !important;
   }
 }

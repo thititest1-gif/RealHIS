@@ -128,14 +128,14 @@
     box-sizing: border-box;
     width: auto;
     min-width: 72px;
-    min-height: 29px;
+    min-height: 27px;
     margin: 0 1px;
-    padding: 0 8px;
+    padding: 0 7px;
     border: 1px solid #c7cfd4;
     border-radius: 0;
     background: #f7f8f9;
     color: #20272b;
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 500;
     line-height: 1;
     text-decoration: none;
@@ -1407,4 +1407,188 @@
 .doctor-more-item:hover {
     background: #f1f4f6;
     color: #111111;
+}
+
+
+/* Final shared Doctor Station header/content separation */
+.doctor-station-tabs-shell {
+    background: #f4f6f7 !important;
+    isolation: isolate;
+    border-bottom: 1px solid #cbd2d7;
+}
+
+.doctor-station-page {
+    padding-top: 142px !important;
+}
+
+@media (max-width: 620px) {
+    .doctor-station-page {
+        padding-top: 138px !important;
+    }
+}
+
+
+/* Keep the Doctor Station tab strip above scrolling page content */
+.doctor-station-tabs-shell {
+    position: fixed !important;
+    top: 92px !important;
+    z-index: 1200 !important;
+    height: 44px !important;
+    box-sizing: border-box !important;
+    background: #ffffff !important;
+    border-bottom: 1px solid #cbd2d7 !important;
+    box-shadow: 0 2px 4px rgba(20, 35, 45, 0.08) !important;
+    isolation: isolate;
+}
+
+.doctor-station-tabs-shell::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: #ffffff;
+}
+
+@media (max-width: 620px) {
+    .doctor-station-tabs-shell {
+        top: 88px !important;
+    }
+}
+
+
+/* Visually distinguish the Doctor Station tabs from the action toolbar */
+.doctor-station-actions-shell {
+    background: #ffffff !important;
+    border-bottom: 1px solid #dfe4e8 !important;
+    box-shadow: none !important;
+}
+
+.doctor-station-tabs-shell {
+    background: #eef2f5 !important;
+    border-top: 1px solid #d8e0e5 !important;
+    border-bottom: 1px solid #cbd4da !important;
+    box-shadow: 0 2px 3px rgba(25, 40, 50, 0.06) !important;
+    padding-top: 4px !important;
+    padding-bottom: 4px !important;
+}
+
+.doctor-station-tabs-shell::before {
+    background: #eef2f5 !important;
+}
+
+.doctor-station-tabs {
+    background: transparent !important;
+}
+
+.doctor-station-tab {
+    background: #ffffff !important;
+    border-color: #c8d1d7 !important;
+}
+
+.doctor-station-tab.active {
+    background: #b9dce9 !important;
+    border-color: #8fbccc !important;
+}
+
+
+/* Lower the divider/shadow to create a clearer gap between actions and tabs */
+.doctor-station-tabs-shell {
+    top: 98px !important;
+}
+
+@media (max-width: 620px) {
+    .doctor-station-tabs-shell {
+        top: 94px !important;
+    }
+}
+
+
+/* Restore the Doctor Station tabs to the previous vertical position */
+.doctor-station-tabs-shell {
+    top: 92px !important;
+}
+
+@media (max-width: 620px) {
+    .doctor-station-tabs-shell {
+        top: 88px !important;
+    }
+}
+
+
+/* Move only the lower divider; keep the tab strip and its top edge fixed */
+.doctor-station-tabs-shell {
+    border-bottom: 0 !important;
+    box-shadow: none !important;
+}
+
+.doctor-station-tabs-shell::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 1px;
+    background: #cbd4da;
+    box-shadow: 0 2px 3px rgba(25, 40, 50, 0.06);
+    pointer-events: none;
+}
+
+
+/* Remove the upper divider of the Doctor Station tabs strip */
+.doctor-station-tabs-shell {
+    border-top: 0 !important;
+}
+
+
+/* Keep the entire Doctor Station tab strip light gray, not only the tab buttons */
+.doctor-station-tabs-shell {
+    background-color: #eef2f5 !important;
+}
+
+.doctor-station-tabs-shell::before {
+    background-color: #eef2f5 !important;
+}
+
+.doctor-station-tabs {
+    background-color: transparent !important;
+}
+
+
+/* Extend the gray tab-strip background down to the lowered divider */
+.doctor-station-tabs-shell::before {
+    inset: 0 0 -6px 0 !important;
+}
+
+
+/* Extend the gray tab-strip surface to the lowered divider without moving the tabs */
+.doctor-station-tabs-shell {
+    box-shadow: 0 6px 0 #eef2f5 !important;
+}
+
+
+/* Compact Doctor Station tab strip frame */
+.doctor-station-tabs-shell {
+    height: 36px !important;
+    padding-top: 2px !important;
+    padding-bottom: 2px !important;
+}
+
+.doctor-station-tabs {
+    height: 32px !important;
+}
+
+.doctor-station-scroll-button {
+    height: 31px !important;
+}
+
+@media (max-width: 620px) {
+    .doctor-station-tabs-shell {
+        height: 36px !important;
+    }
+
+    .doctor-station-tabs,
+    .doctor-station-tab {
+        height: 32px !important;
+        min-height: 27px !important;
+    }
 }

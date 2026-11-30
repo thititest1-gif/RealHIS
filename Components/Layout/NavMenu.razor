@@ -18,7 +18,7 @@
             {
                 <div class="module-nav-item ward-module primary-care-module @(IsPrimaryCareSubmenuVisible ? "hover-open" : "")" @onmouseenter="OnPrimaryCareMouseEnter" @onmouseleave="OnPrimaryCareMouseLeave">
                     <div class="module-nav-link ward-module-heading primary-care-module-heading">
-                        <div class="ward-module-main" role="button" aria-expanded="@IsPrimaryCareSubmenuVisible" @onclick="TogglePrimaryCareSubmenu">
+                        <div class="ward-module-main" tabindex="0" role="button" aria-expanded="@IsPrimaryCareSubmenuVisible" @onclick="TogglePrimaryCareSubmenu">
                             <i class="module-nav-icon"><NavIcon Icon="@GetModuleIcon(module)" /></i>
                             <span class="module-nav-label">@module</span>
                         </div>
@@ -36,7 +36,7 @@
             {
                 <div class="module-nav-item ward-module dentistry-module @(IsDentistrySubmenuVisible ? "hover-open" : "")" @onmouseenter="OnDentistryMouseEnter" @onmouseleave="OnDentistryMouseLeave">
                     <div class="module-nav-link ward-module-heading dentistry-module-heading">
-                        <div class="ward-module-main" role="button" aria-expanded="@IsDentistrySubmenuVisible" @onclick="ToggleDentistrySubmenu">
+                        <div class="ward-module-main" tabindex="0" role="button" aria-expanded="@IsDentistrySubmenuVisible" @onclick="ToggleDentistrySubmenu">
                             <i class="module-nav-icon"><NavIcon Icon="@GetModuleIcon(module)" /></i>
                             <span class="module-nav-label">@module</span>
                         </div>
@@ -54,7 +54,7 @@
             {
                 <div class="module-nav-item ward-module inpatient-center-module @(IsInpatientCenterSubmenuVisible ? "hover-open" : "")" @onmouseenter="OnInpatientCenterMouseEnter" @onmouseleave="OnInpatientCenterMouseLeave">
                     <div class="module-nav-link ward-module-heading inpatient-center-module-heading">
-                        <div class="ward-module-main" role="button" aria-expanded="@IsInpatientCenterSubmenuVisible" @onclick="ToggleInpatientCenterSubmenu">
+                        <div class="ward-module-main" tabindex="0" role="button" aria-expanded="@IsInpatientCenterSubmenuVisible" @onclick="ToggleInpatientCenterSubmenu">
                             <i class="module-nav-icon"><NavIcon Icon="@GetModuleIcon(module)" /></i>
                             <span class="module-nav-label">@module</span>
                         </div>
@@ -72,7 +72,7 @@
             {
                 <div class="module-nav-item ward-module social-welfare-module @(IsSocialWelfareSubmenuVisible ? "hover-open" : "")" @onmouseenter="OnSocialWelfareMouseEnter" @onmouseleave="OnSocialWelfareMouseLeave">
                     <div class="module-nav-link ward-module-heading social-welfare-module-heading">
-                        <div class="ward-module-main" role="button" aria-expanded="@IsSocialWelfareSubmenuVisible" @onclick="ToggleSocialWelfareSubmenu">
+                        <div class="ward-module-main" tabindex="0" role="button" aria-expanded="@IsSocialWelfareSubmenuVisible" @onclick="ToggleSocialWelfareSubmenu">
                             <i class="module-nav-icon"><NavIcon Icon="@GetModuleIcon(module)" /></i>
                             <span class="module-nav-label">@module</span>
                         </div>
@@ -90,7 +90,7 @@
             {
                 <div class="module-nav-item ward-module medical-records-module @(IsMedicalRecordsSubmenuVisible ? "hover-open" : "")" @onmouseenter="OnMedicalRecordsMouseEnter" @onmouseleave="OnMedicalRecordsMouseLeave">
                     <div class="module-nav-link ward-module-heading medical-records-module-heading">
-                        <div class="ward-module-main" role="button" aria-expanded="@IsMedicalRecordsSubmenuVisible" @onclick="ToggleMedicalRecordsSubmenu">
+                        <div class="ward-module-main" tabindex="0" role="button" aria-expanded="@IsMedicalRecordsSubmenuVisible" @onclick="ToggleMedicalRecordsSubmenu">
                             <i class="module-nav-icon"><NavIcon Icon="@GetModuleIcon(module)" /></i>
                             <span class="module-nav-label">@module</span>
                         </div>
@@ -112,7 +112,7 @@
             {
                 <div class="module-nav-item ward-module public-relations-module @(IsPublicRelationsSubmenuVisible ? "hover-open" : "")" @onmouseenter="OnPublicRelationsMouseEnter" @onmouseleave="OnPublicRelationsMouseLeave">
                     <div class="module-nav-link ward-module-heading public-relations-module-heading">
-                        <div class="ward-module-main" role="button" aria-expanded="@IsPublicRelationsSubmenuVisible" @onclick="TogglePublicRelationsSubmenu">
+                        <div class="ward-module-main" tabindex="0" role="button" aria-expanded="@IsPublicRelationsSubmenuVisible" @onclick="TogglePublicRelationsSubmenu">
                             <i class="module-nav-icon"><NavIcon Icon="@GetModuleIcon(module)" /></i>
                             <span class="module-nav-label">@module</span>
                         </div>
@@ -123,9 +123,18 @@
                     <div class="ward-submenu public-relations-submenu">
                         @foreach (var item in PublicRelationsItems)
                         {
-                            <div class="ward-submenu-link" data-tooltip="@item.Label">
-                                <span>@item.Label</span>
-                            </div>
+                            if (item.Label == "ขอรับบริการเสียงตามสาย")
+                            {
+                                <a class="ward-submenu-link" href="/public-relations/broadcast-request" data-tooltip="@item.Label">
+                                    <span>@item.Label</span>
+                                </a>
+                            }
+                            else
+                            {
+                                <div class="ward-submenu-link" data-tooltip="@item.Label">
+                                    <span>@item.Label</span>
+                                </div>
+                            }
                         }
                     </div>
                 </div>
@@ -134,7 +143,7 @@
             {
                 <div class="module-nav-item ward-module @(IsWardSubmenuVisible ? "hover-open" : "")" @onmouseenter="OnWardMouseEnter" @onmouseleave="OnWardMouseLeave">
                     <div class="module-nav-link ward-module-heading">
-                        <div class="ward-module-main" role="button" aria-expanded="@IsWardSubmenuVisible" @onclick="ToggleWardSubmenu">
+                        <div class="ward-module-main" tabindex="0" role="button" aria-expanded="@IsWardSubmenuVisible" @onclick="ToggleWardSubmenu">
                             <i class="module-nav-icon"><NavIcon Icon="@GetModuleIcon(module)" /></i>
                             <span class="module-nav-label">@module</span>
                         </div>

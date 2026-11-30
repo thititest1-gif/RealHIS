@@ -1,0 +1,690 @@
+/* Nursing workspace - layout follows the supplied screen reference */
+.his-main-content:has(.nursing-workspace-page) {
+  min-width: 0;
+  min-height: calc(100vh - 54px);
+  padding: 0 !important;
+  overflow-x: clip;
+  background: #f4f6f7;
+}
+.nursing-workspace-page {
+  width: 100%;
+  min-width: 0;
+  min-height: calc(100vh - 54px);
+  margin: 0 !important;
+  padding: 0 !important;
+  color: #17212b;
+  font-family: "Sarabun", sans-serif;
+}
+.nursing-workspace-content {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 14px 14px 40px 12px;
+  box-sizing: border-box;
+}
+.nursing-patient-only {
+  position: sticky;
+  top: 1px;
+
+}
+.nursing-patient-only::-webkit-scrollbar {
+  display: none;
+}
+.nursing-patient-only .patient-profile {
+  display: block;
+  position: static;
+  width: 200px;
+  max-width: 200px;
+  margin: 0;
+  overflow: hidden;
+  color: #111;
+  background: #fff;
+  border: 1px solid #d7e0e7;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(24, 39, 52, 0.06);
+}
+.nursing-patient-only .patient-photo {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 140px;
+  background: #edf4fa;
+}
+.nursing-patient-only .patient-photo svg {
+  width: 138px;
+  height: 132px;
+  max-width: 100%;
+  fill: #80a8d7;
+}
+.nursing-patient-only .patient-identity {
+  padding: 10px 11px;
+  border-bottom: 1px solid #e8edf2;
+}
+.nursing-patient-only .patient-identity strong {
+  font-size: 13px;
+  font-weight: 600;
+  color: #111;
+}
+.nursing-patient-only .patient-gender-symbol {
+  width: 13px;
+  height: 13px;
+  vertical-align: -2px;
+  fill: none;
+  stroke: #e83c72;
+  stroke-width: 2;
+}
+.nursing-patient-only .patient-tags {
+  display: flex;
+  gap: 4px;
+  margin-top: 4px;
+}
+.nursing-patient-only .patient-tags .tag-blue {
+  padding: 2px 6px;
+  border: 1px solid #d6e7f8;
+  border-radius: 4px;
+  background: #e8f2ff;
+  color: #245b8d;
+  font-size: 9px;
+  font-weight: 600;
+}
+.nursing-patient-only .patient-details {
+  display: block;
+  margin: 0;
+  padding: 3px 10px 6px;
+}
+.nursing-patient-only .patient-details > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 5px;
+  padding: 5px 0;
+  border-bottom: 1px solid #e9eef2;
+  font-size: 9px;
+}
+.nursing-patient-only .patient-details dt {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: #71808c;
+}
+.nursing-patient-only .patient-details dd {
+  flex: 1 1 0;
+  min-width: 0;
+  margin: 0;
+  text-align: right;
+  color: #111;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.nursing-patient-only .patient-info-icon {
+  width: 11px;
+  height: 11px;
+  flex: 0 0 11px;
+  fill: none;
+  stroke: #111;
+  stroke-width: 1.6;
+}
+.nursing-patient-only .patient-admit-summary {
+  display: block;
+  margin: 0;
+  padding: 7px 10px;
+  background: #eaf4fb;
+  border-top: 1px solid #e1edf2;
+}
+.nursing-patient-only .patient-admit-summary > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 5px;
+  padding: 4px 0;
+  font-size: 9px;
+  line-height: 1.35;
+}
+.nursing-patient-only .patient-admit-summary span {
+  flex: 0 0 68px;
+  color: #71808c;
+}
+.nursing-patient-only .patient-admit-summary strong {
+  flex: 1 1 0;
+  min-width: 0;
+  color: #263f50;
+  font-size: 9px;
+  font-weight: 500;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+.nursing-patient-only .patient-admit-summary > div:has(span) strong {
+  overflow-wrap: anywhere;
+}
+.nursing-patient-only .patient-admit-summary > div:nth-child(6) strong {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: #e0f3e8;
+  color: #23704e;
+}
+.nursing-workspace-main {
+  min-width: 0;
+  margin-top: -70px;
+}
+.workspace-main-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 7px;
+  min-height: 27px;
+  margin: 0 0 7px;
+}
+.workspace-columns {
+  margin-top: 0;
+}
+.ws-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 8px;
+  border-radius: 6px;
+  background: #fff;
+  color: #202a32;
+  font-size: 10px;
+  white-space: nowrap;
+}
+.ws-toggle i {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #12a65a;
+}
+.ws-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 25px;
+  padding: 4px 8px;
+  border: 0;
+  border-radius: 5px;
+  color: #fff;
+  font:
+    500 10px "Sarabun",
+    sans-serif;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.ws-btn-primary {
+  background: #2379d1;
+}
+.ws-btn-green {
+  background: #13885d;
+}
+.workspace-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1fr);
+  gap: 7px;
+  align-items: start;
+}
+.workspace-column {
+  display: grid;
+  gap: 7px;
+  min-width: 0;
+}
+.ws-card {
+  min-width: 0;
+  padding: 8px;
+  background: #fff;
+  border: 1px solid #e4ebf1;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(38, 65, 88, 0.045);
+}
+.ws-card-heading {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 19px;
+  margin-bottom: 6px;
+  color: #17212b;
+  font-size: 12px;
+  font-weight: 600;
+}
+.ws-heading-between {
+  justify-content: space-between;
+}
+.ws-heading-between > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.ws-heading-between > div {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.ws-two-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
+}
+.ws-two-fields label,
+.ws-field-label {
+  display: block;
+  min-width: 0;
+  color: #293640;
+  font-size: 10px;
+}
+.ws-two-fields input,
+.ws-two-fields select,
+.ws-field-label input,
+.ws-field-label select,
+.ws-vitals input,
+.ws-history-row input,
+.ws-table-inputs input,
+.ws-doctor-inputs input,
+.ws-doctor-inputs select {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: 28px;
+  margin-top: 3px;
+  padding: 4px 7px;
+  box-sizing: border-box;
+  border: 1px solid #dce7f1;
+  border-radius: 6px;
+  outline: 0;
+  background: #fff;
+  color: #263746;
+  font:
+    400 11px "Sarabun",
+    sans-serif;
+}
+.ws-two-fields b,
+.ws-field-label b {
+  color: #df4141;
+}
+.ws-field-label {
+  margin-top: 6px;
+}
+.ws-triage {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 3px;
+  margin-top: 3px;
+}
+.ws-triage span {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 30px;
+  padding: 3px 2px;
+  border-radius: 6px;
+  color: #fff;
+  font-size: 9px;
+  font-weight: 600;
+  line-height: 1.15;
+  text-align: center;
+}
+.ws-triage small {
+  margin-top: 2px;
+  color: #fff;
+  font-size: 8px;
+  font-weight: 400;
+}
+.ws-triage .level-1 {
+  background: #df4545;
+}
+.ws-triage .level-2 {
+  background: #e78b12;
+}
+.ws-triage .level-3 {
+  background: #c98b12;
+}
+.ws-triage .level-4 {
+  background: #168b9b;
+}
+.ws-triage .level-5 {
+  background: #64758b;
+}
+.ws-fields-bottom {
+  margin-top: 6px;
+}
+.ws-textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: 49px;
+  min-height: 42px;
+  padding: 6px;
+  box-sizing: border-box;
+  resize: vertical;
+  border: 1px solid #dce7f1;
+  border-radius: 6px;
+  background: #fbfcfe;
+  color: #293b49;
+  font:
+    400 11px "Sarabun",
+    sans-serif;
+}
+.ws-two-panels {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+  margin-top: 6px;
+}
+.ws-two-panels > div {
+  display: grid;
+  gap: 3px;
+  padding: 6px;
+  border: 1px solid #e2eaf1;
+  border-radius: 6px;
+  background: #f7f9fb;
+  font-size: 7px;
+}
+.ws-two-panels span {
+  color: #394957;
+}
+.ws-order-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+}
+.ws-order-grid > div {
+  min-width: 0;
+  padding: 5px;
+  border: 1px solid #e2eaf1;
+  border-radius: 6px;
+}
+.ws-order-grid b {
+  display: flex;
+  justify-content: space-between;
+  font-size: 7px;
+}
+.ws-order-grid em {
+  min-width: 15px;
+  border-radius: 8px;
+  background: #287bd4;
+  color: #fff;
+  font-style: normal;
+  text-align: center;
+}
+.ws-order-grid textarea {
+  display: block;
+  width: 100%;
+  height: 40px;
+  margin-top: 4px;
+  padding: 5px;
+  box-sizing: border-box;
+  resize: vertical;
+  border: 1px solid #dce7f1;
+  border-radius: 5px;
+  font:
+    400 7px "Sarabun",
+    sans-serif;
+}
+.ws-vitals {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 4px;
+}
+.ws-vitals label {
+  min-width: 0;
+  padding: 5px;
+  border-radius: 6px;
+  background: #f1f5f9;
+  color: #34424d;
+  font-size: 10px;
+}
+.ws-vitals label.is-blue {
+  background: #eaf2ff;
+}
+.ws-vitals input {
+  height: 27px;
+  margin-top: 3px;
+}
+.ws-history-row {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  min-width: 0;
+  padding: 3px 0;
+  border-bottom: 1px solid #edf1f4;
+}
+.ws-history-row:last-child {
+  border-bottom: 0;
+}
+.ws-history-row label {
+  flex: 0 0 88px;
+  color: #34424d;
+  font-size: 10px;
+}
+.ws-history-row input {
+  flex: 1 1 auto;
+  width: 0;
+  height: 26px;
+  margin: 0;
+}
+.ws-history-row button {
+  flex: 0 0 27px;
+  height: 21px;
+  padding: 0 3px;
+  border: 0;
+  border-radius: 5px;
+  font:
+    500 7px "Sarabun",
+    sans-serif;
+}
+.ws-no {
+  background: #e34343;
+  color: #fff;
+}
+.ws-yes {
+  background: #edf2f7;
+  color: #68798a;
+}
+.ws-choice-row {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  margin-bottom: 5px;
+}
+.ws-choice-row label {
+  font-size: 10px;
+}
+.ws-choice-row button {
+  flex: 1;
+  min-width: 0;
+  height: 24px;
+  padding: 2px 3px;
+  border: 1px solid #e3eaf1;
+  border-radius: 5px;
+  background: #f0f4f8;
+  color: #536372;
+  font:
+    400 10px "Sarabun",
+    sans-serif;
+}
+.ws-choice-row button.is-selected {
+  border-color: #df4545;
+  background: #df4545;
+  color: #fff;
+}
+.ws-table-head,
+.ws-table-inputs,
+.ws-doctor-inputs {
+  display: grid;
+  grid-template-columns: 1.2fr 1.2fr 1.2fr 0.55fr 20px;
+  gap: 4px;
+  align-items: center;
+}
+.ws-table-head {
+  padding: 3px 3px 5px;
+  border-bottom: 1px solid #e9eef2;
+  color: #394651;
+  font-size: 10px;
+  font-weight: 600;
+}
+.ws-table-inputs,
+.ws-doctor-inputs {
+  padding-top: 5px;
+}
+.ws-table-inputs input,
+.ws-doctor-inputs input,
+.ws-doctor-inputs select {
+  height: 27px;
+  margin: 0;
+}
+.ws-delete {
+  width: 20px;
+  height: 24px;
+  border: 0;
+  border-radius: 5px;
+  background: #df4545;
+  color: #fff;
+  font-size: 10px;
+}
+.ws-doctor-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 2px 0 4px;
+}
+.ws-doctor-head {
+  grid-template-columns: 1.2fr 1fr 1fr 0.7fr 20px;
+}
+.ws-doctor-inputs {
+  grid-template-columns: 1.2fr 1fr 1fr 0.7fr 20px;
+}
+
+@media (max-width: 1150px) {
+  .nursing-workspace-content {
+    grid-template-columns: 200px minmax(0, 1fr);
+    gap: 24px;
+    padding: 14px 14px 30px 12px;
+  }
+  .nursing-patient-only,
+  .nursing-patient-only .patient-profile {
+    width: 200px;
+    max-width: 200px;
+  }
+  .workspace-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 760px) {
+  .nursing-workspace-content {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    padding: 12px;
+  }
+  .nursing-patient-only {
+    position: static;
+    width: 100%;
+    max-height: none;
+  }
+  .nursing-patient-only .patient-profile {
+    display: grid;
+    grid-template-columns: 66px minmax(0, 1fr);
+    width: 100%;
+    max-width: none;
+  }
+  .nursing-patient-only .patient-photo {
+    grid-column: 1;
+    grid-row: 1;
+    width: 56px;
+    height: 62px;
+    margin: 8px 0 8px 8px;
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .nursing-patient-only .patient-identity {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: center;
+    border: 0;
+  }
+  .nursing-patient-only .patient-details,
+  .nursing-patient-only .patient-admit-summary {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .nursing-workspace-main {
+    margin-top: 0;
+    padding-top: 0;
+  }
+  .workspace-main-actions {
+    position: static;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    margin-bottom: 7px;
+  }
+  .workspace-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 420px) {
+  .ws-vitals {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ws-history-row label {
+    flex-basis: 60px;
+  }
+  .ws-history-row button {
+    flex-basis: 25px;
+  }
+  .ws-table-head,
+  .ws-table-inputs,
+  .ws-doctor-inputs {
+    grid-template-columns: 1fr 1fr;
+  }
+  .ws-table-head span:nth-child(n + 3),
+  .ws-table-head i {
+    display: none;
+  }
+}
+
+
+/* Lucide-style icons for Nursing Workspace headings and actions */
+.ws-icon {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  flex: 0 0 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vertical-align: -2px;
+}
+
+.ws-card-heading > .ws-icon {
+  width: 16px;
+  height: 16px;
+  flex-basis: 16px;
+  color: #334b5c;
+}
+
+.ws-card-heading > span > .ws-icon {
+  color: #334b5c;
+}
+
+.ws-btn .ws-icon {
+  width: 13px;
+  height: 13px;
+  flex-basis: 13px;
+  color: currentColor;
+}
+
+.ws-delete {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.ws-delete .ws-icon {
+  width: 13px;
+  height: 13px;
+  flex-basis: 13px;
+}
