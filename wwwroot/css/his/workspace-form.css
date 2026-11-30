@@ -1,3 +1,13 @@
+/* Use one consistent dropdown arrow across all Nursing Workspace selects */
+.nursing-workspace-page select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 28px !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='m2.5 4.5 3.5 3 3.5-3' fill='none' stroke='%23424a50' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 9px center;
+}
+
 /* Nursing workspace - layout follows the supplied screen reference */
 .his-main-content:has(.nursing-workspace-page) {
   min-width: 0;
@@ -28,7 +38,7 @@
 }
 .nursing-patient-only {
   position: sticky;
-  top: 1px;
+  top: 142px;
 
 }
 .nursing-patient-only::-webkit-scrollbar {
@@ -169,17 +179,22 @@
   margin-top: -70px;
 }
 .workspace-main-actions {
+  position: static;
   display: flex;
   align-items: center;
   justify-content: flex-end;
   gap: 7px;
   min-height: 27px;
   margin: 0 0 7px;
+  background: #f4f6f7;
 }
 .workspace-columns {
   margin-top: 0;
 }
 .ws-toggle {
+  border: 0;
+  cursor: pointer;
+  font-family: "Sarabun", sans-serif;
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -221,12 +236,12 @@
 .workspace-columns {
   display: grid;
   grid-template-columns: minmax(0, 0.82fr) minmax(0, 1fr);
-  gap: 7px;
+  gap: 9px;
   align-items: start;
 }
 .workspace-column {
   display: grid;
-  gap: 7px;
+  gap: 9px;
   min-width: 0;
 }
 .ws-card {
@@ -310,40 +325,57 @@
   gap: 3px;
   margin-top: 3px;
 }
-.ws-triage span {
+.ws-triage span,
+.ws-triage button {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   min-height: 30px;
   padding: 3px 2px;
-  border-radius: 6px;
-  color: #fff;
+  border: 1px solid #cbd1d6;
+  border-radius: 5px;
+  background: #f5f6f7;
+  color: #252b30;
   font-size: 9px;
   font-weight: 600;
   line-height: 1.15;
   text-align: center;
 }
+.ws-triage button {
+  cursor: pointer;
+  transition: background-color 120ms ease, border-color 120ms ease, box-shadow 120ms ease;
+}
+.ws-triage button:hover {
+  background: #eceff1;
+}
+.ws-triage button.is-selected {
+  border: 2px solid #1976b9;
+  background: #dceefa;
+  color: #124f78;
+  box-shadow: inset 0 0 0 1px #fff;
+  font-weight: 700;
+}
 .ws-triage small {
   margin-top: 2px;
-  color: #fff;
+  color: #555e65;
   font-size: 8px;
   font-weight: 400;
 }
-.ws-triage .level-1 {
-  background: #df4545;
-}
-.ws-triage .level-2 {
-  background: #e78b12;
-}
-.ws-triage .level-3 {
-  background: #c98b12;
-}
-.ws-triage .level-4 {
-  background: #168b9b;
-}
+.ws-triage .level-1,
+.ws-triage .level-2,
+.ws-triage .level-3,
+.ws-triage .level-4,
 .ws-triage .level-5 {
-  background: #64758b;
+  background: #f5f6f7;
+  color: #252b30;
+}
+.ws-triage .level-1.is-selected,
+.ws-triage .level-2.is-selected,
+.ws-triage .level-3.is-selected,
+.ws-triage .level-4.is-selected,
+.ws-triage .level-5.is-selected {
+  background: #dceefa;
 }
 .ws-fields-bottom {
   margin-top: 6px;
@@ -687,4 +719,514 @@
   width: 13px;
   height: 13px;
   flex-basis: 13px;
+}
+
+.workspace-save-bar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px 14px 14px;
+  color: #293640;
+  font: 10px "Sarabun", sans-serif;
+}
+
+.workspace-save-bar > span:first-child {
+  margin-right: auto;
+  color: #657582;
+}
+
+.ws-toggle.is-active {
+  background: #e0f3e8;
+  color: #176b48;
+}
+
+.ws-toggle.is-active i {
+  background: #13885d;
+}
+
+
+/* CC dropdown with a two-column selectable table */
+.ws-cc-native-select {
+  display: none !important;
+}
+
+.ws-cc-dropdown {
+  position: relative;
+  width: 100%;
+  margin-top: 5px;
+  font-weight: 400;
+}
+
+.ws-cc-dropdown > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 34px;
+  padding: 6px 10px;
+  border: 1px solid #cbd1d6;
+  border-radius: 4px;
+  background: #fff;
+  color: #252b30;
+  cursor: pointer;
+  list-style: none;
+}
+
+.ws-cc-dropdown > summary::-webkit-details-marker {
+  display: none;
+}
+
+.ws-cc-chevron {
+  flex: 0 0 auto;
+  width: 8px;
+  height: 8px;
+  margin: -4px 3px 0 0;
+  border-right: 1.5px solid #424a50;
+  border-bottom: 1.5px solid #424a50;
+  transform: rotate(45deg);
+}
+
+.ws-cc-dropdown[open] > summary {
+  border-color: #1976b9;
+}
+
+.ws-cc-table-wrap {
+  position: absolute;
+  top: calc(100% + 3px);
+  left: 0;
+  z-index: 50;
+  width: 100%;
+  max-height: 260px;
+  overflow: auto;
+  border: 1px solid #cbd1d6;
+  background: #fff;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, .12);
+}
+
+.ws-field-label .ws-cc-search {
+  max-width: none;
+}
+
+.ws-cc-search {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  height: 32px;
+  margin: 0;
+  padding: 5px 9px;
+  box-sizing: border-box;
+  border: 0;
+  border-bottom: 1px solid #dfe5e9;
+  border-radius: 0;
+  outline: 0;
+  background: #fff;
+  color: #252b30;
+  font: 400 11px "Sarabun", sans-serif;
+}
+
+.ws-cc-search:focus {
+  border-bottom-color: #1976b9;
+}
+
+.ws-cc-empty {
+  color: #78838b;
+  text-align: center !important;
+  cursor: default;
+}
+
+/* Search and select CC directly in the same input field */
+.ws-cc-combobox {
+  position: relative;
+  width: 100%;
+  margin-top: 5px;
+  font-weight: 400;
+}
+
+.ws-cc-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.ws-cc-input-wrap .ws-cc-search {
+  position: static;
+  width: 100%;
+  height: 34px;
+  padding: 6px 58px 6px 10px;
+  border: 1px solid #cbd1d6;
+  border-radius: 4px;
+  background: #fff;
+  font: 400 11px "Sarabun", sans-serif;
+}
+
+.ws-cc-input-wrap .ws-cc-search:focus {
+  border-color: #1976b9;
+}
+
+.ws-cc-input-wrap .ws-cc-search::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+  display: none;
+}
+
+.ws-cc-clear {
+  position: absolute;
+  top: 7px;
+  right: 32px;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: #8799a5;
+  font: 400 20px/1 Arial, sans-serif;
+  cursor: pointer;
+}
+
+.ws-cc-clear:hover {
+  background: #e9eff3;
+  color: #405b6d;
+}
+
+.ws-cc-toggle {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: transparent;
+  font-size: 0;
+  cursor: pointer;
+}
+
+.ws-cc-toggle::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  margin-top: -4px;
+  border-right: 1.5px solid #424a50;
+  border-bottom: 1.5px solid #424a50;
+  transform: rotate(45deg);
+}
+
+.ws-cc-combobox .ws-cc-table-wrap {
+  top: calc(100% + 3px);
+}
+
+.ws-cc-table {
+  width: 100%;
+  border-collapse: collapse;
+  color: #252b30;
+  font-size: 11px;
+}
+
+.ws-cc-table th,
+.ws-cc-table td {
+  padding: 7px 9px;
+  border-bottom: 1px solid #e3e6e8;
+  text-align: left;
+  vertical-align: top;
+}
+
+.ws-cc-table th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: #f1f3f5;
+  font-weight: 700;
+}
+
+.ws-cc-table th:first-child,
+.ws-cc-table td:first-child {
+  width: 105px;
+  white-space: nowrap;
+}
+
+.ws-cc-table tbody tr {
+  cursor: pointer;
+}
+
+.ws-cc-table tbody tr:hover {
+  background: #eaf4fb;
+}
+
+
+/* Allergy and medical-history yes/no controls */
+.ws-history-row button.ws-no,
+.ws-history-row button.ws-yes {
+  flex: 0 0 38px;
+  height: 25px;
+  border: 1px solid #d8dee3;
+  border-radius: 4px;
+  background: #f2f4f5;
+  color: #424b52;
+  font: 500 10px "Sarabun", sans-serif;
+  cursor: pointer;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+.ws-history-row button.ws-no.is-selected {
+  border-color: #d94a4a;
+  background: #d94a4a;
+  color: #fff;
+}
+
+.ws-history-row button.ws-yes.is-selected {
+  border-color: #239653;
+  background: #239653;
+  color: #fff;
+}
+
+.ws-history-row button.ws-no:not(.is-selected):hover,
+.ws-history-row button.ws-yes:not(.is-selected):hover {
+  background: #e7ebee;
+}
+
+
+/* Smoking and alcohol choices use the same red/green selected states */
+.ws-choice-row button.ws-no,
+.ws-choice-row button.ws-yes {
+  border: 1px solid #d8dee3;
+  background: #f2f4f5;
+  color: #424b52;
+}
+
+.ws-choice-row button.ws-no.is-selected {
+  border-color: #d94a4a;
+  background: #d94a4a;
+  color: #fff;
+}
+
+.ws-choice-row button.ws-yes.is-selected {
+  border-color: #239653;
+  background: #239653;
+  color: #fff;
+}
+
+
+/* Keep single-line form controls compact instead of stretching across the card */
+.ws-two-fields input,
+.ws-two-fields select,
+.ws-field-label input,
+.ws-field-label select {
+  max-width: 210px;
+  justify-self: start;
+}
+
+@media (max-width: 620px) {
+  .ws-two-fields input,
+  .ws-two-fields select,
+  .ws-field-label input,
+  .ws-field-label select {
+    max-width: 100%;
+  }
+}
+
+/* Substance history: separate tobacco and alcohol controls into clear groups */
+.ws-substance-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 9px;
+}
+
+.ws-substance-item {
+  align-self: start;
+}
+
+.ws-substance-item {
+  min-width: 0;
+  padding: 8px;
+  border: 1px solid #e4ebf1;
+  border-radius: 6px;
+  background: #f8fafb;
+}
+
+.ws-substance-label {
+  display: block;
+  margin-bottom: 6px;
+  color: #293640;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.ws-substance-options {
+  display: flex;
+  gap: 5px;
+}
+
+.ws-substance-options button {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 27px;
+  border: 1px solid #d8dee3;
+  border-radius: 4px;
+  background: #f2f4f5;
+  color: #424b52;
+  font: 500 10px "Sarabun", sans-serif;
+  cursor: pointer;
+}
+
+.ws-substance-options button.ws-no.is-selected {
+  border-color: #d94a4a;
+  background: #d94a4a;
+  color: #fff;
+}
+
+.ws-substance-options button.ws-yes.is-selected {
+  border-color: #239653;
+  background: #239653;
+  color: #fff;
+}
+
+.ws-substance-item .ws-field-label {
+  margin-top: 8px;
+}
+
+.ws-substance-item .ws-field-label select {
+  max-width: 100%;
+}
+
+.ws-substance-history {
+  margin-top: 9px;
+}
+
+.ws-substance-note {
+  width: 275px;
+  max-width: 100%;
+  margin-top: 9px;
+}
+
+.ws-substance-note select {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+@media (max-width: 520px) {
+  .ws-substance-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+
+/* Medical history: compact two-column layout */
+.ws-medical-history {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 8px;
+  row-gap: 8px;
+}
+
+.ws-medical-history-item {
+  min-width: 0;
+  padding: 2px 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.ws-medical-history-row {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+  min-width: 0;
+  width: 100%;
+}
+
+.ws-medical-history-row > label {
+  display: block;
+  min-width: 0;
+  margin-bottom: 0;
+  color: #293640;
+  font-size: 9px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.ws-medical-history-actions {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 4px;
+  width: 100%;
+}
+
+.ws-medical-history-actions button {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 23px;
+  padding: 0 4px;
+  border: 1px solid #d8dee3;
+  border-radius: 4px;
+  background: #f2f4f5;
+  color: #424b52;
+  font: 500 10px "Sarabun", sans-serif;
+  cursor: pointer;
+}
+
+.ws-medical-history-actions button.ws-no.is-selected {
+  border-color: #d94a4a;
+  background: #d94a4a;
+  color: #fff;
+}
+
+.ws-medical-history-actions button.ws-yes.is-selected {
+  border-color: #239653;
+  background: #239653;
+  color: #fff;
+}
+
+.ws-medical-history-detail {
+  grid-column: 1 / -1;
+  display: block;
+  min-width: 0;
+  width: 100%;
+  height: 22px;
+  margin: 0;
+  padding: 3px 6px;
+  box-sizing: border-box;
+  border: 1px solid #dce2e7;
+  border-radius: 4px;
+  background: #fff;
+  color: #263746;
+  font: 400 10px "Sarabun", sans-serif;
+}
+
+@media (max-width: 520px) {
+  .ws-medical-history {
+    grid-template-columns: minmax(0, 1fr);
+    column-gap: 0;
+    row-gap: 2px;
+  }
+
+  .ws-medical-history-row > label {
+    font-size: 9px;
+  }
+}
+
+/* Use the same v-shaped dropdown arrow across all visible workspace selects */
+.nursing-workspace-page select:not(.ws-cc-native-select) {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 28px !important;
+  background-color: #fff;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='m2.5 4.5 3.5 3 3.5-3' fill='none' stroke='%23424a50' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 9px center;
 }

@@ -1,4 +1,6 @@
 @page "/workspace"
+@using System.Linq
+@inject IJSRuntime JS
 
 <PageTitle>พยาบาล</PageTitle>
 
@@ -12,105 +14,761 @@
 
         <section class="nursing-workspace-main">
             <div class="workspace-main-actions">
-                <button class="ws-btn ws-btn-primary"><svg class="ws-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v8H6z"/></svg>พิมพ์ใบรับรอง</button>
-                <span class="ws-toggle"><i></i>Auto Weight &amp; Height from OPD</span>
-                <span class="ws-toggle"><i></i>Auto Screening OPD</span>
+                <button type="button" class="ws-btn ws-btn-primary" @onclick="PrintCertificate"><svg class="ws-icon"
+                                                                                                     viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                    d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+                    <path d="M6 14h12v8H6z" />
+                </svg>พิมพ์ใบรับรอง</button>
+                <button type="button" class="ws-toggle @(AutoVitals ? "is-active" : "")"
+                        @onclick="ToggleAutoVitals"><i></i>Auto Weight &amp; Height from OPD</button>
+                <button type="button" class="ws-toggle @(AutoScreening ? "is-active" : "")"
+                        @onclick="ToggleAutoScreening"><i></i>Auto Screening OPD</button>
             </div>
 
             <div class="workspace-columns">
                 <div class="workspace-column">
                     <section class="ws-card">
-                        <header class="ws-card-heading"><svg class="ws-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v16h18V5a2 2 0 0 0-2-2h-3"/><path d="M8 3h8v4H8zM7 12h10M7 16h7"/></svg>ข้อมูลการรับผู้ป่วย</header>
+                        <header class="ws-card-heading"><svg class="ws-icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M8 3H5a2 2 0 0 0-2 2v16h18V5a2 2 0 0 0-2-2h-3" />
+                            <path d="M8 3h8v4H8zM7 12h10M7 16h7" />
+                        </svg>ข้อมูลการรับผู้ป่วย</header>
                         <div class="ws-two-fields">
-                            <label>ประเภทผู้ป่วย <b>*</b><select><option>เลือก</option></select></label>
-                            <label>ลักษณะการมา<select><option>เลือก</option></select></label>
+                            <label>ประเภทผู้ป่วย <b>*</b><select class="ws-dropdown-arrow" @bind="PatientType" @bind:after="MarkChanged">
+                                <option value="">เลือก</option>
+                                <option>ผู้ป่วยระยะพักฟื้น</option>
+                                <option>ผู้ป่วยที่อยู่ในภาวะเจ็บป่วยแต่ไม่รุนแรง</option>
+                                <option>ผู้ป่วยที่อยู่ในภาวะกึ่งอันตราย</option>
+                                <option>ผู้ป่วยที่อยู่ในภาวะอันตราย</option>
+                                <option>ผู้ป่วยที่อยู่ในภาวะวิกฤติ</option>
+                            </select></label>
+                            <label>ลักษณะการมา<select class="ws-dropdown-arrow" @bind="ArrivalType" @bind:after="MarkChanged">
+                                <option value="">เลือก</option>
+                                <option>เดินได้</option>
+                                <option>รถเข็นนั่ง</option>
+                                <option>รถเข็นนั่ง (Oxygen)</option>
+                                <option>เปลนอน</option>
+                                <option>เปลนอน (Oxygen)</option>
+                                <option>ไม่มีผู้ป่วยมา</option>
+                            </select></label>
                         </div>
                         <label class="ws-field-label">ระดับความฉุกเฉิน <b>*</b></label>
                         <div class="ws-triage">
-                            <span class="level-1">Level 1<small>Resuscitation</small></span>
-                            <span class="level-2">Level 2<small>Emergency</small></span>
-                            <span class="level-3">Level 3<small>Urgent</small></span>
-                            <span class="level-4">Level 4<small>Semi-Urgent</small></span>
-                            <span class="level-5">Level 5<small>Non-urgent</small></span>
+                            <button type="button" class="level-1 @(TriageLevel == 1 ? "is-selected" : "")"
+                                    @onclick="() => SetTriage(1)">Level 1<small>Resuscitation</small></button>
+                            <button type="button" class="level-2 @(TriageLevel == 2 ? "is-selected" : "")"
+                                    @onclick="() => SetTriage(2)">Level 2<small>Emergency</small></button>
+                            <button type="button" class="level-3 @(TriageLevel == 3 ? "is-selected" : "")"
+                                    @onclick="() => SetTriage(3)">Level 3<small>Urgent</small></button>
+                            <button type="button" class="level-4 @(TriageLevel == 4 ? "is-selected" : "")"
+                                    @onclick="() => SetTriage(4)">Level 4<small>Semi-Urgent</small></button>
+                            <button type="button" class="level-5 @(TriageLevel == 5 ? "is-selected" : "")"
+                                    @onclick="() => SetTriage(5)">Level 5<small>Non-urgent</small></button>
                         </div>
-                        <label class="ws-field-label">CC (Chief Complaint) <b>*</b><select><option>เลือกหรือพิมพ์ค้นหาอาการสำคัญ</option></select></label>
+                        <div class="ws-field-label ws-cc-field">
+                            <label for="ws-cc-search">CC (Chief Complaint) <b>*</b></label>
+                            <div class="ws-cc-combobox" @onfocusout="CloseChiefComplaintDropdown">
+                                <div class="ws-cc-input-wrap">
+                                    <input id="ws-cc-search" class="ws-cc-search" type="search"
+                                           value="@(ChiefComplaintDropdownOpen ? ChiefComplaintSearch : ChiefComplaint)"
+                                           placeholder="ค้นหาหรือเลือก CC..."
+                                           @onfocus="OpenChiefComplaintSearch"
+                                           @onclick="EnsureChiefComplaintDropdownOpen"
+                                           @oninput="UpdateChiefComplaintSearch" />
+                                    @if (ChiefComplaintDropdownOpen && !string.IsNullOrEmpty(ChiefComplaintSearch))
+                                    {
+                                        <button type="button" class="ws-cc-clear"
+                                                aria-label="ล้างข้อความค้นหา"
+                                                @onmousedown:preventDefault="true"
+                                                @onclick="ClearChiefComplaintSearch">×</button>
+                                    }
+                                    <button type="button" class="ws-cc-toggle"
+                                            aria-label="แสดงรายการ CC"
+                                            @onmousedown:preventDefault="true"
+                                            @onclick="ToggleChiefComplaintDropdown">▾</button>
+                                </div>
+                                @if (ChiefComplaintDropdownOpen)
+                                {
+                                    <div class="ws-cc-table-wrap">
+                                        <table class="ws-cc-table">
+                                            <thead><tr><th>รหัส</th><th>ชื่อ</th></tr></thead>
+                                            <tbody>
+                                                @foreach (var item in FilteredChiefComplaintOptions)
+                                                {
+                                                    <tr @onmousedown:preventDefault="true" @onclick="() => SelectChiefComplaint(item)">
+                                                        <td>@item.Code</td><td>@item.Name</td>
+                                                    </tr>
+                                                }
+                                                @if (!FilteredChiefComplaintOptions.Any())
+                                                {
+                                                    <tr><td colspan="2" class="ws-cc-empty">ไม่พบรายการที่ค้นหา</td></tr>
+                                                }
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                }
+                            </div>
+                            <select class="ws-cc-native-select" @bind="ChiefComplaint" @bind:after="MarkChanged">
+                                <option value="">เลือก CC หรือพิมพ์ตัวอักษรเพื่อค้นหา</option>
+                                <optgroup label="Admit ward">
+                                    <option value="00.01ERAd - Admit ward Ortho">00.01ERAd - Admit ward Ortho</option>
+                                    <option value="00.02ERAd - Admit ward ICU">00.02ERAd - Admit ward ICU</option>
+                                    <option value="00.03ERAd - Admit ward จักษุ">00.03ERAd - Admit ward จักษุ</option>
+                                    <option value="00.04ERAd - Admit ward ENT">00.04ERAd - Admit ward ENT</option>
+                                    <option value="00.05ERAd - Admit ward Med 1">00.05ERAd - Admit ward Med 1</option>
+                                    <option value="00.06ERAd - Admit ward Med 2">00.06ERAd - Admit ward Med 2</option>
+                                    <option value="00.07ERAd - Admit ward IMC">00.07ERAd - Admit ward IMC</option>
+                                    <option value="00.08ERAd - Admit ward ศัลยกรรม">00.08ERAd - Admit ward ศัลยกรรม</option>
+                                    <option value="00.09ERAd - Admit ward Palliative">00.09ERAd - Admit ward Palliative</option>
+                                    <option value="00.10ERAd - Admit ward พ.90">00.10ERAd - Admit ward พ.90</option>
+                                </optgroup>
+                                <optgroup label="AO ward">
+                                    <option value="000.00ERAO - AO ward Ortho เพื่อรอตรวจพรุ่งนี้">000.00ERAO - AO ward Ortho เพื่อรอตรวจพรุ่งนี้</option>
+                                    <option value="000.01ERAO - AO ward จักษุ เพื่อรอตรวจพรุ่งนี้">000.01ERAO - AO ward จักษุ เพื่อรอตรวจพรุ่งนี้</option>
+                                    <option value="000.02ERAO - AO ward ENT เพื่อรอตรวจพรุ่งนี้">000.02ERAO - AO ward ENT เพื่อรอตรวจพรุ่งนี้</option>
+                                    <option value="000.03ERAO - AO ward ศัลยกรรม เพื่อรอตรวจพรุ่งนี้">000.03ERAO - AO ward ศัลยกรรม เพื่อรอตรวจพรุ่งนี้</option>
+                                    <option value="000.05ERAO - AO ward Med 1 เพื่อรอตรวจพรุ่งนี้">000.05ERAO - AO ward Med 1 เพื่อรอตรวจพรุ่งนี้</option>
+                                    <option value="000.06ERAO - AO ward Med 2 เพื่อรอตรวจพรุ่งนี้">000.06ERAO - AO ward Med 2 เพื่อรอตรวจพรุ่งนี้</option>
+                                    <option value="000.07ERAO - AO ward IMC เพื่อรอตรวจพรุ่งนี้">000.07ERAO - AO ward IMC เพื่อรอตรวจพรุ่งนี้</option>
+                                    <option value="000.08ERAO - AO ward ortho เพื่อไปตรวจรพ.อื่น">000.08ERAO - AO ward ortho เพื่อไปตรวจรพ.อื่น</option>
+                                    <option value="000.09ERAO - AO ward จักษุ เพื่อไปตรวจรพ.อื่น">000.09ERAO - AO ward จักษุ เพื่อไปตรวจรพ.อื่น</option>
+                                    <option value="000.10ERAO - AO ward ENT เพื่อไปตรวจรพ.อื่น">000.10ERAO - AO ward ENT เพื่อไปตรวจรพ.อื่น</option>
+                                    <option value="000.11ERAO - AO ward ศัลยกรรม เพื่อไปตรวจรพ.อื่น">000.11ERAO - AO ward ศัลยกรรม เพื่อไปตรวจรพ.อื่น</option>
+                                    <option value="000.12ERAO - AO ward Med 1 เพื่อไปตรวจรพ.อื่น">000.12ERAO - AO ward Med 1 เพื่อไปตรวจรพ.อื่น</option>
+                                    <option value="000.13ERAO - AO ward Med 2 เพื่อไปตรวจรพ.อื่น">000.13ERAO - AO ward Med 2 เพื่อไปตรวจรพ.อื่น</option>
+                                    <option value="000.14ERAO - AO ward Ortho เพื่อไป MRI ที่ศูนย์รัชวิภา">000.14ERAO - AO ward Ortho เพื่อไป MRI ที่ศูนย์รัชวิภา</option>
+                                    <option value="000.15ERAO - AO ward ENT เพื่อรอกลับวัด">000.15ERAO - AO ward ENT เพื่อรอกลับวัด</option>
+                                    <option value="000.16ERAO - AO ward ortho เพื่อรอกลับวัด">000.16ERAO - AO ward ortho เพื่อรอกลับวัด</option>
+                                    <option value="000.17ERAO - AO ward จักษุ เพื่อรอกลับวัด">000.17ERAO - AO ward จักษุ เพื่อรอกลับวัด</option>
+                                    <option value="000.18ERAO - AO ward ศัลยกรรม เพื่อรอกลับวัด">000.18ERAO - AO ward ศัลยกรรม เพื่อรอกลับวัด</option>
+                                    <option value="000.19ERAO - AO ward ENT เพื่อรอกลับวัด">000.19ERAO - AO ward ENT เพื่อรอกลับวัด</option>
+                                    <option value="000.20ERAO - AO ward Med 1 เพื่อรอกลับวัด">000.20ERAO - AO ward Med 1 เพื่อรอกลับวัด</option>
+                                    <option value="000.21ERAO - AO ward Med 2 เพื่อรอกลับวัด">000.21ERAO - AO ward Med 2 เพื่อรอกลับวัด</option>
+                                    <option value="000.22ERAO - AO ward ortho เพื่อรอล้างไต">000.22ERAO - AO ward ortho เพื่อรอล้างไต</option>
+                                    <option value="000.23ERAO - AO ward จักษุ เพื่อรอล้างไต">000.23ERAO - AO ward จักษุ เพื่อรอล้างไต</option>
+                                    <option value="000.24ERAO - AO ward ENT เพื่อรอล้างไต">000.24ERAO - AO ward ENT เพื่อรอล้างไต</option>
+                                    <option value="000.25ERAO - AO ward ศัลยกรรม เพื่อรอล้างไต">000.25ERAO - AO ward ศัลยกรรม เพื่อรอล้างไต</option>
+                                    <option value="000.26ERAO - AO ward Med 1 เพื่อรอล้างไต">000.26ERAO - AO ward Med 1 เพื่อรอล้างไต</option>
+                                    <option value="000.27ERAO - AO ward Med 2 เพื่อรอล้างไต">000.27ERAO - AO ward Med 2 เพื่อรอล้างไต</option>
+                                    <option value="000.28ERAO - AO ward พ.90 เพื่อรอตรวจพรุ่งนี้">000.28ERAO - AO ward พ.90 เพื่อรอตรวจพรุ่งนี้</option>
+                                </optgroup>
+                                <optgroup label="Refer">
+                                    <option value="001.01ERRe - รับ Refer">001.01ERRe - รับ Refer</option>
+                                    <option value="001.02ERRe - Refer ไปสถาบันประสาทวิทยา">001.02ERRe - Refer ไปสถาบันประสาทวิทยา</option>
+                                </optgroup>
+                            </select>
+                        </div>
                         <div class="ws-two-fields ws-fields-bottom">
-                            <label>วันที่คาดว่าจะจำหน่าย<input /></label>
-                            <label>หมายเหตุ<input /></label>
-                        </div>
-                    </section>
+                            <label>วันที่คาดว่าจะจำหน่าย<input type="date" @bind="ExpectedDischarge"
+                                                                   @bind:after="MarkChanged" /></label>
+                                <label>หมายเหตุ<input @bind="AdmissionNote" @bind:after="MarkChanged" /></label>
+                            </div>
+                        </section>
 
-                    <section class="ws-card">
-                        <header class="ws-card-heading ws-heading-between"><span><svg class="ws-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 18V5M2 15h20v6M22 18V9a2 2 0 0 0-2-2H9v8"/><path d="M2 11h7M6 8v6"/></svg>เตียง</span><div><button class="ws-btn ws-btn-green"><svg class="ws-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>รับเข้าหอ</button><button class="ws-btn ws-btn-primary"><svg class="ws-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h14M17 3l4 4-4 4M17 17H3m4-4-4 4 4 4"/></svg>ย้ายหอ/เตียง</button><button class="ws-btn ws-btn-primary"><svg class="ws-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m16 3 5 5-5 5M21 8H8a5 5 0 0 0 0 10h8"/></svg>สลับเตียง</button></div></header>
-                        <textarea class="ws-textarea" placeholder="ยังไม่มีข้อมูลการรับเข้าหอหรือการย้ายเตียง"></textarea>
-                    </section>
+                        <section class="ws-card">
+                            <header class="ws-card-heading ws-heading-between"><span><svg class="ws-icon"
+                                                                                          viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M2 18V5M2 15h20v6M22 18V9a2 2 0 0 0-2-2H9v8" />
+                                <path d="M2 11h7M6 8v6" />
+                            </svg>เตียง</span>
+                            <div><button type="button" class="ws-btn ws-btn-green" @onclick="AdmitToWard"><svg
+                                class="ws-icon" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M12 5v14M5 12h14" />
+                            </svg>รับเข้าหอ</button><button type="button" class="ws-btn ws-btn-primary"
+                                                        @onclick="MoveBed"><svg class="ws-icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M7 7h14M17 3l4 4-4 4M17 17H3m4-4-4 4 4 4" />
+                        </svg>ย้ายหอ/เตียง</button><button type="button" class="ws-btn ws-btn-primary"
+                                                       @onclick="SwapBed"><svg class="ws-icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="m16 3 5 5-5 5M21 8H8a5 5 0 0 0 0 10h8" />
+                    </svg>สลับเตียง</button></div>
+                </header>
+                <textarea class="ws-textarea" @bind="BedNote" @bind:after="MarkChanged"
+                          placeholder="ยังไม่มีข้อมูลการรับเข้าหอหรือการย้ายเตียง"></textarea>
+            </section>
 
-                    <section class="ws-card">
-                        <header class="ws-card-heading ws-heading-between"><span><svg class="ws-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v16h18V5a2 2 0 0 0-2-2h-3"/><path d="M8 3h8v4H8zM7 12h10M7 16h6"/></svg>IH</span><div><button class="ws-btn ws-btn-primary">แบบบันทึก</button><button class="ws-btn ws-btn-primary">ทำซ้ำ</button><button class="ws-btn ws-btn-primary">Hx of IH</button></div></header>
-                        <textarea class="ws-textarea" placeholder="กรอกบันทึก IH"></textarea>
-                    </section>
+            <section class="ws-card">
+                <header class="ws-card-heading ws-heading-between"><span><svg class="ws-icon"
+                                                                              viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M8 3H5a2 2 0 0 0-2 2v16h18V5a2 2 0 0 0-2-2h-3" />
+                    <path d="M8 3h8v4H8zM7 12h10M7 16h6" />
+                </svg>IH</span>
+                <div><button type="button" class="ws-btn ws-btn-primary"
+                                 @onclick="CopyIH">แบบบันทึก</button><button type="button"
+                                                                class="ws-btn ws-btn-primary" @onclick="CopyTreatment">ทำซ้ำ</button><button
+                    type="button" class="ws-btn ws-btn-primary" @onclick="ShowIHHistory">Hx of
+                    IH</button></div>
+                </header>
+                <textarea class="ws-textarea" @bind="IHNote" @bind:after="MarkChanged"
+                          placeholder="กรอกบันทึก IH"></textarea>
+            </section>
 
-                    <section class="ws-card">
-                        <header class="ws-card-heading ws-heading-between"><span><svg class="ws-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3H5a2 2 0 0 0-2 2v16h18V5a2 2 0 0 0-2-2h-4"/><path d="M9 3h6v4H9zM7 13l3 3 7-7"/></svg>แผนการรักษา</span><button class="ws-btn ws-btn-primary">ทำซ้ำ</button></header>
-                        <textarea class="ws-textarea" placeholder="กรอกแผนการรักษา"></textarea>
-                    </section>
+            <section class="ws-card">
+                <header class="ws-card-heading ws-heading-between"><span><svg class="ws-icon"
+                                                                              viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M9 3H5a2 2 0 0 0-2 2v16h18V5a2 2 0 0 0-2-2h-4" />
+                    <path d="M9 3h6v4H9zM7 13l3 3 7-7" />
+                </svg>แผนการรักษา</span><button type="button" class="ws-btn ws-btn-primary"
+                                                @onclick="CopyTreatment">ทำซ้ำ</button></header>
+                <textarea class="ws-textarea" @bind="TreatmentPlan" @bind:after="MarkChanged"
+                          placeholder="กรอกแผนการรักษา"></textarea>
+            </section>
 
-                    <section class="ws-card">
-                        <header class="ws-card-heading ws-heading-between"><span><svg class="ws-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16h16V8z"/><path d="M14 2v6h6M8 13h8M8 17h8"/></svg>ข้อมูล OPD</span><div><button class="ws-btn ws-btn-primary">PI</button><button class="ws-btn ws-btn-primary">PE</button></div></header>
-                        <textarea class="ws-textarea" placeholder="กรอกข้อความ"></textarea>
-                        <div class="ws-two-panels"><div><b>PI</b><span>ยังไม่มีข้อมูล</span></div><div><b>PE</b><span>ยังไม่มีข้อมูล</span></div></div>
-                    </section>
-
-                    <section class="ws-card">
-                        <header class="ws-card-heading ws-heading-between"><span><svg class="ws-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v16h18V5a2 2 0 0 0-2-2h-3"/><path d="M8 3h8v4H8zM7 12h10M7 16h6"/></svg>Order</span><button class="ws-btn ws-btn-primary">เปิด Doctor Order<svg class="ws-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></header>
-                        <div class="ws-order-grid">
-                            <div><b>Order 1 Day <em>0</em></b><textarea placeholder="กรอกรายการ Order 1 Day"></textarea></div>
-                            <div><b>Order for Cont. <em>0</em></b><textarea placeholder="กรอกรายการ Order for Cont."></textarea></div>
-                        </div>
-                    </section>
+            <section class="ws-card">
+                <header class="ws-card-heading ws-heading-between"><span><svg class="ws-icon"
+                                                                              viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16h16V8z" />
+                    <path d="M14 2v6h6M8 13h8M8 17h8" />
+                </svg>ข้อมูล OPD</span>
+                <div><button type="button" class="ws-btn ws-btn-primary"
+                                 @onclick="InsertPI">PI</button><button type="button" class="ws-btn ws-btn-primary"
+                                                           @onclick="InsertPE">PE</button></div>
+                </header>
+                <textarea class="ws-textarea" @bind="OPDNote" @bind:after="MarkChanged"
+                          placeholder="กรอกข้อความ"></textarea>
+                <div class="ws-two-panels">
+                    <div><b>PI</b><span>@(string.IsNullOrWhiteSpace(PIText) ? "ยังไม่มีข้อมูล" : PIText)</span>
+                    </div>
+                    <div><b>PE</b><span>@(string.IsNullOrWhiteSpace(PEText) ? "ยังไม่มีข้อมูล" : PEText)</span>
+                    </div>
                 </div>
+            </section>
 
-                <div class="workspace-column">
-                    <section class="ws-card">
-                        <header class="ws-card-heading"><svg class="ws-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12h-4l-3 8-6-16-3 8H2"/></svg>สัญญาณชีพ / สัดส่วนร่างกาย</header>
-                        <div class="ws-vitals">
-                            <label>น้ำหนัก (กก.)<input placeholder="น้ำหนัก" /></label>
-                            <label>ส่วนสูง (ซม.)<input placeholder="ส่วนสูง" /></label>
-                            <label class="is-blue">BMI<input placeholder="BMI" /></label>
-                            <label class="is-blue">BSA<input placeholder="BSA" /></label>
-                            <label>รอบเอว (ซม.)<input placeholder="รอบเอว" /></label>
-                        </div>
-                    </section>
-
-                    <section class="ws-card">
-                        <header class="ws-card-heading"><svg class="ws-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/><path d="M12 8v5M12 17h.01"/></svg>ประวัติแพ้ยา / โรคประจำตัว</header>
-                        <div class="ws-history-row"><label>แพ้ยาหรือสิ่งสัมผัส</label><input placeholder="ระบุรายละเอียด" /><button class="ws-no">ไม่มี</button><button class="ws-yes">ใช่</button></div>
-                        <div class="ws-history-row"><label>แพ้อาหาร/อื่น ๆ</label><input placeholder="ระบุรายละเอียด" /><button class="ws-no">ไม่มี</button><button class="ws-yes">ใช่</button></div>
-                        <div class="ws-history-row"><label>มีโรคประจำตัว</label><input placeholder="ระบุรายละเอียด" /><button class="ws-no">ไม่มี</button><button class="ws-yes">ใช่</button></div>
-                        <div class="ws-history-row"><label>ยาที่ใช้อยู่ปัจจุบัน</label><button class="ws-no">ไม่มี</button><button class="ws-yes">มี</button><input placeholder="รายละเอียด / Med Reconcile" /></div>
-                    </section>
-
-                    <section class="ws-card">
-                        <header class="ws-card-heading"><svg class="ws-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3H6a2 2 0 0 0-2 2v16h16V5a2 2 0 0 0-2-2h-4"/><path d="M9 3h6v4H9zM8 12h8M8 16h8"/></svg>ประวัติการใช้ยา / สารเสพติด</header>
-                        <div class="ws-choice-row"><label>บุหรี่</label><button class="is-selected">ไม่สูบ</button><button>สูบ</button><label>เหล้า</label><button class="is-selected">ไม่ดื่ม</button><button>ดื่ม</button></div>
-                        <div class="ws-two-fields"><label>ประวัติการใช้ยาสูบ / แพทย์ที่เลือก<input /></label><label>ประวัติการใช้สารเสพติดอื่น<input /></label></div>
-                        <label class="ws-field-label">สิ่งเสพติด<input /></label>
-                    </section>
-
-                    <section class="ws-card">
-                        <header class="ws-card-heading ws-heading-between"><span><svg class="ws-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M8 9h8"/></svg>อุปกรณ์ที่ติดตาม</span><button class="ws-btn ws-btn-green"><svg class="ws-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>เพิ่ม</button></header>
-                        <div class="ws-table-head"><span>รายการ</span><span>วันที่เริ่มต้น</span><span>วันที่สิ้นสุด</span><span>จำนวน</span><i></i></div>
-                        <div class="ws-table-inputs"><input placeholder="ชื่ออุปกรณ์" /><input /><input /><input placeholder="จำนวน" /><button class="ws-delete" aria-label="ลบรายการ"><svg class="ws-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v5M14 11v5"/></svg></button></div>
-                    </section>
-
-                    <section class="ws-card">
-                        <header class="ws-card-heading"><svg class="ws-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M7 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM16 11h6M19 8v6"/></svg>แพทย์ที่ดูแล</header>
-                        <div class="ws-doctor-actions"><button class="ws-btn ws-btn-green"><svg class="ws-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>เจ้าของไข้</button><button class="ws-btn ws-btn-primary"><svg class="ws-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>เปลี่ยนแพทย์เจ้าของไข้</button><button class="ws-btn ws-btn-primary"><svg class="ws-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>ที่ปรึกษาประจำบ้าน</button></div>
-                        <div class="ws-table-head ws-doctor-head"><span>แพทย์</span><span>บทบาท</span><span>ตั้งแต่</span><span>ถึง</span><i></i></div>
-                        <div class="ws-doctor-inputs"><input value="นาย admXX 130" /><select><option>เจ้าของไข้</option></select><input /><input /><button class="ws-delete" aria-label="ลบรายการ"><svg class="ws-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v5M14 11v5"/></svg></button></div>
-                    </section>
-                </div>
+            <section class="ws-card">
+                <header class="ws-card-heading ws-heading-between"><span><svg class="ws-icon"
+                                                                              viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M8 3H5a2 2 0 0 0-2 2v16h18V5a2 2 0 0 0-2-2h-3" />
+                    <path d="M8 3h8v4H8zM7 12h10M7 16h6" />
+                </svg>Order</span><button type="button" class="ws-btn ws-btn-primary"
+                                      @onclick="OpenDoctorOrder">เปิด Doctor Order<svg class="ws-icon" viewBox="0 0 24 24"
+                                                             aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg></button></header>
+            <div class="ws-order-grid">
+                <div><b>Order 1 Day <em>@CountLines(OrderOneDay)</em></b><textarea @bind="OrderOneDay"
+                                                                                       @bind:after="MarkChanged" placeholder="กรอกรายการ Order 1 Day"></textarea></div>
+                    <div><b>Order for Cont. <em>@CountLines(OrderContinuous)</em></b><textarea
+                        @bind="OrderContinuous" @bind:after="MarkChanged"
+                        placeholder="กรอกรายการ Order for Cont."></textarea></div>
+                    </div>
+                </section>
             </div>
-        </section>
-    </div>
-</main>
+
+            <div class="workspace-column">
+                <section class="ws-card">
+                    <header class="ws-card-heading"><svg class="ws-icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M22 12h-4l-3 8-6-16-3 8H2" />
+                    </svg>สัญญาณชีพ / สัดส่วนร่างกาย</header>
+                    <div class="ws-vitals">
+                        <label>น้ำหนัก (กก.)<input type="number" min="0" step="0.1" @bind="Weight"
+                                                       @bind:after="CalculateBodyMetrics" placeholder="น้ำหนัก" /></label>
+                            <label>ส่วนสูง (ซม.)<input type="number" min="0" step="0.1" @bind="Height"
+                                                           @bind:after="CalculateBodyMetrics" placeholder="ส่วนสูง" /></label>
+                                <label class="is-blue">BMI<input value="@BMI" readonly placeholder="BMI" /></label>
+                                <label class="is-blue">BSA<input value="@BSA" readonly placeholder="BSA" /></label>
+                                <label>รอบเอว (ซม.)<input type="number" min="0" step="0.1" @bind="Waist"
+                                                              @bind:after="MarkChanged" placeholder="รอบเอว" /></label>
+                                </div>
+                            </section>
+
+                            <section class="ws-card">
+                                <header class="ws-card-heading"><svg class="ws-icon" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z" />
+                                    <path d="M12 8v5M12 17h.01" />
+                                </svg>ประวัติแพ้ยา / โรคประจำตัว</header>
+                                <div class="ws-medical-history">
+                                    <div class="ws-medical-history-item">
+                                        <div class="ws-medical-history-row">
+                                            <label>แพ้ยาหรือสิ่งสัมผัส</label>
+                                            @if (DrugAllergy)
+                                            {
+                                                <input class="ws-medical-history-detail" @bind="DrugAllergyNote" @bind:after="MarkChanged" placeholder="ระบุรายละเอียดการแพ้ยา / สิ่งสัมผัส" />
+                                            }
+                                            <div class="ws-medical-history-actions">
+                                                <button type="button" class="ws-no @(DrugAllergy ? "" : "is-selected")"
+                                                        @onclick="() => SetDrugAllergy(false)">ไม่มี</button>
+                                                <button type="button" class="ws-yes @(DrugAllergy ? "is-selected" : "")"
+                                                        @onclick="() => SetDrugAllergy(true)">ใช่</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="ws-medical-history-item">
+                                        <div class="ws-medical-history-row">
+                                            <label>แพ้อาหาร / อื่น ๆ</label>
+                                            @if (FoodAllergy)
+                                            {
+                                                <input class="ws-medical-history-detail" @bind="OtherAllergyNote" @bind:after="MarkChanged" placeholder="ระบุรายละเอียดการแพ้อาหาร / อื่น ๆ" />
+                                            }
+                                            <div class="ws-medical-history-actions">
+                                                <button type="button" class="ws-no @(FoodAllergy ? "" : "is-selected")"
+                                                        @onclick="() => SetFoodAllergy(false)">ไม่มี</button>
+                                                <button type="button" class="ws-yes @(FoodAllergy ? "is-selected" : "")"
+                                                        @onclick="() => SetFoodAllergy(true)">ใช่</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="ws-medical-history-item">
+                                        <div class="ws-medical-history-row">
+                                            <label>มีโรคประจำตัว</label>
+                                            @if (HasChronicDisease)
+                                            {
+                                                <input class="ws-medical-history-detail" @bind="ChronicDiseaseNote" @bind:after="MarkChanged" placeholder="ระบุโรคประจำตัว" />
+                                            }
+                                            <div class="ws-medical-history-actions">
+                                                <button type="button" class="ws-no @(HasChronicDisease ? "" : "is-selected")"
+                                                        @onclick="() => SetChronicDisease(false)">ไม่มี</button>
+                                                <button type="button" class="ws-yes @(HasChronicDisease ? "is-selected" : "")"
+                                                        @onclick="() => SetChronicDisease(true)">ใช่</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="ws-medical-history-item">
+                                        <div class="ws-medical-history-row">
+                                            <label>ยาที่ใช้อยู่ปัจจุบัน</label>
+                                            @if (HasCurrentMedication)
+                                            {
+                                                <input class="ws-medical-history-detail" @bind="CurrentMedicationNote" @bind:after="MarkChanged" placeholder="รายละเอียด / Med Reconcile" />
+                                            }
+                                            <div class="ws-medical-history-actions">
+                                                <button type="button" class="ws-no @(HasCurrentMedication ? "" : "is-selected")"
+                                                        @onclick="() => SetCurrentMedication(false)">ไม่มี</button>
+                                                <button type="button" class="ws-yes @(HasCurrentMedication ? "is-selected" : "")"
+                                                        @onclick="() => SetCurrentMedication(true)">มี</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                            </section>
+
+                                            <section class="ws-card">
+                                                <header class="ws-card-heading"><svg class="ws-icon" viewBox="0 0 24 24" aria-hidden="true">
+                                                    <path d="M10 3H6a2 2 0 0 0-2 2v16h16V5a2 2 0 0 0-2-2h-4" />
+                                                    <path d="M9 3h6v4H9zM8 12h8M8 16h8" />
+                                                </svg>ประวัติการใช้ยา / สารเสพติด</header>
+                                                <div class="ws-substance-grid">
+                                                    <div class="ws-substance-item">
+                                                        <label class="ws-substance-label">บุหรี่</label>
+                                                        <div class="ws-substance-options">
+                                                            <button type="button" class="ws-no @(Smoking == "ไม่สูบ" ? "is-selected" : "")"
+                                                                    @onclick='() => SetSmoking("ไม่สูบ")'>ไม่สูบ</button>
+                                                            <button type="button" class="ws-yes @(Smoking == "สูบ" ? "is-selected" : "")"
+                                                                    @onclick='() => SetSmoking("สูบ")'>สูบ</button>
+                                                        </div>
+                                                        @if (Smoking == "สูบ")
+                                                        {
+                                                            <label class="ws-field-label">ความถี่ในการสูบบุหรี่ <b>*</b>
+                                                                <select @bind="SmokingFrequency" @bind:after="MarkChanged">
+                                                                    <option value="">เลือกความถี่</option>
+                                                                    <option>สูบบางครั้ง</option>
+                                                                    <option>สูบประจำ</option>
+                                                                    <option>เลิกสูบ</option>
+                                                                </select>
+                                                            </label>
+                                                        }
+                                                    </div>
+                                                    <div class="ws-substance-item">
+                                                        <label class="ws-substance-label">เหล้า</label>
+                                                        <div class="ws-substance-options">
+                                                            <button type="button" class="ws-no @(Alcohol == "ไม่ดื่ม" ? "is-selected" : "")"
+                                                                    @onclick='() => SetAlcohol("ไม่ดื่ม")'>ไม่ดื่ม</button>
+                                                            <button type="button" class="ws-yes @(Alcohol == "ดื่ม" ? "is-selected" : "")"
+                                                                    @onclick='() => SetAlcohol("ดื่ม")'>ดื่ม</button>
+                                                        </div>
+                                                        @if (Alcohol == "ดื่ม")
+                                                        {
+                                                            <label class="ws-field-label">ความถี่ในการดื่ม <b>*</b>
+                                                                <select @bind="AlcoholFrequency" @bind:after="MarkChanged">
+                                                                    <option value="">เลือกความถี่</option>
+                                                                    <option>ดื่มทุกวัน</option>
+                                                                    <option>ดื่มบ่อยครั้ง</option>
+                                                                    <option>ดื่มเป็นบางครั้ง</option>
+                                                                    <option>นานๆครั้ง</option>
+                                                                </select>
+                                                            </label>
+                                                        }
+                                                    </div>
+                                                </div>
+                                                <div class="ws-two-fields ws-substance-history">
+                                                    <label>ประวัติการใช้ยาอื่น / แพทย์ทางเลือก
+                                                        <details class="ws-cc-dropdown">
+                                                            <summary>
+                                                                <span>@(string.IsNullOrWhiteSpace(TobaccoHistory) ? "เลือกรายการ" : TobaccoHistory)</span>
+                                                                <span class="ws-cc-chevron" aria-hidden="true">▾</span>
+                                                            </summary>
+                                                            <div class="ws-cc-table-wrap">
+                                                                <table class="ws-cc-table">
+                                                                    <thead><tr><th>รหัส</th><th>ชื่อ</th></tr></thead>
+                                                                    <tbody>
+                                                                        <tr @onclick='() => SelectAlternativeMedicine("1 - ไม่มี")'><td>1</td><td>ไม่มี</td></tr>
+                                                                        <tr @onclick='() => SelectAlternativeMedicine("2 - มี")'><td>2</td><td>มี</td></tr>
+                                                                        <tr @onclick='() => SelectAlternativeMedicine("2.1 - มี_สมุนไพรไทย")'><td>2.1</td><td>มี_สมุนไพรไทย</td></tr>
+                                                                        <tr @onclick='() => SelectAlternativeMedicine("2.2 - มี_สมุนไพรจีน")'><td>2.2</td><td>มี_สมุนไพรจีน</td></tr>
+                                                                        <tr @onclick='() => SelectAlternativeMedicine("2.3 - มี_ยาบำรุง")'><td>2.3</td><td>มี_ยาบำรุง</td></tr>
+                                                                        <tr @onclick='() => SelectAlternativeMedicine("2.4 - มี_วิตามิน/อาหารเสริม")'><td>2.4</td><td>มี_วิตามิน/อาหารเสริม</td></tr>
+                                                                        <tr @onclick='() => SelectAlternativeMedicine("2.5 - มี_อื่นๆ")'><td>2.5</td><td>มี_อื่นๆ</td></tr>
+                                                                    </tbody>
+                                                                </table>
+                                                            </div>
+                                                        </details>
+                                                    </label>
+                                                    <label>ประวัติการใช้ยาละลายลิ่มเลือด
+                                                        <details class="ws-cc-dropdown">
+                                                            <summary>
+                                                                <span>@(string.IsNullOrWhiteSpace(SubstanceHistory) ? "เลือกรายการ" : SubstanceHistory)</span>
+                                                                <span class="ws-cc-chevron" aria-hidden="true">▾</span>
+                                                            </summary>
+                                                            <div class="ws-cc-table-wrap">
+                                                                <table class="ws-cc-table">
+                                                                    <thead><tr><th>รหัส</th><th>ชื่อ</th></tr></thead>
+                                                                    <tbody>
+                                                                        <tr @onclick='() => SelectThrombolyticHistory("1 - มี")'><td>1</td><td>มี</td></tr>
+                                                                        <tr @onclick='() => SelectThrombolyticHistory("2 - ไม่มี")'><td>2</td><td>ไม่มี</td></tr>
+                                                                        <tr @onclick='() => SelectThrombolyticHistory("3 - ไม่ทราบ/ไม่ได้นำยามา")'><td>3</td><td>ไม่ทราบ/ไม่ได้นำยามา</td></tr>
+                                                                    </tbody>
+                                                                </table>
+                                                            </div>
+                                                        </details>
+                                                    </label>
+                                                </div>
+                                                <label class="ws-field-label ws-substance-note">สิ่งเสพติด
+                                                    <select class="ws-dropdown-arrow" @bind="SubstanceNote" @bind:after="MarkChanged">
+                                                        <option value="">เลือกรายการ</option>
+                                                        <option value="เหล้า">เหล้า</option>
+                                                        <option value="บุหรี่">บุหรี่</option>
+                                                        <option value="กัญชา">กัญชา</option>
+                                                    </select>
+                                                </label>
+                                                        </section>
+
+                                                        <section class="ws-card">
+                                                            <header class="ws-card-heading ws-heading-between"><span><svg class="ws-icon"
+                                                                                                                          viewBox="0 0 24 24" aria-hidden="true">
+                                                                <rect x="3" y="4" width="18" height="13" rx="2" />
+                                                                <path d="M8 21h8M12 17v4M8 9h8" />
+                                                            </svg>อุปกรณ์ที่ติดตาม</span><button type="button" class="ws-btn ws-btn-green"
+                                                                                             @onclick="AddDevice"><svg class="ws-icon" viewBox="0 0 24 24" aria-hidden="true">
+                                                            <path d="M12 5v14M5 12h14" />
+                                                        </svg>เพิ่ม</button></header>
+                                                        <div class="ws-table-head">
+                                                            <span>รายการ</span><span>วันที่เริ่มต้น</span><span>วันที่สิ้นสุด</span><span>จำนวน</span><i></i>
+                                                        </div>
+                                                        @foreach (var device in Devices)
+                                                        {
+                                                            <div class="ws-table-inputs"><input @bind="device.Name" @bind:after="MarkChanged"
+                                                                                                    placeholder="ชื่ออุปกรณ์" /><input type="date" @bind="device.StartDate"
+                                                                                                   @bind:after="MarkChanged" /><input type="date" @bind="device.EndDate"
+                                                                                                   @bind:after="MarkChanged" /><input type="number" min="0" @bind="device.Quantity"
+                                                                                                   @bind:after="MarkChanged" placeholder="จำนวน" /><button type="button" class="ws-delete"
+                                                                                                                    @onclick="() => RemoveDevice(device.Id)" aria-label="ลบรายการ"><svg class="ws-icon"
+                                                                                                                                viewBox="0 0 24 24" aria-hidden="true">
+                                                                <path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v5M14 11v5" />
+                                                            </svg></button></div>
+                                                        }
+                                                    </section>
+
+                                                    <section class="ws-card">
+                                                        <header class="ws-card-heading"><svg class="ws-icon" viewBox="0 0 24 24" aria-hidden="true">
+                                                            <path
+                                                            d="M12 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M7 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM16 11h6M19 8v6" />
+                                                        </svg>แพทย์ที่ดูแล</header>
+                                                        <div class="ws-doctor-actions"><button type="button" class="ws-btn ws-btn-green"
+                                                                                               @onclick="AddDoctor"><svg class="ws-icon" viewBox="0 0 24 24" aria-hidden="true">
+                                                            <circle cx="12" cy="8" r="4" />
+                                                            <path d="M4 21a8 8 0 0 1 16 0" />
+                                                        </svg>เพิ่มแพทย์</button><button type="button" class="ws-btn ws-btn-primary"
+                                                                                         @onclick="SetPrimaryDoctor">กำหนดเจ้าของไข้</button><button type="button"
+                                                                                                                    class="ws-btn ws-btn-primary" @onclick="AddConsultDoctor">ที่ปรึกษาประจำบ้าน</button>
+                                                    </div>
+                                                    <div class="ws-table-head ws-doctor-head">
+                                                        <span>แพทย์</span><span>บทบาท</span><span>ตั้งแต่</span><span>ถึง</span><i></i>
+                                                    </div>
+                                                    @foreach (var doctor in Doctors)
+                                                    {
+                                                        <div class="ws-doctor-inputs"><input @bind="doctor.Name" @bind:after="MarkChanged"
+                                                                                                 placeholder="ชื่อแพทย์" /><select @bind="doctor.Role" @bind:after="MarkChanged">
+                                                            <option>เจ้าของไข้</option>
+                                                            <option>แพทย์ร่วมดูแล</option>
+                                                            <option>ที่ปรึกษา</option>
+                                                        </select><input type="date" @bind="doctor.StartDate" @bind:after="MarkChanged" /><input
+                                                        type="date" @bind="doctor.EndDate" @bind:after="MarkChanged" /><button type="button"
+                                                                                                                           class="ws-delete" @onclick="() => RemoveDoctor(doctor.Id)" aria-label="ลบรายการ"><svg
+                                                        class="ws-icon" viewBox="0 0 24 24" aria-hidden="true">
+                                                        <path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v5M14 11v5" />
+                                                    </svg></button></div>
+                                                }
+                                            </section>
+                                        </div>
+                                    </div>
+                                </section>
+                            </div>
+                        </main>
+
+
+@code {
+    private sealed class DeviceRow
+    {
+        public int Id { get; set; }
+        public string Name { get; set; } = ""; public DateTime?
+StartDate
+        { get; set; }
+        public DateTime? EndDate { get; set; }
+        public int Quantity { get; set; } = 1;
+    }
+    private sealed class DoctorRow
+    {
+        public int Id { get; set; }
+        public string Name { get; set; } = ""; public string Role
+        {
+            get; set;
+        } = "แพทย์ร่วมดูแล"; public DateTime? StartDate { get; set; }
+        public DateTime? EndDate { get; set; }
+    }
+
+    private string PatientType { get; set; } = "";
+    private string ArrivalType { get; set; } = "";
+    private int TriageLevel { get; set; } = 3;
+    private string ChiefComplaint { get; set; } = "";
+    private string ChiefComplaintSearch { get; set; } = "";
+    private bool ChiefComplaintDropdownOpen { get; set; }
+    private void OpenChiefComplaintSearch(FocusEventArgs args)
+    {
+        ChiefComplaintSearch = "";
+        ChiefComplaintDropdownOpen = true;
+    }
+    private void EnsureChiefComplaintDropdownOpen()
+    {
+        if (!ChiefComplaintDropdownOpen)
+        {
+            ChiefComplaintSearch = "";
+            ChiefComplaintDropdownOpen = true;
+        }
+    }
+    private void CloseChiefComplaintDropdown(FocusEventArgs args)
+    {
+        ChiefComplaintDropdownOpen = false;
+    }
+    private void ToggleChiefComplaintDropdown()
+    {
+        ChiefComplaintDropdownOpen = !ChiefComplaintDropdownOpen;
+        if (ChiefComplaintDropdownOpen) ChiefComplaintSearch = "";
+    }
+    private void UpdateChiefComplaintSearch(ChangeEventArgs args)
+    {
+        ChiefComplaintSearch = args.Value?.ToString() ?? "";
+        ChiefComplaintDropdownOpen = true;
+    }
+    private void ClearChiefComplaintSearch()
+    {
+        ChiefComplaintSearch = "";
+        ChiefComplaintDropdownOpen = true;
+    }
+    private IEnumerable<(string Code, string Name)> FilteredChiefComplaintOptions =>
+        ChiefComplaintOptions.Where(item =>
+            string.IsNullOrWhiteSpace(ChiefComplaintSearch) ||
+            item.Code.Contains(ChiefComplaintSearch, StringComparison.OrdinalIgnoreCase) ||
+            item.Name.Contains(ChiefComplaintSearch, StringComparison.OrdinalIgnoreCase));
+    private readonly (string Code, string Name)[] ChiefComplaintOptions =
+    {
+        ("00.01ERAd", "Admit ward Ortho"),
+        ("00.02ERAd", "Admit ward ICU"),
+        ("00.03ERAd", "Admit ward จักษุ"),
+        ("00.04ERAd", "Admit ward ENT"),
+        ("00.05ERAd", "Admit ward Med 1"),
+        ("00.06ERAd", "Admit ward Med 2"),
+        ("00.07ERAd", "Admit ward IMC"),
+        ("00.08ERAd", "Admit ward ศัลยกรรม"),
+        ("00.09ERAd", "Admit ward Palliative"),
+        ("00.10ERAd", "Admit ward พ.90"),
+        ("000.00ERAO", "AO ward Ortho เพื่อรอตรวจพรุ่งนี้"),
+        ("000.01ERAO", "AO ward จักษุ เพื่อรอตรวจพรุ่งนี้"),
+        ("000.02ERAO", "AO ward ENT เพื่อรอตรวจพรุ่งนี้"),
+        ("000.03ERAO", "AO ward ศัลยกรรม เพื่อรอตรวจพรุ่งนี้"),
+        ("000.05ERAO", "AO ward Med 1 เพื่อรอตรวจพรุ่งนี้"),
+        ("000.06ERAO", "AO ward Med 2 เพื่อรอตรวจพรุ่งนี้"),
+        ("000.07ERAO", "AO ward IMC เพื่อรอตรวจพรุ่งนี้"),
+        ("000.08ERAO", "AO ward ortho เพื่อไปตรวจรพ.อื่น"),
+        ("000.09ERAO", "AO ward จักษุ เพื่อไปตรวจรพ.อื่น"),
+        ("000.10ERAO", "AO ward ENT เพื่อไปตรวจรพ.อื่น"),
+        ("000.11ERAO", "AO ward ศัลยกรรม เพื่อไปตรวจรพ.อื่น"),
+        ("000.12ERAO", "AO ward Med 1 เพื่อไปตรวจรพ.อื่น"),
+        ("000.13ERAO", "AO ward Med 2 เพื่อไปตรวจรพ.อื่น"),
+        ("000.14ERAO", "AO ward Ortho เพื่อไป MRI ที่ศูนย์รัชวิภา"),
+        ("000.15ERAO", "AO ward ENT เพื่อรอกลับวัด"),
+        ("000.16ERAO", "AO ward ortho เพื่อรอกลับวัด"),
+        ("000.17ERAO", "AO ward จักษุ เพื่อรอกลับวัด"),
+        ("000.18ERAO", "AO ward ศัลยกรรม เพื่อรอกลับวัด"),
+        ("000.19ERAO", "AO ward ENT เพื่อรอกลับวัด"),
+        ("000.20ERAO", "AO ward Med 1 เพื่อรอกลับวัด"),
+        ("000.21ERAO", "AO ward Med 2 เพื่อรอกลับวัด"),
+        ("000.22ERAO", "AO ward ortho เพื่อรอล้างไต"),
+        ("000.23ERAO", "AO ward จักษุ เพื่อรอล้างไต"),
+        ("000.24ERAO", "AO ward ENT เพื่อรอล้างไต"),
+        ("000.25ERAO", "AO ward ศัลยกรรม เพื่อรอล้างไต"),
+        ("000.26ERAO", "AO ward Med 1 เพื่อรอล้างไต"),
+        ("000.27ERAO", "AO ward Med 2 เพื่อรอล้างไต"),
+        ("000.28ERAO", "AO ward พ.90 เพื่อรอตรวจพรุ่งนี้"),
+        ("001.01ERRe", "รับ Refer"),
+        ("001.02ERRe", "Refer ไปสถาบันประสาทวิทยา")
+    };
+    private void SelectChiefComplaint((string Code, string Name) item)
+    {
+        ChiefComplaint = $"{item.Code} - {item.Name}";
+        ChiefComplaintSearch = "";
+        ChiefComplaintDropdownOpen = false;
+        MarkChanged();
+    }
+    private void SelectAlternativeMedicine(string value)
+    {
+        TobaccoHistory = value;
+        MarkChanged();
+    }
+    private void SelectThrombolyticHistory(string value)
+    {
+        SubstanceHistory = value;
+        MarkChanged();
+    }
+    private void SelectSubstanceNote(string value)
+    {
+        SubstanceNote = value;
+        MarkChanged();
+    }
+    private DateTime? ExpectedDischarge { get; set; }
+    private string AdmissionNote { get; set; } = "";
+    private string BedNote { get; set; } = "";
+    private string IHNote { get; set; } = "";
+    private string TreatmentPlan { get; set; } = "";
+    private string OPDNote { get; set; } = "";
+    private string PIText { get; set; } = "";
+    private string PEText { get; set; } = "";
+    private string OrderOneDay { get; set; } = "";
+    private string OrderContinuous { get; set; } = "";
+    private decimal? Weight { get; set; }
+    private decimal? Height { get; set; }
+    private decimal? Waist { get; set; }
+    private string BMI => Weight > 0 && Height > 0 ? ((double)Weight.Value / Math.Pow((double)Height.Value / 100d,
+2)).ToString("0.00") : "";
+    private string BSA => Weight > 0 && Height > 0 ? Math.Sqrt((double)(Weight.Value * Height.Value /
+3600m)).ToString("0.00") : "";
+    private string DrugAllergyNote { get; set; } = "";
+    private string OtherAllergyNote { get; set; } = "";
+    private string ChronicDiseaseNote { get; set; } = "";
+    private string CurrentMedicationNote { get; set; } = "";
+    private bool DrugAllergy { get; set; }
+    private bool FoodAllergy { get; set; }
+    private bool HasChronicDisease { get; set; }
+    private bool HasCurrentMedication { get; set; }
+    private string Smoking { get; set; } = "ไม่สูบ";
+    private string Alcohol { get; set; } = "ไม่ดื่ม";
+    private string SmokingFrequency { get; set; } = "";
+    private string AlcoholFrequency { get; set; } = "";
+    private string TobaccoHistory { get; set; } = "";
+    private string SubstanceHistory { get; set; } = "";
+    private string SubstanceNote { get; set; } = "";
+    private bool AutoVitals { get; set; }
+    private bool AutoScreening { get; set; }
+    private bool IsSaved { get; set; }
+    private string ActionMessage { get; set; } = "";
+    private int NextDeviceId { get; set; } = 2;
+    private int NextDoctorId { get; set; } = 2;
+    private List<DeviceRow> Devices { get; set; } = new() { new() { Id = 1 } };
+    private List<DoctorRow> Doctors { get; set; } = new() { new() { Id = 1, Name = "นาย admXX 130", Role = "เจ้าของไข้" } };
+
+    private void MarkChanged() { IsSaved = false; ActionMessage = ""; }
+    private void SetTriage(int level) { TriageLevel = level; MarkChanged(); }
+    private void CalculateBodyMetrics() => MarkChanged();
+    private void ToggleAutoVitals()
+    {
+        AutoVitals = !AutoVitals; MarkChanged(); ActionMessage = AutoVitals ?
+"ยังไม่มีข้อมูลน้ำหนัก/ส่วนสูงจาก OPD ที่เชื่อมต่อ" : "";
+    }
+    private void ToggleAutoScreening()
+    {
+        AutoScreening = !AutoScreening; MarkChanged(); ActionMessage = AutoScreening ?
+"Auto Screening ยังรอเชื่อมข้อมูล OPD" : "";
+    }
+    private void AdmitToWard() { BedNote = "รับเข้าหอผู้ป่วยแล้ว (ข้อมูลจำลอง)"; MarkChanged(); }
+    private void MoveBed() { BedNote = "บันทึกคำขอย้ายหอ/เตียง (ข้อมูลจำลอง)"; MarkChanged(); }
+    private void SwapBed() { BedNote = "บันทึกคำขอสลับเตียง (ข้อมูลจำลอง)"; MarkChanged(); }
+    private void InsertPI()
+    {
+        PIText = "PI: "; OPDNote += (OPDNote.Length > 0 ? Environment.NewLine : "") + PIText;
+        MarkChanged();
+    }
+    private void InsertPE()
+    {
+        PEText = "PE: "; OPDNote += (OPDNote.Length > 0 ? Environment.NewLine : "") + PEText;
+        MarkChanged();
+    }
+    private void OpenDoctorOrder() => ActionMessage = "Doctor Order ยังเป็นหน้าจอจำลอง";
+    private void CopyIH()
+    {
+        if (string.IsNullOrWhiteSpace(IHNote)) ActionMessage = "ยังไม่มีบันทึก IH ให้ทำซ้ำ";
+        else
+        {
+            TreatmentPlan = IHNote; MarkChanged();
+        }
+    }
+    private void CopyTreatment()
+    {
+        if (string.IsNullOrWhiteSpace(TreatmentPlan)) ActionMessage =
+"ยังไม่มีแผนการรักษาให้ทำซ้ำ";
+        else { IHNote = TreatmentPlan; MarkChanged(); }
+    }
+    private void ShowIHHistory() => ActionMessage = "ประวัติ IH ยังไม่มีข้อมูลจำลอง";
+    private void SetDrugAllergy(bool value) { DrugAllergy = value; MarkChanged(); }
+    private void SetFoodAllergy(bool value) { FoodAllergy = value; MarkChanged(); }
+    private void SetChronicDisease(bool value) { HasChronicDisease = value; MarkChanged(); }
+    private void SetCurrentMedication(bool value) { HasCurrentMedication = value; MarkChanged(); }
+    private void SetSmoking(string value)
+    {
+        Smoking = value;
+        if (value != "สูบ") SmokingFrequency = "";
+        MarkChanged();
+    }
+    private void SetAlcohol(string value)
+    {
+        Alcohol = value;
+        if (value != "ดื่ม") AlcoholFrequency = "";
+        MarkChanged();
+    }
+    private void AddDevice() { Devices.Add(new DeviceRow { Id = NextDeviceId++ }); MarkChanged(); }
+    private void RemoveDevice(int id) { Devices.RemoveAll(x => x.Id == id); MarkChanged(); }
+    private void AddDoctor() { Doctors.Add(new DoctorRow { Id = NextDoctorId++ }); MarkChanged(); }
+    private void AddConsultDoctor()
+    {
+        Doctors.Add(new DoctorRow { Id = NextDoctorId++, Role = "ที่ปรึกษา" }); MarkChanged();
+    }
+    private void SetPrimaryDoctor()
+    {
+        if (Doctors.Count == 0) AddDoctor(); foreach (var doctor in Doctors) doctor.Role =
+"แพทย์ร่วมดูแล"; Doctors[0].Role = "เจ้าของไข้"; MarkChanged();
+    }
+    private void RemoveDoctor(int id) { Doctors.RemoveAll(x => x.Id == id); MarkChanged(); }
+    private int CountLines(string value) => string.IsNullOrWhiteSpace(value) ? 0 : value.Split('\n',
+StringSplitOptions.RemoveEmptyEntries).Length;
+    private async Task PrintCertificate() => await JS.InvokeVoidAsync("window.print");
+    private void SaveWorkspace()
+    {
+        if (string.IsNullOrWhiteSpace(PatientType) || string.IsNullOrWhiteSpace(ChiefComplaint))
+        {
+            IsSaved = false;
+            ActionMessage = "กรุณาระบุประเภทผู้ป่วยและ CC ก่อนบันทึก";
+            return;
+        }
+        IsSaved = true;
+        ActionMessage = "บันทึกสถานะไว้ในหน้าจอแล้ว (ยังไม่เชื่อมฐานข้อมูล)";
+    }
+    private void ResetWorkspace()
+    {
+        PatientType = ArrivalType = ChiefComplaint = AdmissionNote = BedNote = IHNote = TreatmentPlan = OPDNote = PIText =
+PEText = OrderOneDay = OrderContinuous = "";
+        TriageLevel = 3; ExpectedDischarge = null; Weight = Height = Waist = null;
+        DrugAllergy = FoodAllergy = HasChronicDisease = HasCurrentMedication = false;
+        DrugAllergyNote = OtherAllergyNote = ChronicDiseaseNote = CurrentMedicationNote = TobaccoHistory = SubstanceHistory =
+SubstanceNote = "";
+        Smoking = "ไม่สูบ"; Alcohol = "ไม่ดื่ม";
+        SmokingFrequency = AlcoholFrequency = "";
+        Devices = new() { new() { Id = NextDeviceId++ } };
+        Doctors = new() { new() { Id = NextDoctorId++, Name = "นาย admXX 130", Role = "เจ้าของไข้" } };
+        AutoVitals = AutoScreening = IsSaved = false; ActionMessage = "ล้างข้อมูลในฟอร์มแล้ว";
+    }
+}
