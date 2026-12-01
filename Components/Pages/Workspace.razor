@@ -14,6 +14,7 @@
 
         <section class="nursing-workspace-main">
             <div class="workspace-main-actions">
+                <button type="button" class="ws-btn ws-btn-green" @onclick="SaveWorkspace"><svg class="ws-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h12l4 4v14H3V3z" /><path d="M7 3v6h10V3M7 21v-8h10v8" /></svg>บันทึกข้อมูล</button>
                 <button type="button" class="ws-btn ws-btn-primary" @onclick="PrintCertificate"><svg class="ws-icon"
                                                                                                      viewBox="0 0 24 24" aria-hidden="true">
                     <path
@@ -24,6 +25,7 @@
                         @onclick="ToggleAutoVitals"><i></i>Auto Weight &amp; Height from OPD</button>
                 <button type="button" class="ws-toggle @(AutoScreening ? "is-active" : "")"
                         @onclick="ToggleAutoScreening"><i></i>Auto Screening OPD</button>
+                <button type="button" class="ws-btn ws-btn-danger" @onclick="RequestResetWorkspace"><svg class="ws-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v5M14 11v5" /></svg>ยกเลิกการแก้ไข</button>
             </div>
 
             <div class="workspace-columns">
@@ -444,7 +446,7 @@
                                                                                                                           viewBox="0 0 24 24" aria-hidden="true">
                                                                 <rect x="3" y="4" width="18" height="13" rx="2" />
                                                                 <path d="M8 21h8M12 17v4M8 9h8" />
-                                                            </svg>อุปกรณ์ที่ติดตาม</span><button type="button" class="ws-btn ws-btn-green"
+                                                            </svg>อุปกรณ์ที่ติดตัวมา</span><button type="button" class="ws-btn ws-btn-green"
                                                                                              @onclick="AddDevice"><svg class="ws-icon" viewBox="0 0 24 24" aria-hidden="true">
                                                             <path d="M12 5v14M5 12h14" />
                                                         </svg>เพิ่ม</button></header>
@@ -453,12 +455,25 @@
                                                         </div>
                                                         @foreach (var device in Devices)
                                                         {
-                                                            <div class="ws-table-inputs"><input @bind="device.Name" @bind:after="MarkChanged"
-                                                                                                    placeholder="ชื่ออุปกรณ์" /><input type="date" @bind="device.StartDate"
+                                                            <div class="ws-table-inputs"><div class="ws-device-select">
+                                                                <button type="button" class="ws-device-select-trigger" aria-label="เลือกอุปกรณ์ที่ติดตัวมา" aria-expanded="@(OpenDeviceDropdownId == device.Id)" @onclick="() => ToggleDeviceDropdown(device.Id)">
+                                                                    <span>@(string.IsNullOrWhiteSpace(device.Name) ? "เลือกอุปกรณ์" : device.Name)</span>
+                                                                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+                                                                </button>
+                                                                @if (OpenDeviceDropdownId == device.Id)
+                                                                {
+                                                                    <div class="ws-device-options">
+                                                                        @foreach (var item in DeviceOptions)
+                                                                        {
+                                                                            <button type="button" class="@(device.Name == item ? "is-selected" : "")" @onclick="() => SelectDevice(device, item)">@item</button>
+                                                                        }
+                                                                    </div>
+                                                                }
+                                                            </div><input type="date" @bind="device.StartDate"
                                                                                                    @bind:after="MarkChanged" /><input type="date" @bind="device.EndDate"
                                                                                                    @bind:after="MarkChanged" /><input type="number" min="0" @bind="device.Quantity"
                                                                                                    @bind:after="MarkChanged" placeholder="จำนวน" /><button type="button" class="ws-delete"
-                                                                                                                    @onclick="() => RemoveDevice(device.Id)" aria-label="ลบรายการ"><svg class="ws-icon"
+                                                                                                                    @onclick="() => RequestRemoveDevice(device.Id)" aria-label="ลบรายการ"><svg class="ws-icon"
                                                                                                                                 viewBox="0 0 24 24" aria-hidden="true">
                                                                 <path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v5M14 11v5" />
                                                             </svg></button></div>
@@ -476,7 +491,7 @@
                                                             <path d="M4 21a8 8 0 0 1 16 0" />
                                                         </svg>เพิ่มแพทย์</button><button type="button" class="ws-btn ws-btn-primary"
                                                                                          @onclick="SetPrimaryDoctor">กำหนดเจ้าของไข้</button><button type="button"
-                                                                                                                    class="ws-btn ws-btn-primary" @onclick="AddConsultDoctor">ที่ปรึกษาประจำบ้าน</button>
+                                                                                                                    class="ws-btn ws-btn-consult" @onclick="AddConsultDoctor">ที่ปรึกษาประจำบ้าน</button>
                                                     </div>
                                                     <div class="ws-table-head ws-doctor-head">
                                                         <span>แพทย์</span><span>บทบาท</span><span>ตั้งแต่</span><span>ถึง</span><i></i>
@@ -485,12 +500,12 @@
                                                     {
                                                         <div class="ws-doctor-inputs"><input @bind="doctor.Name" @bind:after="MarkChanged"
                                                                                                  placeholder="ชื่อแพทย์" /><select @bind="doctor.Role" @bind:after="MarkChanged">
-                                                            <option>เจ้าของไข้</option>
-                                                            <option>แพทย์ร่วมดูแล</option>
-                                                            <option>ที่ปรึกษา</option>
+                                                            <option>แพทย์ที่ปรึกษา</option>
+                                                            <option>แพทย์ประจำบ้าน</option>
+                                                            <option>แพทย์เจ้าของไข้</option>
                                                         </select><input type="date" @bind="doctor.StartDate" @bind:after="MarkChanged" /><input
                                                         type="date" @bind="doctor.EndDate" @bind:after="MarkChanged" /><button type="button"
-                                                                                                                           class="ws-delete" @onclick="() => RemoveDoctor(doctor.Id)" aria-label="ลบรายการ"><svg
+                                                                                                                           class="ws-delete" @onclick="() => RequestRemoveDoctor(doctor.Id)" aria-label="ลบรายการ"><svg
                                                         class="ws-icon" viewBox="0 0 24 24" aria-hidden="true">
                                                         <path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v5M14 11v5" />
                                                     </svg></button></div>
@@ -502,6 +517,19 @@
                             </div>
                         </main>
 
+        @if (ShowConfirmModal)
+        {
+            <div class="ws-confirm-overlay" role="presentation" @onclick="CloseConfirmModal">
+                <section class="ws-confirm-modal" role="dialog" aria-modal="true" aria-labelledby="ws-confirm-title" @onclick:stopPropagation="true">
+                    <h3 id="ws-confirm-title">ยืนยันการ@(PendingAction == "reset" ? "ยกเลิกการแก้ไข" : "ลบรายการ")</h3>
+                    <p>@ConfirmMessage</p>
+                    <div class="ws-confirm-actions">
+                        <button type="button" class="ws-confirm-back" @onclick="CloseConfirmModal">กลับ</button>
+                        <button type="button" class="ws-confirm-submit" @onclick="ConfirmPendingAction">ยืนยัน</button>
+                    </div>
+                </section>
+            </div>
+        }
 
 @code {
     private sealed class DeviceRow
@@ -519,13 +547,13 @@ StartDate
         public string Name { get; set; } = ""; public string Role
         {
             get; set;
-        } = "แพทย์ร่วมดูแล"; public DateTime? StartDate { get; set; }
+        } = "แพทย์ประจำบ้าน"; public DateTime? StartDate { get; set; }
         public DateTime? EndDate { get; set; }
     }
 
     private string PatientType { get; set; } = "";
     private string ArrivalType { get; set; } = "";
-    private int TriageLevel { get; set; } = 3;
+    private int TriageLevel { get; set; } = 0;
     private string ChiefComplaint { get; set; } = "";
     private string ChiefComplaintSearch { get; set; } = "";
     private bool ChiefComplaintDropdownOpen { get; set; }
@@ -667,10 +695,60 @@ StartDate
     private bool AutoScreening { get; set; }
     private bool IsSaved { get; set; }
     private string ActionMessage { get; set; } = "";
+    private bool ShowConfirmModal { get; set; }
+    private string PendingAction { get; set; } = "";
+    private int PendingItemId { get; set; }
+    private string ConfirmMessage { get; set; } = "";
+    private readonly string[] DeviceOptions =
+    {
+        "Oxygen canula",
+        "Oxygen Mask with bag",
+        "HFNC",
+        "NIV",
+        "IVF1",
+        "IVF2",
+        "IVF3",
+        "IVF4",
+        "IVF5",
+        "NG tube",
+        "Colostomy",
+        "Gastrostomy",
+        "Retained Foley catheter1",
+        "Retained Foley catheter2",
+        "Retained Foley catheter3",
+        "Retained Foley catheter4",
+        "PCN",
+        "Port A Cath",
+        "Urostomy bag",
+        "TT-tube",
+        "Jejonostomy",
+        "PTBD",
+        "PEG",
+        "tracheostomy",
+        "Radivac drain",
+        "central catheter1",
+        "central catheter2",
+        "central catheter3",
+        "Double Lumen Catheter",
+        "Endotracheal tube1",
+        "Endotracheal tube2",
+        "Endotracheal tube3",
+        "NSS LOCK",
+        "Perm Cath",
+        "Tunnel Cuffed Cathete"
+    };
     private int NextDeviceId { get; set; } = 2;
+    private int OpenDeviceDropdownId { get; set; }
+    private void ToggleDeviceDropdown(int id) => OpenDeviceDropdownId = OpenDeviceDropdownId == id ? 0 : id;
+    private void SelectDevice(DeviceRow device, string item)
+    {
+        device.Name = item;
+        OpenDeviceDropdownId = 0;
+        MarkChanged();
+    }
     private int NextDoctorId { get; set; } = 2;
     private List<DeviceRow> Devices { get; set; } = new() { new() { Id = 1 } };
-    private List<DoctorRow> Doctors { get; set; } = new() { new() { Id = 1, Name = "นาย admXX 130", Role = "เจ้าของไข้" } };
+    private List<DoctorRow> Doctors { get; set; } = new() { new() { Id = 1, Name = "นาย admXX 130", Role = "แพทย์เจ้าของไข้" } };
 
     private void MarkChanged() { IsSaved = false; ActionMessage = ""; }
     private void SetTriage(int level) { TriageLevel = level; MarkChanged(); }
@@ -731,17 +809,19 @@ StartDate
         MarkChanged();
     }
     private void AddDevice() { Devices.Add(new DeviceRow { Id = NextDeviceId++ }); MarkChanged(); }
+    private void RequestRemoveDevice(int id) { PendingAction = "device"; PendingItemId = id; ConfirmMessage = "ต้องการลบอุปกรณ์รายการนี้ใช่หรือไม่?"; ShowConfirmModal = true; }
     private void RemoveDevice(int id) { Devices.RemoveAll(x => x.Id == id); MarkChanged(); }
     private void AddDoctor() { Doctors.Add(new DoctorRow { Id = NextDoctorId++ }); MarkChanged(); }
     private void AddConsultDoctor()
     {
-        Doctors.Add(new DoctorRow { Id = NextDoctorId++, Role = "ที่ปรึกษา" }); MarkChanged();
+        Doctors.Add(new DoctorRow { Id = NextDoctorId++, Role = "แพทย์ที่ปรึกษา" }); MarkChanged();
     }
     private void SetPrimaryDoctor()
     {
         if (Doctors.Count == 0) AddDoctor(); foreach (var doctor in Doctors) doctor.Role =
-"แพทย์ร่วมดูแล"; Doctors[0].Role = "เจ้าของไข้"; MarkChanged();
+"แพทย์ประจำบ้าน"; Doctors[0].Role = "แพทย์เจ้าของไข้"; MarkChanged();
     }
+    private void RequestRemoveDoctor(int id) { PendingAction = "doctor"; PendingItemId = id; ConfirmMessage = "ต้องการลบรายชื่อแพทย์รายการนี้ใช่หรือไม่?"; ShowConfirmModal = true; }
     private void RemoveDoctor(int id) { Doctors.RemoveAll(x => x.Id == id); MarkChanged(); }
     private int CountLines(string value) => string.IsNullOrWhiteSpace(value) ? 0 : value.Split('\n',
 StringSplitOptions.RemoveEmptyEntries).Length;
@@ -757,11 +837,23 @@ StringSplitOptions.RemoveEmptyEntries).Length;
         IsSaved = true;
         ActionMessage = "บันทึกสถานะไว้ในหน้าจอแล้ว (ยังไม่เชื่อมฐานข้อมูล)";
     }
+    private void RequestResetWorkspace() { PendingAction = "reset"; ConfirmMessage = "ต้องการยกเลิกการแก้ไขและล้างข้อมูลในฟอร์มใช่หรือไม่?"; ShowConfirmModal = true; }
+    private void CloseConfirmModal() { ShowConfirmModal = false; PendingAction = ""; PendingItemId = 0; }
+    private void ConfirmPendingAction()
+    {
+        var action = PendingAction;
+        var itemId = PendingItemId;
+        CloseConfirmModal();
+        if (action == "device") RemoveDevice(itemId);
+        else if (action == "doctor") RemoveDoctor(itemId);
+        else if (action == "reset") ResetWorkspace();
+    }
     private void ResetWorkspace()
     {
         PatientType = ArrivalType = ChiefComplaint = AdmissionNote = BedNote = IHNote = TreatmentPlan = OPDNote = PIText =
 PEText = OrderOneDay = OrderContinuous = "";
-        TriageLevel = 3; ExpectedDischarge = null; Weight = Height = Waist = null;
+        ChiefComplaintSearch = ""; ChiefComplaintDropdownOpen = false;
+        TriageLevel = 0; ExpectedDischarge = null; Weight = Height = Waist = null;
         DrugAllergy = FoodAllergy = HasChronicDisease = HasCurrentMedication = false;
         DrugAllergyNote = OtherAllergyNote = ChronicDiseaseNote = CurrentMedicationNote = TobaccoHistory = SubstanceHistory =
 SubstanceNote = "";

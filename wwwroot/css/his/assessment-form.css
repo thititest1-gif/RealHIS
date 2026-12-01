@@ -65,7 +65,7 @@
 }
 .assessment-tool-group button:hover { background: #eef4f8; border-color: #d5e0e8; }
 .assessment-tool-group svg { width: 16px; height: 16px; stroke-width: 1.8; }
-.assessment-tool-divider { height: 22px; border-left: 1px solid #d8e0e7; margin: 0 4px; }
+.assessment-tool-divider { height: 22px; border-left: 1px solid #d8e0e7; margin: 0 8px; }
 .assessment-save-state { color: #9a6c22; font-size: 10px; }
 .assessment-save-state.saved { color: #16805d; }
 .assessment-tabs { display: flex; padding: 0 8px; border-bottom: 1px solid #d9e1e8; }
@@ -515,6 +515,7 @@
 /* Revert the misplaced fixed-panel experiment; restore the original two-column layout */
 .doctor-station-page > .assessment-page {
   grid-template-columns: 270px minmax(0, 1fr) !important;
+  margin-top: -40px !important;
 }
 .doctor-station-page > .assessment-page .assessment-list-panel {
   position: sticky !important;
@@ -537,5 +538,187 @@
     width: auto !important;
     height: auto !important;
     min-height: auto !important;
+  }
+}
+
+
+/* Match the original HIS Assessment page inside the Blazor Doctor Station shell */
+.doctor-station-page > .assessment-page {
+  margin-left: 0 !important;
+  padding: 12px 14px 24px !important;
+  min-height: calc(100vh - 54px) !important;
+  height: auto !important;
+  display: grid !important;
+  grid-template-columns: 270px minmax(0, 1fr) !important;
+  align-items: start !important;
+  gap: 10px !important;
+  overflow: visible !important;
+}
+.doctor-station-page > .assessment-page .assessment-list-panel {
+  position: fixed !important;
+  top: 150px !important;
+  left: 232px !important;
+  width: 270px !important;
+  height: calc(100vh - 108px) !important;
+  min-height: 0 !important;
+  max-height: calc(100vh - 108px) !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  align-self: start !important;
+  z-index: 35 !important;
+}
+.doctor-station-page > .assessment-page .assessment-workspace {
+  grid-column: 2 !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+  transform: translateY(-15px);
+}
+.doctor-station-page > .assessment-page .assessment-document-scroll {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  overflow: auto !important;
+  background: #788b9d !important;
+  padding: 24px !important;
+}
+.doctor-station-page > .assessment-page .assessment-paper {
+  width: min(100%, 900px) !important;
+  min-height: 700px !important;
+  margin: 0 auto !important;
+  padding: 30px 34px !important;
+}
+@media (max-width: 900px) {
+  .doctor-station-page > .assessment-page {
+    grid-template-columns: 270px minmax(0, 1fr) !important;
+    padding: 10px !important;
+  }
+  .doctor-station-page > .assessment-page .assessment-document-scroll { padding: 14px !important; }
+  .doctor-station-page > .assessment-page .assessment-paper { padding: 22px 18px !important; }
+}
+@media (max-width: 620px) {
+  .doctor-station-page > .assessment-page {
+    grid-template-columns: 1fr !important;
+    padding: 8px !important;
+  }
+  .doctor-station-page > .assessment-page .assessment-list-panel {
+    max-height: 155px !important;
+    overflow: auto !important;
+  }
+  .doctor-station-page > .assessment-page .assessment-document-scroll { padding: 10px !important; }
+  .doctor-station-page > .assessment-page .assessment-paper {
+    min-width: 620px !important;
+    padding: 18px 12px !important;
+  }
+}
+
+
+/* Assessment result area: match the reference layout */
+.doctor-station-page > .assessment-page .assessment-paper {
+  width: 100% !important;
+  max-width: none !important;
+}
+
+.doctor-station-page > .assessment-page .assessment-result-section {
+  margin-top: 20px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  overflow: visible !important;
+  background: transparent !important;
+}
+
+.doctor-station-page > .assessment-page .assessment-result-section .assessment-total {
+  min-height: 54px !important;
+  margin: 0 !important;
+  padding: 10px 30px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  gap: 28px !important;
+  border: 0 !important;
+  background: #f1f4f6 !important;
+  color: #111 !important;
+  font-size: 13px !important;
+}
+
+.doctor-station-page > .assessment-page .assessment-total strong {
+  min-width: 22px !important;
+  font-size: 20px !important;
+  text-align: center !important;
+}
+
+.doctor-station-page > .assessment-page .assessment-risk-summary {
+  display: grid !important;
+  grid-template-columns: 1.1fr 1fr !important;
+  gap: 12px !important;
+  margin-top: 26px !important;
+  padding: 0 12px !important;
+  background: transparent !important;
+}
+
+.doctor-station-page > .assessment-page .assessment-risk-score,
+.doctor-station-page > .assessment-page .assessment-va-warning {
+  min-width: 0 !important;
+  min-height: 122px !important;
+  padding: 14px 15px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: flex-start !important;
+  gap: 9px !important;
+  border: 1px solid #222 !important;
+  border-radius: 4px !important;
+  background: #fff !important;
+  color: #111 !important;
+  box-shadow: none !important;
+}
+
+.doctor-station-page > .assessment-page .assessment-risk-score h3,
+.doctor-station-page > .assessment-page .assessment-va-warning h3 {
+  margin: 0 0 5px !important;
+  color: #111 !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+}
+
+.doctor-station-page > .assessment-page .assessment-risk-levels {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 9px !important;
+}
+
+.doctor-station-page > .assessment-page .assessment-risk-levels span,
+.doctor-station-page > .assessment-page .assessment-risk-levels span.current,
+.doctor-station-page > .assessment-page .assessment-risk-levels span.current.high {
+  min-width: 0 !important;
+  min-height: 58px !important;
+  padding: 7px 9px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  border: 1px solid #222 !important;
+  border-radius: 2px !important;
+  background: #fff !important;
+  color: #111 !important;
+  box-shadow: none !important;
+  font-size: 11px !important;
+}
+
+.doctor-station-page > .assessment-page .assessment-va-warning p {
+  margin: 0 !important;
+  color: #111 !important;
+  font-size: 12px !important;
+  line-height: 1.7 !important;
+}
+
+.doctor-station-page > .assessment-page .assessment-note {
+  margin: 28px 12px 0 !important;
+  color: #87919a !important;
+  font-size: 11px !important;
+}
+
+@media (max-width: 760px) {
+  .doctor-station-page > .assessment-page .assessment-risk-summary {
+    grid-template-columns: 1fr !important;
   }
 }

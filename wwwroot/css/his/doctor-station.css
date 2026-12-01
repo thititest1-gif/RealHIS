@@ -1592,3 +1592,36 @@
         min-height: 27px !important;
     }
 }
+
+
+/* Print layout: hide fixed Doctor Station tabs so they cannot cover document content */
+@media print {
+    .doctor-station-tabs-shell,
+    .doctor-station-tabs-shell::before,
+    .doctor-station-tabs-shell::after {
+        display: none !important;
+    }
+
+    .his-main-content:has(.doctor-station-tabs) > main,
+    .doctor-station-page {
+        padding-top: 0 !important;
+    }
+}
+
+
+/* Hide the fixed tab strip while the print-document menu is open */
+body:has(.doctor-print-dropdown) .doctor-station-tabs-shell {
+    visibility: hidden !important;
+    pointer-events: none !important;
+}
+
+
+/* Keep tabs visible and move the nursing workspace below their fixed area */
+body:has(.doctor-print-dropdown) .doctor-station-tabs-shell {
+    visibility: visible !important;
+    pointer-events: auto !important;
+}
+
+.nursing-workspace-main {
+    margin-top: -27px !important;
+}
