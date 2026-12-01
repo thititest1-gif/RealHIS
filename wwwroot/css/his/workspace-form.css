@@ -2233,37 +2233,20 @@
   .ws-move-meta .ws-move-reason textarea { height: 80px; }
 }
 
-/* Required move-ward fields use the same cyan input treatment as HIS forms */
-.ws-move-row input:not([readonly]),
-.ws-move-row select {
-  background-color: #b7eeee !important;
-}
-.ws-move-row .ws-required {
-  color: #D32F2F;
-  font-weight: 700;
-}
-
-/* Keep move-ward fields white; required marks remain red */
+/* Move ward fields stay white; required marks remain red */
 .ws-move-row input:not([readonly]),
 .ws-move-row select {
   background-color: #fff !important;
 }
-
+.ws-move-row .ws-required,
+.ws-move-meta > label > span .ws-required {
+  color: #D32F2F;
+  font-weight: 700;
+}
 .ws-move-meta > label > span {
   display: inline;
   color: #202a33;
 }
-.ws-move-meta > label > span .ws-required {
-  color: #D32F2F;
-}
-
-
-/* Highlight the current ward heading */
-.ws-move-current > strong {
-  color: #2E7D32;
-}
-
-/* Emphasize the current ward heading */
 .ws-move-current > strong {
   color: #2E7D32;
   font-weight: 700;
@@ -2339,17 +2322,7 @@
 }
 
 
-/* Bed actions: distinguish admit from ward/bed transfer */
-.nursing-workspace-page .ws-card-heading.ws-heading-between > div .ws-btn-green {
-  background: #2E7D32 !important;
-  border-color: #2E7D32 !important;
-  color: #fff !important;
-}
-.nursing-workspace-page .ws-card-heading.ws-heading-between > div .ws-btn-primary {
-  background: #1976D2 !important;
-  border-color: #1976D2 !important;
-  color: #fff !important;
-}
+/* Bed action hover states; base colors come from the shared nursing palette */
 .nursing-workspace-page .ws-card-heading.ws-heading-between > div .ws-btn-green:hover {
   background: #256629 !important;
 }
@@ -2367,52 +2340,13 @@
   background: #B96505 !important;
 }
 
-/* Increase bed note textarea height */
-.nursing-workspace-page .ws-card:has(.ws-card-heading) .ws-textarea {
-  height: 76px;
-  min-height: 76px;
-}
-
-/* Bed note textarea: final height */
-.nursing-workspace-page .ws-card:has(.ws-card-heading) .ws-textarea {
-  height: 89px;
-  min-height: 89px;
-}
-
-/* Bed note textarea: final height */
-.nursing-workspace-page .ws-card:has(.ws-card-heading) .ws-textarea {
-  height: 110px;
-  min-height: 110px;
-}
-
-/* Bed note textarea: final height */
-.nursing-workspace-page .ws-card:has(.ws-card-heading) .ws-textarea {
+/* Bed note field only; keep other nursing textareas at their normal size */
+.nursing-workspace-page .ws-bed-note-textarea {
   height: 135px;
   min-height: 135px;
 }
 
-/* Cancel bed admission action */
-.nursing-workspace-page .ws-card-heading .ws-btn-cancel {
-  background: #68737D !important;
-  border-color: #68737D !important;
-  color: #fff !important;
-}
-.nursing-workspace-page .ws-card-heading .ws-btn-cancel:hover {
-  background: #56616B !important;
-}
-
-/* Bed cancel action: red */
-.nursing-workspace-page .ws-card-heading .ws-btn-cancel {
-  background: #D32F2F !important;
-  border-color: #D32F2F !important;
-  color: #fff !important;
-}
-.nursing-workspace-page .ws-card-heading .ws-btn-cancel:hover {
-  background: #B71C1C !important;
-  border-color: #B71C1C !important;
-}
-
-/* Bed cancel button: match Assessment trash icon style */
+/* Bed cancellation is destructive, so use a clear red icon button */
 .nursing-workspace-page .ws-card-heading .ws-btn-cancel {
   background: #D32F2F !important;
   border-color: #D32F2F !important;
@@ -2455,4 +2389,627 @@
   font: 400 11px "Sarabun", sans-serif;
   line-height: 1.5;
   resize: vertical;
+}
+
+
+/* OPD PI / PE summary: improve empty-state readability */
+.nursing-workspace-page .ws-two-panels {
+  gap: 8px;
+  margin-top: 8px;
+}
+.nursing-workspace-page .ws-two-panels > div {
+  min-height: 48px;
+  gap: 5px;
+  padding: 8px 10px;
+  border: 1px solid #cfdbe5;
+  border-radius: 4px;
+  background: #fff;
+  font-size: 11px;
+}
+.nursing-workspace-page .ws-two-panels b {
+  color: #202a33;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.nursing-workspace-page .ws-two-panels span {
+  color: #4b5965;
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+
+/* Workspace action feedback: make validation and mock-action messages visible */
+.nursing-workspace-page .ws-action-message {
+  margin: -2px 0 8px;
+  padding: 0;
+  color: #4b5965;
+  font: 400 11px "Sarabun", sans-serif;
+  line-height: 1.5;
+}
+
+
+/* HIS-style feedback: validation dialog and success toast */
+.ws-validation-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 14000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(22, 32, 42, .28);
+}
+.nursing-workspace-page .ws-validation-modal {
+  width: min(360px, 100%);
+  padding: 22px 24px 18px;
+  border: 1px solid #d9e1e8;
+  border-radius: 6px;
+  background: #fff;
+  box-shadow: 0 8px 28px rgba(20, 35, 50, .18);
+  text-align: center;
+  font-family: "Sarabun", sans-serif;
+}
+.ws-validation-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  margin: 0 auto 10px;
+  border: 2px solid #D32F2F;
+  border-radius: 50%;
+  color: #D32F2F;
+  font-size: 25px;
+  font-weight: 700;
+  line-height: 1;
+}
+.ws-validation-modal h3 {
+  margin: 0 0 6px;
+  color: #202a33;
+  font-size: 15px;
+  font-weight: 700;
+}
+.ws-validation-modal p {
+  margin: 0;
+  color: #53616d;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.nursing-workspace-page .ws-validation-actions {
+  display: flex;
+  justify-content: center;
+  margin-top: 18px;
+}
+.ws-validation-actions button {
+  min-width: 82px;
+  height: 30px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 4px;
+  background: #1976D2;
+  color: #fff;
+  font: 600 12px "Sarabun", sans-serif;
+  cursor: pointer;
+}
+.nursing-workspace-page .ws-success-toast {
+  position: fixed;
+  top: 68px;
+  right: 22px;
+  z-index: 15000;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  max-width: min(360px, calc(100vw - 32px));
+  padding: 10px 15px;
+  border: 1px solid #c8dfca;
+  border-left: 4px solid #2E7D32;
+  border-radius: 5px;
+  background: #fff;
+  color: #26352a;
+  box-shadow: 0 4px 16px rgba(20, 35, 50, .14);
+  font: 500 12px "Sarabun", sans-serif;
+  animation: ws-toast-in .18s ease-out;
+}
+.ws-success-toast-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 20px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #2E7D32;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+}
+@keyframes ws-toast-in {
+  from { opacity: 0; transform: translateY(-5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Modal and toast are rendered outside the page main element */
+.ws-validation-modal {
+  width: min(360px, 100%);
+  padding: 22px 24px 18px;
+  border: 1px solid #d9e1e8;
+  border-radius: 6px;
+  background: #fff;
+  box-shadow: 0 8px 28px rgba(20, 35, 50, .18);
+  text-align: center;
+  font-family: "Sarabun", sans-serif;
+}
+.ws-validation-modal h3 { margin: 0 0 6px; color: #202a33; font-size: 15px; font-weight: 700; }
+.ws-validation-modal p { margin: 0; color: #53616d; font-size: 12px; line-height: 1.6; }
+.ws-validation-actions { display: flex; justify-content: center; margin-top: 18px; }
+.ws-validation-actions button {
+  min-width: 82px; height: 30px; padding: 0 18px; border: 0; border-radius: 4px;
+  background: #1976D2; color: #fff; font: 600 12px "Sarabun", sans-serif; cursor: pointer;
+}
+.ws-success-toast {
+  position: fixed; top: 68px; right: 22px; z-index: 15000; display: flex; align-items: center;
+  gap: 9px; max-width: min(360px, calc(100vw - 32px)); padding: 10px 15px;
+  border: 1px solid #c8dfca; border-left: 4px solid #2E7D32; border-radius: 5px;
+  background: #fff; color: #26352a; box-shadow: 0 4px 16px rgba(20, 35, 50, .14);
+  font: 500 12px "Sarabun", sans-serif; animation: ws-toast-in .18s ease-out;
+}
+.ws-success-toast-icon {
+  display: inline-flex; align-items: center; justify-content: center; flex: 0 0 20px;
+  width: 20px; height: 20px; border-radius: 50%; background: #2E7D32; color: #fff;
+  font-size: 13px; font-weight: 700;
+}
+
+/* OPD PI / PE entry modal */
+.ws-opd-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 14500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(22, 32, 42, .28);
+}
+.ws-opd-modal {
+  width: min(520px, 100%);
+  overflow: hidden;
+  border: 1px solid #cfdbe5;
+  border-radius: 5px;
+  background: #fff;
+  box-shadow: 0 8px 28px rgba(20, 35, 50, .18);
+  font-family: "Sarabun", sans-serif;
+}
+.ws-opd-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 42px;
+  padding: 0 14px;
+  border-bottom: 1px solid #dce4eb;
+  background: #f7f9fb;
+}
+.ws-opd-modal-header h3 {
+  margin: 0;
+  color: #202a33;
+  font-size: 13px;
+  font-weight: 700;
+}
+.ws-opd-modal-header button {
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #303a43;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+.ws-opd-modal-body { display: grid; gap: 7px; padding: 14px; }
+.ws-opd-modal-body label { color: #202a33; font-size: 11px; font-weight: 600; }
+.ws-opd-modal-body textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 150px;
+  padding: 9px;
+  resize: vertical;
+  border: 1px solid #cfdbe5;
+  border-radius: 4px;
+  outline: none;
+  background: #fff;
+  color: #202a33;
+  font: 400 12px "Sarabun", sans-serif;
+  line-height: 1.55;
+}
+.ws-opd-modal-body textarea:focus { border-color: #1976D2; }
+.ws-opd-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 7px;
+  padding: 0 14px 14px;
+}
+.ws-opd-modal-actions button {
+  min-width: 74px;
+  height: 29px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 4px;
+  color: #fff;
+  font: 600 11px "Sarabun", sans-serif;
+  cursor: pointer;
+}
+.ws-opd-modal-cancel { background: #68737D; }
+.ws-opd-modal-save { background: #2E7D32; }
+
+
+/* Outline stroke for certificate and OPD automation actions */
+.nursing-workspace-page .workspace-main-actions > .ws-btn-primary {
+  border: 1px solid #155A9C;
+}
+.nursing-workspace-page .workspace-main-actions > .ws-toggle {
+  border: 1px solid #B8C5D0;
+  border-radius: 4px;
+}
+.nursing-workspace-page .workspace-main-actions > .ws-toggle.is-active {
+  border-color: #2E7D32;
+}
+
+
+/* Responsive layout pass: Nursing Workspace */
+.nursing-workspace-page,
+.nursing-workspace-page * {
+  box-sizing: border-box;
+}
+.nursing-workspace-page {
+  min-width: 0;
+  max-width: 100%;
+}
+.nursing-workspace-content,
+.nursing-workspace-main,
+.workspace-columns,
+.workspace-column,
+.ws-card {
+  min-width: 0;
+  max-width: 100%;
+}
+.nursing-workspace-main {
+  margin-top: 0;
+}
+.workspace-main-actions {
+  flex-wrap: wrap;
+  min-width: 0;
+}
+.workspace-main-actions > * {
+  max-width: 100%;
+}
+.ws-card-heading,
+.ws-heading-between {
+  min-width: 0;
+  flex-wrap: wrap;
+}
+.ws-heading-between > div {
+  min-width: 0;
+  flex-wrap: wrap;
+}
+.ws-two-fields > *,
+.ws-vitals > *,
+.ws-two-panels > *,
+.ws-order-grid > *,
+.ws-table-inputs > *,
+.ws-doctor-inputs > * {
+  min-width: 0;
+}
+.ws-two-fields input,
+.ws-two-fields select,
+.ws-field-label input,
+.ws-field-label select,
+.ws-vitals input,
+.ws-history-row input,
+.ws-table-inputs input,
+.ws-doctor-inputs input,
+.ws-doctor-inputs select,
+.ws-textarea,
+.ws-order-grid textarea {
+  max-width: 100%;
+}
+.ws-opd-modal,
+.ws-admit-modal,
+.ws-move-modal,
+.ws-confirm-modal,
+.ws-validation-modal {
+  min-width: 0;
+  max-width: calc(100vw - 24px);
+}
+.ws-opd-modal-body textarea,
+.ws-move-row textarea,
+.ws-move-meta textarea,
+.ws-admit-row textarea {
+  min-width: 0;
+  max-width: 100%;
+}
+
+@media (max-width: 1150px) {
+  .nursing-workspace-content {
+    grid-template-columns: 200px minmax(0, 1fr);
+    gap: 14px;
+    padding: 12px 14px 28px;
+  }
+  .nursing-workspace-main {
+    margin-top: 0;
+  }
+  .workspace-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .workspace-main-actions {
+    justify-content: flex-start;
+  }
+  .workspace-main-actions > .ws-btn-green {
+    margin-right: auto;
+  }
+  .ws-vitals {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .ws-move-content {
+    grid-template-columns: minmax(220px, 34%) minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .nursing-workspace-content {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    padding: 10px 12px 24px;
+  }
+  .nursing-patient-only {
+    position: static;
+    top: auto;
+    width: 100%;
+    max-height: none;
+  }
+  .nursing-patient-only .patient-profile,
+  .nursing-workspace-page .nursing-patient-only .patient-profile {
+    display: grid;
+    grid-template-columns: 76px minmax(0, 1fr);
+    width: 100%;
+    max-width: none;
+    flex: 1 1 auto;
+  }
+  .nursing-patient-only .patient-photo,
+  .nursing-workspace-page .nursing-patient-only .patient-photo {
+    grid-column: 1;
+    grid-row: 1;
+    width: 64px;
+    height: 76px;
+    margin: 8px 0 8px 8px;
+  }
+  .nursing-patient-only .patient-identity {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: center;
+    min-width: 0;
+    border: 0;
+  }
+  .nursing-patient-only .patient-details,
+  .nursing-patient-only .patient-admit-summary {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 12px;
+  }
+  .nursing-workspace-main {
+    margin-top: 0;
+  }
+  .ws-move-content {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ws-move-current {
+    border-right: 0;
+    border-bottom: 1px solid #dce4ea;
+  }
+}
+
+@media (max-width: 680px) {
+  .nursing-workspace-content {
+    padding: 8px 8px 20px;
+    gap: 8px;
+  }
+  .workspace-main-actions {
+    display: flex;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 6px;
+    padding: 2px 0 6px;
+  }
+  .workspace-main-actions > .ws-btn-green {
+    margin-right: 0;
+  }
+  .workspace-main-actions > .ws-btn,
+  .workspace-main-actions > .ws-toggle {
+    min-height: 32px;
+    white-space: normal;
+    line-height: 1.25;
+  }
+  .ws-toggle {
+    justify-content: flex-start;
+  }
+  .ws-two-fields,
+  .ws-two-panels,
+  .ws-order-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ws-vitals {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ws-triage {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .ws-card-heading {
+    align-items: flex-start;
+  }
+  .ws-heading-between {
+    align-items: flex-start;
+  }
+  .ws-heading-between > div {
+    justify-content: flex-start;
+  }
+  .ws-table-head,
+  .ws-table-inputs,
+  .ws-doctor-head,
+  .ws-doctor-inputs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ws-table-head span:nth-child(n + 3),
+  .ws-table-head i,
+  .ws-doctor-head span:nth-child(n + 3),
+  .ws-doctor-head i {
+    display: none;
+  }
+  .ws-table-inputs > *,
+  .ws-doctor-inputs > * {
+    min-width: 0;
+    width: 100%;
+  }
+  .ws-table-inputs .ws-delete,
+  .ws-doctor-inputs .ws-delete {
+    justify-self: end;
+  }
+  .ws-history-row {
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .ws-history-row label {
+    flex: 0 0 100%;
+  }
+  .ws-history-row input {
+    flex: 1 1 100px;
+    width: auto;
+    min-width: 0;
+  }
+  .ws-history-row button {
+    flex: 0 0 34px;
+    min-height: 28px;
+  }
+  .ws-choice-row {
+    flex-wrap: wrap;
+  }
+  .ws-choice-row label {
+    flex: 0 0 100%;
+  }
+  .ws-admit-overlay,
+  .ws-move-overlay,
+  .ws-opd-overlay,
+  .ws-confirm-overlay,
+  .ws-validation-overlay {
+    align-items: flex-start;
+    overflow-y: auto;
+    padding: 10px;
+  }
+  .ws-admit-modal,
+  .ws-move-modal,
+  .ws-opd-modal,
+  .ws-confirm-modal,
+  .ws-validation-modal {
+    width: 100%;
+    max-width: 100%;
+    max-height: calc(100dvh - 20px);
+    margin: auto 0;
+    overflow-y: auto;
+  }
+  .ws-move-content {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ws-move-current,
+  .ws-move-form {
+    min-width: 0;
+  }
+  .ws-move-meta {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    gap: 8px;
+    padding: 10px;
+  }
+  .ws-move-meta > label:nth-child(1),
+  .ws-move-meta > label:nth-child(2),
+  .ws-move-meta > label:nth-child(3),
+  .ws-move-meta > label.ws-move-reason {
+    grid-column: 1;
+    grid-row: auto;
+  }
+  .ws-move-footer,
+  .ws-opd-modal-actions,
+  .ws-confirm-actions {
+    flex-wrap: wrap;
+  }
+  .ws-move-footer button,
+  .ws-opd-modal-actions button,
+  .ws-confirm-actions button {
+    min-height: 34px;
+  }
+  .ws-success-toast {
+    top: 58px;
+    right: 8px;
+    left: 8px;
+    width: auto;
+    max-width: none;
+  }
+}
+
+@media (max-width: 420px) {
+  .nursing-workspace-content {
+    padding-right: 6px;
+    padding-left: 6px;
+  }
+  .nursing-patient-only .patient-details,
+  .nursing-patient-only .patient-admit-summary {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ws-vitals {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ws-triage {
+    gap: 2px;
+  }
+  .ws-triage span,
+  .ws-triage button {
+    min-height: 38px;
+    padding: 4px 1px;
+    font-size: 8px;
+    overflow-wrap: anywhere;
+  }
+  .ws-triage small {
+    font-size: 7px;
+  }
+  .ws-card {
+    padding: 7px;
+  }
+  .ws-card-heading {
+    font-size: 11px;
+  }
+  .workspace-main-actions > .ws-btn,
+  .workspace-main-actions > .ws-toggle {
+    flex: 1 1 calc(50% - 6px);
+  }
+  .ws-admit-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ws-admit-row > span,
+  .ws-admit-row > label {
+    text-align: left;
+  }
+  .ws-move-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ws-move-row > span,
+  .ws-move-row > label {
+    text-align: left;
+  }
+  .ws-move-bed-line {
+    grid-template-columns: minmax(0, 1fr) 82px;
+  }
+  .ws-confirm-modal,
+  .ws-validation-modal {
+    padding: 18px 14px 14px;
+  }
 }

@@ -28,6 +28,11 @@
                 <button type="button" class="ws-btn ws-btn-danger" @onclick="RequestResetWorkspace"><svg class="ws-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v5M14 11v5" /></svg>ยกเลิกการแก้ไข</button>
             </div>
 
+            @if (!string.IsNullOrWhiteSpace(ActionMessage))
+            {
+                <p class="ws-action-message" role="status" aria-live="polite">@ActionMessage</p>
+            }
+
             <div class="workspace-columns">
                 <div class="workspace-column">
                     <section class="ws-card">
@@ -184,7 +189,7 @@
                         <path d="m16 3 5 5-5 5M21 8H8a5 5 0 0 0 0 10h8" />
                     </svg>สลับเตียง</button><button type="button" class="ws-btn ws-btn-cancel" @onclick="RequestCancelAdmit" title="ยกเลิก" aria-label="ยกเลิก"><svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 11v6" /><path d="M14 11v6" /><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /><path d="M3 6h18" /><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></svg></button></div>
                 </header>
-                <textarea class="ws-textarea" value="@BedNote" readonly
+                <textarea class="ws-textarea ws-bed-note-textarea" value="@BedNote" readonly
                           placeholder="ยังไม่มีข้อมูลการรับเข้าหอหรือการย้ายเตียง"></textarea>
             </section>
 
@@ -222,8 +227,8 @@
                     <path d="M14 2v6h6M8 13h8M8 17h8" />
                 </svg>ข้อมูล OPD</span>
                 <div><button type="button" class="ws-btn ws-btn-primary"
-                                 @onclick="InsertPI">PI</button><button type="button" class="ws-btn ws-btn-primary"
-                                                           @onclick="InsertPE">PE</button></div>
+                                 @onclick='() => OpenOPDModal("PI")'>PI</button><button type="button" class="ws-btn ws-btn-primary"
+                                                           @onclick='() => OpenOPDModal("PE")'>PE</button></div>
                 </header>
                 <textarea class="ws-textarea" @bind="OPDNote" @bind:after="MarkChanged"
                           placeholder="กรอกข้อความ"></textarea>
@@ -519,11 +524,52 @@
                             </div>
                         </main>
 
+        @if (ShowOPDModal)
+        {
+            <div class="ws-opd-overlay" role="presentation" @onclick="CloseOPDModal">
+                <section class="ws-opd-modal" role="dialog" aria-modal="true" aria-labelledby="ws-opd-modal-title" @onclick:stopPropagation="true">
+                    <header class="ws-opd-modal-header">
+                        <h3 id="ws-opd-modal-title">@(EditingOPDSection == "PI" ? "PI - Present Illness" : "PE - Physical Examination")</h3>
+                        <button type="button" aria-label="ปิดหน้าต่าง" @onclick="CloseOPDModal">×</button>
+                    </header>
+                    <div class="ws-opd-modal-body">
+                        <textarea id="ws-opd-entry" @bind="OPDModalText" placeholder="กรอกข้อความ"></textarea>
+                    </div>
+                    <footer class="ws-opd-modal-actions">
+                        <button type="button" class="ws-opd-modal-cancel" @onclick="CloseOPDModal">ยกเลิก</button>
+                        <button type="button" class="ws-opd-modal-save" @onclick="SaveOPDModal">บันทึก</button>
+                    </footer>
+                </section>
+            </div>
+        }
+
+        @if (ShowValidationModal)
+        {
+            <div class="ws-validation-overlay" role="presentation" @onclick="CloseValidationModal">
+                <section class="ws-validation-modal" role="alertdialog" aria-modal="true" aria-labelledby="ws-validation-title" @onclick:stopPropagation="true">
+                    <div class="ws-validation-icon" aria-hidden="true">!</div>
+                    <h3 id="ws-validation-title">กรอกข้อมูลไม่ครบ</h3>
+                    <p>กรุณากรอกข้อมูลที่มีเครื่องหมาย * ให้ครบก่อนบันทึก</p>
+                    <div class="ws-validation-actions">
+                        <button type="button" @onclick="CloseValidationModal">ตกลง</button>
+                    </div>
+                </section>
+            </div>
+        }
+
+        @if (ShowSuccessToast)
+        {
+            <div class="ws-success-toast" role="status" aria-live="polite">
+                <span class="ws-success-toast-icon" aria-hidden="true">✓</span>
+                <span>@SuccessToastMessage</span>
+            </div>
+        }
+
         @if (ShowConfirmModal)
         {
             <div class="ws-confirm-overlay" role="presentation" @onclick="CloseConfirmModal">
                 <section class="ws-confirm-modal" role="dialog" aria-modal="true" aria-labelledby="ws-confirm-title" @onclick:stopPropagation="true">
-                    <h3 id="ws-confirm-title">@(PendingAction == "admit" ? "ยืนยันการรับผู้ป่วยเข้าหอ" : $"ยืนยันการ{(PendingAction == "reset" ? "ยกเลิกการแก้ไข" : PendingAction == "closeMove" ? "ยกเลิกการย้ายหอ" : PendingAction == "cancelAdmit" ? "ยกเลิกเข้าหอ" : "ลบรายการ")}")</h3>
+                    <h3 id="ws-confirm-title">@((PendingAction switch { "admit" => "ยืนยันการรับผู้ป่วยเข้าหอ", "closeAdmit" => "ยืนยันการยกเลิกรับเข้าหอ", "reset" => "ยืนยันการยกเลิกการแก้ไข", "closeMove" => "ยืนยันการยกเลิกย้ายหอ", "cancelAdmit" => "ยืนยันการยกเลิกเข้าหอ", _ => "ยืนยันการลบรายการ" }))</h3>
                     <p>@ConfirmMessage</p>
                     <div class="ws-confirm-actions">
                         <button type="button" class="ws-confirm-back" @onclick="CloseConfirmModal">กลับ</button>
@@ -535,11 +581,11 @@
 
         @if (ShowAdmitModal)
         {
-            <div class="ws-admit-overlay" role="presentation" @onclick="CloseAdmitModal">
+            <div class="ws-admit-overlay" role="presentation" @onclick="RequestCloseAdmitModal">
                 <section class="ws-admit-modal" role="dialog" aria-modal="true" aria-labelledby="ws-admit-title" @onclick:stopPropagation="true">
                     <header class="ws-admit-header">
                         <h3 id="ws-admit-title">รับผู้ป่วยเข้าหอผู้ป่วย</h3>
-                        <button type="button" class="ws-admit-close" aria-label="ปิดหน้าต่าง" @onclick="CloseAdmitModal">×</button>
+                        <button type="button" class="ws-admit-close" aria-label="ปิดหน้าต่าง" @onclick="RequestCloseAdmitModal">×</button>
                     </header>
                     <div class="ws-admit-body">
                         <label class="ws-admit-row ws-admit-note">
@@ -587,7 +633,7 @@
                     </div>
                     <footer class="ws-admit-footer">
                         <button type="button" class="ws-admit-submit" @onclick="RequestConfirmAdmitToWard">✔ ตกลง</button>
-                        <button type="button" class="ws-admit-cancel" @onclick="CloseAdmitModal">✖ ยกเลิก</button>
+                        <button type="button" class="ws-admit-cancel" @onclick="RequestCloseAdmitModal">✖ ยกเลิก</button>
                     </footer>
                 </section>
             </div>
@@ -1014,6 +1060,12 @@ StartDate
         ShowAdmitModal = true;
     }
     private void CloseAdmitModal() => ShowAdmitModal = false;
+    private void RequestCloseAdmitModal()
+    {
+        PendingAction = "closeAdmit";
+        ConfirmMessage = "ต้องการยกเลิกการรับเข้าหอและปิดหน้าต่างหรือไม่? ข้อมูลที่กรอกในหน้าต่างนี้จะไม่ถูกบันทึก";
+        ShowConfirmModal = true;
+    }
     private void RecheckAdmitBed()
     {
         AdmitBedCheckMessage = string.IsNullOrWhiteSpace(AdmitBedNumber)
@@ -1107,14 +1159,29 @@ StartDate
         MarkChanged();
     }
     private void SwapBed() { BedNote = "บันทึกคำขอสลับเตียง (ข้อมูลจำลอง)"; MarkChanged(); }
-    private void InsertPI()
+    private bool ShowOPDModal { get; set; }
+    private string EditingOPDSection { get; set; } = "";
+    private string OPDModalText { get; set; } = "";
+
+    private void OpenOPDModal(string section)
     {
-        PIText = "PI: "; OPDNote += (OPDNote.Length > 0 ? Environment.NewLine : "") + PIText;
-        MarkChanged();
+        EditingOPDSection = section;
+        OPDModalText = section == "PI" ? PIText : PEText;
+        ShowOPDModal = true;
     }
-    private void InsertPE()
+
+    private void CloseOPDModal()
     {
-        PEText = "PE: "; OPDNote += (OPDNote.Length > 0 ? Environment.NewLine : "") + PEText;
+        ShowOPDModal = false;
+        EditingOPDSection = "";
+        OPDModalText = "";
+    }
+
+    private void SaveOPDModal()
+    {
+        if (EditingOPDSection == "PI") PIText = OPDModalText.Trim();
+        else if (EditingOPDSection == "PE") PEText = OPDModalText.Trim();
+        CloseOPDModal();
         MarkChanged();
     }
     private void OpenDoctorOrder() => ActionMessage = "Doctor Order ยังเป็นหน้าจอจำลอง";
@@ -1167,34 +1234,45 @@ StartDate
     private int CountLines(string value) => string.IsNullOrWhiteSpace(value) ? 0 : value.Split('\n',
 StringSplitOptions.RemoveEmptyEntries).Length;
     private async Task PrintCertificate() => await JS.InvokeVoidAsync("window.print");
-    private void SaveWorkspace()
+    private async Task SaveWorkspace()
     {
-        if (string.IsNullOrWhiteSpace(PatientType) || string.IsNullOrWhiteSpace(ChiefComplaint))
+        var hasMissingRequiredField =
+            string.IsNullOrWhiteSpace(PatientType) ||
+            TriageLevel == 0 ||
+            string.IsNullOrWhiteSpace(ChiefComplaint) ||
+            (Smoking == "สูบ" && string.IsNullOrWhiteSpace(SmokingFrequency)) ||
+            (Alcohol == "ดื่ม" && string.IsNullOrWhiteSpace(AlcoholFrequency));
+
+        if (hasMissingRequiredField)
         {
             IsSaved = false;
-            ActionMessage = "กรุณาระบุประเภทผู้ป่วยและ CC ก่อนบันทึก";
+            ActionMessage = "";
+            ShowValidationModal = true;
             return;
         }
+
         IsSaved = true;
-        ActionMessage = "บันทึกสถานะไว้ในหน้าจอแล้ว (ยังไม่เชื่อมฐานข้อมูล)";
+        ActionMessage = "";
+        await ShowSuccessToastAsync("บันทึกข้อมูลไว้ในหน้าจอแล้ว");
     }
     private void RequestResetWorkspace() { PendingAction = "reset"; ConfirmMessage = "ต้องการยกเลิกการแก้ไขและล้างข้อมูลในฟอร์มใช่หรือไม่?"; ShowConfirmModal = true; }
     private void RequestCancelAdmit() { PendingAction = "cancelAdmit"; ConfirmMessage = "ต้องการยกเลิกการเข้าหอผู้ป่วยและล้างข้อมูลเตียงที่บันทึกไว้ใช่หรือไม่?"; ShowConfirmModal = true; }
-    private void CancelAdmit() { BedNote = ""; CurrentWardBed = "ยังไม่มีข้อมูล"; CurrentWardGroup = "-"; CurrentWardNote = "-"; CurrentWardAdmitDate = DateTime.Now; MarkChanged(); }
+    private void CancelAdmit() { BedNote = ""; CurrentWardBed = "ยังไม่มีข้อมูล"; CurrentWardFloor = "-"; CurrentWardGroup = "-"; CurrentWardNote = "-"; CurrentWardAdmitDate = DateTime.Now; MarkChanged(); }
     private void CloseConfirmModal() { ShowConfirmModal = false; PendingAction = ""; PendingItemId = 0; }
-    private void ConfirmPendingAction()
+    private async Task ConfirmPendingAction()
     {
         var action = PendingAction;
         var itemId = PendingItemId;
         CloseConfirmModal();
         if (action == "device") RemoveDevice(itemId);
         else if (action == "doctor") RemoveDoctor(itemId);
-        else if (action == "reset") ResetWorkspace();
+        else if (action == "reset") await ResetWorkspace();
         else if (action == "closeMove") CloseMoveBedModal();
+        else if (action == "closeAdmit") CloseAdmitModal();
         else if (action == "cancelAdmit") CancelAdmit();
         else if (action == "admit") ConfirmAdmitToWard();
     }
-    private void ResetWorkspace()
+    private async Task ResetWorkspace()
     {
         PatientType = ArrivalType = ChiefComplaint = AdmissionNote = BedNote = IHNote = TreatmentPlan = OPDNote = PIText =
 PEText = OrderOneDay = OrderContinuous = "";
@@ -1206,7 +1284,33 @@ SubstanceNote = "";
         Smoking = "ไม่สูบ"; Alcohol = "ไม่ดื่ม";
         SmokingFrequency = AlcoholFrequency = "";
         Devices = new() { new() { Id = NextDeviceId++ } };
-        Doctors = new() { new() { Id = NextDoctorId++, Name = "นาย admXX 130", Role = "เจ้าของไข้" } };
-        AutoVitals = AutoScreening = IsSaved = false; ActionMessage = "ล้างข้อมูลในฟอร์มแล้ว";
+        Doctors = new() { new() { Id = NextDoctorId++, Name = "นาย admXX 130", Role = "แพทย์เจ้าของไข้" } };
+        CurrentWardBed = "ยังไม่มีข้อมูล"; CurrentWardFloor = CurrentWardGroup = CurrentWardNote = "-";
+        CurrentWardAdmitDate = DateTime.Now; MoveCount = 1; MoveRecorder = "นาย admXX 131 [soft131]";
+        ShowAdmitModal = ShowMoveBedModal = ShowConfirmModal = false;
+        MoveWardDropdownOpen = MovePatientTypeDropdownOpen = false; OpenDeviceDropdownId = 0;
+        PendingAction = ""; PendingItemId = 0; ConfirmMessage = "";
+        AutoVitals = AutoScreening = IsSaved = false; ActionMessage = "";
+        await ShowSuccessToastAsync("ล้างข้อมูลในฟอร์มแล้ว");
+    }
+
+    private bool ShowValidationModal { get; set; }
+    private void CloseValidationModal() => ShowValidationModal = false;
+
+    private bool ShowSuccessToast { get; set; }
+    private string SuccessToastMessage { get; set; } = "";
+    private int ToastVersion { get; set; }
+
+    private async Task ShowSuccessToastAsync(string message)
+    {
+        var version = ++ToastVersion;
+        SuccessToastMessage = message;
+        ShowSuccessToast = true;
+        await Task.Delay(2200);
+        if (version == ToastVersion)
+        {
+            ShowSuccessToast = false;
+            SuccessToastMessage = "";
+        }
     }
 }

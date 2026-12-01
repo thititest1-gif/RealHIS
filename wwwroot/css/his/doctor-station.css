@@ -1609,10 +1609,10 @@
 }
 
 
-/* Hide the fixed tab strip while the print-document menu is open */
+/* Keep the tab strip visible while the print menu is open */
 body:has(.doctor-print-dropdown) .doctor-station-tabs-shell {
-    visibility: hidden !important;
-    pointer-events: none !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
 }
 
 
@@ -1624,4 +1624,16 @@ body:has(.doctor-print-dropdown) .doctor-station-tabs-shell {
 
 .nursing-workspace-main {
     margin-top: -27px !important;
+}
+
+
+/* Raise only the topbar stacking layer while the print dropdown is open.
+   The tabs keep their normal visibility and stacking order. */
+.topbar.topbar-with-doctor-actions:has(.doctor-print-dropdown) {
+    z-index: 2000 !important;
+}
+
+.topbar.topbar-with-doctor-actions .doctor-print-dropdown {
+    position: fixed !important;
+    z-index: 2001 !important;
 }

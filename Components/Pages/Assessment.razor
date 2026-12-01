@@ -23,16 +23,16 @@
         <section class="assessment-workspace">
             <div class="assessment-toolbar">
                 <div class="assessment-tool-group">
-                    <button type="button" title="สร้างแบบประเมิน" aria-label="สร้างแบบประเมิน" @onclick="ResetForm">
+                    <button type="button" title="สร้างแบบประเมิน" aria-label="สร้างแบบประเมิน" @onclick='() => RequestResetForm("new")'>
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.35 22H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v5.35" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /><path d="M14 19h6" /><path d="M17 16v6" /></svg>
                     </button>
-                    <button type="button" title="ล้างแบบประเมิน" aria-label="ล้างแบบประเมิน" @onclick="ResetForm">
+                    <button type="button" title="ล้างแบบประเมิน" aria-label="ล้างแบบประเมิน" @onclick='() => RequestResetForm("clear")'>
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 11v6" /><path d="M14 11v6" /><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /><path d="M3 6h18" /><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></svg>
                     </button>
                     <button type="button" title="บันทึก" aria-label="บันทึก" @onclick="Save">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" /><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7" /><path d="M7 3v4a1 1 0 0 0 1 1h7" /></svg>
                     </button>
-                    <button type="button" title="ย้อนกลับ" aria-label="ย้อนกลับ" @onclick="ResetForm">
+                    <button type="button" title="ย้อนกลับ" aria-label="ย้อนกลับ" @onclick='() => RequestResetForm("back")'>
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5" /><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11" /></svg>
                     </button>
                     <span class="assessment-tool-divider"></span>
@@ -149,6 +149,20 @@
     </section>
 </main>
 
+@if (showResetConfirm)
+{
+    <div class="assessment-confirm-overlay" role="presentation" @onclick="CloseResetConfirm">
+        <section class="assessment-confirm-modal" role="dialog" aria-modal="true" aria-labelledby="assessment-confirm-title" @onclick:stopPropagation="true">
+            <h3 id="assessment-confirm-title">ยืนยันการล้างแบบประเมิน</h3>
+            <p>@resetConfirmMessage</p>
+            <div class="assessment-confirm-actions">
+                <button type="button" class="assessment-confirm-back" @onclick="CloseResetConfirm">กลับ</button>
+                <button type="button" class="assessment-confirm-submit" @onclick="ConfirmResetForm">ยืนยัน</button>
+            </div>
+        </section>
+    </div>
+}
+
 @code {
     private sealed record Question(string Id, string Label, int Score, string? Number = null, string? Group = null);
 
@@ -172,6 +186,8 @@
     private string evaluatorName = "";
     private string assessmentNote = "";
     private DateTime assessmentDate = new(2026, 11, 17);
+    private bool showResetConfirm;
+    private string resetConfirmMessage = "";
     private int Total => Questions.Sum(q => answers.TryGetValue(q.Id, out var value) && value ? q.Score : 0);
 
     protected override void OnInitialized() => ResetAnswers();
@@ -181,6 +197,22 @@
     {
         answers = Questions.ToDictionary(q => q.Id, _ => false);
         saved = false;
+    }
+    private void RequestResetForm(string action)
+    {
+        resetConfirmMessage = action switch
+        {
+            "new" => "ต้องการสร้างแบบประเมินใหม่และล้างข้อมูลที่กรอกอยู่ใช่หรือไม่?",
+            "back" => "ต้องการย้อนกลับและล้างข้อมูลแบบประเมินที่กรอกอยู่ใช่หรือไม่?",
+            _ => "ต้องการล้างคำตอบและรายละเอียดของแบบประเมินนี้ใช่หรือไม่?"
+        };
+        showResetConfirm = true;
+    }
+    private void CloseResetConfirm() => showResetConfirm = false;
+    private void ConfirmResetForm()
+    {
+        ResetForm();
+        CloseResetConfirm();
     }
     private void ResetForm()
     {
