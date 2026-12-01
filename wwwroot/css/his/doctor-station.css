@@ -1637,3 +1637,36 @@ body:has(.doctor-print-dropdown) .doctor-station-tabs-shell {
     position: fixed !important;
     z-index: 2001 !important;
 }
+
+
+/* Documents route: override the shared Doctor Station top padding */
+.his-main-content > main.doctor-station-page.documents-page {
+    padding-top: 0 !important;
+}
+
+
+/* Fine-tune Documents page vertical position */
+.his-main-content > main.doctor-station-page.documents-page {
+    padding-top: 10px !important;
+}
+
+/* Documents page: move content 10px further down */
+.his-main-content > main.doctor-station-page.documents-page {
+    padding-top: 20px !important;
+}
+
+/* Documents page: move content 30px further down */
+.his-main-content > main.doctor-station-page.documents-page {
+    padding-top: 50px !important;
+}
+
+/* Documents page: move content another 30px down */
+.his-main-content > main.doctor-station-page.documents-page {
+    padding-top: 80px !important;
+}
+
+/* Documents page: move content another 50px down */
+.his-main-content > main.doctor-station-page.documents-page {
+    padding-top: 80px !important;
+    margin-left: -10px !important;
+}

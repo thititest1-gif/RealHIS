@@ -90,7 +90,7 @@
     position: relative;
     min-height: calc(100vh - 92px);
     margin-left: 0 !important;
-    padding: 140px 14px 28px !important;
+    padding: 100px 14px 28px !important;
     background: #f4f6f7;
 }
 
@@ -221,7 +221,7 @@
 
 @media (max-width: 620px) {
     .page-skeleton-nursing {
-        padding: 136px 8px 20px !important;
+        padding: 96px 8px 20px !important;
     }
     .skeleton-nursing-tabs {
         top: 98px;
@@ -248,4 +248,406 @@
     .skeleton-nursing-admit span {
         animation: none;
     }
+}
+
+
+/* Complete Nursing Workspace loading layout */
+.skeleton-nursing-content {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr);
+    align-items: start;
+    gap: 14px;
+    margin-top: -40px;
+    padding-right: 0;
+}
+.skeleton-nursing-workspace {
+    min-width: 0;
+    flex: 1 1 auto;
+}
+.skeleton-nursing-actions {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 8px;
+    min-height: 29px;
+    margin: 0 0 9px;
+}
+.skeleton-nursing-actions i {
+    display: block;
+    width: 104px;
+    height: 28px;
+    border: 1px solid #e1e5e9;
+    border-radius: 4px;
+    background: linear-gradient(100deg, #e9edf1 25%, #f7f9fb 45%, #e9edf1 65%);
+    background-size: 220% 100%;
+    animation: doctor-skeleton-shimmer 1.35s ease-in-out infinite;
+}
+.skeleton-nursing-columns {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.18fr);
+    align-items: start;
+    gap: 10px;
+}
+.skeleton-nursing-column {
+    display: grid;
+    min-width: 0;
+    gap: 10px;
+}
+.skeleton-nursing-card {
+    min-height: 115px;
+    padding: 12px;
+    border: 1px solid #dce3e9;
+    border-radius: 7px;
+    background: #fff;
+    box-shadow: 0 1px 4px rgba(25, 45, 60, .035);
+}
+.skeleton-nursing-card .skeleton-line.wide {
+    margin-bottom: 13px;
+}
+.skeleton-nursing-card .skeleton-form-row {
+    gap: 9px;
+    margin: 10px 0;
+}
+.skeleton-nursing-card .skeleton-form-row i {
+    flex-basis: 30%;
+}
+@media (max-width: 1100px) {
+    .skeleton-nursing-content {
+        grid-template-columns: 180px minmax(0, 1fr);
+        gap: 10px;
+    }
+    .skeleton-nursing-patient {
+        flex-basis: 180px;
+        width: 180px;
+    }
+    .skeleton-nursing-columns {
+        grid-template-columns: 1fr;
+    }
+}
+@media (max-width: 760px) {
+    .skeleton-nursing-content {
+        grid-template-columns: minmax(0, 1fr);
+        margin-top: -40px;
+        padding: 0;
+    }
+    .skeleton-nursing-patient {
+        display: none;
+    }
+    .skeleton-nursing-actions {
+        justify-content: flex-start;
+    }
+    .skeleton-nursing-columns {
+        grid-template-columns: 1fr;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .skeleton-nursing-actions i {
+        animation: none;
+    }
+}
+
+
+/* Assessment page skeleton: mirrors list, toolbar, tabs and scoring paper */
+.page-skeleton-assessment {
+    padding: 52px 14px 24px;
+}
+.skeleton-assessment-page {
+    display: grid;
+    grid-template-columns: 270px minmax(0, 1fr);
+    gap: 10px;
+    min-height: calc(100vh - 92px);
+    color: #263746;
+}
+.skeleton-assessment-list,
+.skeleton-assessment-workspace {
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid #dce4eb;
+    background: #fff;
+}
+.skeleton-assessment-list-title {
+    height: 34px;
+    background: #e9edf1;
+}
+.skeleton-assessment-list-head,
+.skeleton-assessment-list-row {
+    display: grid;
+    grid-template-columns: 1.05fr 1.55fr 38px;
+    gap: 6px;
+    align-items: center;
+    min-height: 34px;
+    padding: 7px;
+    border-bottom: 1px solid #e6ebef;
+}
+.skeleton-assessment-list-head i,
+.skeleton-assessment-list-row i {
+    display: block;
+    height: 9px;
+    border-radius: 3px;
+    background: linear-gradient(100deg, #e9edf1 25%, #f7f9fb 45%, #e9edf1 65%);
+    background-size: 220% 100%;
+    animation: doctor-skeleton-shimmer 1.35s ease-in-out infinite;
+}
+.skeleton-assessment-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 38px;
+    padding: 5px 9px;
+    border-bottom: 1px solid #e2e8ed;
+}
+.skeleton-assessment-tools {
+    display: flex;
+    gap: 6px;
+}
+.skeleton-assessment-tools i {
+    width: 27px;
+    height: 27px;
+    border-radius: 4px;
+    background: #e9edf1;
+}
+.skeleton-assessment-save {
+    width: 72px;
+    height: 10px;
+    border-radius: 3px;
+    background: #e9edf1;
+}
+.skeleton-assessment-tabs {
+    display: flex;
+    gap: 5px;
+    height: 36px;
+    padding: 5px 8px;
+    border-bottom: 1px solid #e2e8ed;
+}
+.skeleton-assessment-tabs i {
+    width: 88px;
+    height: 25px;
+    border-radius: 3px 3px 0 0;
+    background: #e9edf1;
+}
+.skeleton-assessment-document {
+    min-height: 650px;
+    padding: 22px;
+    overflow: hidden;
+    background: #788b9d;
+}
+.skeleton-assessment-paper {
+    width: min(100%, 900px);
+    min-height: 610px;
+    margin: 0 auto;
+    padding: 30px 34px;
+    background: #fff;
+}
+.skeleton-assessment-paper > .skeleton-line {
+    height: 13px;
+    margin: 5px auto 12px;
+}
+.skeleton-assessment-paper > .skeleton-line.wide { width: 55%; }
+.skeleton-assessment-paper > .skeleton-line.medium { width: 24%; }
+.skeleton-assessment-table {
+    display: grid;
+    gap: 0;
+    margin-top: 28px;
+    border: 1px solid #dce3e9;
+}
+.skeleton-assessment-table-head,
+.skeleton-assessment-table-row {
+    display: grid;
+    grid-template-columns: 9% minmax(0, 1fr) 22%;
+    gap: 8px;
+    align-items: center;
+    min-height: 34px;
+    padding: 6px 8px;
+    border-bottom: 1px solid #e5e9ed;
+}
+.skeleton-assessment-table-head { background: #eef2f5; }
+.skeleton-assessment-table-head i,
+.skeleton-assessment-table-row i {
+    display: block;
+    height: 9px;
+    border-radius: 3px;
+    background: linear-gradient(100deg, #e9edf1 25%, #f7f9fb 45%, #e9edf1 65%);
+    background-size: 220% 100%;
+    animation: doctor-skeleton-shimmer 1.35s ease-in-out infinite;
+}
+.skeleton-assessment-result {
+    display: flex;
+    justify-content: flex-end;
+    gap: 20px;
+    margin-top: 18px;
+}
+.skeleton-assessment-result i {
+    width: 100px;
+    height: 30px;
+    border-radius: 3px;
+    background: #e9edf1;
+}
+@media (max-width: 1100px) {
+    .skeleton-assessment-page {
+        grid-template-columns: 220px minmax(0, 1fr);
+        margin-left: 70px;
+    }
+    .skeleton-assessment-document { padding: 14px; }
+    .skeleton-assessment-paper { padding: 22px 18px; }
+}
+@media (max-width: 760px) {
+    .skeleton-assessment-page {
+        grid-template-columns: minmax(0, 1fr);
+        margin-left: 0;
+    }
+    .skeleton-assessment-list { max-height: 150px; }
+    .skeleton-assessment-document { overflow-x: auto; }
+    .skeleton-assessment-paper { min-width: 560px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .skeleton-assessment-list-head i,
+    .skeleton-assessment-list-row i,
+    .skeleton-assessment-table-head i,
+    .skeleton-assessment-table-row i { animation: none; }
+}
+
+
+
+/* Patient Documents loading skeleton */
+.page-skeleton-documents {
+    padding-top: 130px;
+}
+.skeleton-documents-page {
+    display: grid;
+    grid-template-columns: 270px minmax(0, 1fr);
+    gap: 10px;
+    min-height: 600px;
+}
+.skeleton-documents-categories,
+.skeleton-documents-gallery {
+    min-width: 0;
+    border: 1px solid #e0e4e8;
+    background: #fff;
+}
+.skeleton-documents-date,
+.skeleton-documents-category-heading {
+    height: 30px;
+    background: #e9edf1;
+    animation: doctor-skeleton-shimmer 1.35s ease-in-out infinite;
+}
+.skeleton-documents-date-select {
+    width: 150px;
+    height: 28px;
+    margin: 7px auto;
+    background: #e9edf1;
+    animation: doctor-skeleton-shimmer 1.35s ease-in-out infinite;
+}
+.skeleton-documents-category-heading {
+    height: 30px;
+    margin-top: 5px;
+    border-block: 1px solid #e1e5e9;
+}
+.skeleton-documents-category-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    min-height: 25px;
+    padding: 4px 9px;
+    border-bottom: 1px solid #e7eaed;
+}
+.skeleton-documents-category-row i,
+.skeleton-documents-category-row span {
+    display: block;
+    height: 9px;
+    border-radius: 3px;
+    background: linear-gradient(100deg, #e9edf1 25%, #f7f9fb 45%, #e9edf1 65%);
+    background-size: 220% 100%;
+    animation: doctor-skeleton-shimmer 1.35s ease-in-out infinite;
+}
+.skeleton-documents-category-row i { width: 62%; }
+.skeleton-documents-category-row span { width: 20px; }
+.skeleton-documents-gallery { padding: 10px; }
+.skeleton-documents-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 2px 4px 12px;
+    border-bottom: 1px solid #e5e7eb;
+}
+.skeleton-documents-toolbar > div:first-child { display: grid; gap: 7px; width: 160px; }
+.skeleton-documents-toolbar i,
+.skeleton-documents-toolbar span,
+.skeleton-documents-tools i {
+    display: block;
+    height: 12px;
+    border-radius: 3px;
+    background: linear-gradient(100deg, #e9edf1 25%, #f7f9fb 45%, #e9edf1 65%);
+    background-size: 220% 100%;
+    animation: doctor-skeleton-shimmer 1.35s ease-in-out infinite;
+}
+.skeleton-documents-toolbar > div:first-child i { width: 90px; height: 15px; }
+.skeleton-documents-toolbar > div:first-child span { width: 125px; }
+.skeleton-documents-tools { display: flex; gap: 8px; }
+.skeleton-documents-tools i { width: 85px; height: 30px; }
+.skeleton-documents-items {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+    align-content: start;
+    gap: 16px 10px;
+    padding: 12px 2px;
+}
+.skeleton-documents-item { display: grid; justify-items: start; gap: 7px; padding: 3px; }
+.skeleton-documents-paper {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: 100%;
+    height: 82px;
+    align-items: center;
+    padding: 8px 18px;
+    background: #f2f4f6;
+}
+.skeleton-documents-paper i {
+    display: block;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(100deg, #e0e5e9 25%, #f7f9fb 45%, #e0e5e9 65%);
+    background-size: 220% 100%;
+    animation: doctor-skeleton-shimmer 1.35s ease-in-out infinite;
+}
+.skeleton-documents-paper i:first-child { width: 65%; height: 6px; margin-bottom: 3px; }
+.skeleton-documents-item > span,
+.skeleton-documents-item > i {
+    display: block;
+    width: 85%;
+    height: 8px;
+    border-radius: 3px;
+    background: #e9edf1;
+    animation: doctor-skeleton-shimmer 1.35s ease-in-out infinite;
+}
+.skeleton-documents-item > i { width: 60%; }
+@media (max-width: 760px) {
+    .page-skeleton-documents { padding: 110px 8px 20px; }
+    .skeleton-documents-page { grid-template-columns: minmax(0, 1fr); }
+    .skeleton-documents-categories { display: none; }
+    .skeleton-documents-tools i { width: 55px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .skeleton-documents-date,
+    .skeleton-documents-date-select,
+    .skeleton-documents-category-row i,
+    .skeleton-documents-category-row span,
+    .skeleton-documents-toolbar i,
+    .skeleton-documents-toolbar span,
+    .skeleton-documents-tools i,
+    .skeleton-documents-paper i,
+    .skeleton-documents-item > span,
+    .skeleton-documents-item > i { animation: none; }
+}
+
+/* Move Documents loading skeleton slightly upward */
+.page-skeleton-documents {
+    padding-top: 120px !important;
+}
+
+/* Documents loading skeleton vertical position */
+.page-skeleton-documents {
+    padding-top: 50px !important;
 }

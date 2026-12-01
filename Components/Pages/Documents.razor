@@ -1,68 +1,195 @@
 @page "/documents"
 <PageTitle>เอกสารผู้ป่วย</PageTitle>
-<main class="doctor-station-page">
+
+<main class="doctor-station-page documents-page">
     <DoctorStationTabs Active="documents" />
+
+    <section class="patient-documents">
+        <aside class="documents-category-panel">
+            <div class="documents-date-label">วันที่ลงทะเบียนตรวจ</div>
+            <select class="documents-date-select" @bind="dateRange" aria-label="วันที่ลงทะเบียนตรวจ">
+                <option value="21/10/2569 06:28">21/10/2569 06:28</option>
+                <option value="16/11/2569 08:13">16/11/2569 08:13</option>
+                <option value="17/11/2569 08:40">17/11/2569 08:40</option>
+            </select>
+
+            <div class="documents-category-title">ประเภทเอกสาร</div>
+            <nav class="documents-category-list" aria-label="ประเภทเอกสาร">
+                @foreach (var item in Categories)
+                {
+                    <button type="button" class="@(category == item.Name ? "active" : "")"
+                            aria-pressed="@(category == item.Name)"
+                            @onclick="() => SelectCategory(item.Name)">
+                        <span>@item.Name</span><b>@item.Count</b>
+                    </button>
+                }
+            </nav>
+            <div class="documents-category-title documents-all-title">ดูทั้งหมด</div>
+            <button type="button" class="documents-all-row @(category == "ทั้งหมด" ? "active" : "")"
+                    @onclick="SelectAll">
+                <span>OPD</span><b>28</b>
+            </button>
+        </aside>
+
+        <section class="documents-gallery-panel">
+            <header class="documents-gallery-toolbar">
+                <div class="documents-gallery-heading">
+                    <h1>เอกสารผู้ป่วย</h1>
+                    <span>@category · @Filtered.Count รายการ</span>
+                </div>
+                <div class="documents-gallery-actions">
+                    <button type="button" class="documents-sort-button" @onclick="ToggleSort">
+                        <span class="documents-sort-symbol" aria-hidden="true">↕</span>
+                        @(sortOrder == "newest" ? "วันที่ล่าสุด" : "วันที่เก่าสุด")
+                    </button>
+                    <label class="documents-search">
+                        <NavIcon Icon="search" />
+                        <input type="search" value="@query" @oninput="UpdateQuery" placeholder="ค้นหาเอกสาร" />
+                    </label>
+                </div>
+            </header>
+
+            @if (Filtered.Count > 0)
+            {
+                <div class="documents-gallery">
+                    @foreach (var doc in Filtered)
+                    {
+                        <button type="button"
+                                class="document-item @(selectedDocument == doc ? "selected" : "")"
+                                aria-pressed="@(selectedDocument == doc)"
+                                @onclick="() => SelectDocument(doc)">
+                            <span class="document-preview preview-@doc.Type">
+                                <span class="preview-paper">
+                                    <i class="preview-paper-heading"></i>
+                                    <i></i><i></i><i></i><i></i><i></i><i></i>
+                                    @if (doc.Type == "lab")
+                                    {
+                                        <span class="preview-chart"><i></i><i></i><i></i><i></i></span>
+                                    }
+                                    else if (doc.Type == "image")
+                                    {
+                                        <span class="preview-photo"></span>
+                                    }
+                                    <i></i><i></i><i></i>
+                                </span>
+                            </span>
+                            <span class="document-item-date">@doc.Date · @doc.Time</span>
+                            <span class="document-item-title">@doc.Title</span>
+                        </button>
+                    }
+                </div>
+            }
+            else
+            {
+                <div class="documents-empty">
+                    <NavIcon Icon="file-text" />
+                    <span>ไม่พบเอกสาร</span>
+                </div>
+            }
+
+            @if (selectedDocument is not null)
+            {
+                <footer class="document-selection">
+                    <div class="document-selection-info">
+                        <NavIcon Icon="file-text" />
+                        <span>@selectedDocument.Date · @selectedDocument.Title</span>
+                    </div>
+                    <button type="button" @onclick="CloseSelection">ปิด</button>
+                </footer>
+            }
+        </section>
+    </section>
 </main>
 
 @code {
     private sealed record Category(string Name, int Count);
     private sealed record Document(string Date, string Time, string Title, string Type);
+
     private readonly Category[] Categories =
     {
-        new("ผู้ป่วย",8), new("เอกสารสิทธิ",1), new("ใบยินยอมผู้ป่วย",2), new("ใบยินยอม Visit",1),
-        new("OPD",4), new("หัตถการ OPD",2), new("IPD",3), new("หัตถการ IPD",1),
-        new("ผลแล็บนอก",1), new("ผลรายการแล็บนอก",0), new("เอกสารยา",1), new("เอกสาร Lab นอก รพ.",0),
-        new("เอกสาร Patho นอก รพ.",0), new("เอกสาร X-Ray นอก รพ.",0), new("ผ่าตัด",1), new("วิสัญญี",1),
-        new("Refer Out",0), new("เอกสาร X-Ray",0), new("Rehab",1), new("ผลรังสีรักษาจาก RIS",0)
+        new("ผู้ป่วย", 8), new("เอกสารสิทธิ", 1), new("ใบยินยอมผู้ป่วย", 2), new("ใบยินยอม Visit", 1),
+        new("OPD", 4), new("หัตถการ OPD", 2), new("IPD", 3), new("หัตถการ IPD", 1),
+        new("ผลแล็บนอก", 1), new("ผลรายการแล็บนอก", 0), new("เอกสารยา", 1), new("เอกสาร Lab นอก รพ.", 0),
+        new("เอกสาร Patho นอก รพ.", 0), new("เอกสาร X-Ray นอก รพ.", 0), new("ผ่าตัด", 1), new("วิสัญญี", 1),
+        new("Refer Out", 0), new("เอกสาร X-Ray", 0), new("Rehab", 1), new("ผลรังสีรักษาจาก RIS", 0)
     };
+
     private readonly Document[] DocumentItems =
     {
-        new("21/11/2565","12:18","เอกสารผู้ป่วย","form"),
-        new("21/11/2565","12:42","เอกสารประกอบการรักษา","scan"),
-        new("22/11/2565","19:05","ผลตรวจทางห้องปฏิบัติการ","lab"),
-        new("22/11/2565","19:22","บันทึกการรักษา","form"),
-        new("22/11/2565","19:34","เอกสารการรักษา","scan"),
-        new("22/11/2565","19:48","ผลตรวจ","lab"),
-        new("22/11/2565","19:56","ใบรายงานผล","form"),
-        new("22/11/2565","19:59","เอกสารผู้ป่วย","scan"),
-        new("23/11/2565","18:20","เอกสาร OPD","form"),
-        new("11/02/2566","11:10","ใบยินยอม","scan"),
-        new("23/02/2566","10:35","ผลตรวจคลื่นไฟฟ้าหัวใจ","lab"),
-        new("23/03/2566","11:20","ผลตรวจคลื่นไฟฟ้าหัวใจ","lab"),
-        new("12/06/2566","08:45","ผลตรวจคลื่นไฟฟ้าหัวใจ","lab"),
-        new("27/06/2566","10:30","ผลตรวจคลื่นไฟฟ้าหัวใจ","lab"),
-        new("29/06/2566","08:12","เอกสารผู้ป่วย","form"),
-        new("30/11/2566","07:15","บันทึกการรักษา","scan"),
-        new("20/03/2567","11:40","เอกสารการตรวจ","form"),
-        new("26/03/2567","13:05","เอกสารผู้ป่วย","scan"),
-        new("06/09/2567","09:00","ผลตรวจคลื่นไฟฟ้าหัวใจ","lab"),
-        new("19/02/2568","12:10","ใบยินยอม","form"),
-        new("25/03/2568","14:20","เอกสารการรักษา","scan"),
-        new("11/06/2568","11:30","เอกสารภาพถ่าย","image"),
-        new("23/06/2568","09:15","ผลตรวจ","form"),
-        new("03/09/2568","16:20","ภาพประกอบการรักษา","image"),
-        new("28/11/2568","10:45","เอกสารทางการแพทย์","form"),
-        new("12/12/2568","13:30","เอกสารผู้ป่วย","scan"),
-        new("24/03/2569","12:20","เอกสารการรักษา","form"),
-        new("31/07/2569","09:10","ใบยินยอม","scan")
+        new("21/11/2565", "12:18", "เอกสารผู้ป่วย", "form"),
+        new("21/11/2565", "12:42", "เอกสารประกอบการรักษา", "scan"),
+        new("22/11/2565", "19:05", "ผลตรวจทางห้องปฏิบัติการ", "lab"),
+        new("22/11/2565", "19:22", "บันทึกการรักษา", "form"),
+        new("22/11/2565", "19:34", "เอกสารการรักษา", "scan"),
+        new("22/11/2565", "19:48", "ผลตรวจ", "lab"),
+        new("22/11/2565", "19:56", "ใบรายงานผล", "form"),
+        new("22/11/2565", "19:59", "เอกสารผู้ป่วย", "scan"),
+        new("23/11/2565", "18:20", "เอกสาร OPD", "form"),
+        new("11/02/2566", "11:10", "ใบยินยอม", "scan"),
+        new("23/02/2566", "10:35", "ผลตรวจคลื่นไฟฟ้าหัวใจ", "lab"),
+        new("23/03/2566", "11:20", "ผลตรวจคลื่นไฟฟ้าหัวใจ", "lab"),
+        new("12/06/2566", "08:45", "ผลตรวจคลื่นไฟฟ้าหัวใจ", "lab"),
+        new("27/06/2566", "10:30", "ผลตรวจคลื่นไฟฟ้าหัวใจ", "lab"),
+        new("29/06/2566", "08:12", "เอกสารผู้ป่วย", "form"),
+        new("30/11/2566", "07:15", "บันทึกการรักษา", "scan"),
+        new("20/03/2567", "11:40", "เอกสารการตรวจ", "form"),
+        new("26/03/2567", "13:05", "เอกสารผู้ป่วย", "scan"),
+        new("06/09/2567", "09:00", "ผลตรวจคลื่นไฟฟ้าหัวใจ", "lab"),
+        new("19/02/2568", "12:10", "ใบยินยอม", "form"),
+        new("25/03/2568", "14:20", "เอกสารการรักษา", "scan"),
+        new("11/06/2568", "11:30", "เอกสารภาพถ่าย", "image"),
+        new("23/06/2568", "09:15", "ผลตรวจ", "form"),
+        new("03/09/2568", "16:20", "ภาพประกอบการรักษา", "image"),
+        new("28/11/2568", "10:45", "เอกสารทางการแพทย์", "form"),
+        new("12/12/2568", "13:30", "เอกสารผู้ป่วย", "scan"),
+        new("24/03/2569", "12:20", "เอกสารการรักษา", "form"),
+        new("31/07/2569", "09:10", "ใบยินยอม", "scan")
     };
+
     private string category = "ผู้ป่วย";
     private string dateRange = "21/10/2569 06:28";
     private string query = "";
     private string sortOrder = "newest";
-    private int? selectedIndex;
-    private List<Document> Filtered => sortOrder == "newest"
-        ? DocumentItems.Where(d => (d.Date + " " + d.Title).Contains(query, StringComparison.OrdinalIgnoreCase)).OrderByDescending(SortDate).ToList()
-        : DocumentItems.Where(d => (d.Date + " " + d.Title).Contains(query, StringComparison.OrdinalIgnoreCase)).OrderBy(SortDate).ToList();
-    private static DateTime SortDate(Document d)
-    {
-        var parts = d.Date.Split('/').Select(int.Parse).ToArray();
-        var time = d.Time.Split(':').Select(int.Parse).ToArray();
-        return new DateTime(parts[2] - 543, parts[1], parts[0], time[0], time[1], 0);
-    }
-    private void SelectCategory(string value) { category = value; selectedIndex = null; }
-    private void SelectAll() => SelectCategory("ทั้งหมด");
-    private void ToggleSort() { sortOrder = sortOrder == "newest" ? "oldest" : "newest"; selectedIndex = null; }
-    private void SelectDocument(int index) => selectedIndex = index;
-}
+    private Document? selectedDocument;
 
+    private List<Document> Filtered => (sortOrder == "newest"
+        ? DocumentItems.OrderByDescending(SortDate)
+        : DocumentItems.OrderBy(SortDate))
+        .Where(d => string.IsNullOrWhiteSpace(query) ||
+                    (d.Date + " " + d.Time + " " + d.Title).Contains(query, StringComparison.OrdinalIgnoreCase))
+        .ToList();
+
+    private static DateTime SortDate(Document document)
+    {
+        var date = document.Date.Split('/').Select(int.Parse).ToArray();
+        var time = document.Time.Split(':').Select(int.Parse).ToArray();
+        return new DateTime(date[2] - 543, date[1], date[0], time[0], time[1], 0);
+    }
+
+    private void SelectCategory(string value)
+    {
+        category = value;
+        selectedDocument = null;
+    }
+
+    private void SelectAll()
+    {
+        category = "ทั้งหมด";
+        selectedDocument = null;
+    }
+
+    private void ToggleSort()
+    {
+        sortOrder = sortOrder == "newest" ? "oldest" : "newest";
+        selectedDocument = null;
+    }
+
+    private void UpdateQuery(ChangeEventArgs args)
+    {
+        query = args.Value?.ToString() ?? "";
+        selectedDocument = null;
+    }
+
+    private void SelectDocument(Document document) => selectedDocument = document;
+    private void CloseSelection() => selectedDocument = null;
+}

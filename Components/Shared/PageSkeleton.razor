@@ -16,9 +16,6 @@
     }
     else if (Page == "workspace")
     {
-        <div class="skeleton-nursing-tabs">
-            @for (var i = 0; i < 6; i++) { <i></i> }
-        </div>
         <section class="skeleton-nursing-content">
             <div class="skeleton-nursing-patient">
                 <div class="skeleton-nursing-photo"></div>
@@ -37,6 +34,38 @@
                     {
                         <div><i></i><span></span></div>
                     }
+                </div>
+            </div>
+
+            <div class="skeleton-nursing-workspace">
+                <div class="skeleton-nursing-actions">
+                    @for (var i = 0; i < 5; i++) { <i></i> }
+                </div>
+                <div class="skeleton-nursing-columns">
+                    <div class="skeleton-nursing-column">
+                        <div class="skeleton-panel skeleton-nursing-card">
+                            <div class="skeleton-line wide"></div>
+                            @for (var i = 0; i < 7; i++) { <div class="skeleton-form-row"><i></i><span></span></div> }
+                        </div>
+                        <div class="skeleton-panel skeleton-nursing-card">
+                            <div class="skeleton-line medium"></div>
+                            <div class="skeleton-line wide"></div>
+                            <div class="skeleton-line"></div>
+                        </div>
+                        <div class="skeleton-panel skeleton-nursing-card">
+                            <div class="skeleton-line medium"></div>
+                            @for (var i = 0; i < 4; i++) { <div class="skeleton-form-row"><i></i><span></span></div> }
+                        </div>
+                    </div>
+                    <div class="skeleton-nursing-column">
+                        @for (var i = 0; i < 4; i++)
+                        {
+                            <div class="skeleton-panel skeleton-nursing-card">
+                                <div class="skeleton-line wide"></div>
+                                @for (var j = 0; j < 4; j++) { <div class="skeleton-form-row"><i></i><span></span></div> }
+                            </div>
+                        }
+                    </div>
                 </div>
             </div>
         </section>
@@ -61,11 +90,66 @@
             </div>
         </section>
     }
+    else if (Page == "documents")
+    {
+        <section class="skeleton-documents-page">
+            <aside class="skeleton-documents-categories">
+                <div class="skeleton-documents-date"></div>
+                <div class="skeleton-documents-date-select"></div>
+                <div class="skeleton-documents-category-heading"></div>
+                @for (var i = 0; i < 13; i++)
+                {
+                    <div class="skeleton-documents-category-row"><i></i><span></span></div>
+                }
+                <div class="skeleton-documents-category-heading"></div>
+                <div class="skeleton-documents-category-row"><i></i><span></span></div>
+            </aside>
+            <section class="skeleton-documents-gallery">
+                <div class="skeleton-documents-toolbar">
+                    <div><i></i><span></span></div>
+                    <div class="skeleton-documents-tools"><i></i><i></i></div>
+                </div>
+                <div class="skeleton-documents-items">
+                    @for (var i = 0; i < 12; i++)
+                    {
+                        <div class="skeleton-documents-item">
+                            <div class="skeleton-documents-paper"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                            <span></span><i></i>
+                        </div>
+                    }
+                </div>
+            </section>
+        </section>
+    }
     else if (Page == "assessment")
     {
-        <div class="skeleton-assessment-layout">
-            <div class="skeleton-panel"><div class="skeleton-line wide"></div>@for (var i = 0; i < 9; i++) { <div class="skeleton-line"></div> }</div>
-            <div class="skeleton-panel"><div class="skeleton-line wide"></div>@for (var i = 0; i < 8; i++) { <div class="skeleton-form-row"><i></i><span></span></div> }</div>
+        <div class="skeleton-assessment-page">
+            <aside class="skeleton-assessment-list">
+                <div class="skeleton-assessment-list-title"></div>
+                <div class="skeleton-assessment-list-head"><i></i><i></i><i></i></div>
+                @for (var i = 0; i < 5; i++) { <div class="skeleton-assessment-list-row"><i></i><i></i><i></i></div> }
+            </aside>
+            <section class="skeleton-assessment-workspace">
+                <div class="skeleton-assessment-toolbar">
+                    <div class="skeleton-assessment-tools">@for (var i = 0; i < 6; i++) { <i></i> }</div>
+                    <i class="skeleton-assessment-save"></i>
+                </div>
+                <div class="skeleton-assessment-tabs"><i></i><i></i></div>
+                <div class="skeleton-assessment-document">
+                    <div class="skeleton-assessment-paper">
+                        <div class="skeleton-line wide"></div>
+                        <div class="skeleton-line medium"></div>
+                        <div class="skeleton-assessment-table">
+                            <div class="skeleton-assessment-table-head"><i></i><i></i><i></i></div>
+                            @for (var i = 0; i < 11; i++)
+                            {
+                                <div class="skeleton-assessment-table-row"><i></i><i></i><i></i></div>
+                            }
+                        </div>
+                        <div class="skeleton-assessment-result"><i></i><i></i></div>
+                    </div>
+                </div>
+            </section>
         </div>
     }
     else if (Page == "content")

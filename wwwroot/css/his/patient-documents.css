@@ -1,4 +1,4 @@
- .patient-documents {
+﻿ .patient-documents {
   margin-left: 190px;
   padding: 12px 14px 28px;
   display: grid;
@@ -109,4 +109,41 @@
   .documents-gallery-actions { width: 100%; }
   .documents-search { flex: 1; min-width: 0; }
   .documents-search input { width: 100%; min-width: 0; }
+}
+
+/* Patient documents layout: remove hidden profile column and align with assessment */
+.patient-documents {
+  grid-template-columns: 270px minmax(0, 1fr) !important;
+  gap: 10px;
+  padding-top: -100px;
+}
+.documents-category-panel {
+  grid-column: 1;
+}
+.documents-gallery-panel {
+  grid-column: 2;
+  min-width: 0;
+}
+@media (max-width: 760px) {
+  .patient-documents {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .documents-category-panel,
+  .documents-gallery-panel {
+    grid-column: 1;
+  }
+}
+
+/* Align the selected-document icon with its text */
+.document-selection-info {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  line-height: 1.4;
+}
+.document-selection-info > svg {
+  display: block;
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
 }
