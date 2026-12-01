@@ -173,18 +173,18 @@
                                 <path d="M2 18V5M2 15h20v6M22 18V9a2 2 0 0 0-2-2H9v8" />
                                 <path d="M2 11h7M6 8v6" />
                             </svg>เตียง</span>
-                            <div><button type="button" class="ws-btn ws-btn-green" @onclick="AdmitToWard"><svg
+                            <div><button type="button" class="ws-btn ws-btn-green" @onclick="OpenAdmitModal"><svg
                                 class="ws-icon" viewBox="0 0 24 24" aria-hidden="true">
                                 <path d="M12 5v14M5 12h14" />
                             </svg>รับเข้าหอ</button><button type="button" class="ws-btn ws-btn-primary"
-                                                        @onclick="MoveBed"><svg class="ws-icon" viewBox="0 0 24 24" aria-hidden="true">
+                                                        @onclick="OpenMoveBedModal"><svg class="ws-icon" viewBox="0 0 24 24" aria-hidden="true">
                             <path d="M7 7h14M17 3l4 4-4 4M17 17H3m4-4-4 4 4 4" />
                         </svg>ย้ายหอ/เตียง</button><button type="button" class="ws-btn ws-btn-primary"
                                                        @onclick="SwapBed"><svg class="ws-icon" viewBox="0 0 24 24" aria-hidden="true">
                         <path d="m16 3 5 5-5 5M21 8H8a5 5 0 0 0 0 10h8" />
-                    </svg>สลับเตียง</button></div>
+                    </svg>สลับเตียง</button><button type="button" class="ws-btn ws-btn-cancel" @onclick="RequestCancelAdmit" title="ยกเลิก" aria-label="ยกเลิก"><svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 11v6" /><path d="M14 11v6" /><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /><path d="M3 6h18" /><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></svg></button></div>
                 </header>
-                <textarea class="ws-textarea" @bind="BedNote" @bind:after="MarkChanged"
+                <textarea class="ws-textarea" value="@BedNote" readonly
                           placeholder="ยังไม่มีข้อมูลการรับเข้าหอหรือการย้ายเตียง"></textarea>
             </section>
 
@@ -235,24 +235,7 @@
                 </div>
             </section>
 
-            <section class="ws-card">
-                <header class="ws-card-heading ws-heading-between"><span><svg class="ws-icon"
-                                                                              viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M8 3H5a2 2 0 0 0-2 2v16h18V5a2 2 0 0 0-2-2h-3" />
-                    <path d="M8 3h8v4H8zM7 12h10M7 16h6" />
-                </svg>Order</span><button type="button" class="ws-btn ws-btn-primary"
-                                      @onclick="OpenDoctorOrder">เปิด Doctor Order<svg class="ws-icon" viewBox="0 0 24 24"
-                                                             aria-hidden="true">
-                <path d="M5 12h14M13 6l6 6-6 6" />
-            </svg></button></header>
-            <div class="ws-order-grid">
-                <div><b>Order 1 Day <em>@CountLines(OrderOneDay)</em></b><textarea @bind="OrderOneDay"
-                                                                                       @bind:after="MarkChanged" placeholder="กรอกรายการ Order 1 Day"></textarea></div>
-                    <div><b>Order for Cont. <em>@CountLines(OrderContinuous)</em></b><textarea
-                        @bind="OrderContinuous" @bind:after="MarkChanged"
-                        placeholder="กรอกรายการ Order for Cont."></textarea></div>
-                    </div>
-                </section>
+
             </div>
 
             <div class="workspace-column">
@@ -394,7 +377,7 @@
                                                         <details class="ws-cc-dropdown">
                                                             <summary>
                                                                 <span>@(string.IsNullOrWhiteSpace(TobaccoHistory) ? "เลือกรายการ" : TobaccoHistory)</span>
-                                                                <span class="ws-cc-chevron" aria-hidden="true">▾</span>
+                                                                <span class="ws-cc-chevron" aria-hidden="true"></span>
                                                             </summary>
                                                             <div class="ws-cc-table-wrap">
                                                                 <table class="ws-cc-table">
@@ -416,7 +399,7 @@
                                                         <details class="ws-cc-dropdown">
                                                             <summary>
                                                                 <span>@(string.IsNullOrWhiteSpace(SubstanceHistory) ? "เลือกรายการ" : SubstanceHistory)</span>
-                                                                <span class="ws-cc-chevron" aria-hidden="true">▾</span>
+                                                                <span class="ws-cc-chevron" aria-hidden="true"></span>
                                                             </summary>
                                                             <div class="ws-cc-table-wrap">
                                                                 <table class="ws-cc-table">
@@ -511,6 +494,25 @@
                                                     </svg></button></div>
                                                 }
                                             </section>
+
+                                            <section class="ws-card">
+                                                <header class="ws-card-heading ws-heading-between"><span><svg class="ws-icon"
+                                                                                                              viewBox="0 0 24 24" aria-hidden="true">
+                                                    <path d="M8 3H5a2 2 0 0 0-2 2v16h18V5a2 2 0 0 0-2-2h-3" />
+                                                    <path d="M8 3h8v4H8zM7 12h10M7 16h6" />
+                                                </svg>Order</span><button type="button" class="ws-btn ws-btn-primary"
+                                                                              @onclick="OpenDoctorOrder">เปิด Doctor Order<svg class="ws-icon" viewBox="0 0 24 24"
+                                                                                                     aria-hidden="true">
+                                                    <path d="M5 12h14M13 6l6 6-6 6" />
+                                                </svg></button></header>
+                                                <div class="ws-order-grid">
+                                                    <div><b>Order 1 Day <em>@CountLines(OrderOneDay)</em></b><textarea @bind="OrderOneDay"
+                                                                                                                       @bind:after="MarkChanged" placeholder="กรอกรายการ Order 1 Day"></textarea></div>
+                                                    <div><b>Order for Cont. <em>@CountLines(OrderContinuous)</em></b><textarea
+                                                        @bind="OrderContinuous" @bind:after="MarkChanged"
+                                                        placeholder="กรอกรายการ Order for Cont."></textarea></div>
+                                                </div>
+                                            </section>
                                         </div>
                                     </div>
                                 </section>
@@ -521,12 +523,175 @@
         {
             <div class="ws-confirm-overlay" role="presentation" @onclick="CloseConfirmModal">
                 <section class="ws-confirm-modal" role="dialog" aria-modal="true" aria-labelledby="ws-confirm-title" @onclick:stopPropagation="true">
-                    <h3 id="ws-confirm-title">ยืนยันการ@(PendingAction == "reset" ? "ยกเลิกการแก้ไข" : "ลบรายการ")</h3>
+                    <h3 id="ws-confirm-title">@(PendingAction == "admit" ? "ยืนยันการรับผู้ป่วยเข้าหอ" : $"ยืนยันการ{(PendingAction == "reset" ? "ยกเลิกการแก้ไข" : PendingAction == "closeMove" ? "ยกเลิกการย้ายหอ" : PendingAction == "cancelAdmit" ? "ยกเลิกเข้าหอ" : "ลบรายการ")}")</h3>
                     <p>@ConfirmMessage</p>
                     <div class="ws-confirm-actions">
                         <button type="button" class="ws-confirm-back" @onclick="CloseConfirmModal">กลับ</button>
                         <button type="button" class="ws-confirm-submit" @onclick="ConfirmPendingAction">ยืนยัน</button>
                     </div>
+                </section>
+            </div>
+        }
+
+        @if (ShowAdmitModal)
+        {
+            <div class="ws-admit-overlay" role="presentation" @onclick="CloseAdmitModal">
+                <section class="ws-admit-modal" role="dialog" aria-modal="true" aria-labelledby="ws-admit-title" @onclick:stopPropagation="true">
+                    <header class="ws-admit-header">
+                        <h3 id="ws-admit-title">รับผู้ป่วยเข้าหอผู้ป่วย</h3>
+                        <button type="button" class="ws-admit-close" aria-label="ปิดหน้าต่าง" @onclick="CloseAdmitModal">×</button>
+                    </header>
+                    <div class="ws-admit-body">
+                        <label class="ws-admit-row ws-admit-note">
+                            <span>หมายเหตุความต้องการเตียง</span>
+                            <textarea @bind="AdmitBedNote"></textarea>
+                        </label>
+                        <label class="ws-admit-row">
+                            <span>กลุ่มผู้ป่วยตามการรักษาพยาบาล <b class="ws-required">*</b></span>
+                            <select @bind="AdmitPatientGroup">
+                                <option value="">เลือกกลุ่มผู้ป่วย</option>
+                                <option>ผู้ป่วยระยะพักฟื้น</option>
+                                <option>ผู้ป่วยที่อยู่ในภาวะเจ็บป่วยแต่ไม่รุนแรง</option>
+                                <option>ผู้ป่วยที่อยู่ในภาวะกึ่งอันตราย</option>
+                                <option>ผู้ป่วยที่อยู่ในภาวะอันตราย</option>
+                                <option>ผู้ป่วยที่อยู่ในภาวะวิกฤติ</option>
+                            </select>
+                        </label>
+                        <label class="ws-admit-row">
+                            <span>หอผู้ป่วย <b class="ws-required">*</b></span>
+                            <input @bind="AdmitWard" placeholder="เลือกหรือกรอกหอผู้ป่วย" />
+                        </label>
+                        <div class="ws-admit-row">
+                            <label for="ws-admit-bed">หมายเลขเตียง <b class="ws-required">*</b></label>
+                            <div class="ws-admit-bed-line">
+                                <input id="ws-admit-bed" @bind="AdmitBedNumber" />
+                                <button type="button" class="ws-admit-recheck" @onclick="RecheckAdmitBed">Re-Check</button>
+                            </div>
+                            @if (!string.IsNullOrWhiteSpace(AdmitBedCheckMessage))
+                            {
+                                <small class="ws-admit-hint">@AdmitBedCheckMessage</small>
+                            }
+                        </div>
+                        <label class="ws-admit-row">
+                            <span>วัน เวลาที่รับเข้าหอ <b class="ws-required">*</b></span>
+                            <input type="datetime-local" @bind="AdmitDateTime" />
+                        </label>
+                        <label class="ws-admit-row">
+                            <span>ผู้รับเข้าหอ</span>
+                            <input value="นาย admXX 131 [soft131]" readonly />
+                        </label>
+                        <label class="ws-admit-row">
+                            <span>วันที่บันทึก</span>
+                            <input type="datetime-local" @bind="AdmitRecordDate" readonly />
+                        </label>
+                    </div>
+                    <footer class="ws-admit-footer">
+                        <button type="button" class="ws-admit-submit" @onclick="RequestConfirmAdmitToWard">✔ ตกลง</button>
+                        <button type="button" class="ws-admit-cancel" @onclick="CloseAdmitModal">✖ ยกเลิก</button>
+                    </footer>
+                </section>
+            </div>
+        }
+
+        @if (ShowMoveBedModal)
+        {
+            <div class="ws-move-overlay" role="presentation" @onclick="RequestCloseMoveBedModal">
+                <section class="ws-move-modal" role="dialog" aria-modal="true" aria-labelledby="ws-move-title" @onclick:stopPropagation="true">
+                    <header class="ws-move-header">
+                        <h3 id="ws-move-title">ย้ายหอผู้ป่วย</h3>
+                        <button type="button" class="ws-move-close" aria-label="ปิดหน้าต่าง" @onclick="RequestCloseMoveBedModal">×</button>
+                    </header>
+                    <div class="ws-move-content">
+                        <aside class="ws-move-current">
+                            <strong>หอผู้ป่วยเดิม</strong>
+                            <p>เตียง: @CurrentWardBed</p>
+                            <p>ชั้น: @CurrentWardFloor</p>
+                            <p>กลุ่มผู้ป่วย: @CurrentWardGroup</p>
+                            <p>หมายเหตุ: @CurrentWardNote</p>
+                            <p>วันที่รับเข้าหอ: @CurrentWardAdmitDate.ToString("dd/MM/yyyy HH:mm")</p>
+                        </aside>
+                        <div class="ws-move-form">
+                            <div class="ws-move-row">
+                                <label for="ws-move-ward">หอผู้ป่วย <b class="ws-required">*</b></label>
+                                <div class="ws-move-ward-dropdown">
+                                    <button id="ws-move-ward" type="button" class="ws-move-ward-trigger" aria-expanded="@MoveWardDropdownOpen" @onclick="ToggleMoveWardDropdown">
+                                        <span>@(string.IsNullOrWhiteSpace(MoveWard) ? "เลือกหอผู้ป่วย" : MoveWard)</span>
+                                        <span class="ws-move-ward-chevron"></span>
+                                    </button>
+                                    @if (MoveWardDropdownOpen)
+                                    {
+                                        <div class="ws-move-ward-menu">
+                                            <table>
+                                                <thead><tr><th>รหัส</th><th>ชื่อหอผู้ป่วย</th></tr></thead>
+                                                <tbody>
+                                                    @foreach (var ward in MoveWardOptions)
+                                                    {
+                                                        <tr @onclick="() => SelectMoveWard(ward.Code, ward.Name)">
+                                                            <td>@ward.Code</td><td>@ward.Name</td>
+                                                        </tr>
+                                                    }
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    }
+                                </div>
+                            </div>
+                            <div class="ws-move-row">
+                                <label for="ws-move-bed">เตียง <b class="ws-required">*</b></label>
+                                <div class="ws-move-bed-line">
+                                    <input id="ws-move-bed" @bind="MoveBedNumber" />
+                                    <button type="button" class="ws-move-recheck" @onclick="RecheckMoveBed">Re-Check</button>
+                                </div>
+                                @if (!string.IsNullOrWhiteSpace(MoveBedCheckMessage))
+                                {
+                                    <small>@MoveBedCheckMessage</small>
+                                }
+                            </div>
+                            <label class="ws-move-row">
+                                <span>วัน เวลาที่รับเข้าหอ <b class="ws-required">*</b></span>
+                                <input type="datetime-local" @bind="MoveDateTime" />
+                            </label>
+                            <div class="ws-move-row">
+                                <label for="ws-move-patient-type">ประเภทผู้ป่วยใน <b class="ws-required">*</b></label>
+                                <div class="ws-move-ward-dropdown">
+                                    <button id="ws-move-patient-type" type="button" class="ws-move-ward-trigger" aria-expanded="@MovePatientTypeDropdownOpen" @onclick="ToggleMovePatientTypeDropdown">
+                                        <span>@(string.IsNullOrWhiteSpace(MovePatientType) ? "เลือกประเภทผู้ป่วยใน" : MovePatientType)</span>
+                                        <span class="ws-move-ward-chevron"></span>
+                                    </button>
+                                    @if (MovePatientTypeDropdownOpen)
+                                    {
+                                        <div class="ws-move-ward-menu">
+                                            <table>
+                                                <thead><tr><th>รหัส</th><th>ชื่อประเภทผู้ป่วยใน</th></tr></thead>
+                                                <tbody>
+                                                    @foreach (var item in MovePatientTypeOptions)
+                                                    {
+                                                        <tr @onclick="() => SelectMovePatientType(item.Code, item.Name)">
+                                                            <td>@item.Code</td><td>@item.Name</td>
+                                                        </tr>
+                                                    }
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    }
+                                </div>
+                            </div>
+                            <label class="ws-move-row ws-move-note">
+                                <span>หมายเหตุหอผู้ป่วย</span>
+                                <textarea @bind="MoveWardNote"></textarea>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="ws-move-meta">
+                        <label>ครั้งที่ย้าย<input value="@MoveCount" readonly /></label>
+                        <label><span>ผู้บันทึก <b class="ws-required">*</b></span><input @bind="MoveRecorder" /></label>
+                        <label>วันที่บันทึก<input value="@(MoveRecordDate.ToString("dd/MM/yyyy HH:mm"))" readonly /></label>
+                        <label class="ws-move-reason">หมายเหตุการย้าย<textarea @bind="MoveReason"></textarea></label>
+                    </div>
+                    <footer class="ws-move-footer">
+                        <button type="button" class="ws-move-submit" @onclick="ConfirmMoveBed">✔ ตกลง</button>
+                        <button type="button" class="ws-move-cancel" @onclick="RequestCloseMoveBedModal">✖ ยกเลิก</button>
+                    </footer>
                 </section>
             </div>
         }
@@ -662,6 +827,80 @@ StartDate
     private DateTime? ExpectedDischarge { get; set; }
     private string AdmissionNote { get; set; } = "";
     private string BedNote { get; set; } = "";
+    private bool ShowMoveBedModal { get; set; }
+    private bool ConfirmCloseMoveBedModal { get; set; }
+    private string CurrentWardBed { get; set; } = "ยังไม่มีข้อมูล";
+    private string CurrentWardFloor { get; set; } = "-";
+    private string CurrentWardGroup { get; set; } = "-";
+    private string CurrentWardNote { get; set; } = "-";
+    private DateTime CurrentWardAdmitDate { get; set; } = DateTime.Now;
+    private sealed class WardOption
+    {
+        public string Code { get; set; } = "";
+        public string Name { get; set; } = "";
+    }
+    private readonly List<WardOption> MoveWardOptions = new()
+    {
+        new() { Code = "20130", Name = "หอสงฆ์อาพาธ โสต ศอ นาสิก" },
+        new() { Code = "20140", Name = "หอสงฆ์อาพาธอายุรกรรม 2" },
+        new() { Code = "20170", Name = "หอผู้ป่วย ODS Cataract" },
+        new() { Code = "20180", Name = "IPD Temple ward" },
+        new() { Code = "20010", Name = "หอพิเศษ 90 ปี" },
+        new() { Code = "20020", Name = "หอสงฆ์อาพาธจักษุ" },
+        new() { Code = "20040", Name = "หอสงฆ์อาพาธอายุรกรรม 1" },
+        new() { Code = "20050", Name = "หอฟื้นฟูสมรรถภาพพระอาพาธ" },
+        new() { Code = "20080", Name = "หอสงฆ์อาพาธศัลยกรรมกระดูก" },
+        new() { Code = "20090", Name = "หอสงฆ์อาพาธศัลยกรรมทั่วไปและทางเดินปัสสาวะ" },
+        new() { Code = "20110", Name = "หอสงฆ์อาพาธหนัก" },
+        new() { Code = "20120", Name = "หออภิบาลคุณภาพชีวิต" }
+    };
+    private bool MoveWardDropdownOpen { get; set; }
+    private void ToggleMoveWardDropdown() => MoveWardDropdownOpen = !MoveWardDropdownOpen;
+    private void SelectMoveWard(string code, string name)
+    {
+        MoveWard = $"{code} - {name}";
+        MoveWardDropdownOpen = false;
+        MarkChanged();
+    }
+    private string MoveWard { get; set; } = "";
+    private string MoveBedNumber { get; set; } = "";
+    private DateTime MoveDateTime { get; set; } = DateTime.Now;
+    private sealed class MovePatientTypeOption
+    {
+        public string Code { get; set; } = "";
+        public string Name { get; set; } = "";
+    }
+    private readonly List<MovePatientTypeOption> MovePatientTypeOptions = new()
+    {
+        new() { Code = "1", Name = "ผู้ป่วยระยะพักฟื้น" },
+        new() { Code = "2", Name = "ผู้ป่วยที่อยู่ในภาวะเจ็บป่วยแต่ไม่รุนแรง" },
+        new() { Code = "3", Name = "ผู้ป่วยที่อยู่ในภาวะกึ่งอันตราย" },
+        new() { Code = "4", Name = "ผู้ป่วยที่อยู่ในภาวะอันตราย" },
+        new() { Code = "5", Name = "ผู้ป่วยที่อยู่ในภาวะวิกฤติ" }
+    };
+    private bool MovePatientTypeDropdownOpen { get; set; }
+    private void ToggleMovePatientTypeDropdown() => MovePatientTypeDropdownOpen = !MovePatientTypeDropdownOpen;
+    private void SelectMovePatientType(string code, string name)
+    {
+        MovePatientType = $"{code} - {name}";
+        MovePatientTypeDropdownOpen = false;
+        MarkChanged();
+    }
+    private string MovePatientType { get; set; } = "";
+    private string MoveWardNote { get; set; } = "";
+    private string MoveReason { get; set; } = "";
+    private string MoveRecorder { get; set; } = "นาย admXX 131 [soft131]";
+    private int MoveCount { get; set; } = 1;
+    private DateTime MoveRecordDate { get; set; } = DateTime.Now;
+    private string MoveBedCheckMessage { get; set; } = "";
+    private bool ShowAdmitModal { get; set; }
+    private string AdmitBedNote { get; set; } = "";
+    private string AdmitPatientGroup { get; set; } = "";
+    private string AdmitWard { get; set; } = "";
+    private string AdmitBedNumber { get; set; } = "";
+    private DateTime AdmitDateTime { get; set; } = DateTime.Now;
+    private DateTime AdmitRecordDate { get; set; } = DateTime.Now;
+    private string AdmitBedCheckMessage { get; set; } = "";
     private string IHNote { get; set; } = "";
     private string TreatmentPlan { get; set; } = "";
     private string OPDNote { get; set; } = "";
@@ -763,8 +1002,110 @@ StartDate
         AutoScreening = !AutoScreening; MarkChanged(); ActionMessage = AutoScreening ?
 "Auto Screening ยังรอเชื่อมข้อมูล OPD" : "";
     }
-    private void AdmitToWard() { BedNote = "รับเข้าหอผู้ป่วยแล้ว (ข้อมูลจำลอง)"; MarkChanged(); }
-    private void MoveBed() { BedNote = "บันทึกคำขอย้ายหอ/เตียง (ข้อมูลจำลอง)"; MarkChanged(); }
+    private void OpenAdmitModal()
+    {
+        AdmitBedNote = "";
+        AdmitPatientGroup = "";
+        AdmitWard = "";
+        AdmitBedNumber = "";
+        AdmitDateTime = DateTime.Now;
+        AdmitRecordDate = DateTime.Now;
+        AdmitBedCheckMessage = "";
+        ShowAdmitModal = true;
+    }
+    private void CloseAdmitModal() => ShowAdmitModal = false;
+    private void RecheckAdmitBed()
+    {
+        AdmitBedCheckMessage = string.IsNullOrWhiteSpace(AdmitBedNumber)
+            ? "กรุณาระบุหมายเลขเตียงก่อนตรวจสอบ"
+            : "ตรวจสอบข้อมูลจำลองแล้ว กรุณายืนยันกับเจ้าหน้าที่หอผู้ป่วย";
+    }
+    private void RequestConfirmAdmitToWard()
+    {
+        if (string.IsNullOrWhiteSpace(AdmitPatientGroup) || string.IsNullOrWhiteSpace(AdmitWard) ||
+            string.IsNullOrWhiteSpace(AdmitBedNumber))
+        {
+            AdmitBedCheckMessage = "กรุณากรอกข้อมูลที่มีเครื่องหมาย * ให้ครบก่อนยืนยัน";
+            return;
+        }
+
+        PendingAction = "admit";
+        ConfirmMessage = $"ต้องการยืนยันรับผู้ป่วยเข้าหอ {AdmitWard} เตียง {AdmitBedNumber} ใช่หรือไม่?";
+        ShowConfirmModal = true;
+    }
+    private void ConfirmAdmitToWard()
+    {
+        CurrentWardBed = $"{AdmitWard} / เตียง {AdmitBedNumber}";
+        CurrentWardGroup = AdmitPatientGroup;
+        CurrentWardNote = AdmitBedNote;
+        CurrentWardAdmitDate = AdmitDateTime;
+        BedNote = $"รับเข้าหอผู้ป่วย{Environment.NewLine}" +
+                  $"กลุ่มผู้ป่วย: {AdmitPatientGroup}{Environment.NewLine}" +
+                  $"หอผู้ป่วย: {AdmitWard}{Environment.NewLine}" +
+                  $"หมายเลขเตียง: {AdmitBedNumber}{Environment.NewLine}" +
+                  $"หมายเหตุความต้องการเตียง: {AdmitBedNote}{Environment.NewLine}" +
+                  $"วันเวลาที่รับเข้าหอ: {AdmitDateTime:dd/MM/yyyy HH:mm}{Environment.NewLine}" +
+                  $"ผู้รับเข้าหอ: นาย admXX 131 [soft131]{Environment.NewLine}" +
+                  $"วันที่บันทึก: {AdmitRecordDate:dd/MM/yyyy HH:mm}";
+        ShowAdmitModal = false;
+        MarkChanged();
+    }
+    private void OpenMoveBedModal()
+    {
+        MoveWard = "";
+        MoveBedNumber = "";
+        MoveDateTime = DateTime.Now;
+        MovePatientType = "";
+        MoveWardNote = "";
+        MoveReason = "";
+        MoveRecordDate = DateTime.Now;
+        MoveBedCheckMessage = "";
+        ShowMoveBedModal = true;
+    }
+    private void CloseMoveBedModal()
+    {
+        ShowMoveBedModal = false;
+        ConfirmCloseMoveBedModal = false;
+    }
+    private void RequestCloseMoveBedModal()
+    {
+        PendingAction = "closeMove";
+        ConfirmMessage = "ต้องการยกเลิกการย้ายหอผู้ป่วยและปิดหน้าต่างใช่หรือไม่?";
+        ShowConfirmModal = true;
+    }
+    private void RecheckMoveBed()
+    {
+        MoveBedCheckMessage = string.IsNullOrWhiteSpace(MoveBedNumber)
+            ? "กรุณาระบุหมายเลขเตียงก่อนตรวจสอบ"
+            : "ตรวจสอบข้อมูลจำลองแล้ว กรุณายืนยันกับเจ้าหน้าที่หอผู้ป่วย";
+    }
+    private void ConfirmMoveBed()
+    {
+        if (string.IsNullOrWhiteSpace(MoveWard) || string.IsNullOrWhiteSpace(MoveBedNumber) ||
+            string.IsNullOrWhiteSpace(MoveRecorder) || string.IsNullOrWhiteSpace(MovePatientType))
+        {
+            MoveBedCheckMessage = "กรุณากรอกข้อมูลที่มีเครื่องหมาย * ให้ครบ";
+            return;
+        }
+        BedNote = $"ย้ายหอ/เตียง{Environment.NewLine}" +
+                  $"หอผู้ป่วยเดิม: {CurrentWardBed}{Environment.NewLine}" +
+                  $"หอผู้ป่วยใหม่: {MoveWard}{Environment.NewLine}" +
+                  $"เตียงใหม่: {MoveBedNumber}{Environment.NewLine}" +
+                  $"วันเวลาที่ย้าย: {MoveDateTime:dd/MM/yyyy HH:mm}{Environment.NewLine}" +
+                  $"ประเภทผู้ป่วยใน: {MovePatientType}{Environment.NewLine}" +
+                  $"หมายเหตุหอผู้ป่วย: {MoveWardNote}{Environment.NewLine}" +
+                  $"ครั้งที่ย้าย: {MoveCount}{Environment.NewLine}" +
+                  $"หมายเหตุการย้าย: {MoveReason}{Environment.NewLine}" +
+                  $"ผู้บันทึก: {MoveRecorder}{Environment.NewLine}" +
+                  $"วันที่บันทึก: {MoveRecordDate:dd/MM/yyyy HH:mm}";
+        CurrentWardBed = $"{MoveWard} / เตียง {MoveBedNumber}";
+        CurrentWardAdmitDate = MoveDateTime;
+        CurrentWardGroup = MovePatientType;
+        CurrentWardNote = MoveWardNote;
+        MoveCount++;
+        ShowMoveBedModal = false;
+        MarkChanged();
+    }
     private void SwapBed() { BedNote = "บันทึกคำขอสลับเตียง (ข้อมูลจำลอง)"; MarkChanged(); }
     private void InsertPI()
     {
@@ -838,6 +1179,8 @@ StringSplitOptions.RemoveEmptyEntries).Length;
         ActionMessage = "บันทึกสถานะไว้ในหน้าจอแล้ว (ยังไม่เชื่อมฐานข้อมูล)";
     }
     private void RequestResetWorkspace() { PendingAction = "reset"; ConfirmMessage = "ต้องการยกเลิกการแก้ไขและล้างข้อมูลในฟอร์มใช่หรือไม่?"; ShowConfirmModal = true; }
+    private void RequestCancelAdmit() { PendingAction = "cancelAdmit"; ConfirmMessage = "ต้องการยกเลิกการเข้าหอผู้ป่วยและล้างข้อมูลเตียงที่บันทึกไว้ใช่หรือไม่?"; ShowConfirmModal = true; }
+    private void CancelAdmit() { BedNote = ""; CurrentWardBed = "ยังไม่มีข้อมูล"; CurrentWardGroup = "-"; CurrentWardNote = "-"; CurrentWardAdmitDate = DateTime.Now; MarkChanged(); }
     private void CloseConfirmModal() { ShowConfirmModal = false; PendingAction = ""; PendingItemId = 0; }
     private void ConfirmPendingAction()
     {
@@ -847,6 +1190,9 @@ StringSplitOptions.RemoveEmptyEntries).Length;
         if (action == "device") RemoveDevice(itemId);
         else if (action == "doctor") RemoveDoctor(itemId);
         else if (action == "reset") ResetWorkspace();
+        else if (action == "closeMove") CloseMoveBedModal();
+        else if (action == "cancelAdmit") CancelAdmit();
+        else if (action == "admit") ConfirmAdmitToWard();
     }
     private void ResetWorkspace()
     {
