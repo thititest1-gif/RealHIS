@@ -1,3 +1,5 @@
+﻿/* 05 - Sidebar Overrides: final spacing and layout corrections for the sidebar */
+
 /* Sidebar layout correction: keep brand and first group fully visible */
 .sidebar.module-sidebar {
     display: flex !important;
@@ -30,7 +32,7 @@
     flex: 0 0 auto !important;
 }
 
-.sidebar.module-sidebar > .module-nav-list[aria-label="หน้าหลัก"] {
+.sidebar.module-sidebar > .module-nav-list[aria-label="เธซเธเนเธฒเธซเธฅเธฑเธ"] {
     flex: 0 0 auto !important;
     min-height: auto !important;
     max-height: none !important;
@@ -43,7 +45,7 @@
     padding-top: 9px !important;
 }
 
-.sidebar.module-sidebar > .module-nav-list[aria-label="เมนูระบบ"] {
+.sidebar.module-sidebar > .module-nav-list[aria-label="เน€เธกเธเธนเธฃเธฐเธเธ"] {
     flex: 1 1 auto !important;
     min-height: 0 !important;
     overflow-x: hidden !important;
@@ -94,3 +96,4 @@
         max-width: 100% !important;
     }
 }
+

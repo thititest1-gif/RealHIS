@@ -1,3 +1,5 @@
+/* 01 - Base: shared typography, colors, controls and global defaults */
+
 * {
     box-sizing: border-box;
 }
@@ -27,9 +29,9 @@ body {
     transition: padding-top .22s ease;
 }
 
-/* พื้นที่ผู้ป่วย */
+/* เธเธทเนเธเธ—เธตเนเธเธนเนเธเนเธงเธข */
 
-/* ปุ่มดำเนินการบริเวณหัวข้อ */
+/* เธเธธเนเธกเธ”เธณเน€เธเธดเธเธเธฒเธฃเธเธฃเธดเน€เธงเธ“เธซเธฑเธงเธเนเธญ */
 @media (max-width: 1250px) {
     .heading-actions {
         max-width: 58%;
@@ -73,7 +75,7 @@ body {
     }
 }
 
-/* สีข้อความและ placeholder ในส่วนที่กำหนด */
+/* เธชเธตเธเนเธญเธเธงเธฒเธกเนเธฅเธฐ placeholder เนเธเธชเนเธงเธเธ—เธตเนเธเธณเธซเธเธ” */
 .patient-workspace,
 .patient-workspace *,
 .sidebar,
@@ -94,7 +96,7 @@ body {
     opacity: 1;
 }
 
-/* การย่อ/ขยายตามขนาดหน้าจอ */
+/* เธเธฒเธฃเธขเนเธญ/เธเธขเธฒเธขเธ•เธฒเธกเธเธเธฒเธ”เธซเธเนเธฒเธเธญ */
 @media (min-width: 621px) and (max-width: 1100px) {
     .heading-actions {
         max-width: 100%;

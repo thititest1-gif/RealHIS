@@ -5,6 +5,9 @@
    - ขอบเขตทุกกฎอยู่ใต้ .health-assessment-workspace
    - base.css บังคับสีข้อความเป็น #000 ด้วย !important ภายใน .patient-workspace
      จึงต้องใช้ !important เฉพาะ declaration "color" ที่ต้องการสีอื่นเท่านั้น
+   - ลำดับส่วน: base layout → responsive → workspace alignment → shared visual
+     → Pain Scores → Fall Risk / cognition → final visual overrides → patient card
+   - กฎช่วงท้ายเป็น override ตามลำดับ cascade อย่าย้ายขึ้นไปปนกับกฎฐาน
    ========================================================================== */
 
 .health-assessment-workspace {
@@ -3985,31 +3988,6 @@
 
 
 
-
-
-/* Health Assessment without the patient profile column */
-.health-assessment-workspace .ha-workspace-content {
-  display: block;
-  width: 100%;
-  min-width: 0;
-  padding: 0 14px 40px 12px;
-}
-
-.health-assessment-workspace .health-assessment-panel {
-  width: 100%;
-  min-width: 0;
-  margin-top: -27px !important;
-}
-
-@media (max-width: 760px) {
-  .health-assessment-workspace .ha-workspace-content {
-    padding: 0 8px 24px;
-  }
-
-  .health-assessment-workspace .health-assessment-panel {
-    margin-top: 0 !important;
-  }
-}
 
 
 /* Restore patient profile column on Health Assessment, matching Nursing */

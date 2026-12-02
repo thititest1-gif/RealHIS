@@ -1,3 +1,5 @@
+﻿/* 04 - Sidebar Breakpoints: desktop, tablet and mobile navigation behavior */
+
 /* Home group and responsive sidebar/content alignment */
 .module-sidebar .dashboard-nav-link {
     color: #536b7b;
@@ -101,3 +103,4 @@
         left: 0 !important;
     }
 }
+

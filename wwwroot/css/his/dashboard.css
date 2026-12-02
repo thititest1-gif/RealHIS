@@ -1,4 +1,6 @@
-﻿.dashboard-page {
+/* 10 - Dashboard: home page cards, summaries and quick actions */
+
+.dashboard-page {
   box-sizing: border-box;
   min-height: calc(100vh - 54px);
   margin-left: 190px;

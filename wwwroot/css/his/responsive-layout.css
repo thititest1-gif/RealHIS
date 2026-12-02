@@ -1,3 +1,5 @@
+﻿/* 90 - Responsive Layout: tablet and mobile behavior across pages */
+
 /* ==========================================================
    HIS responsive layout
    Breakpoints: desktop >1100, tablet 621-1100, mobile <=620
@@ -1046,3 +1048,4 @@ html, body, .his-main-content,
         display: flex !important;
     }
 }
+

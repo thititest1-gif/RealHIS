@@ -1,3 +1,5 @@
+/* 30 - Nursing Workspace: nursing form layout, fields, dialogs and actions */
+
 /* Use one consistent dropdown arrow across all Nursing Workspace selects */
 .nursing-workspace-page select {
   appearance: none;
@@ -2541,13 +2543,7 @@
   text-align: center;
   font-family: "Sarabun", sans-serif;
 }
-.ws-validation-modal h3 { margin: 0 0 6px; color: #202a33; font-size: 15px; font-weight: 700; }
-.ws-validation-modal p { margin: 0; color: #53616d; font-size: 12px; line-height: 1.6; }
 .ws-validation-actions { display: flex; justify-content: center; margin-top: 18px; }
-.ws-validation-actions button {
-  min-width: 82px; height: 30px; padding: 0 18px; border: 0; border-radius: 4px;
-  background: #1976D2; color: #fff; font: 600 12px "Sarabun", sans-serif; cursor: pointer;
-}
 .ws-success-toast {
   position: fixed; top: 68px; right: 22px; z-index: 15000; display: flex; align-items: center;
   gap: 9px; max-width: min(360px, calc(100vw - 32px)); padding: 10px 15px;
@@ -2555,12 +2551,6 @@
   background: #fff; color: #26352a; box-shadow: 0 4px 16px rgba(20, 35, 50, .14);
   font: 500 12px "Sarabun", sans-serif; animation: ws-toast-in .18s ease-out;
 }
-.ws-success-toast-icon {
-  display: inline-flex; align-items: center; justify-content: center; flex: 0 0 20px;
-  width: 20px; height: 20px; border-radius: 50%; background: #2E7D32; color: #fff;
-  font-size: 13px; font-weight: 700;
-}
-
 /* OPD PI / PE entry modal */
 .ws-opd-overlay {
   position: fixed;
@@ -3013,3 +3003,4 @@
     padding: 18px 14px 14px;
   }
 }
+
