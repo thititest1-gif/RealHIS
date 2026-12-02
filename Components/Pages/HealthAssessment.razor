@@ -1,3 +1,13 @@
+[Reading 678 lines from start (total: 678 lines, 0 remaining)]
+
+[Reading 678 lines from start (total: 678 lines, 0 remaining)]
+
+[Reading 668 lines from start (total: 668 lines, 0 remaining)]
+
+[Reading 664 lines from start (total: 664 lines, 0 remaining)]
+
+[Reading 659 lines from start (total: 659 lines, 0 remaining)]
+
 @page "/health-assessment"
 @inject IJSRuntime JS
 <PageTitle>Health Assessment</PageTitle>
@@ -186,6 +196,144 @@
                     </div>
                 </section>
             }
+            else if (activePage == "fall")
+            {
+                <section class="ha-fall-form">
+                    <div class="ha-fall-toolbar">
+                        <div class="ha-fall-toolbar-actions">
+                            <button type="button" title="บันทึกข้อมูล" @onclick="SaveFall"><NavIcon Icon="save" /></button>
+                            <button type="button" title="ยกเลิก" @onclick="CancelFall"><NavIcon Icon="undo-2" /></button>
+                            <span>@(fallSaved ? "บันทึกแล้ว" : "")</span>
+                        </div>
+                        <div class="ha-fall-meta">
+                            <label>วันที่ <input type="datetime-local" @bind="fallDate" /></label>
+                            <label>ผู้ประเมิน <input type="text" @bind="fallAssessor" /></label>
+                            <label class="ha-fall-note">หมายเหตุ <textarea @bind="fallNote" rows="2"></textarea></label>
+                        </div>
+                        <div class="ha-fall-cancel-panel">
+                            <strong>ยกเลิก</strong>
+                            <div></div>
+                        </div>
+                    </div>
+
+                    <div class="ha-fall-table-wrap">
+                        <table class="ha-fall-table">
+                            <colgroup>
+                                <col class="ha-fall-no" />
+                                <col />
+                                <col class="ha-fall-value" />
+                                <col class="ha-fall-score" />
+                                <col class="ha-fall-max" />
+                            </colgroup>
+                            <thead>
+                                <tr>
+                                    <th colspan="3">ปัจจัยเสี่ยงภายใน</th>
+                                    <th colspan="2">คะแนน</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in fallRows)
+                                {
+                                    @if (item.Number == "10")
+                                    {
+                                        <tr class="ha-fall-muscle-heading">
+                                            <td class="ha-fall-number" rowspan="5">10</td>
+                                            <td class="ha-fall-description" colspan="2">@item.Description</td>
+                                            <td class="ha-fall-muscle-score-space" colspan="2"></td>
+                                        </tr>
+                                    }
+                                    else if (item.Number.StartsWith("10."))
+                                    {
+                                        <tr class="ha-fall-muscle-option">
+                                            <td class="ha-fall-description" colspan="2">
+                                                <span class="ha-fall-inline-number">@item.Number</span>@item.Description
+                                            </td>
+                                            <td class="ha-fall-earned" colspan="2">
+                                                <label class="ha-fall-score-cell ha-fall-muscle-score @(fallMuscleScore == item.MaxScore ? "selected" : "")">
+                                                    <input type="radio" name="fall-muscle-score" checked="@(fallMuscleScore == item.MaxScore)" @onchange="() => SetFallMuscleScore(item.MaxScore)" aria-label="เลือก @item.MaxScore คะแนน" />
+                                                    <span>@item.MaxScore</span>
+                                                </label>
+                                            </td>
+                                        </tr>
+                                    }
+                                    else
+                                    {
+                                        <tr>
+                                            <td class="ha-fall-number">@(item.Number.Contains('.') ? "" : item.Number)</td>
+                                            <td class="ha-fall-description">
+                                                @if (item.Number.Contains('.'))
+                                                {
+                                                    <span class="ha-fall-inline-number">@item.Number</span>
+                                                }
+                                                @item.Description
+                                            </td>
+                                            <td class="ha-fall-input">
+                                                @if (item.Number == "1")
+                                                {
+                                                    <span class="ha-fall-age">อายุ 19 ปี</span>
+                                                }
+                                                else if (item.Number == "2")
+                                                {
+                                                    <label>HCT <input type="text" @bind="item.Value" /></label>
+                                                }
+                                                else if (item.Number.StartsWith("7."))
+                                                {
+                                                    <input type="text" aria-label="ยาที่ใช้: @item.Description" @bind="item.Value" />
+                                                }
+                                                else if (item.Number == "8")
+                                                {
+                                                    <div class="ha-fall-lab-inputs">
+                                                        <label>Na <input type="text" @bind="item.Value" /> mEq/L</label>
+                                                        <label>Ca <input type="text" @bind="item.SecondaryValue" /> mg/dL</label>
+                                                    </div>
+                                                }
+                                                else
+                                                {
+                                                    <span>-</span>
+                                                }
+                                            </td>
+                                            <td class="ha-fall-earned">
+                                                <label class="ha-fall-score-cell @(item.Score == 0 ? "selected" : "")">
+                                                    <input type="radio" name="fall-score-@item.Number" checked="@(item.Score == 0)" @onchange="() => item.Score = 0" aria-label="เลือก 0 คะแนน" />
+                                                    <span>0</span>
+                                                </label>
+                                            </td>
+                                            <td class="ha-fall-maximum">
+                                                @if (item.MaxScore > 0)
+                                                {
+                                                    <label class="ha-fall-score-cell @(item.Score == item.MaxScore ? "selected" : "")">
+                                                        <input type="radio" name="fall-score-@item.Number" checked="@(item.Score == item.MaxScore)" @onchange="() => item.Score = item.MaxScore" aria-label="เลือก @item.MaxScore คะแนน" />
+                                                        <span>@item.MaxScore</span>
+                                                    </label>
+                                                }
+                                            </td>
+                                        </tr>
+                                    }
+                                }
+                            </tbody>
+                            <tfoot>
+                                <tr>
+                                    <th colspan="3">คะแนนรวม</th>
+                                    <th class="ha-fall-total">@(fallComplete ? fallTotal.ToString() : "กรุณาเลือกข้อมูลให้ครบถ้วน")</th>
+                                    <th>@fallMaxTotal</th>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+
+                    <section class="ha-fall-interpretation">
+                        <strong>การแปรผล</strong>
+                        <span>ผู้ป่วยอยู่ในระดับความเสี่ยง</span>
+                        <table>
+                            <tbody>
+                                <tr class="@(fallTotal > 4 ? "current" : "")"><td>&gt; 4</td><th>ความเสี่ยงสูง</th><td>(ประเมินทุกเวร ติดสติ๊กเกอร์ Falls ป้ายข้อมือ และ kardex, แขวนป้ายที่เตียง, เยี่ยมทุก 1 ช.ม)</td></tr>
+                                <tr class="@(fallTotal >= 1 && fallTotal <= 4 ? "current" : "")"><td>1 - 4</td><th>ความเสี่ยงต่ำ</th><td>(ประเมินทุกวัน ให้การพยาบาลตามคู่มือการป้องกันพลัดตกหกล้ม)</td></tr>
+                                <tr class="@(fallTotal == 0 ? "current" : "")"><td>0</td><th>ไม่มีความเสี่ยง</th><td>(ประเมินทุก 7 วัน กรณีมีอาการเปลี่ยนแปลงให้ประเมินใหม่)</td></tr>
+                            </tbody>
+                        </table>
+                    </section>
+                </section>
+            }
             else
             {
                 <section class="ha-assessment-sheet" aria-label="แบบประเมินที่เลือก"></section>
@@ -265,6 +413,16 @@
     private sealed record FieldDef(string Label, string Type, string[] Options);
     private sealed record GroupDef(string Title, FieldDef[] Fields);
     private sealed class PainRow { public int Id { get; set; } public string Shift { get; set; } = "เช้า"; public string Date { get; set; } = ""; public int Score { get; set; } public string Care { get; set; } = ""; }
+    private sealed class FallRiskRow
+    {
+        public string Number { get; set; } = "";
+        public string Description { get; set; } = "";
+        public string InputLabel { get; set; } = "";
+        public string Value { get; set; } = "";
+        public string SecondaryValue { get; set; } = "";
+        public int? Score { get; set; }
+        public int MaxScore { get; set; }
+    }
     private sealed class DocumentItem { public int Id { get; set; } public string Text { get; set; } = ""; }
     private readonly string[] ScoreLabels = { "SOS", "PPS", "Nutrition", "Shld Func", "Sunny", "2Q", "9Q", "EQ-5D", "ESAS", "SVD-Risk" };
     private readonly GroupDef[] Groups =
@@ -330,6 +488,41 @@
     }
     private string activePage = "gordon";
     private int activeSection = 1;
+    private DateTime fallDate = new(2026, 12, 2, 8, 15, 0);
+    private string fallAssessor = "นาย admXX 131 [soft131]";
+    private string fallNote = "";
+    private bool fallSaved;
+    private List<FallRiskRow> fallRows = new()
+    {
+        new() { Number = "1", Description = "อายุ > 60 ปี", MaxScore = 2 },
+        new() { Number = "2", Description = "ภาวะซีด HCT <30%", MaxScore = 2 },
+        new() { Number = "3", Description = "อาการสับสน ไม่รู้วัน เวลา สถานที่ บุคคล / ภาวะ delirium / ภาวะ Alcoholic", MaxScore = 4 },
+        new() { Number = "4", Description = "อาการซึมเศร้า ประเมินจากการซักถามผู้ป่วยหรือญาติ ในช่วง 1 อาทิตย์ที่ผ่านมา คุณมีความรู้สึกเหล่านี้หรือไม่ โดยถามดังนี้ คุณมีความรู้สึกหดหู่ เบื่อหน่าย กระวนกระวายใจ ไม่มีความสุขหรือเศร้าเกือบทุกวันหรือไม่ ถ้ามีอาการอย่างใดอย่างหนึ่ง หรือมากกว่า 1 อาการ ให้ 2 คะแนน ถ้าไม่มีให้ 0 คะแนน", MaxScore = 2 },
+        new() { Number = "5", Description = "การขับถ่ายผิดปกติ ประเมินโดยถามเรื่องการปัสสาวะเล็ด หรือการกลั้นปัสสาวะไม่ได้ ตอนกลางคืนถ้าลุกมาปัสสาวะมากกว่า 4 ครั้ง มีอาการท้องเสียหรือท้องเดิน ถ้ามีอาการให้ 1 ถ้าไม่มีให้ 0 คะแนน หมายเหตุ: กรณีผู้ป่วยคาสายสวนปัสสาวะแล้วไม่มีอาการผิดปกติให้ 0 คะแนน แต่ถ้ามีอาการผิดปกติ เช่น ปวดแสบ urethra ปวดเบ่ง หรือรู้สึกไม่สบาย ให้ 1 คะแนน", MaxScore = 1 },
+        new() { Number = "6", Description = "อาการวิงเวียน / บ้านหมุน", MaxScore = 1 },
+        new() { Number = "7.1", Description = "anticonvulsant (เช่น Phenobarb, Dilantin, Gabapentin)", MaxScore = 2 },
+        new() { Number = "7.2", Description = "benzodiazepine (เช่น Diazepam, Ativan, Xanax)", MaxScore = 1 },
+        new() { Number = "7.3", Description = "sedatives (เช่น Dormicum, Diazepam inj)", MaxScore = 1 },
+        new() { Number = "7.4", Description = "diuretic (เช่น Lasix, HCTZ)", MaxScore = 1 },
+        new() { Number = "7.5", Description = "antihypertensive (เช่น Inderal, Enarapril, Atenolol)", MaxScore = 1 },
+        new() { Number = "7.6", Description = "antiemetics (เช่น Plasil, Dramamine, Onsia)", MaxScore = 1 },
+        new() { Number = "7.7", Description = "antipsychotics (เช่น Hadol, CPZ, Amitriptylline)", MaxScore = 1 },
+        new() { Number = "7.8", Description = "narcotics (เช่น Mophine, MST, Pethidine, Kapanol, Fentanyl, Tramal)", MaxScore = 1 },
+        new() { Number = "7.9", Description = "ยาเคมีบำบัด (เช่น taxanes, platinum-based drugs, vinca alkaloids)", MaxScore = 2 },
+        new() { Number = "8", Description = "Electrolyte imbalance (Na <135, >155 mEq/L, Ca >10.2 mg/dL) ดูจากผล Lab ไม่เกิน 3 wks", MaxScore = 2 },
+        new() { Number = "9", Description = "การมองเห็นที่ผิดปกติที่มีผลต่อการเคลื่อนไหว / ภาพซ้อน", MaxScore = 4 },
+        new() { Number = "10", Description = "ความแข็งแรงของกล้ามเนื้อที่ช่วยเวลายืนหรือเดิน (ทดสอบโดยให้ผู้ป่วยนั่งบนเก้าอี้วางมือบนตักหรือต้นขา 2 ข้าง บอกให้ผู้ป่วยลุกจากเก้าอี้ สังเกตการทรงตัว) * หากไม่สามารถทดสอบวิธีนี้ได้ เช่น ผู้ป่วย Absolute bedrest", MaxScore = 0 },
+        new() { Number = "10.1", Description = "สามารถยืนได้เองทันที โดยไม่ต้องใช้มือยัน", MaxScore = 0 },
+        new() { Number = "10.2", Description = "ต้องใช้มือยันตัวขึ้นเพื่อลุกยืน 1 ครั้ง", MaxScore = 1 },
+        new() { Number = "10.3", Description = "ต้องใช้มือช่วยยันตัวขึ้นเพื่อลุกยืนหลายครั้ง", MaxScore = 3 },
+        new() { Number = "10.4", Description = "ไม่สามารถลุกยืนได้เองหากไม่มีคนช่วย", MaxScore = 4 },
+        new() { Number = "11", Description = "มีภาวะ obvious high risk (Brain met, Bone met)", MaxScore = 5 }
+    };
+    private int? fallMuscleScore;
+    private bool fallComplete => fallRows.Where(x => x.Number != "10" && !x.Number.StartsWith("10.")).All(x => x.Score.HasValue) && fallMuscleScore.HasValue;
+    private int fallTotal => fallRows.Where(x => x.Number != "10" && !x.Number.StartsWith("10.")).Sum(x => x.Score ?? 0) + (fallMuscleScore ?? 0);
+    private int fallMaxTotal => fallRows.Where(x => x.Number != "10" && !x.Number.StartsWith("10.")).Sum(x => x.MaxScore) + 4;
+    private void SetFallMuscleScore(int score) { fallMuscleScore = score; fallSaved = false; }
     private bool showPainScoreModal;
     private bool isEditingPain;
     private int? selectedPainId;
@@ -391,6 +584,16 @@
     private void ShowGordon() => activePage = "gordon";
     private void ShowFall() => activePage = "fall";
     private void ShowPressureInjury() => activePage = "pressure-injury";
+    private void SaveFall() { if (fallComplete) fallSaved = true; }
+    private void CancelFall()
+    {
+        fallDate = new DateTime(2026, 12, 2, 8, 15, 0);
+        fallAssessor = "นาย admXX 131 [soft131]";
+        fallNote = "";
+        foreach (var row in fallRows) { row.Score = null; row.Value = ""; row.SecondaryValue = ""; }
+        fallMuscleScore = null;
+        fallSaved = false;
+    }
     private void AddPain()
     {
         isEditingPain = false;
@@ -471,3 +674,13 @@
     private async Task Print() => await JS.InvokeVoidAsync("window.print");
 }
 
+
+[executed on device: ALWAYS (84894576-2a54-4c88-ae51-c52321e8c298)]
+
+[executed on device: ALWAYS (84894576-2a54-4c88-ae51-c52321e8c298)]
+
+[executed on device: ALWAYS (84894576-2a54-4c88-ae51-c52321e8c298)]
+
+[executed on device: ALWAYS (84894576-2a54-4c88-ae51-c52321e8c298)]
+
+[executed on device: ALWAYS (84894576-2a54-4c88-ae51-c52321e8c298)]
