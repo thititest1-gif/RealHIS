@@ -901,3 +901,1129 @@
     padding: 0 !important;
   }
 }
+
+
+/* Health Assessment: align the patient card and workspace like Nursing */
+.doctor-station-page.health-assessment-workspace {
+  padding-top: 87px !important;
+}
+
+.health-assessment-workspace .ha-workspace-content {
+  align-items: start;
+  gap: 24px;
+  padding: 0 14px 40px 12px;
+}
+
+.health-assessment-workspace .ha-workspace-content .nursing-patient-only {
+  margin-top: -40px !important;
+  padding-top: 0 !important;
+}
+
+.health-assessment-workspace .ha-workspace-content .patient-profile {
+  position: static;
+  width: 200px;
+  max-width: 200px;
+}
+
+.health-assessment-workspace .health-assessment-panel {
+  margin-top: -27px !important;
+}
+
+.health-assessment-workspace .ha-page-tabs {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.health-assessment-workspace .ha-page-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.health-assessment-workspace .ha-page-tabs button {
+  flex: 0 0 auto;
+  color: #171d23;
+  font-family: 'Sarabun', sans-serif;
+}
+
+.health-assessment-workspace .ha-page-tabs button.active {
+  color: #171d23;
+  border-color: #222;
+  border-bottom-color: #fff;
+}
+
+@media (max-width: 760px) {
+  .doctor-station-page.health-assessment-workspace {
+    padding-top: 87px !important;
+  }
+
+  .health-assessment-workspace .ha-workspace-content {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    padding: 0 8px 24px;
+  }
+
+  .health-assessment-workspace .ha-workspace-content .nursing-patient-only,
+  .health-assessment-workspace .health-assessment-panel {
+    margin-top: 0 !important;
+  }
+
+  .health-assessment-workspace .ha-workspace-content .patient-profile {
+    width: min(200px, 100%);
+    max-width: 200px;
+  }
+}
+
+
+/* Match the current HIS neutral text and Lucide icon treatment */
+.health-assessment-workspace {
+  --ha-navy: #20272d;
+}
+
+.health-assessment-workspace .ha-icon-tools .lucide-icon,
+.health-assessment-workspace .ha-pain-tools .lucide-icon {
+  width: 16px;
+  height: 16px;
+  flex-basis: 16px;
+}
+
+.health-assessment-workspace .ha-pain-delete {
+  color: #fff;
+}
+
+.health-assessment-workspace .ha-pain-delete .lucide-icon {
+  width: 15px;
+  height: 15px;
+  flex-basis: 15px;
+}
+
+
+/* HIS shared visual style: compact, black typography, restrained blue surfaces */
+.health-assessment-workspace {
+  --ha-navy: #20272d;
+  --ha-text: #111;
+  --ha-line: #d5dce2;
+  --ha-line-soft: #e8edf1;
+  --ha-head: #edf3f7;
+  --ha-focus: #6b9fbd;
+  --ha-note: #fff;
+  color: #111;
+  font-family: 'Sarabun', sans-serif;
+}
+
+.health-assessment-workspace .health-assessment-panel,
+.health-assessment-workspace .ha-page-tabs,
+.health-assessment-workspace .ha-field,
+.health-assessment-workspace .ha-assessment-group,
+.health-assessment-workspace .ha-document-area,
+.health-assessment-workspace .ha-pain-section,
+.health-assessment-workspace .ha-assessment-sheet,
+.health-assessment-workspace .ha-score-list {
+  color: #111;
+  box-shadow: none;
+}
+
+.health-assessment-workspace .ha-document-area,
+.health-assessment-workspace .ha-pain-section,
+.health-assessment-workspace .ha-assessment-sheet,
+.health-assessment-workspace .ha-score-list,
+.health-assessment-workspace .ha-assessment-group,
+.health-assessment-workspace .ha-cognition-box {
+  border-radius: 2px;
+  border-color: #d5dce2;
+}
+
+.health-assessment-workspace .ha-document-toolbar,
+.health-assessment-workspace .ha-pain-heading,
+.health-assessment-workspace .ha-assessment-group h3 {
+  background: #edf3f7;
+  color: #111;
+}
+
+.health-assessment-workspace .ha-document-toolbar > strong {
+  background: #dceaf3;
+  color: #111 !important;
+  border-right: 1px solid #d1dce4;
+}
+
+.health-assessment-workspace .ha-pain-title strong,
+.health-assessment-workspace .ha-assessment-group h3,
+.health-assessment-workspace .ha-field,
+.health-assessment-workspace .ha-field > label:first-child,
+.health-assessment-workspace .ha-page-tabs button,
+.health-assessment-workspace .ha-tabs button,
+.health-assessment-workspace .ha-score-list button {
+  color: #111 !important;
+}
+
+.health-assessment-workspace .ha-page-tabs {
+  border-bottom-color: #cbd5dd;
+}
+
+.health-assessment-workspace .ha-page-tabs button {
+  border-radius: 2px 2px 0 0;
+  font-size: 12px;
+}
+
+.health-assessment-workspace .ha-page-tabs button.active {
+  background: #fff;
+  border-color: #20272d;
+  border-bottom-color: #fff;
+  font-weight: 700;
+}
+
+.health-assessment-workspace .ha-tabs button {
+  border-radius: 2px 2px 0 0;
+  border-top-width: 2px;
+  background: #edf3f7;
+  color: #111 !important;
+}
+
+.health-assessment-workspace .ha-tabs button.active {
+  border-top-color: #20272d;
+  background: #fff;
+  color: #111 !important;
+}
+
+.health-assessment-workspace .ha-assessment-group h3 {
+  border-left: 3px solid #8aaec4;
+  border-bottom-color: #d5dce2;
+  font-size: 12px;
+}
+
+.health-assessment-workspace .ha-cognition-group h3 {
+  background: #edf3f7;
+  color: #111 !important;
+  border-left: 3px solid #8aaec4;
+}
+
+.health-assessment-workspace .ha-field input:not([type="radio"]):not([type="checkbox"]),
+.health-assessment-workspace .ha-field select,
+.health-assessment-workspace .ha-field textarea,
+.health-assessment-workspace .ha-pain-fields input,
+.health-assessment-workspace .ha-pain-fields select,
+.health-assessment-workspace .ha-document-toolbar input {
+  border-radius: 2px;
+  color: #111;
+  box-shadow: none;
+}
+
+.health-assessment-workspace .ha-field input:focus,
+.health-assessment-workspace .ha-field select:focus,
+.health-assessment-workspace .ha-field textarea:focus,
+.health-assessment-workspace .ha-pain-fields input:focus,
+.health-assessment-workspace .ha-pain-fields select:focus,
+.health-assessment-workspace .ha-document-toolbar input:focus {
+  border-color: #78a8c4;
+  box-shadow: 0 0 0 1px rgba(120, 168, 196, .18);
+}
+
+.health-assessment-workspace .ha-score-list button {
+  font-weight: 600;
+}
+
+.health-assessment-workspace .ha-score-list button:hover,
+.health-assessment-workspace .ha-document-item:hover {
+  background: #edf3f7;
+}
+
+.health-assessment-workspace .ha-document-item.selected {
+  background: #e7f0f6;
+  box-shadow: inset 3px 0 0 #6e9db8;
+}
+
+.health-assessment-workspace .ha-document-item.selected input {
+  color: #111 !important;
+}
+
+.health-assessment-workspace .ha-pain-title > span {
+  border-radius: 2px;
+  background: #e3edf4;
+}
+
+.health-assessment-workspace .ha-pain-delete {
+  border: 0;
+  border-radius: 2px;
+  background: #dc3545;
+}
+
+.health-assessment-workspace .ha-icon-tools button,
+.health-assessment-workspace .ha-pain-tools button {
+  border-radius: 2px;
+}
+
+.health-assessment-workspace .ha-assessment-sheet {
+  padding: 10px;
+}
+
+@media (max-width: 760px) {
+  .health-assessment-workspace .ha-assessment-sheet {
+    padding: 8px;
+  }
+}
+
+
+/* Restore Lucide mask icons: NavIcon renders a span, not an inline SVG */
+.health-assessment-workspace .ha-icon-tools button,
+.health-assessment-workspace .ha-pain-tools button {
+  color: #27343d !important;
+}
+
+.health-assessment-workspace .ha-icon-tools .lucide-icon,
+.health-assessment-workspace .ha-pain-tools .lucide-icon,
+.health-assessment-workspace .ha-pain-title .lucide-icon {
+  display: inline-block !important;
+  background-color: currentColor !important;
+  -webkit-mask: var(--lucide-icon) center / contain no-repeat !important;
+  mask: var(--lucide-icon) center / contain no-repeat !important;
+  opacity: 1 !important;
+}
+
+.health-assessment-workspace .ha-pain-delete,
+.health-assessment-workspace .ha-pain-delete .lucide-icon {
+  color: #fff !important;
+  background-color: #dc3545;
+}
+
+.health-assessment-workspace .ha-pain-delete .lucide-icon {
+  background-color: currentColor !important;
+}
+
+/* Pain Scores modal */
+.ha-pain-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 12000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  background: rgba(0, 0, 0, .38);
+}
+.ha-pain-modal {
+  display: flex;
+  flex-direction: column;
+  width: min(920px, 96vw);
+  max-height: min(700px, 94vh);
+  overflow: hidden;
+  border: 1px solid #aeb6bf;
+  border-radius: 2px;
+  background: #fff;
+  box-shadow: 0 8px 28px rgba(0,0,0,.28);
+  color: #111;
+  font: 13px 'Sarabun', sans-serif;
+}
+.ha-pain-modal-titlebar {
+  display: flex;
+  flex: 0 0 33px;
+  align-items: center;
+  justify-content: space-between;
+  padding-left: 8px;
+  background: #f1f1f1;
+  border-bottom: 1px solid #c9c9c9;
+}
+.ha-pain-modal-titlebar button {
+  width: 22px;
+  height: 25px;
+  margin-right: 2px;
+  border: 0;
+  border-radius: 0;
+  background: #d9534f;
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+.ha-pain-modal-heading {
+  flex: 0 0 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffbfc2;
+  color: #111;
+  font-size: 27px;
+  font-weight: 700;
+}
+.ha-pain-modal-body {
+  display: grid;
+  grid-template-columns: 166px minmax(300px, 1fr) 270px;
+  gap: 10px;
+  min-height: 220px;
+  padding: 8px 9px 6px;
+}
+.ha-pain-scale {
+  display: grid;
+  grid-template-columns: 1fr 30px;
+  gap: 8px;
+  min-width: 0;
+}
+.ha-pain-faces {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.ha-pain-face-row {
+  display: grid;
+  grid-template-columns: 64px 18px 18px;
+  gap: 5px;
+  align-items: center;
+  min-height: 28px;
+  cursor: pointer;
+}
+.ha-pain-face {
+  display: flex;
+  width: 58px;
+  height: 42px;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #c7a3a3;
+  border-radius: 50%;
+  color: #a76f6f;
+  font-family: sans-serif;
+  font-size: 28px;
+  line-height: 1;
+}
+.ha-pain-face-row input { margin: 0; accent-color: #1672c5; }
+.ha-pain-gradient {
+  min-height: 100%;
+  background: linear-gradient(to bottom, #f21d38 0%, #ff8c00 24%, #e9ed00 45%, #2ea34a 66%, #0637ed 100%);
+}
+.ha-pain-modal-fields,
+.ha-pain-modal-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+.ha-pain-field {
+  display: grid;
+  grid-template-columns: minmax(105px, 135px) minmax(0, 1fr);
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  font-size: 12px;
+  text-align: right;
+}
+.ha-pain-field input,
+.ha-pain-field select,
+.ha-pain-field textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: 28px;
+  padding: 3px 6px;
+  border: 1px solid #c9cdd1;
+  border-radius: 1px;
+  background: #fff;
+  color: #111;
+  font: 13px 'Sarabun', sans-serif;
+}
+.ha-pain-field textarea {
+  height: 92px;
+  resize: vertical;
+}
+.ha-pain-field.pain-score-input input { max-width: 165px; }
+.ha-pain-field.ha-pain-note { align-items: start; }
+.ha-pain-modal-meta .ha-pain-field {
+  grid-template-columns: 92px minmax(0, 1fr);
+}
+.ha-pain-modal-meta .ha-pain-field input {
+  background: #e5f6f8;
+}
+.ha-pain-management {
+  flex: 1 1 auto;
+  min-height: 95px;
+  overflow: auto;
+  border-top: 1px solid #c7c7c7;
+}
+.ha-pain-management-toolbar {
+  display: flex;
+  align-items: center;
+  height: 31px;
+  gap: 5px;
+  background: #f0f0f0;
+}
+.ha-pain-management-toolbar strong {
+  padding: 3px 8px;
+  background: #090078;
+  color: #fff;
+  font-size: 14px;
+}
+.ha-pain-management-toolbar button {
+  display: flex;
+  width: 24px;
+  height: 25px;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #27343d;
+  cursor: pointer;
+}
+.ha-pain-management-toolbar .lucide-icon { width: 15px; height: 15px; }
+.ha-pain-management-header {
+  padding: 5px;
+  border: 1px solid #bfc3c7;
+  text-align: center;
+  font-weight: 600;
+}
+.ha-pain-management-row {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  min-height: 28px;
+  border: 1px solid #c7c7c7;
+  border-top: 0;
+}
+.ha-pain-management-row span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #555;
+}
+.ha-pain-management-row input {
+  min-width: 0;
+  border: 0;
+  border-left: 1px solid #c7c7c7;
+  padding: 3px 6px;
+  font: 12px 'Sarabun', sans-serif;
+}
+.ha-pain-modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 5px;
+  padding: 4px 8px;
+  background: #b8d3ed;
+}
+.ha-pain-modal-footer button {
+  min-width: 105px;
+  height: 34px;
+  border-radius: 5px;
+  font: 600 14px 'Sarabun', sans-serif;
+  cursor: pointer;
+}
+.ha-pain-modal-save {
+  border: 1px solid #1685e5;
+  background: #fff;
+  color: #111;
+}
+.ha-pain-modal-cancel {
+  border: 1px solid #c5c5c5;
+  background: #fff;
+  color: #111;
+}
+@media (max-width: 720px) {
+  .ha-pain-modal { overflow-y: auto; }
+  .ha-pain-modal-body { grid-template-columns: 130px minmax(0, 1fr); }
+  .ha-pain-modal-meta { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ha-pain-modal-meta .ha-pain-field { grid-template-columns: 88px minmax(0, 1fr); }
+}
+@media (max-width: 480px) {
+  .ha-pain-modal-body { grid-template-columns: 1fr; }
+  .ha-pain-scale { grid-template-columns: 1fr 20px; }
+  .ha-pain-faces { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; }
+  .ha-pain-modal-meta { grid-template-columns: 1fr; }
+}
+
+/* Pain Scores — refined layout */
+.ha-pain-modal {
+  width: min(980px, 96vw);
+  max-height: min(740px, 94vh);
+  border: 1px solid #aeb9c4;
+  border-radius: 5px;
+  box-shadow: 0 16px 48px rgba(18, 32, 46, .24);
+  background: #fff;
+}
+
+.ha-pain-modal-titlebar {
+  flex-basis: 36px;
+  padding-left: 13px;
+  background: #f7f8fa;
+  color: #26323c;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.ha-pain-modal-titlebar button {
+  width: 30px;
+  height: 28px;
+  margin-right: 4px;
+  border-radius: 3px;
+  font-size: 17px;
+}
+
+.ha-pain-modal-heading {
+  flex-basis: 58px;
+  background: linear-gradient(105deg, #f8d7da 0%, #fbe8e9 100%);
+  color: #20272d;
+  font-size: 25px;
+  letter-spacing: .1px;
+}
+
+.ha-pain-modal-body {
+  grid-template-columns: 158px minmax(280px, 1fr) 275px;
+  gap: 15px;
+  padding: 14px 16px 12px;
+  background: #fff;
+}
+
+.ha-pain-scale {
+  grid-template-columns: minmax(0, 1fr) 17px;
+  gap: 10px;
+  padding-right: 4px;
+}
+
+.ha-pain-faces {
+  gap: 3px;
+}
+
+.ha-pain-face-row {
+  grid-template-columns: 54px 17px 18px;
+  gap: 6px;
+  min-height: 32px;
+  padding: 2px 4px;
+  border-radius: 4px;
+  transition: background .12s ease;
+}
+
+.ha-pain-face-row:hover {
+  background: #f4f7fa;
+}
+
+.ha-pain-face-row:has(input:checked) {
+  background: #eaf3fb;
+  outline: 1px solid #b9d2e7;
+}
+
+.ha-pain-face {
+  width: 46px;
+  height: 39px;
+  border-width: 1.5px;
+  background: #fff;
+  font-size: 25px;
+}
+
+.ha-pain-face-row > span:last-child {
+  font-size: 13px;
+  font-weight: 600;
+  color: #29343d;
+}
+
+.ha-pain-gradient {
+  width: 17px;
+  border-radius: 3px;
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,.08);
+}
+
+.ha-pain-modal-fields,
+.ha-pain-modal-meta {
+  gap: 9px;
+  padding-top: 2px;
+}
+
+.ha-pain-field {
+  grid-template-columns: minmax(105px, 125px) minmax(0, 1fr);
+  gap: 8px;
+  color: #303a43;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.ha-pain-field input,
+.ha-pain-field select,
+.ha-pain-field textarea {
+  min-height: 32px;
+  padding: 5px 8px;
+  border: 1px solid #cbd3da;
+  border-radius: 3px;
+  background: #fff;
+  font-size: 12px;
+  transition: border-color .12s ease, box-shadow .12s ease;
+}
+
+.ha-pain-field input:focus,
+.ha-pain-field select:focus,
+.ha-pain-field textarea:focus {
+  outline: none;
+  border-color: #6e9fc5;
+  box-shadow: 0 0 0 2px rgba(69, 133, 181, .12);
+}
+
+.ha-pain-field.pain-score-input input {
+  max-width: 150px;
+  font-weight: 700;
+  color: #20272d;
+}
+
+.ha-pain-field.ha-pain-note textarea {
+  height: 96px;
+  min-height: 96px;
+}
+
+.ha-pain-modal-meta .ha-pain-field {
+  grid-template-columns: 88px minmax(0, 1fr);
+}
+
+.ha-pain-modal-meta .ha-pain-field input {
+  background: #f1f7fa;
+  color: #27343d;
+}
+
+.ha-pain-management {
+  margin: 0 16px 12px;
+  min-height: 88px;
+  overflow: hidden;
+  border: 1px solid #d5dce2;
+  border-radius: 4px;
+  background: #fff;
+}
+
+.ha-pain-management-toolbar {
+  min-height: 38px;
+  padding: 0 10px 0 12px;
+  gap: 6px;
+  background: #f5f7f9;
+  border-bottom: 1px solid #e0e5e9;
+}
+
+.ha-pain-management-toolbar strong {
+  flex: 1;
+  color: #202a32;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.ha-pain-management-toolbar button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid #d2dbe2;
+  border-radius: 4px;
+  background: #fff;
+  color: #344b5c;
+}
+
+.ha-pain-management-toolbar button:hover {
+  background: #eaf1f6;
+  border-color: #9eb4c5;
+}
+
+.ha-pain-management-toolbar .lucide-icon {
+  width: 15px;
+  height: 15px;
+}
+
+.ha-pain-management-row {
+  display: grid;
+  grid-template-columns: 14px minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 5px 12px;
+  border-bottom: 1px solid #edf0f2;
+}
+
+.ha-pain-management-row:last-child {
+  border-bottom: 0;
+}
+
+.ha-pain-management-row span {
+  color: #d04444;
+  font-size: 15px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.ha-pain-management-row input {
+  width: 100%;
+  min-width: 0;
+  min-height: 32px;
+  padding: 6px 9px;
+  border: 1px solid #d6dde3;
+  border-radius: 3px;
+  background: #fff;
+  color: #202a32;
+  font-size: 12px;
+}
+
+.ha-pain-management-row input:focus {
+  outline: none;
+  border-color: #7da4c0;
+  box-shadow: 0 0 0 2px rgba(71, 125, 163, .10);
+}
+
+.ha-pain-management-row input::placeholder {
+  color: #98a3ac;
+}
+
+.ha-pain-modal-footer {
+  min-height: 48px;
+  align-items: center;
+  padding: 7px 16px;
+  background: #f1f4f7;
+  border-top: 1px solid #d8dfe5;
+}
+
+.ha-pain-modal-footer button {
+  min-width: 108px;
+  height: 34px;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.ha-pain-modal-save {
+  border: 1px solid #315d7c;
+  background: #315d7c;
+  color: #fff;
+}
+
+.ha-pain-modal-save:hover {
+  background: #264c67;
+}
+
+.ha-pain-modal-cancel {
+  border: 1px solid #c5cdd4;
+  background: #fff;
+  color: #303a43;
+}
+
+.ha-pain-modal-cancel:hover {
+  background: #f8fafb;
+}
+
+@media (max-width: 760px) {
+  .ha-pain-modal-body {
+    grid-template-columns: 125px minmax(0, 1fr);
+    gap: 10px;
+    padding: 10px;
+  }
+
+  .ha-pain-modal-meta {
+    gap: 7px;
+  }
+
+  .ha-pain-management {
+    margin: 0 10px 10px;
+  }
+}
+
+/* Clear, consistent emoji scale for Pain Scores */
+.ha-pain-face {
+  width: 46px;
+  height: 39px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #d7dfe5;
+  border-radius: 50%;
+  background: #fff;
+  color: #26343e;
+  font-family: "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif;
+  font-size: 25px;
+  line-height: 1;
+  font-style: normal;
+  -webkit-font-smoothing: antialiased;
+}
+.ha-pain-face-row:has(input:checked) .ha-pain-face {
+  border: 0;
+  outline: 1px solid #477da3;
+  outline-offset: 0;
+  background-color: #edf5fb;
+  box-shadow: none;
+}
+
+
+/* Official Wong-Baker FACES artwork (prototype reference image) */
+.ha-pain-face {
+  width: 46px;
+  height: 46px;
+  border: 0;
+  border-radius: 0;
+  background-color: transparent;
+  background-image: url('/images/pain-faces.png');
+  background-repeat: no-repeat;
+  background-size: 600% auto;
+  flex: 0 0 46px;
+}
+.ha-pain-face-0  { background-position: 4.5% 35%; }
+.ha-pain-face-2  { background-position: 23% 35%; }
+.ha-pain-face-4  { background-position: 41% 35%; }
+.ha-pain-face-6  { background-position: 59% 35%; }
+.ha-pain-face-8  { background-position: 77% 35%; }
+.ha-pain-face-10 { background-position: 95.5% 35%; }
+
+
+/* ขยายภาพใบหน้าให้เต็มพื้นที่แสดงผลมากขึ้น */
+.ha-pain-face {
+  background-size: 720% auto;
+  background-position-y: -37%;
+  background-repeat: no-repeat;
+}
+.ha-pain-face-0  { background-position-x: 1.6%; }
+.ha-pain-face-2  { background-position-x: 21%; }
+.ha-pain-face-4  { background-position-x: 40.3%; }
+.ha-pain-face-6  { background-position-x: 59.7%; }
+.ha-pain-face-8  { background-position-x: 79%; }
+.ha-pain-face-10 { background-position-x: 98.4%; }
+/* =========================================================
+   Health Assessment — HIS shared visual system
+   Compact / white + pale blue / black typography
+   ========================================================= */
+.health-assessment-workspace {
+  --ha-ink: #171d22;
+  --ha-border: #d3dce3;
+  --ha-border-soft: #e8edf1;
+  --ha-surface-soft: #f2f6f9;
+  --ha-surface-blue: #e8f0f5;
+  --ha-accent: #557f9a;
+  color: var(--ha-ink);
+  font-family: 'Sarabun', sans-serif;
+}
+.health-assessment-workspace .health-assessment-panel { gap: 10px; color: var(--ha-ink); }
+.health-assessment-workspace .ha-document-area,
+.health-assessment-workspace .ha-score-list,
+.health-assessment-workspace .ha-pain-section,
+.health-assessment-workspace .ha-assessment-sheet,
+.health-assessment-workspace .ha-assessment-group,
+.health-assessment-workspace .ha-cognition-box {
+  border: 1px solid var(--ha-border);
+  border-radius: 2px;
+  background: #fff;
+  box-shadow: none;
+}
+.health-assessment-workspace .ha-document-toolbar,
+.health-assessment-workspace .ha-pain-heading,
+.health-assessment-workspace .ha-assessment-group h3,
+.health-assessment-workspace .ha-cognition-group h3 {
+  background: var(--ha-surface-soft);
+  color: var(--ha-ink);
+  border-color: var(--ha-border);
+}
+.health-assessment-workspace .ha-document-toolbar > strong {
+  background: var(--ha-surface-blue);
+  color: var(--ha-ink) !important;
+  border-right: 1px solid var(--ha-border);
+}
+.health-assessment-workspace .ha-pain-title strong,
+.health-assessment-workspace .ha-field,
+.health-assessment-workspace .ha-field > label:first-child,
+.health-assessment-workspace .ha-assessment-group h3,
+.health-assessment-workspace .ha-cognition-group h3,
+.health-assessment-workspace .ha-page-tabs button,
+.health-assessment-workspace .ha-tabs button,
+.health-assessment-workspace .ha-score-list button { color: var(--ha-ink) !important; }
+.health-assessment-workspace .ha-page-tabs { padding: 0 4px; border-bottom: 1px solid var(--ha-border); }
+.health-assessment-workspace .ha-page-tabs button {
+  min-height: 32px; padding: 6px 13px; border: 1px solid transparent;
+  border-bottom: 0; border-radius: 2px 2px 0 0; background: transparent;
+  font: 12px 'Sarabun', sans-serif;
+}
+.health-assessment-workspace .ha-page-tabs button:hover,
+.health-assessment-workspace .ha-tabs button:hover,
+.health-assessment-workspace .ha-score-list button:hover { background: var(--ha-surface-blue); }
+.health-assessment-workspace .ha-page-tabs button.active {
+  border-color: var(--ha-border); border-bottom-color: #fff; background: #fff; font-weight: 700;
+}
+.health-assessment-workspace .ha-tabs button {
+  min-height: 32px; padding: 6px 16px; border: 1px solid var(--ha-border);
+  border-top: 2px solid transparent; border-radius: 2px 2px 0 0;
+  background: var(--ha-surface-soft); font: 600 12px 'Sarabun', sans-serif;
+}
+.health-assessment-workspace .ha-tabs button.active {
+  border-top-color: var(--ha-accent); border-bottom-color: #fff; background: #fff;
+}
+.health-assessment-workspace .ha-document-content > textarea,
+.health-assessment-workspace .ha-field textarea { background: #fff; color: var(--ha-ink); }
+.health-assessment-workspace .ha-document-list { background: #fafcfd; }
+.health-assessment-workspace .ha-document-item.selected {
+  background: var(--ha-surface-blue); box-shadow: inset 3px 0 0 var(--ha-accent);
+}
+.health-assessment-workspace .ha-document-item.selected input { color: var(--ha-ink) !important; font-weight: 650; }
+.health-assessment-workspace .ha-score-list button { font-size: 12px; font-weight: 600; }
+.health-assessment-workspace .ha-pain-heading { min-height: 40px; }
+.health-assessment-workspace .ha-pain-title > span { border-radius: 2px; background: var(--ha-surface-blue); }
+.health-assessment-workspace .ha-pain-title strong { font-size: 13px; }
+.health-assessment-workspace .ha-icon-tools button,
+.health-assessment-workspace .ha-pain-tools button {
+  border-radius: 2px; color: #344b5c !important;
+}
+.health-assessment-workspace .ha-icon-tools button:hover,
+.health-assessment-workspace .ha-pain-tools button:hover {
+  border-color: var(--ha-border); background: var(--ha-surface-blue);
+}
+.health-assessment-workspace .ha-pain-labels { background: #f7f9fa; color: #303b43; font-size: 11px; }
+.health-assessment-workspace .ha-pain-fields input,
+.health-assessment-workspace .ha-pain-fields select,
+.health-assessment-workspace .ha-field input:not([type="radio"]):not([type="checkbox"]),
+.health-assessment-workspace .ha-field select,
+.health-assessment-workspace .ha-field textarea,
+.health-assessment-workspace .ha-document-toolbar input,
+.health-assessment-workspace .ha-pain-field input,
+.health-assessment-workspace .ha-pain-field select,
+.health-assessment-workspace .ha-pain-field textarea {
+  border: 1px solid #cbd5dd; border-radius: 2px; background: #fff;
+  color: var(--ha-ink); font-family: 'Sarabun', sans-serif; box-shadow: none;
+}
+.health-assessment-workspace .ha-pain-fields input:focus,
+.health-assessment-workspace .ha-pain-fields select:focus,
+.health-assessment-workspace .ha-field input:focus,
+.health-assessment-workspace .ha-field select:focus,
+.health-assessment-workspace .ha-field textarea:focus,
+.health-assessment-workspace .ha-document-toolbar input:focus,
+.health-assessment-workspace .ha-pain-field input:focus,
+.health-assessment-workspace .ha-pain-field select:focus,
+.health-assessment-workspace .ha-pain-field textarea:focus,
+.health-assessment-workspace .ha-pain-management-row input:focus {
+  outline: none; border-color: #7da2ba; box-shadow: 0 0 0 1px rgba(85, 127, 154, .16);
+}
+.health-assessment-workspace .ha-assessment-group h3 {
+  margin-bottom: 4px; padding: 8px 11px; border-left: 3px solid #8aaec3; font-size: 12px;
+}
+.health-assessment-workspace .ha-field { padding-top: 5px; padding-bottom: 5px; font-size: 12px; }
+.health-assessment-workspace .ha-field > label:first-child { font-size: 11px; font-weight: 600; }
+.health-assessment-workspace .ha-field + .ha-field { border-top-color: var(--ha-border-soft); }
+.health-assessment-workspace .ha-options input,
+.health-assessment-workspace .ha-check-row input,
+.health-assessment-workspace .ha-nutrition-inline-check input,
+.health-assessment-workspace .ha-nutrition-problem-options input[type="checkbox"] { accent-color: #557f9a; }
+.health-assessment-workspace .ha-pain-delete { border: 0; border-radius: 2px; background: #d83b45; color: #fff; }
+.health-assessment-workspace .ha-pain-delete:hover { background: #bd303a; }
+
+/* Pain Scores dialog — same HIS style */
+.health-assessment-workspace .ha-pain-modal {
+  width: min(980px, 96vw); max-height: min(740px, 94vh);
+  border: 1px solid #cbd5dd; border-radius: 2px;
+  box-shadow: 0 8px 24px rgba(20, 35, 48, .18); font-family: 'Sarabun', sans-serif;
+}
+.health-assessment-workspace .ha-pain-modal-titlebar {
+  flex-basis: 36px; background: #f2f5f7; color: var(--ha-ink); border-bottom: 1px solid var(--ha-border);
+}
+.health-assessment-workspace .ha-pain-modal-titlebar button { border-radius: 2px; }
+.health-assessment-workspace .ha-pain-modal-heading {
+  flex-basis: 46px; justify-content: flex-start; padding: 0 16px;
+  background: #e8f0f5; color: var(--ha-ink); border-bottom: 1px solid var(--ha-border); font-size: 18px;
+}
+.health-assessment-workspace .ha-pain-modal-body { background: #fff; }
+.health-assessment-workspace .ha-pain-field { color: var(--ha-ink); font-weight: 600; }
+.health-assessment-workspace .ha-pain-modal-meta .ha-pain-field input { background: #f7f9fa; }
+.health-assessment-workspace .ha-pain-management { border: 1px solid var(--ha-border); border-radius: 2px; }
+.health-assessment-workspace .ha-pain-management-toolbar { background: #f2f5f7; border-bottom: 1px solid var(--ha-border); }
+.health-assessment-workspace .ha-pain-management-toolbar strong {
+  background: transparent; color: var(--ha-ink); font-size: 13px;
+}
+.health-assessment-workspace .ha-pain-management-toolbar button { border-radius: 2px; }
+.health-assessment-workspace .ha-pain-management-row { border-bottom-color: var(--ha-border-soft); }
+.health-assessment-workspace .ha-pain-management-row input { border-radius: 2px; font-family: 'Sarabun', sans-serif; }
+.health-assessment-workspace .ha-pain-modal-footer { background: #f2f5f7; border-top: 1px solid var(--ha-border); }
+.health-assessment-workspace .ha-pain-modal-footer button {
+  min-width: 96px; height: 32px; border-radius: 2px; font: 600 12px 'Sarabun', sans-serif;
+}
+.health-assessment-workspace .ha-pain-modal-save { border: 1px solid #456f8b; background: #456f8b; color: #fff; }
+.health-assessment-workspace .ha-pain-modal-save:hover { background: #365c75; }
+.health-assessment-workspace .ha-pain-modal-cancel { border: 1px solid #cbd5dd; background: #fff; color: var(--ha-ink); }
+@media (max-width: 760px) {
+  .health-assessment-workspace .ha-pain-modal { max-height: 94vh; overflow-y: auto; }
+  .health-assessment-workspace .ha-pain-modal-body { grid-template-columns: 125px minmax(0, 1fr); gap: 10px; }
+}
+@media (max-width: 480px) {
+  .health-assessment-workspace .ha-pain-modal-body { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* จัดปุ่มปิดหน้าต่าง Pain Scores ชิดขวาและกึ่งกลางแถบ */
+.health-assessment-workspace .ha-pain-modal-titlebar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0 10px;
+}
+.health-assessment-workspace .ha-pain-modal-titlebar button {
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  line-height: 1;
+}
+
+/* จัดเครื่องหมาย X ให้อยู่กึ่งกลางแนวตั้งของแถบสี */
+.health-assessment-workspace .ha-pain-modal-titlebar {
+  height: 36px;
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+.health-assessment-workspace .ha-pain-modal-titlebar button {
+  align-self: center;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  font-size: 20px;
+  line-height: 28px;
+}
+
+/* ล็อกตำแหน่ง X ให้อยู่กึ่งกลางแถบสีจริง ๆ */
+.health-assessment-workspace .ha-pain-modal-titlebar {
+  position: relative !important;
+  height: 36px !important;
+  min-height: 36px !important;
+  box-sizing: border-box !important;
+}
+.health-assessment-workspace .ha-pain-modal-titlebar button {
+  position: absolute !important;
+  top: 50% !important;
+  right: 10px !important;
+  left: auto !important;
+  transform: translateY(-50%) !important;
+  width: 28px !important;
+  height: 28px !important;
+  min-height: 28px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-sizing: border-box !important;
+  font-family: Arial, sans-serif !important;
+  font-size: 19px !important;
+  line-height: 1 !important;
+}
+
+/* วางส่วนการจัดการความเจ็บปวดใต้ฟอร์ม Pain Score เต็มความกว้าง */
+.health-assessment-workspace .ha-pain-modal-body > .ha-pain-management {
+  grid-column: 1 / -1;
+  width: 100%;
+  min-width: 0;
+  margin-top: 4px;
+  box-sizing: border-box;
+}
+
+
+/* แยกการจัดการความเจ็บปวดออกจากฟอร์ม Pain Score ให้อยู่ด้านล่าง */
+.health-assessment-workspace .ha-pain-modal > .ha-pain-management {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+
+/* Pain history: visibly select a row before opening it for editing */
+.health-assessment-workspace .ha-pain-entry {
+  cursor: pointer;
+  border-left: 3px solid transparent;
+  transition: background-color .12s ease, border-color .12s ease;
+}
+.health-assessment-workspace .ha-pain-entry:hover {
+  background: #f4f7fa;
+}
+.health-assessment-workspace .ha-pain-entry.selected {
+  background: #edf3f8;
+  border-left-color: #456f8b;
+}
