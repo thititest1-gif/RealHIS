@@ -4208,3 +4208,264 @@
   background: #e0f3e8 !important;
   color: #23704e !important;
 }
+
+/* ---------- ส่วนวันที่ / ผู้ประเมิน / ประวัติการประเมิน ---------- */
+/* ใช้พื้นขาว-ฟ้าอ่อน เส้นบาง และตัวอักษรดำให้เข้ากับ Nursing Workspace */
+.health-assessment-workspace .ha-record-header {
+  display: grid;
+  grid-template-columns: minmax(220px, 1fr) minmax(330px, 1.8fr) minmax(110px, .55fr);
+  min-width: 0;
+  min-height: 106px;
+  gap: 0;
+  overflow: hidden;
+  border: 1px solid #d7e0e7;
+  border-radius: 4px;
+  background: #fff;
+  box-shadow: 0 1px 4px rgba(24, 39, 52, .04);
+}
+
+.health-assessment-workspace .ha-record-history {
+  min-width: 0;
+  overflow: auto;
+  border-right: 1px solid #e2e8ed;
+  background: #fff;
+}
+
+.health-assessment-workspace .ha-record-history table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  color: #171d23;
+  font: 12px 'Sarabun', sans-serif;
+}
+
+.health-assessment-workspace .ha-record-history th,
+.health-assessment-workspace .ha-record-history td {
+  height: 29px;
+  padding: 3px 7px;
+  border: 1px solid #e4e9ed;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.health-assessment-workspace .ha-record-history th {
+  background: #edf4f8;
+  color: #303b44;
+  font-weight: 600;
+  text-align: center;
+}
+
+.health-assessment-workspace .ha-record-history td:nth-child(2),
+.health-assessment-workspace .ha-record-history th:nth-child(2) {
+  text-align: center;
+}
+
+.health-assessment-workspace .ha-record-history td:last-child {
+  color: #28734f;
+  font-weight: 600;
+  text-align: center;
+}
+
+.health-assessment-workspace .ha-record-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 4px;
+  min-width: 0;
+  padding: 7px 10px;
+  background: #fff;
+}
+
+.health-assessment-workspace .ha-record-fields > label {
+  display: grid;
+  grid-template-columns: 68px minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  color: #303b44;
+  font: 12px 'Sarabun', sans-serif;
+}
+
+.health-assessment-workspace .ha-record-fields input,
+.health-assessment-workspace .ha-record-fields textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: 27px;
+  box-sizing: border-box;
+  padding: 3px 7px;
+  border: 1px solid #d4dde4;
+  border-radius: 3px;
+  background: #fff;
+  color: #171d23;
+  font: 12px 'Sarabun', sans-serif;
+}
+
+.health-assessment-workspace .ha-record-fields input:hover,
+.health-assessment-workspace .ha-record-fields textarea:hover {
+  border-color: #aebfcb;
+}
+
+.health-assessment-workspace .ha-record-fields input:focus,
+.health-assessment-workspace .ha-record-fields textarea:focus {
+  outline: none;
+  border-color: #7da6bf;
+  box-shadow: 0 0 0 2px rgba(69, 111, 139, .12);
+}
+
+.health-assessment-workspace .ha-record-fields .ha-record-note textarea {
+  min-height: 34px;
+  resize: vertical;
+}
+
+.health-assessment-workspace .ha-record-cancel {
+  min-width: 0;
+  border-left: 1px solid #e2e8ed;
+  background: #f7fafc;
+}
+
+.health-assessment-workspace .ha-record-cancel strong {
+  display: block;
+  min-height: 29px;
+  box-sizing: border-box;
+  padding: 5px 9px;
+  border-bottom: 1px solid #dce6ec;
+  background: #eaf2f7;
+  color: #263746;
+  font: 600 12px 'Sarabun', sans-serif;
+}
+
+@media (max-width: 900px) {
+  .health-assessment-workspace .ha-record-header {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+  }
+
+  .health-assessment-workspace .ha-record-cancel {
+    grid-column: 1 / -1;
+    min-height: 42px;
+    border-top: 1px solid #e2e8ed;
+    border-left: 0;
+  }
+}
+
+@media (max-width: 560px) {
+  .health-assessment-workspace .ha-record-header {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .health-assessment-workspace .ha-record-history {
+    border-right: 0;
+    border-bottom: 1px solid #e2e8ed;
+  }
+
+  .health-assessment-workspace .ha-record-fields {
+    padding: 8px;
+  }
+}
+
+
+/* Fall: toolbar first, then the record summary row, then the assessment table */
+.health-assessment-workspace .ha-fall-form > .ha-fall-toolbar {
+  display: block;
+  min-height: 0;
+  border: 1px solid #d5dce2;
+  border-bottom: 0;
+  background: #f7f8f9;
+}
+
+.health-assessment-workspace .ha-fall-form > .ha-fall-toolbar .ha-fall-toolbar-actions {
+  min-height: 30px;
+  padding: 1px 6px;
+  border-bottom: 0;
+  background: transparent;
+}
+
+.health-assessment-workspace .ha-fall-form > .ha-record-header {
+  margin: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+
+/* Keep the Fall total row in three distinct, non-overlapping cells */
+.health-assessment-workspace .ha-fall-table tfoot .ha-fall-total {
+  text-align: center;
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+.health-assessment-workspace .ha-fall-table tfoot th:last-child {
+  text-align: center;
+}
+
+
+.health-assessment-workspace .ha-fall-incomplete {
+  display: inline-block;
+  color: #8a5a18;
+  font-weight: 600;
+  white-space: normal;
+  line-height: 1.35;
+}
+
+
+/* Validation alert appears only after an incomplete save attempt */
+.health-assessment-workspace .ha-fall-validation-alert {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 7px 0;
+  padding: 9px 12px;
+  border: 1px solid #e7c58b;
+  border-left: 3px solid #d99a32;
+  border-radius: 3px;
+  background: #fff8e9;
+  color: #80551b;
+  font: 12px 'Sarabun', sans-serif;
+}
+.health-assessment-workspace .ha-fall-validation-alert .lucide-icon {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 auto;
+}
+
+
+/* Fall total row: merge both score columns into one cell */
+.health-assessment-workspace .ha-fall-table tfoot .ha-fall-total-row th {
+  text-align: center;
+  padding-right: 8px;
+  background: #edf2f5;
+}
+.health-assessment-workspace .ha-fall-table tfoot .ha-fall-total {
+  background: #fff;
+  color: #20272d;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+
+/* Center the total label across the full summary row */
+.health-assessment-workspace .ha-fall-table tfoot .ha-fall-total-row th {
+  text-align: center;
+  padding-right: 8px;
+}
+
+
+/* Fall muscle strength options (10.1–10.4): use the same blue selected state as other score cells */
+.health-assessment-workspace .ha-fall-muscle-option .ha-fall-muscle-score.selected {
+  border-color: #456f8b !important;
+  background: #456f8b !important;
+  color: #fff !important;
+}
+
+/* Prevent the default yellow hover override on Fall muscle strength options */
+.health-assessment-workspace .ha-fall-muscle-option .ha-fall-muscle-score:hover {
+  border-color: #9db4c3 !important;
+  background: #edf3f7 !important;
+  color: #20272d !important;
+}
+.health-assessment-workspace .ha-fall-muscle-option .ha-fall-muscle-score.selected:hover {
+  border-color: #456f8b !important;
+  background: #456f8b !important;
+  color: #fff !important;
+}

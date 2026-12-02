@@ -20,6 +20,7 @@
         </aside>
 
         <section class="health-assessment-panel nursing-workspace-main">
+
             <div class="ha-page-tabs" role="tablist" aria-label="เลือกหน้าแบบประเมิน">
                 <button type="button" class="@(activePage == "gordon" ? "active" : "")" @onclick="ShowGordon">Gordon's Functional</button>
                 <button type="button" class="@(activePage == "fall" ? "active" : "")" @onclick="ShowFall">ความเสี่ยงพลัดตกหกล้ม (Fall)</button>
@@ -205,16 +206,29 @@
                             <button type="button" title="ยกเลิก" @onclick="CancelFall"><NavIcon Icon="undo-2" /></button>
                             <span>@(fallSaved ? "บันทึกแล้ว" : "")</span>
                         </div>
-                        <div class="ha-fall-meta">
+                    </div>
+                    @if (showFallIncompleteAlert)
+                    {
+                        <div class="ha-fall-validation-alert" role="alert">
+                            <NavIcon Icon="alert-circle" />
+                            <span>กรุณาเลือกข้อมูลให้ครบถ้วนก่อนบันทึก</span>
+                        </div>
+                    }
+
+                    <section class="ha-record-header">
+                        <div class="ha-record-history">
+                            <table>
+                                <thead><tr><th>วันที่</th><th>Score</th><th>สถานะ</th></tr></thead>
+                                <tbody><tr><td>2/12/2569 09:38</td><td>27</td><td>เสร็จ</td></tr></tbody>
+                            </table>
+                        </div>
+                        <div class="ha-record-fields">
                             <label>วันที่ <input type="datetime-local" @bind="fallDate" /></label>
                             <label>ผู้ประเมิน <input type="text" @bind="fallAssessor" /></label>
-                            <label class="ha-fall-note">หมายเหตุ <textarea @bind="fallNote" rows="2"></textarea></label>
+                            <label class="ha-record-note">หมายเหตุ <textarea rows="2" @bind="fallNote"></textarea></label>
                         </div>
-                        <div class="ha-fall-cancel-panel">
-                            <strong>ยกเลิก</strong>
-                            <div></div>
-                        </div>
-                    </div>
+                        <aside class="ha-record-cancel"><strong>ยกเลิก</strong></aside>
+                    </section>
 
                     <div class="ha-fall-table-wrap">
                         <table class="ha-fall-table">
@@ -312,10 +326,9 @@
                                 }
                             </tbody>
                             <tfoot>
-                                <tr>
+                                <tr class="ha-fall-total-row">
                                     <th colspan="3">คะแนนรวม</th>
-                                    <th class="ha-fall-total">@(fallComplete ? fallTotal.ToString() : "กรุณาเลือกข้อมูลให้ครบถ้วน")</th>
-                                    <th>@fallMaxTotal</th>
+                                    <td class="ha-fall-total" colspan="2">@(fallComplete ? fallTotal.ToString() : "")</td>
                                 </tr>
                             </tfoot>
                         </table>
@@ -492,6 +505,7 @@
     private string fallAssessor = "นาย admXX 131 [soft131]";
     private string fallNote = "";
     private bool fallSaved;
+    private bool showFallIncompleteAlert;
     private List<FallRiskRow> fallRows = new()
     {
         new() { Number = "1", Description = "อายุ > 60 ปี", MaxScore = 2 },
@@ -584,7 +598,18 @@
     private void ShowGordon() => activePage = "gordon";
     private void ShowFall() => activePage = "fall";
     private void ShowPressureInjury() => activePage = "pressure-injury";
-    private void SaveFall() { if (fallComplete) fallSaved = true; }
+    private void SaveFall()
+    {
+        if (!fallComplete)
+        {
+            fallSaved = false;
+            showFallIncompleteAlert = true;
+            return;
+        }
+
+        showFallIncompleteAlert = false;
+        fallSaved = true;
+    }
     private void CancelFall()
     {
         fallDate = new DateTime(2026, 12, 2, 8, 15, 0);
@@ -593,6 +618,7 @@
         foreach (var row in fallRows) { row.Score = null; row.Value = ""; row.SecondaryValue = ""; }
         fallMuscleScore = null;
         fallSaved = false;
+        showFallIncompleteAlert = false;
     }
     private void AddPain()
     {
