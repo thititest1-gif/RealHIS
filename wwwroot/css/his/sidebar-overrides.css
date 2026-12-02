@@ -97,3 +97,25 @@
     }
 }
 
+
+
+
+
+/* Separate the single Dashboard row from the scrollable system menu */
+.sidebar.module-sidebar > .dashboard-nav-list {
+    display: flex !important;
+    flex: 0 0 auto !important;
+    min-height: 0 !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    padding: 0 !important;
+}
+
+.sidebar.module-sidebar > .system-nav-list {
+    display: flex !important;
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+}
