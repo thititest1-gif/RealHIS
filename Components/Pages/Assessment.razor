@@ -12,31 +12,37 @@
                 <span>ชื่อฟอร์ม</span>
                 <span>คะแนน</span>
             </div>
-            <button type="button" class="assessment-record active" @onclick="SelectForm">
-                <span>17/11/2569 08:40</span>
-                <span>IPD แบบประเมินความเสี่ยง...</span>
-                <strong>@Total</strong>
-            </button>
-            <div class="assessment-list-empty">รายการแบบประเมินของผู้ป่วย</div>
+            @foreach (var record in assessmentRecords)
+            {
+                <button @key="record.Id" type="button" class="assessment-record @(record.IsCancelled ? "cancelled" : "") @(selectedRecordId == record.Id ? "active" : "")" @onclick="() => SelectRecord(record.Id)">
+                    <span>@record.CreatedAt.ToString("dd/MM/yyyy HH:mm")</span>
+                    <span title="@record.FormName">@record.FormName</span>
+                    <strong>@GetRecordTotal(record)</strong>
+                </button>
+            }
+            @if (assessmentRecords.Count == 0)
+            {
+                <div class="assessment-list-empty">ยังไม่มีแบบประเมิน</div>
+            }
         </aside>
 
         <section class="assessment-workspace">
             <div class="assessment-toolbar">
                 <div class="assessment-tool-group">
-                    <button type="button" title="สร้างแบบประเมิน" aria-label="สร้างแบบประเมิน" @onclick='() => RequestResetForm("new")'>
+                    <button type="button" title="สร้างแบบประเมิน" aria-label="สร้างแบบประเมิน" @onclick="CreateForm">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.35 22H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v5.35" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /><path d="M14 19h6" /><path d="M17 16v6" /></svg>
                     </button>
-                    <button type="button" title="ล้างแบบประเมิน" aria-label="ล้างแบบประเมิน" @onclick='() => RequestResetForm("clear")'>
+                    <button type="button" title="ยกเลิกแบบประเมิน" aria-label="ยกเลิกแบบประเมิน" @onclick="RequestCancelForm" disabled="@isCancelled">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 11v6" /><path d="M14 11v6" /><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /><path d="M3 6h18" /><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></svg>
                     </button>
                     <button type="button" title="บันทึก" aria-label="บันทึก" @onclick="Save">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" /><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7" /><path d="M7 3v4a1 1 0 0 0 1 1h7" /></svg>
                     </button>
-                    <button type="button" title="ย้อนกลับ" aria-label="ย้อนกลับ" @onclick='() => RequestResetForm("back")'>
+                    <button type="button" title="ย้อนกลับ" aria-label="ย้อนกลับ" @onclick="Undo" disabled="@(!hasSavedSnapshot)">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5" /><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11" /></svg>
                     </button>
                     <span class="assessment-tool-divider"></span>
-                    <button type="button" title="โหลดใหม่" aria-label="โหลดใหม่" @onclick="Reload">
+                    <button type="button" title="โหลดใหม่" aria-label="โหลดใหม่" @onclick="Reload" disabled="@(!hasSavedSnapshot)">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" /><path d="M21 3v5h-5" /><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" /><path d="M8 16H3v5" /></svg>
                     </button>
                     <button type="button" title="พิมพ์" aria-label="พิมพ์" @onclick="Print">
@@ -54,6 +60,8 @@
             <div class="assessment-document-scroll">
                 @if (selectedTab == "form")
                 {
+                    @if (CurrentFormName == "IPD แบบประเมินความเสี่ยงต่อการพลัดตกหกล้ม (HFRM II) (IPD)")
+                    {
                     <article class="assessment-paper">
                         <div class="assessment-paper-heading">
                             <span>แบบประเมินความเสี่ยงต่อการพลัดตกหกล้ม (HFRM II) (IPD)</span>
@@ -125,23 +133,63 @@
                         </section>
                         <p class="assessment-note">หมายเหตุ: การแปลผลเป็นไปตามเกณฑ์ที่กำหนดในแบบประเมิน</p>
                     </article>
+                    }
+                    else
+                    {
+                        <div class="assessment-form-unavailable">แบบฟอร์ม “@CurrentFormName” ยังไม่มีเนื้อหาแบบประเมิน</div>
+                    }
                 }
                 else
                 {
-                    <article class="assessment-paper assessment-detail">
-                        <h2>รายละเอียดแบบประเมิน</h2>
-                        <div class="assessment-detail-field">
-                            <label for="assessment-evaluator">ชื่อผู้ประเมิน</label>
-                            <input id="assessment-evaluator" type="text" value="@evaluatorName" @oninput="UpdateEvaluator" placeholder="กรอกชื่อผู้ประเมิน" />
-                        </div>
-                        <div class="assessment-detail-field">
-                            <label for="assessment-note">หมายเหตุ</label>
-                            <textarea id="assessment-note" rows="5" value="@assessmentNote" @oninput="UpdateNote" placeholder="กรอกหมายเหตุเพิ่มเติม"></textarea>
-                        </div>
-                        <div class="assessment-detail-field">
-                            <label for="assessment-date">วันที่</label>
-                            <input id="assessment-date" type="date" @bind="assessmentDate" @bind:format="yyyy-MM-dd" @bind:after="MarkUnsaved" />
-                        </div>
+                    <article class="assessment-detail-layout">
+                        <section class="assessment-detail-left">
+                            <div class="assessment-detail-field">
+                                <label for="assessment-evaluator">ผู้ประเมิน</label>
+                                <input id="assessment-evaluator" type="text" value="@evaluatorName" @oninput="UpdateEvaluator" />
+                            </div>
+                            <div class="assessment-detail-field assessment-detail-note">
+                                <label for="assessment-note">หมายเหตุ</label>
+                                <textarea id="assessment-note" rows="5" value="@assessmentNote" @oninput="UpdateNote"></textarea>
+                            </div>
+                        </section>
+
+                        <section class="assessment-detail-middle">
+                            <h3>ข้อมูลเอกสาร</h3>
+                            <div class="assessment-detail-fields-grid">
+                                <div class="assessment-detail-field">
+                                    <label for="assessment-document-no">เลขที่เอกสาร</label>
+                                    <input id="assessment-document-no" type="text" value="@documentNumber" @oninput="UpdateDocumentNumber" />
+                                </div>
+                                <div class="assessment-detail-field">
+                                    <label for="assessment-date">วันประเมิน</label>
+                                    <input id="assessment-date" type="date" @bind="assessmentDate" @bind:format="yyyy-MM-dd" @bind:after="MarkUnsaved" />
+                                </div>
+                                <div class="assessment-detail-field">
+                                    <label for="assessment-service">หน่วยบริการ</label>
+                                    <input id="assessment-service" type="text" value="@serviceUnit" @oninput="UpdateServiceUnit" />
+                                </div>
+                                <div class="assessment-detail-field">
+                                    <label for="assessment-recorded-date">วันที่บันทึก</label>
+                                    <input id="assessment-recorded-date" type="date" @bind="recordedDate" @bind:format="yyyy-MM-dd" @bind:after="MarkUnsaved" />
+                                </div>
+                            </div>
+                        </section>
+
+                        <aside class="assessment-detail-cancel">
+                            <div class="assessment-detail-cancel-title">ยกเลิก</div>
+                            <div class="assessment-detail-cancel-body">
+                                @if (isCancelled)
+                                {
+                                    <p><strong>ผู้ยกเลิก:</strong> ผู้ใช้งานปัจจุบัน</p>
+                                    <p><strong>วันที่:</strong> @cancelDateTime</p>
+                                    <p><strong>เหตุผล:</strong> ยกเลิกแบบประเมิน</p>
+                                }
+                                else
+                                {
+                                    <p class="assessment-cancel-empty">ยังไม่มีประวัติการยกเลิก</p>
+                                }
+                            </div>
+                        </aside>
                     </article>
                 }
             </div>
@@ -149,15 +197,42 @@
     </section>
 </main>
 
+@if (showFormPicker)
+{
+    <div class="assessment-confirm-overlay" role="presentation" @onclick="CloseFormPicker">
+        <section class="assessment-form-picker" role="dialog" aria-modal="true" aria-labelledby="assessment-picker-title" @onclick:stopPropagation="true">
+            <h3 id="assessment-picker-title">เลือกแบบฟอร์มประเมิน</h3>
+            <div class="assessment-form-options">
+                <label class="assessment-form-option">
+                    <input type="radio" name="assessment-form-type" value="แบบเก็บข้อมูล Thai ACS Registry" checked="@(selectedFormType == "แบบเก็บข้อมูล Thai ACS Registry")" @onchange="SetFormType" />
+                    <span>แบบเก็บข้อมูล Thai ACS Registry</span>
+                </label>
+                <label class="assessment-form-option">
+                    <input type="radio" name="assessment-form-type" value="IPD แบบประเมินความเสี่ยงต่อการพลัดตกหกล้ม (HFRM II) (IPD)" checked="@(selectedFormType == "IPD แบบประเมินความเสี่ยงต่อการพลัดตกหกล้ม (HFRM II) (IPD)")" @onchange="SetFormType" />
+                    <span>IPD แบบประเมินความเสี่ยงต่อการพลัดตกหกล้ม (HFRM II) (IPD)</span>
+                </label>
+                <label class="assessment-form-option">
+                    <input type="radio" name="assessment-form-type" value="OPD แบบประเมินความเสี่ยงต่อการพลัดตกหกล้ม" checked="@(selectedFormType == "OPD แบบประเมินความเสี่ยงต่อการพลัดตกหกล้ม")" @onchange="SetFormType" />
+                    <span>OPD แบบประเมินความเสี่ยงต่อการพลัดตกหกล้ม</span>
+                </label>
+            </div>
+            <div class="assessment-confirm-actions">
+                <button type="button" class="assessment-confirm-back" @onclick="CloseFormPicker">ยกเลิก</button>
+                <button type="button" class="assessment-picker-submit" @onclick="ConfirmCreateForm">เพิ่มฟอร์ม</button>
+            </div>
+        </section>
+    </div>
+}
+
 @if (showResetConfirm)
 {
     <div class="assessment-confirm-overlay" role="presentation" @onclick="CloseResetConfirm">
         <section class="assessment-confirm-modal" role="dialog" aria-modal="true" aria-labelledby="assessment-confirm-title" @onclick:stopPropagation="true">
-            <h3 id="assessment-confirm-title">ยืนยันการล้างแบบประเมิน</h3>
+            <h3 id="assessment-confirm-title">@(confirmAction == "cancel" ? "ยืนยันการยกเลิกแบบประเมิน" : "ยืนยันการสร้างแบบประเมิน")</h3>
             <p>@resetConfirmMessage</p>
             <div class="assessment-confirm-actions">
                 <button type="button" class="assessment-confirm-back" @onclick="CloseResetConfirm">กลับ</button>
-                <button type="button" class="assessment-confirm-submit" @onclick="ConfirmResetForm">ยืนยัน</button>
+                <button type="button" class="assessment-confirm-submit" @onclick="ConfirmAction">ยืนยัน</button>
             </div>
         </section>
     </div>
@@ -165,6 +240,15 @@
 
 @code {
     private sealed record Question(string Id, string Label, int Score, string? Number = null, string? Group = null);
+    private sealed class AssessmentRecord
+    {
+        public int Id { get; init; }
+        public DateTime CreatedAt { get; init; }
+        public string FormName { get; init; } = "";
+        public Dictionary<string, bool> Answers { get; set; } = new();
+        public bool IsCancelled { get; set; }
+        public string CancelDateTime { get; set; } = "";
+    }
 
     private readonly Question[] Questions =
     {
@@ -181,16 +265,51 @@
     };
 
     private Dictionary<string, bool> answers = new();
+    private readonly List<AssessmentRecord> assessmentRecords = new();
+    private int selectedRecordId;
+    private int nextRecordId = 1;
+    private bool showFormPicker;
+    private string selectedFormType = "IPD แบบประเมินความเสี่ยงต่อการพลัดตกหกล้ม (HFRM II) (IPD)";
+    private string CurrentFormName => assessmentRecords.FirstOrDefault(x => x.Id == selectedRecordId)?.FormName ?? "";
     private string selectedTab = "form";
     private bool saved;
     private string evaluatorName = "";
+    private string documentNumber = "";
+    private string serviceUnit = "";
+    private DateTime recordedDate = new(2026, 11, 17);
     private string assessmentNote = "";
     private DateTime assessmentDate = new(2026, 11, 17);
     private bool showResetConfirm;
+    private bool isCancelled;
+    private bool hasSavedSnapshot;
+    private string confirmAction = "new";
     private string resetConfirmMessage = "";
+    private Dictionary<string, bool> savedAnswers = new();
+    private string cancelDateTime = "";
     private int Total => Questions.Sum(q => answers.TryGetValue(q.Id, out var value) && value ? q.Score : 0);
 
-    protected override void OnInitialized() => ResetAnswers();
+    protected override void OnInitialized()
+    {
+        var first = new AssessmentRecord { Id = nextRecordId++, CreatedAt = new DateTime(2026, 11, 17, 8, 40, 0), FormName = "IPD แบบประเมินความเสี่ยงต่อการพลัดตกหกล้ม (HFRM II) (IPD)" };
+        first.Answers = Questions.ToDictionary(q => q.Id, _ => false);
+        assessmentRecords.Add(first);
+        selectedRecordId = first.Id;
+        answers = first.Answers;
+    }
+
+    private int GetRecordTotal(AssessmentRecord record) => Questions.Sum(q => record.Answers.TryGetValue(q.Id, out var value) && value ? q.Score : 0);
+
+    private void SelectRecord(int id)
+    {
+        var record = assessmentRecords.FirstOrDefault(x => x.Id == id);
+        if (record is null) return;
+        selectedRecordId = id;
+        answers = record.Answers;
+        isCancelled = record.IsCancelled;
+        cancelDateTime = record.CancelDateTime;
+        saved = true;
+        selectedTab = "form";
+    }
 
     private bool IsChecked(string id) => answers.TryGetValue(id, out var value) && value;
     private void ResetAnswers()
@@ -198,40 +317,110 @@
         answers = Questions.ToDictionary(q => q.Id, _ => false);
         saved = false;
     }
-    private void RequestResetForm(string action)
+    private void CreateForm()
     {
-        resetConfirmMessage = action switch
+        selectedFormType = "IPD แบบประเมินความเสี่ยงต่อการพลัดตกหกล้ม (HFRM II) (IPD)";
+        showFormPicker = true;
+    }
+    private void ConfirmCreateForm()
+    {
+        var record = new AssessmentRecord
         {
-            "new" => "ต้องการสร้างแบบประเมินใหม่และล้างข้อมูลที่กรอกอยู่ใช่หรือไม่?",
-            "back" => "ต้องการย้อนกลับและล้างข้อมูลแบบประเมินที่กรอกอยู่ใช่หรือไม่?",
-            _ => "ต้องการล้างคำตอบและรายละเอียดของแบบประเมินนี้ใช่หรือไม่?"
+            Id = nextRecordId++,
+            CreatedAt = DateTime.Now,
+            FormName = selectedFormType,
+            Answers = Questions.ToDictionary(q => q.Id, _ => false)
         };
+        assessmentRecords.Add(record);
+        selectedRecordId = record.Id;
+        answers = record.Answers;
+        isCancelled = false;
+        cancelDateTime = "";
+        hasSavedSnapshot = false;
+        evaluatorName = "";
+        documentNumber = "";
+        serviceUnit = "";
+        assessmentNote = "";
+        assessmentDate = DateTime.Today;
+        recordedDate = DateTime.Today;
+        saved = false;
+        selectedTab = "form";
+        showFormPicker = false;
+    }
+    private void SetFormType(ChangeEventArgs e) => selectedFormType = e.Value?.ToString() ?? "";
+    private void CloseFormPicker() => showFormPicker = false;
+    private void RequestCancelForm()
+    {
+        if (isCancelled) return;
+        confirmAction = "cancel";
+        resetConfirmMessage = "ต้องการยกเลิกแบบประเมินนี้ใช่หรือไม่?";
         showResetConfirm = true;
     }
     private void CloseResetConfirm() => showResetConfirm = false;
-    private void ConfirmResetForm()
+    private void ConfirmAction()
     {
-        ResetForm();
+        if (confirmAction == "cancel")
+        {
+            isCancelled = true;
+            cancelDateTime = DateTime.Now.ToString("dd/MM/yyyy HH:mm");
+            var currentRecord = assessmentRecords.FirstOrDefault(x => x.Id == selectedRecordId);
+            if (currentRecord is not null)
+            {
+                currentRecord.IsCancelled = true;
+                currentRecord.CancelDateTime = cancelDateTime;
+            }
+            saved = true;
+        }
+        else
+        {
+            ResetForm();
+            isCancelled = false;
+            cancelDateTime = "";
+            hasSavedSnapshot = false;
+        }
         CloseResetConfirm();
     }
     private void ResetForm()
     {
         ResetAnswers();
         evaluatorName = "";
+        documentNumber = "";
+        serviceUnit = "";
         assessmentNote = "";
         assessmentDate = new DateTime(2026, 11, 17);
+        recordedDate = new DateTime(2026, 11, 17);
     }
     private void SetAnswer(string id, bool value)
     {
         answers[id] = value;
+        var currentRecord = assessmentRecords.FirstOrDefault(x => x.Id == selectedRecordId);
+        if (currentRecord is not null) currentRecord.Answers = answers;
         saved = false;
     }
     private void SelectForm() => selectedTab = "form";
     private void SelectDetail() => selectedTab = "detail";
     private void MarkUnsaved() => saved = false;
     private void UpdateEvaluator(ChangeEventArgs e) { evaluatorName = e.Value?.ToString() ?? string.Empty; MarkUnsaved(); }
+    private void UpdateDocumentNumber(ChangeEventArgs e) { documentNumber = e.Value?.ToString() ?? string.Empty; MarkUnsaved(); }
+    private void UpdateServiceUnit(ChangeEventArgs e) { serviceUnit = e.Value?.ToString() ?? string.Empty; MarkUnsaved(); }
     private void UpdateNote(ChangeEventArgs e) { assessmentNote = e.Value?.ToString() ?? string.Empty; MarkUnsaved(); }
-    private void Save() => saved = true;
-    private void Reload() => saved = false;
+    private void Save()
+    {
+        savedAnswers = new Dictionary<string, bool>(answers);
+        hasSavedSnapshot = true;
+        saved = true;
+    }
+    private void Undo()
+    {
+        if (!hasSavedSnapshot) return;
+        answers = new Dictionary<string, bool>(savedAnswers);
+        saved = true;
+    }
+    private void Reload()
+    {
+        if (!hasSavedSnapshot) return;
+        answers = new Dictionary<string, bool>(savedAnswers);
+        saved = true;
+    }
     private async Task Print() => await JS.InvokeVoidAsync("window.print");
 }

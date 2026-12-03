@@ -45,7 +45,13 @@
   font: 11px 'Sarabun', sans-serif;
   cursor: pointer;
 }
-.assessment-record.active { color: #d73535; background: #fff; }
+.assessment-record.active:not(.cancelled) {
+  color: #263746;
+  background: #f7fafc;
+  box-shadow: inset 0 0 0 1px #d5e0e8, 0 1px 3px rgba(35, 55, 72, .10);
+}
+.assessment-record.active:not(.cancelled) span,
+.assessment-record.active:not(.cancelled) strong { color: inherit; }
 .assessment-record span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .assessment-record strong { text-align: center; }
 .assessment-list-empty { padding: 12px; color: #94a2ae; font-size: 11px; }
@@ -794,4 +800,580 @@
 }
 .assessment-confirm-submit:hover {
   background: #B71C1C;
+}
+
+
+/* Assessment detail tab: compact three-column layout based on the HIS reference */
+.doctor-station-page > .assessment-page .assessment-document-scroll:has(.assessment-detail-layout) {
+  padding: 8px 12px !important;
+  background: #fafafa !important;
+}
+.assessment-detail-layout {
+  width: 100%;
+  min-height: 210px;
+  display: grid;
+  grid-template-columns: minmax(230px, 1.15fr) minmax(220px, 1.05fr) minmax(170px, .78fr);
+  align-items: start;
+  gap: 26px;
+  padding: 2px 8px 12px;
+  background: #fafafa;
+  color: #111;
+  font-family: 'Sarabun', sans-serif;
+}
+.assessment-detail-left,
+.assessment-detail-middle {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.assessment-detail-layout .assessment-detail-field {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  align-items: start;
+  gap: 8px;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+}
+.assessment-detail-layout .assessment-detail-field label {
+  padding-top: 5px;
+  color: #111;
+  font-size: 12px;
+  font-weight: 400;
+  text-align: right;
+  white-space: nowrap;
+}
+.assessment-detail-layout .assessment-detail-field input,
+.assessment-detail-layout .assessment-detail-field textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  height: 29px;
+  padding: 4px 7px;
+  border: 1px solid #cfd3d6;
+  border-radius: 2px;
+  background: #f0f0f0;
+  color: #111;
+  font: 12px 'Sarabun', sans-serif;
+  box-shadow: inset 0 1px 1px rgba(0,0,0,.04);
+}
+.assessment-detail-layout .assessment-detail-field textarea {
+  height: 108px;
+  min-height: 108px;
+  resize: vertical;
+}
+.assessment-detail-layout .assessment-detail-note {
+  align-items: start;
+}
+.assessment-detail-layout .assessment-detail-field input:focus,
+.assessment-detail-layout .assessment-detail-field textarea:focus {
+  outline: none;
+  border-color: #8aa8ba;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgba(75,145,183,.12);
+}
+.assessment-detail-cancel {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+}
+.assessment-detail-cancel-title {
+  height: 28px;
+  display: flex;
+  align-items: center;
+  padding: 0 9px;
+  background: #080080;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+}
+.assessment-detail-cancel-body {
+  min-height: 83px;
+  background: #fffde0;
+}
+@media (max-width: 900px) {
+  .assessment-detail-layout {
+    grid-template-columns: minmax(210px, 1fr) minmax(210px, 1fr);
+    gap: 18px;
+  }
+  .assessment-detail-cancel {
+    grid-column: 2;
+  }
+}
+@media (max-width: 620px) {
+  .assessment-detail-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    padding: 4px;
+  }
+  .assessment-detail-layout .assessment-detail-field {
+    grid-template-columns: 100px minmax(0, 1fr);
+  }
+  .assessment-detail-cancel {
+    grid-column: 1;
+  }
+}
+
+
+/* Assessment detail — align with the compact white/blue HIS visual language */
+.doctor-station-page > .assessment-page .assessment-document-scroll:has(.assessment-detail-layout) {
+  background: #f4f6f7 !important;
+  padding: 12px 14px !important;
+}
+.assessment-detail-layout {
+  min-height: 230px;
+  gap: 22px;
+  padding: 14px;
+  border: 1px solid #d8e1e7;
+  border-radius: 5px;
+  background: #fff;
+  color: #111;
+  box-shadow: 0 1px 4px rgba(24, 39, 52, .04);
+}
+.assessment-detail-left,
+.assessment-detail-middle {
+  gap: 12px;
+}
+.assessment-detail-layout .assessment-detail-field {
+  grid-template-columns: 96px minmax(0, 1fr);
+  align-items: center;
+  gap: 9px;
+}
+.assessment-detail-layout .assessment-detail-field label {
+  padding-top: 0;
+  color: #111;
+  font-size: 12px;
+  font-weight: 500;
+}
+.assessment-detail-layout .assessment-detail-field input,
+.assessment-detail-layout .assessment-detail-field textarea {
+  height: 31px;
+  padding: 5px 8px;
+  border: 1px solid #cbd6de;
+  border-radius: 3px;
+  background: #fff;
+  color: #111;
+  box-shadow: none;
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+.assessment-detail-layout .assessment-detail-field textarea {
+  height: 112px;
+  min-height: 112px;
+  line-height: 1.5;
+}
+.assessment-detail-layout .assessment-detail-field input:hover,
+.assessment-detail-layout .assessment-detail-field textarea:hover {
+  border-color: #9aabb7;
+}
+.assessment-detail-layout .assessment-detail-field input:focus,
+.assessment-detail-layout .assessment-detail-field textarea:focus {
+  border-color: #456f8b;
+  background: #fff;
+  box-shadow: 0 0 0 2px rgba(69,111,139,.12);
+}
+.assessment-detail-cancel {
+  overflow: hidden;
+  border: 1px solid #d5e0e7;
+  border-radius: 4px;
+  background: #fff;
+}
+.assessment-detail-cancel-title {
+  height: 31px;
+  padding: 0 10px;
+  background: #456f8b;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+}
+.assessment-detail-cancel-body {
+  min-height: 88px;
+  background: #f4f8fa;
+}
+@media (max-width: 900px) {
+  .assessment-detail-layout {
+    gap: 16px;
+    padding: 12px;
+  }
+}
+@media (max-width: 620px) {
+  .assessment-detail-layout {
+    gap: 13px;
+    padding: 10px;
+  }
+  .assessment-detail-layout .assessment-detail-field {
+    grid-template-columns: 100px minmax(0, 1fr);
+  }
+}
+
+
+/* Assessment detail redesign: two clear work areas, not a replica of the legacy form */
+.doctor-station-page > .assessment-page .assessment-document-scroll:has(.assessment-detail-layout) {
+  padding: 18px !important;
+  background: #f2f5f7 !important;
+}
+.assessment-detail-layout {
+  width: 100%;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(250px, .78fr) minmax(380px, 1.35fr);
+  grid-template-rows: auto 1fr;
+  gap: 14px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.assessment-detail-heading {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 3px 2px 12px;
+  border-bottom: 1px solid #d8e1e7;
+}
+.assessment-detail-kicker {
+  display: block;
+  margin-bottom: 2px;
+  color: #648096;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.1px;
+}
+.assessment-detail-heading h2 {
+  margin: 0;
+  color: #172b3a;
+  font-size: 17px;
+  font-weight: 600;
+}
+.assessment-detail-heading p {
+  margin: 3px 0 0;
+  color: #788894;
+  font-size: 11px;
+}
+.assessment-detail-cancel {
+  width: auto;
+  min-width: 82px;
+  overflow: visible;
+  border: 0;
+  background: transparent;
+}
+.assessment-detail-cancel-title {
+  height: 29px;
+  justify-content: center;
+  padding: 0 14px;
+  border: 1px solid #d9a5a5;
+  border-radius: 4px;
+  background: #fff;
+  color: #b74646;
+  font-size: 11px;
+  font-weight: 600;
+}
+.assessment-detail-left,
+.assessment-detail-middle {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  padding: 16px;
+  border: 1px solid #dce4e9;
+  border-radius: 6px;
+  background: #fff;
+  box-shadow: 0 2px 7px rgba(28, 48, 62, .035);
+}
+.assessment-detail-left h3,
+.assessment-detail-middle h3 {
+  margin: 0;
+  padding-bottom: 9px;
+  border-bottom: 1px solid #edf1f3;
+  color: #263e50;
+  font-size: 12px;
+  font-weight: 600;
+}
+.assessment-detail-layout .assessment-detail-field {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 5px;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+}
+.assessment-detail-layout .assessment-detail-field label {
+  padding: 0;
+  color: #536675;
+  font-size: 11px;
+  font-weight: 500;
+  text-align: left;
+}
+.assessment-detail-fields-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 16px;
+}
+.assessment-detail-layout .assessment-detail-field input,
+.assessment-detail-layout .assessment-detail-field textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  height: 34px;
+  padding: 6px 9px;
+  border: 1px solid #d2dce3;
+  border-radius: 4px;
+  background: #fbfcfd;
+  color: #111;
+  font: 12px 'Sarabun', sans-serif;
+  box-shadow: none;
+  transition: border-color .15s ease, background .15s ease, box-shadow .15s ease;
+}
+.assessment-detail-layout .assessment-detail-field textarea {
+  height: 136px;
+  min-height: 136px;
+  resize: vertical;
+  line-height: 1.6;
+}
+.assessment-detail-layout .assessment-detail-field input:hover,
+.assessment-detail-layout .assessment-detail-field textarea:hover {
+  border-color: #aabac5;
+  background: #fff;
+}
+.assessment-detail-layout .assessment-detail-field input:focus,
+.assessment-detail-layout .assessment-detail-field textarea:focus {
+  outline: none;
+  border-color: #527f9b;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(82,127,155,.11);
+}
+@media (max-width: 760px) {
+  .assessment-detail-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .assessment-detail-heading {
+    grid-column: 1;
+  }
+}
+@media (max-width: 520px) {
+  .doctor-station-page > .assessment-page .assessment-document-scroll:has(.assessment-detail-layout) {
+    padding: 10px !important;
+  }
+  .assessment-detail-left,
+  .assessment-detail-middle {
+    padding: 12px;
+  }
+  .assessment-detail-fields-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+
+/* Final HIS styling pass for Assessment detail */
+.doctor-station-page > .assessment-page .assessment-document-scroll:has(.assessment-detail-layout) {
+  padding: 14px 16px !important;
+  background: #f5f7f8 !important;
+}
+.assessment-detail-layout {
+  gap: 12px;
+}
+.assessment-detail-heading {
+  padding: 0 1px 10px;
+  border-bottom-color: #dfe5e9;
+}
+.assessment-detail-kicker {
+  color: #6d8798;
+  font-size: 9px;
+  letter-spacing: .8px;
+}
+.assessment-detail-heading h2 {
+  color: #17212b;
+  font-size: 16px;
+  font-weight: 600;
+}
+.assessment-detail-heading p {
+  color: #687781;
+  font-size: 11px;
+}
+.assessment-detail-left,
+.assessment-detail-middle {
+  gap: 11px;
+  padding: 14px;
+  border: 1px solid #d9e1e6;
+  border-radius: 4px;
+  box-shadow: none;
+}
+.assessment-detail-left h3,
+.assessment-detail-middle h3 {
+  padding-bottom: 8px;
+  border-bottom-color: #e7ecef;
+  color: #26343d;
+  font-size: 12px;
+  font-weight: 600;
+}
+.assessment-detail-layout .assessment-detail-field label {
+  color: #202a31;
+  font-size: 11px;
+  font-weight: 500;
+}
+.assessment-detail-layout .assessment-detail-field input,
+.assessment-detail-layout .assessment-detail-field textarea {
+  border-color: #d1d9de;
+  border-radius: 3px;
+  background: #fff;
+  color: #111;
+  font-size: 12px;
+  box-shadow: none;
+}
+.assessment-detail-layout .assessment-detail-field input:focus,
+.assessment-detail-layout .assessment-detail-field textarea:focus {
+  border-color: #456f8b;
+  box-shadow: 0 0 0 2px rgba(69,111,139,.10);
+}
+.assessment-detail-cancel-title {
+  height: 29px;
+  border: 1px solid #d5a0a0;
+  border-radius: 3px;
+  background: #fff;
+  color: #c13f3f;
+  font-size: 11px;
+  font-weight: 600;
+}
+@media (max-width: 760px) {
+  .doctor-station-page > .assessment-page .assessment-document-scroll:has(.assessment-detail-layout) {
+    padding: 10px !important;
+  }
+}
+
+/* Assessment cancellation history — compact HIS styling */
+.assessment-detail-layout > .assessment-detail-cancel {
+  grid-column: 3;
+  grid-row: 1;
+  align-self: start;
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid #e3caca;
+  border-radius: 4px;
+  background: #fff;
+  box-shadow: none;
+}
+.assessment-detail-layout .assessment-detail-cancel-title {
+  min-height: 29px;
+  height: 29px;
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 0;
+  background: #d32f2f;
+  color: #fff;
+  font: 600 12px 'Sarabun', sans-serif;
+}
+.assessment-detail-layout .assessment-detail-cancel-body {
+  min-height: 83px;
+  padding: 9px 10px;
+  background: #fff8f8;
+  color: #202a31;
+  font: 12px/1.6 'Sarabun', sans-serif;
+}
+.assessment-detail-layout .assessment-detail-cancel-body p {
+  margin: 0 0 3px;
+  color: #202a31;
+  font: 12px/1.55 'Sarabun', sans-serif;
+}
+.assessment-detail-layout .assessment-detail-cancel-body strong {
+  color: #59656d;
+  font-weight: 500;
+}
+@media (max-width: 760px) {
+  .assessment-detail-layout > .assessment-detail-cancel {
+    grid-column: 1;
+    grid-row: auto;
+  }
+}
+
+.assessment-record.cancelled,
+.assessment-record.cancelled span,
+.assessment-record.cancelled strong {
+  color: #d32f2f !important;
+}
+.assessment-tool-group button:disabled {
+  opacity: .38;
+  cursor: not-allowed;
+}
+.assessment-cancel-empty {
+  margin: 0;
+  color: #78848c;
+  font-size: 11px;
+}
+
+
+/* Assessment form picker */
+.assessment-form-picker {
+  width: min(520px, 100%);
+  padding: 20px;
+  border: 1px solid #cbd6df;
+  border-radius: 5px;
+  background: #fff;
+  color: #202a33;
+  box-shadow: 0 10px 28px rgba(25, 45, 62, .2);
+  font-family: "Sarabun", sans-serif;
+}
+.assessment-form-picker h3 {
+  margin: 0 0 14px;
+  color: #202a33;
+  font-size: 15px;
+  font-weight: 600;
+}
+.assessment-form-options {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.assessment-form-option {
+  min-height: 42px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 11px;
+  border: 1px solid #d8e1e7;
+  border-radius: 4px;
+  background: #fff;
+  color: #202a33;
+  font-size: 12px;
+  cursor: pointer;
+}
+.assessment-form-option:has(input:checked) {
+  border-color: #7896aa;
+  background: #f2f6f8;
+  box-shadow: inset 3px 0 0 #456f8b;
+}
+.assessment-form-option input {
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  accent-color: #456f8b;
+  flex: 0 0 auto;
+}
+.assessment-picker-submit {
+  min-width: 78px;
+  height: 30px;
+  padding: 4px 12px;
+  border: 0;
+  border-radius: 4px;
+  background: #456f8b;
+  color: #fff;
+  font: 500 11px "Sarabun", sans-serif;
+  cursor: pointer;
+}
+.assessment-picker-submit:hover { background: #365d77; }
+.assessment-form-unavailable {
+  min-height: 240px;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: #fff;
+  color: #657583;
+  border: 1px dashed #cbd6df;
+  font: 13px "Sarabun", sans-serif;
+  text-align: center;
 }
