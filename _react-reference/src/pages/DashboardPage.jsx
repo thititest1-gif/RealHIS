@@ -278,10 +278,6 @@ export default function Dashboard({ onNavigate = () => {} }) {
               <span><DashboardIcon name="file" /></span>
               <b>เอกสารผู้ป่วย</b>
             </button>
-            <button type="button" onClick={() => onNavigate('nursing-care')}>
-              <span><DashboardIcon name="prescription" /></span>
-              <b>บันทึกการพยาบาล</b>
-            </button>
           </div>
         </section>
       </section>

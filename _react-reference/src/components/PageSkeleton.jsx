@@ -1,5 +1,5 @@
 export default function PageSkeleton({ page = 'dashboard' }) {
-  const patientPage = ['workspace', 'nursing-care', 'health-assessment'].includes(page);
+  const patientPage = ['workspace', 'health-assessment'].includes(page);
   const dashboard = page === 'dashboard';
   return (
     <main className={`page-skeleton ${dashboard ? 'page-skeleton-dashboard' : patientPage ? 'page-skeleton-patient' : 'page-skeleton-content'}`} aria-label="กำลังโหลดหน้า" aria-busy="true">

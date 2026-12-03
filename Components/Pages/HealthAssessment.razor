@@ -29,6 +29,8 @@
 
             @if (activePage == "gordon")
             {
+                
+
                 <div class="ha-top-layout">
                     <section class="ha-document-area">
                         <div class="ha-document-toolbar">
@@ -97,7 +99,8 @@
                 <div class="ha-tabs" role="tablist" aria-label="ส่วนของ Gordon's Functional">
                     @for (var tab = 1; tab <= 3; tab++)
                     {
-                        <button type="button" class="@(activeSection == tab ? "active" : "")" @onclick="() => activeSection = tab">ส่วนที่ @tab</button>
+                        var currentTab = tab;
+                        <button type="button" class="@(activeSection == currentTab ? "active" : "")" @onclick="() => activeSection = currentTab">Part @currentTab</button>
                     }
                 </div>
 
@@ -194,10 +197,16 @@
                                 </section>
                             }
                         }
+                        <div class="ha-part2-host" style="display: @(activeSection == 2 ? "block" : "none")">
+                            <GordonPartTwo />
+                        </div>
+                        <div class="ha-part3-host" style="display: @(activeSection == 3 ? "block" : "none")">
+                            <GordonPartThree />
+                        </div>
                     </div>
                 </section>
             }
-            else if (activePage == "fall")
+            else if (activePage == "fall" )
             {
                 <section class="ha-fall-form">
                     <div class="ha-fall-toolbar">
@@ -499,8 +508,8 @@
         }
         values["1-2"] = "อาหารเฉพาะโรค [I10]";
     }
-    private string activePage = "gordon";
     private int activeSection = 1;
+    private string activePage = "gordon";
     private DateTime fallDate = new(2026, 12, 2, 8, 15, 0);
     private string fallAssessor = "นาย admXX 131 [soft131]";
     private string fallNote = "";
@@ -699,14 +708,3 @@
     private void AddScore(string label) => description += (description.Length > 0 ? "\n" : "") + label + "=";
     private async Task Print() => await JS.InvokeVoidAsync("window.print");
 }
-
-
-[executed on device: ALWAYS (84894576-2a54-4c88-ae51-c52321e8c298)]
-
-[executed on device: ALWAYS (84894576-2a54-4c88-ae51-c52321e8c298)]
-
-[executed on device: ALWAYS (84894576-2a54-4c88-ae51-c52321e8c298)]
-
-[executed on device: ALWAYS (84894576-2a54-4c88-ae51-c52321e8c298)]
-
-[executed on device: ALWAYS (84894576-2a54-4c88-ae51-c52321e8c298)]

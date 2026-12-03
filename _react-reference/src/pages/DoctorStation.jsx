@@ -7,7 +7,6 @@ import PatientWorkspace from './PatientWorkspacePage.jsx';
 import PatientActions from '../components/PatientActions.jsx';
 import AssessmentForm from './AssessmentFormPage.jsx';
 import PatientDocuments from './PatientDocumentsPage.jsx';
-import NursingCarePage from './NursingCarePage.jsx';
 import HealthAssessmentPage from './HealthAssessmentPage.jsx';
 import PageSkeleton from '../components/PageSkeleton.jsx';
 import '../styles/page-skeleton.css';
@@ -16,7 +15,6 @@ const PAGE_TITLES = {
   dashboard: 'หน้าหลัก',
   assessment: 'ฟอร์มประเมิน',
   documents: 'เอกสารผู้ป่วย',
-  'nursing-care': 'การพยาบาล',
   'health-assessment': 'Health Assessment',
 };
 
@@ -77,8 +75,6 @@ export default function DoctorStation() {
         <AssessmentForm />
       ) : currentPage === 'documents' ? (
         <PatientDocuments />
-      ) : currentPage === 'nursing-care' ? (
-        <NursingCarePage />
       ) : currentPage === 'health-assessment' ? (
         <HealthAssessmentPage />
       ) : (

@@ -131,8 +131,7 @@ button {
     .dashboard-page,
     .patient-workspace,
     .assessment-page,
-    .patient-documents,
-    .nursing-care-workspace {
+    .patient-documents {
         margin-left: 70px !important;
         width: calc(100% - 70px);
         min-width: 0;
@@ -143,8 +142,7 @@ button {
     .dashboard-page,
     .patient-workspace,
     .assessment-page,
-    .patient-documents,
-    .nursing-care-workspace {
+    .patient-documents {
         margin-left: 70px !important;
         width: calc(100% - 70px);
         min-width: 0;
@@ -175,7 +173,6 @@ button {
     .patient-workspace,
     .assessment-page,
     .patient-documents,
-    .nursing-care-workspace,
     #nav-toggle:checked ~ .patient-workspace-mount .patient-workspace,
     #nav-toggle:checked ~ .assessment-page,
     #nav-toggle:checked ~ .patient-documents {
@@ -187,7 +184,6 @@ button {
 
     .assessment-page,
     .patient-documents,
-    .nursing-care-workspace,
     .patient-workspace {
         grid-template-columns: minmax(0, 1fr);
     }
@@ -205,7 +201,6 @@ button {
 
     .assessment-document-scroll,
     .documents-gallery-panel,
-    .nursing-record-list,
     .dashboard-table-wrap {
         min-width: 0;
         max-width: 100%;

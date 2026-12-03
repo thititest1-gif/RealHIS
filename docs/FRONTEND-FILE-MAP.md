@@ -11,6 +11,7 @@
 | Sidebar | `Components/Layout/NavMenu.razor` | เมนูด้านซ้ายและเมนูย่อย |
 | Topbar | `Components/Layout/Topbar.razor` | แถบด้านบน, ผู้ใช้ และ Doctor Station actions |
 | Shared Components | `Components/Shared/` | PatientProfile, PageSkeleton, tabs, actions และ icons |
+| Patient Profile Rules | `docs/PATIENT-PROFILE-RULES.md` | กติกาการเรียกใช้การ์ดผู้ป่วยกลาง ห้ามสร้างซ้ำหรือ override CSS ภายในแยกตามหน้า |
 | Pages | `Components/Pages/` | หน้าแต่ละ route |
 
 ## CSS map (`wwwroot/css/his/`)

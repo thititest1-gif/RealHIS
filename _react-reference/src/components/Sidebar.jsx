@@ -3,7 +3,7 @@ import {
   Activity, Accessibility, ClipboardCheck, ClipboardList, ClipboardPenLine,
   FileCheck2, FileText, Files, FlaskConical, HeartPulse, LayoutDashboard,
   LogOut, MessageCircle, NotebookPen, Package, Pill, ScanLine, Stethoscope,
-  Syringe, UserRound, HandHeart, ClipboardPlus, ClipboardType, Microscope
+  Syringe, UserRound, ClipboardPlus, ClipboardType, Microscope
 } from 'lucide-react';
 
 const navigationSections = [
@@ -16,7 +16,6 @@ const navigationSections = [
       { label: 'Health Assessment', href: '#health-assessment', icon: Activity },
       { label: 'PI, PE', href: '#pi-pe', icon: Stethoscope },
       { label: 'Focus Note', href: '#focus-note', icon: NotebookPen },
-      { label: 'การพยาบาล', href: '#nursing-care', icon: HandHeart },
       { label: 'สัญญาณชีพ', href: '#vitals', icon: HeartPulse },
     ],
   },
@@ -69,12 +68,12 @@ export default function Sidebar({ currentPage = 'dashboard', onNavigate = () => 
               const Icon = item.icon;
               return (
                 <a
-                  className={(item.href === '#assessment-form' && currentPage === 'assessment') || (item.href === '#documents' && currentPage === 'documents') || (item.href === '#nursing-care' && currentPage === 'nursing-care') || (item.href === '#health-assessment' && currentPage === 'health-assessment') || (item.active && currentPage === 'workspace') ? 'nav active' : 'nav'}
+                  className={(item.href === '#assessment-form' && currentPage === 'assessment') || (item.href === '#documents' && currentPage === 'documents') || (item.href === '#health-assessment' && currentPage === 'health-assessment') || (item.active && currentPage === 'workspace') ? 'nav active' : 'nav'}
                   href={item.href}
                   key={item.href}
                   onClick={(event) => {
                     event.preventDefault();
-                    onNavigate(item.href === '#assessment-form' ? 'assessment' : item.href === '#documents' ? 'documents' : item.href === '#nursing-care' ? 'nursing-care' : item.href === '#health-assessment' ? 'health-assessment' : 'workspace');
+                    onNavigate(item.href === '#assessment-form' ? 'assessment' : item.href === '#documents' ? 'documents' : item.href === '#health-assessment' ? 'health-assessment' : 'workspace');
                     window.location.hash = item.href;
                   }}
                 >

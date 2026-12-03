@@ -4469,3 +4469,1066 @@
   background: #456f8b !important;
   color: #fff !important;
 }
+
+
+/* ---------- Gordon Part 2 ---------- */
+.health-assessment-workspace .ha-part2-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, 1fr);
+  gap: 6px;
+  align-items: start;
+}
+.health-assessment-workspace .ha-part2-column {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+.health-assessment-workspace .ha-part2-group {
+  min-width: 0;
+  padding: 0 0 5px;
+  background: #fff;
+}
+.health-assessment-workspace .ha-part2-group h3 {
+  margin: 0 0 3px;
+  padding: 4px 7px;
+  width: 100%;
+  box-sizing: border-box;
+  background: linear-gradient(to right, #20272d 0 190px, #eef0f2 190px 100%);
+  color: #fff !important;
+  font: 600 12px/1.4 'Sarabun', sans-serif;
+}
+.health-assessment-workspace .ha-part2-row {
+  min-height: 28px;
+  display: grid;
+  grid-template-columns: minmax(145px, 46%) minmax(0, 1fr);
+  gap: 5px;
+  align-items: center;
+  padding: 2px 5px;
+  font: 11px/1.35 'Sarabun', sans-serif;
+}
+.health-assessment-workspace .ha-part2-row > label:first-child {
+  text-align: right;
+  font-weight: 500;
+}
+.health-assessment-workspace .ha-part2-row input:not([type="radio"]):not([type="checkbox"]) {
+  width: 100%;
+  min-width: 0;
+  min-height: 25px;
+  box-sizing: border-box;
+  padding: 2px 5px;
+  border: 1px solid #cbd2d8;
+  border-radius: 2px;
+  background: #fff;
+  font: 11px 'Sarabun', sans-serif;
+}
+.health-assessment-workspace .ha-part2-row input.short {
+  width: 54px !important;
+  min-width: 54px !important;
+}
+.health-assessment-workspace .ha-part2-inline,
+.health-assessment-workspace .ha-part2-choice-field {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 8px;
+  align-items: center;
+  min-width: 0;
+}
+.health-assessment-workspace .ha-part2-inline > input:not(.short) {
+  flex: 1 1 80px;
+}
+.health-assessment-workspace .ha-part2-inline > span {
+  white-space: nowrap;
+}
+.health-assessment-workspace .ha-part2-choice-field > label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+.health-assessment-workspace .ha-part2-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.health-assessment-workspace .ha-part2-checks {
+  gap: 5px 9px;
+}
+.health-assessment-workspace .ha-part2-checks > label {
+  white-space: nowrap;
+}
+.health-assessment-workspace .ha-part2-row .ha-options {
+  gap: 4px 12px;
+}
+.health-assessment-workspace .ha-part2-row .ha-options label {
+  font-size: 11px;
+  white-space: nowrap;
+}
+.health-assessment-workspace .ha-part2-row input[type="radio"],
+.health-assessment-workspace .ha-part2-row input[type="checkbox"] {
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  accent-color: #1672c5;
+}
+@media (max-width: 900px) {
+  .health-assessment-workspace .ha-part2-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+
+/* Part 2 fills the full assessment sheet width */
+.health-assessment-workspace .ha-part2-host {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
+.health-assessment-workspace .ha-part2-pain-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+  min-width: 0;
+}
+.health-assessment-workspace .ha-part2-pain-grid > div {
+  min-width: 0;
+}
+.health-assessment-workspace .ha-part2-pain-grid .ha-part2-row {
+  grid-template-columns: minmax(90px, 43%) minmax(0, 1fr);
+  padding-inline: 3px;
+}
+@media (max-width: 1100px) {
+  .health-assessment-workspace .ha-part2-pain-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+
+/* Part 2: use the same group, heading and field colors as Part 1 */
+.health-assessment-workspace .ha-part2-group {
+  padding: 0 0 6px;
+  border: 1px solid var(--ha-line);
+  border-radius: 4px;
+  background: #fff;
+}
+
+.health-assessment-workspace .ha-part2-group h3 {
+  margin: 0 0 4px;
+  padding: 8px 12px;
+  border: 0;
+  border-bottom: 1px solid var(--ha-line);
+  border-left: 3px solid var(--ha-navy);
+  border-radius: 0;
+  background: #f0f3f8;
+  color: #20272d !important;
+  font: 700 12px/1.4 'Sarabun', sans-serif;
+}
+
+.health-assessment-workspace .ha-part2-row {
+  min-height: 34px;
+  padding: 4px 12px;
+  gap: 8px 12px;
+  color: #20272d;
+  font: 12px/1.4 'Sarabun', sans-serif;
+}
+
+.health-assessment-workspace .ha-part2-row + .ha-part2-row {
+  border-top: 1px solid #eef1f4;
+}
+
+.health-assessment-workspace .ha-part2-row > label:first-child {
+  font-size: 11px;
+  font-weight: 600;
+  color: #20272d;
+}
+
+.health-assessment-workspace .ha-part2-row input:not([type="radio"]):not([type="checkbox"]) {
+  min-height: 30px;
+  padding: 4px 8px;
+  border-color: #cbd3dc;
+  border-radius: 3px;
+  font: 12px 'Sarabun', sans-serif;
+  color: #20272d;
+}
+
+.health-assessment-workspace .ha-part2-row .ha-options label,
+.health-assessment-workspace .ha-part2-inline,
+.health-assessment-workspace .ha-part2-choice-field {
+  color: #20272d;
+  font: 12px 'Sarabun', sans-serif;
+}
+
+
+/* ---------- Part 2 field alignment refinement ---------- */
+.health-assessment-workspace .ha-part2-grid {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+}
+
+.health-assessment-workspace .ha-part2-column {
+  gap: 10px;
+  align-content: start;
+}
+
+.health-assessment-workspace .ha-part2-group {
+  overflow: hidden;
+  padding: 0 0 6px;
+}
+
+.health-assessment-workspace .ha-part2-group h3 {
+  min-height: 32px;
+  display: flex;
+  align-items: center;
+  margin: 0 0 5px;
+  padding: 6px 10px;
+  line-height: 1.45;
+}
+
+.health-assessment-workspace .ha-part2-row {
+  grid-template-columns: minmax(155px, 42%) minmax(0, 1fr);
+  min-height: 34px;
+  gap: 6px 10px;
+  padding: 4px 10px;
+}
+
+.health-assessment-workspace .ha-part2-row > label:first-child {
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.health-assessment-workspace .ha-part2-row input:not([type="radio"]):not([type="checkbox"]) {
+  width: 100%;
+  min-width: 0;
+}
+
+.health-assessment-workspace .ha-part2-inline {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 6px 9px;
+  align-items: center;
+}
+
+.health-assessment-workspace .ha-part2-inline > input:not(.short) {
+  flex: 1 1 0;
+  width: 1%;
+}
+
+.health-assessment-workspace .ha-part2-row .ha-options {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px 12px;
+}
+
+.health-assessment-workspace .ha-part2-row .ha-options label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  line-height: 1.35;
+}
+
+.health-assessment-workspace .ha-part2-pain-grid {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 6px;
+  padding: 0 5px;
+}
+
+.health-assessment-workspace .ha-part2-pain-grid .ha-part2-row {
+  grid-template-columns: minmax(105px, 44%) minmax(0, 1fr);
+  padding-inline: 5px;
+}
+
+.health-assessment-workspace .ha-part2-checks {
+  flex-wrap: wrap;
+  gap: 7px 12px;
+}
+
+.health-assessment-workspace .ha-part2-checks > label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.health-assessment-workspace .ha-part2-choice-field {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 8px;
+}
+
+.health-assessment-workspace .ha-part2-choice-field > label {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.health-assessment-workspace .ha-part2-choice-field > input {
+  min-width: 0;
+}
+
+@media (max-width: 1100px) {
+  .health-assessment-workspace .ha-part2-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 700px) {
+  .health-assessment-workspace .ha-part2-pain-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .health-assessment-workspace .ha-part2-row {
+    grid-template-columns: minmax(115px, 38%) minmax(0, 1fr);
+    padding-inline: 7px;
+  }
+
+  .health-assessment-workspace .ha-part2-inline {
+    flex-wrap: wrap;
+  }
+}
+
+
+/* ---------- Gordon Part 3 ---------- */
+.health-assessment-workspace .ha-part3-host {
+  grid-column: 1 / -1;
+  width: 100%;
+  min-width: 0;
+}
+
+.health-assessment-workspace .ha-part3-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.85fr) minmax(280px, 1fr);
+  gap: 10px;
+  align-items: start;
+  width: 100%;
+  min-width: 0;
+}
+
+.health-assessment-workspace .ha-part3-left,
+.health-assessment-workspace .ha-part3-right {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+}
+
+.health-assessment-workspace .ha-part3-group,
+.health-assessment-workspace .ha-part3-side-group {
+  min-width: 0;
+  border: 1px solid var(--ha-line);
+  background: #fff;
+}
+
+.health-assessment-workspace .ha-part3-group h3,
+.health-assessment-workspace .ha-part3-side-group h3 {
+  margin: 0;
+  padding: 5px 9px;
+  border-bottom: 1px solid var(--ha-line);
+  border-left: 3px solid var(--ha-navy);
+  background: #eef1f4;
+  color: #171d23 !important;
+  font: 700 12px 'Sarabun', sans-serif;
+}
+
+.health-assessment-workspace .ha-part3-row {
+  display: grid;
+  grid-template-columns: minmax(185px, 225px) minmax(0, 1fr);
+  gap: 8px 10px;
+  align-items: center;
+  padding: 5px 9px;
+  border-bottom: 1px solid #edf0f2;
+  font-size: 12px;
+}
+
+.health-assessment-workspace .ha-part3-row > label:first-child {
+  text-align: right;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.health-assessment-workspace .ha-part3-control {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.health-assessment-workspace .ha-part3-checks {
+  gap: 5px 12px;
+}
+
+.health-assessment-workspace .ha-part3-checks label {
+  white-space: nowrap;
+}
+
+.health-assessment-workspace .ha-part3-short {
+  width: 120px;
+  min-width: 70px;
+}
+
+.health-assessment-workspace .ha-part3-problem {
+  min-height: 34px;
+  border-bottom: 0;
+}
+
+.health-assessment-workspace .ha-part3-restrained {
+  padding: 6px 9px;
+}
+
+.health-assessment-workspace .ha-part3-restrain-choice {
+  margin: 5px -9px 0;
+}
+
+.health-assessment-workspace .ha-part3-neuro-grid {
+  display: grid;
+  grid-template-columns: 42px minmax(85px, .7fr) minmax(85px, .7fr) minmax(85px, .7fr);
+  gap: 6px 9px;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid #edf0f2;
+}
+
+.health-assessment-workspace .ha-part3-neuro-label {
+  font-weight: 700;
+}
+
+.health-assessment-workspace .ha-part3-neuro-grid > label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+  font-size: 12px;
+}
+
+.health-assessment-workspace .ha-part3-neuro-grid > label input {
+  width: 58px;
+  min-width: 40px;
+}
+
+.health-assessment-workspace .ha-part3-neuro-grid > label span {
+  font-size: 11px;
+}
+
+.health-assessment-workspace .ha-part3-neuro-grid .ha-options {
+  grid-column: 2 / -1;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+}
+
+.health-assessment-workspace .ha-part3-belongings {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 9px;
+}
+
+.health-assessment-workspace .ha-part3-side-group h3 {
+  border-left: 0;
+  background: #eef1f4;
+}
+
+.health-assessment-workspace .ha-part3-note {
+  display: block;
+  width: 100%;
+  min-height: 180px;
+  box-sizing: border-box;
+  padding: 9px 11px;
+  border: 0;
+  border-radius: 0;
+  background: #fffde0;
+  color: #111;
+  font: 12px/1.5 'Sarabun', sans-serif;
+  resize: vertical;
+}
+
+.health-assessment-workspace .ha-part3-address {
+  min-height: 105px;
+}
+
+.health-assessment-workspace .ha-part3-contact {
+  display: grid;
+  gap: 8px;
+  padding: 8px 12px 12px;
+  background: #fffde0;
+}
+
+.health-assessment-workspace .ha-part3-contact label {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  gap: 8px;
+  align-items: center;
+  font-size: 12px;
+}
+
+.health-assessment-workspace .ha-part3-contact input {
+  min-width: 0;
+  border-color: #e5e1b9;
+  background: #fffef0;
+}
+
+.health-assessment-workspace .ha-part3-assessor {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+  padding: 3px 4px;
+  font-size: 12px;
+}
+
+.health-assessment-workspace .ha-part3-assessor input {
+  width: min(230px, 65%);
+}
+
+@media (max-width: 1000px) {
+  .health-assessment-workspace .ha-part3-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .health-assessment-workspace .ha-part3-note {
+    min-height: 120px;
+  }
+}
+
+@media (max-width: 620px) {
+  .health-assessment-workspace .ha-part3-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 5px;
+  }
+
+  .health-assessment-workspace .ha-part3-row > label:first-child {
+    text-align: left;
+  }
+
+  .health-assessment-workspace .ha-part3-neuro-grid {
+    grid-template-columns: 36px minmax(0, 1fr);
+  }
+
+  .health-assessment-workspace .ha-part3-neuro-grid .ha-options {
+    grid-column: 2;
+  }
+}
+
+.health-assessment-workspace .ha-part3-note {
+  min-height: 250px;
+}
+
+.health-assessment-workspace .ha-part3-contact {
+  min-height: 105px;
+}
+
+/* Part 3: right-side information panels use the shared HIS form style */
+.health-assessment-workspace .ha-part3-side-group h3 {
+  padding: 7px 10px;
+  border-left: 3px solid var(--ha-navy);
+  border-bottom: 1px solid var(--ha-line);
+  background: #f0f3f6;
+  color: #171d23 !important;
+  font: 700 12px 'Sarabun', sans-serif;
+}
+
+.health-assessment-workspace .ha-part3-note {
+  min-height: 150px;
+  margin: 8px;
+  width: calc(100% - 16px);
+  padding: 8px 10px;
+  border: 1px solid #cbd3dc;
+  border-radius: 3px;
+  background: #fff;
+  color: #111;
+  font: 12px/1.5 'Sarabun', sans-serif;
+}
+
+.health-assessment-workspace .ha-part3-address {
+  min-height: 90px;
+}
+
+.health-assessment-workspace .ha-part3-contact {
+  gap: 9px;
+  padding: 10px 12px;
+  background: #fff;
+}
+
+.health-assessment-workspace .ha-part3-contact label {
+  grid-template-columns: 76px minmax(0, 1fr);
+  gap: 10px;
+  color: #171d23;
+  font: 600 12px 'Sarabun', sans-serif;
+}
+
+.health-assessment-workspace .ha-part3-contact input {
+  width: 100%;
+  min-height: 30px;
+  box-sizing: border-box;
+  padding: 4px 8px;
+  border: 1px solid #cbd3dc;
+  border-radius: 3px;
+  background: #fff;
+  color: #111;
+  font: 12px 'Sarabun', sans-serif;
+}
+
+.health-assessment-workspace .ha-part3-contact input:focus,
+.health-assessment-workspace .ha-part3-note:focus {
+  outline: none;
+  border-color: #4b91b7;
+  box-shadow: 0 0 0 2px rgba(75, 145, 183, .14);
+}
+
+/* ===== Health Assessment Part 3: refined HIS form layout ===== */
+.health-assessment-workspace .ha-part3-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(290px, .9fr);
+  gap: 14px;
+  align-items: start;
+  min-width: 0;
+}
+
+.health-assessment-workspace .ha-part3-left,
+.health-assessment-workspace .ha-part3-right {
+  gap: 12px;
+}
+
+.health-assessment-workspace .ha-part3-group,
+.health-assessment-workspace .ha-part3-side-group {
+  overflow: hidden;
+  border: 1px solid #d5dce2;
+  border-radius: 4px;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(25, 39, 52, .045);
+}
+
+.health-assessment-workspace .ha-part3-group h3,
+.health-assessment-workspace .ha-part3-side-group h3 {
+  min-height: 32px;
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 6px 11px;
+  border: 0;
+  border-bottom: 1px solid #dce2e7;
+  border-left: 3px solid #536f83;
+  background: #f1f4f6;
+  color: #20272d !important;
+  font: 700 12px 'Sarabun', sans-serif;
+  letter-spacing: .05px;
+}
+
+.health-assessment-workspace .ha-part3-row {
+  grid-template-columns: minmax(155px, 205px) minmax(0, 1fr);
+  gap: 8px 13px;
+  padding: 9px 12px;
+  border-bottom: 1px solid #edf0f2;
+  color: #20272d;
+  font: 12px/1.45 'Sarabun', sans-serif;
+}
+
+.health-assessment-workspace .ha-part3-row > label:first-child {
+  color: #343d45;
+  font-weight: 600;
+}
+
+.health-assessment-workspace .ha-part3-control {
+  gap: 7px;
+}
+
+.health-assessment-workspace .ha-part3-checks {
+  gap: 7px 13px;
+}
+
+.health-assessment-workspace .ha-part3-checks label,
+.health-assessment-workspace .ha-part3-control > .ha-options label,
+.health-assessment-workspace .ha-part3-restrained > .ha-options label,
+.health-assessment-workspace .ha-part3-neuro-grid .ha-options label {
+  color: #20272d;
+  font: 12px/1.4 'Sarabun', sans-serif;
+}
+
+.health-assessment-workspace .ha-part3-layout input:not([type="radio"]):not([type="checkbox"]),
+.health-assessment-workspace .ha-part3-layout textarea {
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 29px;
+  padding: 4px 8px;
+  border: 1px solid #cbd3dc;
+  border-radius: 3px;
+  background: #fff;
+  color: #111;
+  font: 12px 'Sarabun', sans-serif;
+  transition: border-color .15s, box-shadow .15s;
+}
+
+.health-assessment-workspace .ha-part3-layout input:not([type="radio"]):not([type="checkbox"]):focus,
+.health-assessment-workspace .ha-part3-layout textarea:focus {
+  outline: none;
+  border-color: #6c94ad;
+  box-shadow: 0 0 0 2px rgba(83, 125, 153, .12);
+}
+
+.health-assessment-workspace .ha-part3-short {
+  width: 145px;
+  max-width: 100%;
+}
+
+.health-assessment-workspace .ha-part3-problem {
+  min-height: 38px;
+  padding-top: 7px;
+  padding-bottom: 7px;
+  border-bottom: 0;
+  background: #fafbfc;
+}
+
+.health-assessment-workspace .ha-part3-restrained {
+  padding: 10px 12px 8px;
+}
+
+.health-assessment-workspace .ha-part3-restrain-choice {
+  margin: 9px -12px 0;
+  border-top: 1px solid #edf0f2;
+  background: #fafbfc;
+}
+
+.health-assessment-workspace .ha-part3-neuro-grid {
+  grid-template-columns: 42px repeat(3, minmax(70px, 1fr));
+  gap: 8px 10px;
+  padding: 10px 0;
+}
+
+.health-assessment-workspace .ha-part3-neuro-grid > label {
+  gap: 5px;
+  color: #343d45;
+  font: 600 11px 'Sarabun', sans-serif;
+}
+
+.health-assessment-workspace .ha-part3-neuro-grid > label input {
+  width: 54px;
+  min-height: 27px;
+  padding: 3px 5px;
+}
+
+.health-assessment-workspace .ha-part3-neuro-grid > label span {
+  color: #66727c;
+}
+
+.health-assessment-workspace .ha-part3-neuro-grid .ha-options {
+  gap: 5px 10px;
+}
+
+.health-assessment-workspace .ha-part3-belongings {
+  gap: 10px 16px;
+  padding: 12px;
+}
+
+.health-assessment-workspace .ha-part3-note {
+  width: calc(100% - 24px);
+  min-height: 170px;
+  margin: 12px;
+  padding: 10px 11px;
+  border: 1px solid #cbd3dc;
+  border-radius: 3px;
+  background: #fff;
+  color: #111;
+  font: 12px/1.55 'Sarabun', sans-serif;
+  resize: vertical;
+}
+
+.health-assessment-workspace .ha-part3-address {
+  min-height: 105px;
+}
+
+.health-assessment-workspace .ha-part3-contact {
+  gap: 10px;
+  padding: 12px;
+  background: #fff;
+}
+
+.health-assessment-workspace .ha-part3-contact label {
+  grid-template-columns: 82px minmax(0, 1fr);
+  gap: 10px;
+  color: #343d45;
+  font: 600 12px 'Sarabun', sans-serif;
+}
+
+.health-assessment-workspace .ha-part3-contact input {
+  width: 100%;
+  min-height: 31px;
+}
+
+.health-assessment-workspace .ha-part3-assessor {
+  gap: 10px;
+  padding: 7px 2px;
+  color: #343d45;
+  font: 600 12px 'Sarabun', sans-serif;
+}
+
+.health-assessment-workspace .ha-part3-assessor input {
+  width: min(230px, 65%);
+}
+
+@media (max-width: 1050px) {
+  .health-assessment-workspace .ha-part3-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .health-assessment-workspace .ha-part3-right {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .health-assessment-workspace .ha-part3-right .ha-part3-assessor {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 620px) {
+  .health-assessment-workspace .ha-part3-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 5px;
+    padding: 8px 10px;
+  }
+  .health-assessment-workspace .ha-part3-row > label:first-child {
+    text-align: left;
+  }
+  .health-assessment-workspace .ha-part3-right {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .health-assessment-workspace .ha-part3-neuro-grid {
+    grid-template-columns: 36px minmax(0, 1fr);
+  }
+  .health-assessment-workspace .ha-part3-neuro-grid .ha-options {
+    grid-column: 2;
+  }
+}
+/* Part 3 input refinement: consistent compact controls, no uneven inline fields */
+.health-assessment-workspace .ha-part3-layout .ha-part3-control > .ha-options,
+.health-assessment-workspace .ha-part3-layout .ha-part3-checks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+}
+
+.health-assessment-workspace .ha-part3-layout .ha-part3-control > input:not([type="radio"]):not([type="checkbox"]),
+.health-assessment-workspace .ha-part3-layout .ha-part3-control > .ha-options > input:not([type="radio"]):not([type="checkbox"]),
+.health-assessment-workspace .ha-part3-layout .ha-part3-checks > input:not([type="radio"]):not([type="checkbox"]) {
+  flex: 1 1 180px;
+  width: auto;
+  max-width: 100%;
+  min-width: 120px;
+  min-height: 32px;
+}
+
+.health-assessment-workspace .ha-part3-layout input:not([type="radio"]):not([type="checkbox"]),
+.health-assessment-workspace .ha-part3-layout textarea {
+  min-height: 34px;
+  padding: 6px 10px;
+  border: 1px solid #c7d0d9;
+  border-radius: 3px;
+  background: #fff;
+  color: #20272d;
+  font: 12px/1.45 'Sarabun', sans-serif;
+  box-shadow: inset 0 1px 1px rgba(20, 35, 50, .025);
+}
+
+.health-assessment-workspace .ha-part3-layout input::placeholder,
+.health-assessment-workspace .ha-part3-layout textarea::placeholder {
+  color: #89939c;
+}
+
+.health-assessment-workspace .ha-part3-layout input:not([type="radio"]):not([type="checkbox"]):hover,
+.health-assessment-workspace .ha-part3-layout textarea:hover {
+  border-color: #aab7c3;
+}
+
+.health-assessment-workspace .ha-part3-layout input:not([type="radio"]):not([type="checkbox"]):focus,
+.health-assessment-workspace .ha-part3-layout textarea:focus {
+  outline: none;
+  border-color: #6f91a8;
+  box-shadow: 0 0 0 2px rgba(91, 128, 153, .11);
+}
+
+.health-assessment-workspace .ha-part3-layout .ha-part3-short {
+  flex: 0 1 210px;
+  width: 210px;
+  min-width: 150px;
+  max-width: 100%;
+}
+
+.health-assessment-workspace .ha-part3-layout .ha-part3-row {
+  grid-template-columns: minmax(145px, 190px) minmax(0, 1fr);
+  gap: 10px 16px;
+  padding: 12px 14px;
+}
+
+.health-assessment-workspace .ha-part3-layout .ha-part3-row > label:first-child {
+  padding-top: 7px;
+  line-height: 1.5;
+}
+
+.health-assessment-workspace .ha-part3-layout .ha-part3-control {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+}
+
+.health-assessment-workspace .ha-part3-layout .ha-part3-control .ha-options label,
+.health-assessment-workspace .ha-part3-layout .ha-part3-checks label {
+  min-height: 26px;
+  gap: 7px;
+  color: #303941;
+  line-height: 1.5;
+}
+
+.health-assessment-workspace .ha-part3-layout .ha-part3-control input[type="radio"],
+.health-assessment-workspace .ha-part3-layout .ha-part3-control input[type="checkbox"],
+.health-assessment-workspace .ha-part3-layout .ha-part3-checks input[type="radio"],
+.health-assessment-workspace .ha-part3-layout .ha-part3-checks input[type="checkbox"] {
+  flex: 0 0 15px;
+  width: 15px;
+  height: 15px;
+}
+
+.health-assessment-workspace .ha-part3-layout .ha-part3-note {
+  display: block;
+  width: calc(100% - 28px);
+  min-height: 150px;
+  margin: 14px;
+  padding: 10px 12px;
+  line-height: 1.6;
+}
+
+.health-assessment-workspace .ha-part3-layout .ha-part3-address {
+  min-height: 100px;
+}
+
+.health-assessment-workspace .ha-part3-layout .ha-part3-contact {
+  display: grid;
+  gap: 12px;
+  padding: 14px;
+}
+
+.health-assessment-workspace .ha-part3-layout .ha-part3-contact label {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  color: #303941;
+}
+
+.health-assessment-workspace .ha-part3-layout .ha-part3-contact input {
+  width: 100%;
+  min-width: 0;
+}
+
+.health-assessment-workspace .ha-part3-layout .ha-part3-neuro-grid input {
+  width: 64px;
+  min-width: 64px;
+  min-height: 30px;
+  text-align: center;
+}
+
+.health-assessment-workspace .ha-part3-layout .ha-part3-assessor {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  padding: 8px 4px;
+}
+
+.health-assessment-workspace .ha-part3-layout .ha-part3-assessor input {
+  width: 100%;
+  min-width: 0;
+}
+
+@media (max-width: 620px) {
+  .health-assessment-workspace .ha-part3-layout .ha-part3-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
+  .health-assessment-workspace .ha-part3-layout .ha-part3-row > label:first-child {
+    padding-top: 0;
+  }
+}
+
+/* Part 3: normalize radio and checkbox controls in every section */
+.health-assessment-workspace .ha-part3-layout .ha-options label,
+.health-assessment-workspace .ha-part3-layout .ha-part3-checks label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 7px;
+  min-height: 26px;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.health-assessment-workspace .ha-part3-layout .ha-options input[type="radio"],
+.health-assessment-workspace .ha-part3-layout .ha-options input[type="checkbox"],
+.health-assessment-workspace .ha-part3-layout .ha-part3-checks input[type="radio"],
+.health-assessment-workspace .ha-part3-layout .ha-part3-checks input[type="checkbox"] {
+  appearance: auto !important;
+  -webkit-appearance: auto !important;
+  box-sizing: border-box;
+  display: inline-block;
+  flex: 0 0 16px;
+  width: 16px !important;
+  height: 16px !important;
+  min-width: 16px !important;
+  min-height: 16px !important;
+  max-width: 16px;
+  max-height: 16px;
+  margin: 0 2px 0 0 !important;
+  padding: 0 !important;
+  border: initial;
+  border-radius: initial;
+  background: initial;
+  box-shadow: none !important;
+  accent-color: #456f8b;
+  vertical-align: middle;
+}
+
+.health-assessment-workspace .ha-part3-layout .ha-part3-neuro-grid > .ha-options {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+}
+
+
+/* Health Assessment patient card: use the same black typography as Nursing */
+.health-assessment-workspace .nursing-patient-only .patient-profile,
+.health-assessment-workspace .nursing-patient-only .patient-identity,
+.health-assessment-workspace .nursing-patient-only .patient-identity strong,
+.health-assessment-workspace .nursing-patient-only .patient-tags span,
+.health-assessment-workspace .nursing-patient-only .patient-details,
+.health-assessment-workspace .nursing-patient-only .patient-details dt,
+.health-assessment-workspace .nursing-patient-only .patient-details dd,
+.health-assessment-workspace .nursing-patient-only .patient-admit-summary,
+.health-assessment-workspace .nursing-patient-only .patient-admit-summary span,
+.health-assessment-workspace .nursing-patient-only .patient-admit-summary strong {
+  color: #111 !important;
+  -webkit-text-fill-color: #111 !important;
+}
+
+.health-assessment-workspace .nursing-patient-only .patient-info-icon {
+  color: #111 !important;
+  stroke: #111 !important;
+}
+
+
+/* Health Assessment patient card icons use the Nursing gray icon tone */
+.health-assessment-workspace .nursing-patient-only .patient-info-icon {
+  color: #68747c !important;
+  stroke: #68747c !important;
+}
+
+
+/* Restore patient-card icons; gray icon tone applies to Health Assessment form tools */
+.health-assessment-workspace .nursing-patient-only .patient-info-icon {
+  color: #111 !important;
+  stroke: #111 !important;
+}
+
+.health-assessment-workspace .health-assessment-panel .lucide-icon,
+.health-assessment-workspace .ha-document-area .lucide-icon,
+.health-assessment-workspace .ha-pain-section .lucide-icon,
+.health-assessment-workspace .ha-assessment-sheet .lucide-icon {
+  background-color: #68747c !important;
+}

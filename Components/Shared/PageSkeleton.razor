@@ -178,5 +178,5 @@
 </main>
 @code {
     [Parameter] public string Page { get; set; } = "dashboard";
-    private bool IsPatientPage => Page is "workspace" or "nursing-care" or "health-assessment";
+    private bool IsPatientPage => Page is "workspace" or "health-assessment";
 }

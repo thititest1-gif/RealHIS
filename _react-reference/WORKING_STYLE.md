@@ -29,44 +29,10 @@
 | ตรวจผู้ป่วยใน | PatientWorkspacePage | patient-workspace.css, patient-profile.css |
 | ฟอร์มประเมิน | AssessmentFormPage | assessment-form.css |
 | เอกสารผู้ป่วย | PatientDocumentsPage | patient-documents.css |
-| การพยาบาล | NursingCarePage | nursing-care.css (+ patient-workspace.css) |
 | Health Assessment | HealthAssessmentPage | health-assessment.css |
 
-## 4. สไตล์หน้าพยาบาล (NursingCarePage) — ใช้เป็นต้นแบบหน้าใหม่
-ผู้ใช้หลักคือพยาบาล เน้นอ่านและบันทึกเร็ว หน้าแน่นแต่ไม่รก
-
-**เลย์เอาต์**
-- ซ้าย: PatientProfile (กว้าง 238px, sticky top 68px) — ห้ามถอด
-- ขวา: panel เดียว = toolbar บน + body แบ่ง 2 ช่อง
-  - รายการบันทึก (กว้างยืดหยุ่น) | ฟอร์มแก้ไข (กว้างคงที่ 340px)
-- ระยะรอบหน้า: padding 14px, gap 14px, margin-left ตาม Sidebar (190px / 70px เมื่อยุบ)
-
-**รูปทรงและสี**
-- Panel: พื้นขาว, border 1px #d7dce2, shadow 0 2px 8px rgba(20,30,40,.06), ไม่มุมโค้ง
-- ข้อความหลัก #111 (หน้านี้ใช้ดำเข้ม ไม่ใช้เทาฟ้า)
-- หัวตาราง: พื้น #f4f6f8, border-bottom #cfd5dc, ตัวหนา 11px
-- แถวรายการ: สูงขั้นต่ำ 28px, border-bottom #d9dde2, hover #f2f6fa, active #e8eef8
-- หัวส่วนย่อย (เช่น เจ้าหน้าที่): พื้น #edf1f5, border #cbd3dc
-- สถานะบันทึก: บันทึกแล้ว #23704e / ยังไม่ได้บันทึก #9a681e
-
-**ขนาดตัวอักษร (Sarabun)**
-- เนื้อหา/ช่องกรอก/ปุ่ม 11px, label 10px ตัวหนา 600 จัดชิดขวา
-
-**ช่องกรอกและปุ่ม**
-- input/select/textarea: สูงขั้นต่ำ 25px, padding 3px 6px, border 1px #cbd3dc, radius 3px
-- focus: border #6c91bd + ring rgba(67,113,165,.12)
-- label กว้าง 88px ต่อช่อง 1fr
-- ปุ่มไอคอนใน toolbar: 27x27px, radius 3px, ไอคอน lucide 16px stroke 1.8, hover พื้น #edf2f6
-- ปุ่มใช้ไอคอนอย่างเดียว + title ไม่มี Emoji ไม่เพิ่มข้อความอธิบายเกินจำเป็น
-
-**Responsive (ใช้ breakpoint เดิมเท่านั้น)**
-- ≤1250px: ยังคง 2 ช่อง ลดความกว้างคอลัมน์ในตาราง
-- ≤900px: เป็นช่องเดียว รายการอยู่บน ฟอร์มอยู่ล่าง รายการสูงสุด 300px
-- ≤620px: ตารางเลื่อนแนวนอน (min-width 650px), padding ฟอร์ม 9px
-- print: ซ่อน toolbar
-
 ## 5. กติกา CSS
-- ทุก class ของหน้าใช้ prefix ของหน้านั้น (หน้านี้ใช้ .nursing-)
+- ทุก class ของหน้าใช้ prefix ของหน้านั้น
 - CSS เฉพาะหน้าอยู่ในไฟล์ของหน้านั้น ห้ามใส่ใน base.css / global.css
 - ห้ามใช้ selector กว้าง (button, input, body *) เพื่อแก้หน้าเดียว
 - หลีกเลี่ยง !important และ inline style

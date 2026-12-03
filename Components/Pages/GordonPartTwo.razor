@@ -1,0 +1,83 @@
+@using System.Collections.Generic
+@using Microsoft.AspNetCore.Components
+@using Microsoft.AspNetCore.Components.Web
+@* Part 2: Gordon's Functional Health Patterns *@
+<div class="ha-part2-grid">
+    <div class="ha-part2-column">
+        <section class="ha-part2-group">
+            <h3>การจัดการความปวด</h3>
+            <div class="ha-part2-pain-grid">
+                <div>
+                    @Field("ประวัติการรักษา Pain clinic", "pain-history")
+                    @Field("Pain", "pain-score")
+                    @Field("ลักษณะการปวด", "pain-character")
+                </div>
+                <div>
+                    @Field("รูปแบบการปวด", "pain-pattern")
+                    @Field("การปวดกระทบต่อ", "pain-impact")
+                    @Field("สิ่งบรรเทาปวดที่ใช้", "pain-relief")
+                </div>
+            </div>
+            @Problem("pain-problem")
+        </section>
+        <section class="ha-part2-group">
+            <h3>การพักผ่อนและนอนหลับ</h3>
+            <div class="ha-part2-row"><label>การพักผ่อนนอนหลับ</label><div class="ha-options">@Radio("sleep-quality", "ปกติ") @Radio("sleep-quality", "ผิดปกติ")</div></div>
+            <div class="ha-part2-row"><label>การนอนกลางวัน</label><div class="ha-part2-inline"><div class="ha-options">@Radio("day-sleep", "ไม่นอน") @Radio("day-sleep", "นอน")</div><input class="short" value='@V("day-hours")' @oninput='e => SetV("day-hours", e)' /><span>ชม./วัน</span></div></div>
+            <div class="ha-part2-row"><label>การนอนกลางคืน</label><div class="ha-part2-inline"><input class="short" value='@V("night-hours")' @oninput='e => SetV("night-hours", e)' /><span>ชม./วัน</span></div></div>
+            <div class="ha-part2-row"><label>ปัญหาการนอน</label><div class="ha-part2-inline"><div class="ha-options">@Radio("sleep-problem", "ไม่มี") @Radio("sleep-problem", "มี")</div><span>ระบุ</span><input value='@V("sleep-detail")' @oninput='e => SetV("sleep-detail", e)' /></div></div>
+            <div class="ha-part2-row"><label>การใช้สิ่งช่วย</label><div class="ha-options ha-part2-checks">@Check("sleep-aid-medicine", "ใช้ยานอนหลับ") @Check("sleep-aid-meditation", "สมาธิ") @Check("sleep-aid-reading", "อ่านหนังสือ") @Check("sleep-aid-other", "อื่น ๆ") <input class="short" value='@V("sleep-aid-detail")' @oninput='e => SetV("sleep-aid-detail", e)' /></div></div>
+            @Problem("sleep-admit-problem")
+        </section>
+        <section class="ha-part2-group">
+            <h3>การรับรู้ตนเองและอัตมโนทัศน์ ต่อการเจ็บปวดที่มีผลกระทบต่อ</h3>
+            @Field("สูญเสียภาพลักษณ์", "self-image")
+            @Field("การแสดงออกสีหน้าท่าทาง", "expression")
+            @Field("ประวัติการทำร้ายตนเองของบุคคลในครอบครัว / ตัวผู้ป่วย", "self-harm-history")
+            @Problem("self-problem")
+        </section>
+    </div>
+    <div class="ha-part2-column">
+        <section class="ha-part2-group">
+            <h3>บทบาทและสัมพันธภาพ</h3>
+            @Field("สถานภาพสมรส", "marital-status")
+            @Field("จำนวนบุตร/บุคคลที่รับผิดชอบ", "dependent-count")
+            @Field("สัมพันธภาพในครอบครัว (ปัจจุบัน)", "family-relationship")
+            @ChoiceField("ผลกระทบต่ออาชีพ", "job-impact")
+            @ChoiceField("ผลกระทบต่อรายได้", "income-impact")
+            @ChoiceField("การเปลี่ยนแปลงบทบาทหน้าที่ในครอบครัว", "family-role-change")
+            <div class="ha-part2-row"><label>บุคคลที่ผู้ป่วยต้องรับผิดชอบดูแล</label><div class="ha-part2-inline"><div class="ha-options">@Radio("care-responsibility", "ไม่มี") @Radio("care-responsibility", "มี")</div><span>จำนวน</span><input class="short" value='@V("care-count")' @oninput='e => SetV("care-count", e)' /><span>ระบุ</span><input value='@V("care-detail")' @oninput='e => SetV("care-detail", e)' /></div></div>
+            @Problem("role-problem")
+        </section>
+        <section class="ha-part2-group">
+            <h3>เพศสัมพันธ์และการเจริญพันธุ์</h3>
+            <div class="ha-part2-row"><label>LMP</label><div class="ha-part2-inline"><label class="ha-part2-check"><input type="checkbox" checked='@B("lmp")' @onchange='e => SetB("lmp", e)' />มี</label><input type="date" value='@V("lmp-date")' @onchange='e => SetV("lmp-date", e)' /><span>จน.</span><input class="short" value='@V("lmp-days")' @oninput='e => SetV("lmp-days", e)' /><span>วัน</span></div></div>
+            <div class="ha-part2-row"><label></label><div class="ha-part2-choice-field">@Radio("reproductive-status", "หมดประจำเดือน")<input value='@V("menopause-detail")' @oninput='e => SetV("menopause-detail", e)' /></div></div>
+            <div class="ha-part2-row"><label></label><div class="ha-part2-choice-field">@Radio("reproductive-status", "ตัดมดลูก")<input value='@V("hysterectomy-detail")' @oninput='e => SetV("hysterectomy-detail", e)' /></div></div>
+            <div class="ha-part2-row"><label></label><div class="ha-part2-choice-field">@Radio("reproductive-status", "อื่นๆ")<input value='@V("reproductive-other")' @oninput='e => SetV("reproductive-other", e)' /></div></div>
+            @Problem("reproductive-problem")
+            <div class="ha-part2-row"><label>แนวโน้มการตั้งครรภ์</label><div class="ha-options">@Radio("pregnancy", "ไม่มี") @Radio("pregnancy", "มี")</div></div>
+            @ChoiceField("ผลกระทบความเจ็บป่วยต่อการมีเพศสัมพันธ์", "sex-impact")
+            @Field("ความผิดปกติที่เกี่ยวกับอวัยวะสืบพันธุ์", "genital-abnormality")
+            @ChoiceField("ต้องการมีบุตร", "want-child")
+            @Field("การวางแผนครอบกำเนิด", "family-planning")
+            @Field("สรุปแนวโน้มการตั้งครรภ์", "pregnancy-summary")
+        </section>
+    </div>
+</div>
+
+@code {
+    private readonly Dictionary<string, string> values = new();
+    private readonly Dictionary<string, bool> checks = new();
+
+    private string V(string key) => values.TryGetValue(key, out var value) ? value : string.Empty;
+    private void SetV(string key, ChangeEventArgs e) => values[key] = e.Value?.ToString() ?? string.Empty;
+    private bool B(string key) => checks.TryGetValue(key, out var value) && value;
+    private void SetB(string key, ChangeEventArgs e) => checks[key] = e.Value is bool value && value;
+
+    private RenderFragment Field(string label, string key) => @<div class="ha-part2-row"><label>@label</label><input value="@V(key)" @oninput="e => SetV(key, e)" /></div>;
+    private RenderFragment Problem(string key) => @<div class="ha-part2-row"><label>ปัญหาแรกรับ</label><div class="ha-options">@Radio(key, "ไม่พบ") @Radio(key, "พบ")</div></div>;
+    private RenderFragment ChoiceField(string label, string key) => @<div class="ha-part2-row"><label>@label</label><div class="ha-part2-inline"><div class="ha-options">@Radio(key, "ไม่มี") @Radio(key, "มี")</div><input value='@V(key + "-detail")' @oninput='e => SetV(key + "-detail", e)' /></div></div>;
+    private RenderFragment Radio(string key, string option) => @<label><input type="radio" name="@key" checked="@(V(key) == option)" @onchange="() => values[key] = option" />@option</label>;
+    private RenderFragment Check(string key, string label) => @<label><input type="checkbox" checked="@B(key)" @onchange="e => SetB(key, e)" />@label</label>;
+}

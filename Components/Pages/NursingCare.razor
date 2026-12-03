@@ -1,3 +1,342 @@
 @page "/nursing-care"
 
 <PageTitle>การพยาบาล</PageTitle>
+
+<main class="doctor-station-page nursing-care-page">
+    <DoctorStationTabs Active="nursing-care" />
+    <div class="nursing-care-content">
+        <aside class="nursing-patient-only nursing-care-patient"><PatientProfile /></aside>
+
+        <section class="nursing-care-center-block" aria-label="รายการบันทึกการพยาบาล">
+            <header class="nursing-care-toolbar">
+                <div class="nursing-care-toolbar-actions">
+                    <button type="button" aria-label="เพิ่มรายการ" title="เพิ่มรายการ" @onclick="AddRecord"><NavIcon Icon="file-plus-2" /></button>
+                    <button type="button" aria-label="ลบรายการ" title="ลบรายการ" @onclick="DeleteRecord" disabled="@(SelectedRecord is null)"><NavIcon Icon="trash-2" /></button>
+                    <button type="button" aria-label="บันทึกข้อมูล" title="บันทึกข้อมูล" @onclick="SaveRecord"><NavIcon Icon="save" /></button>
+                    <button type="button" aria-label="ย้อนกลับ" title="ย้อนกลับ" @onclick="UndoRecord"><NavIcon Icon="undo-2" /></button>
+                    <span class="nursing-care-toolbar-divider"></span>
+                    <button type="button" aria-label="รีเฟรช" title="รีเฟรช" @onclick="ResetSelection"><NavIcon Icon="refresh-cw" /></button>
+                    <button type="button" aria-label="พิมพ์" title="พิมพ์"><NavIcon Icon="printer" /></button>
+                </div>
+                <span class="nursing-care-save-status">@saveStatus</span>
+            </header>
+
+            <section class="nursing-care-records" aria-label="ตารางบันทึกการพยาบาล">
+                <table class="nursing-care-record-table">
+                    <thead>
+                        <tr><th>วันที่บันทึก</th><th>หน่วยบริการ</th><th>กิจกรรม</th><th>ผู้บันทึก</th></tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var record in records)
+                        {
+                            <tr @key="record" class="@(ReferenceEquals(record, SelectedRecord) ? "selected" : "")" @onclick="() => SelectRecord(record)">
+                                <td>@record.DisplayDate</td>
+                                <td>@record.Service</td>
+                                <td>@GetActivityDisplay(record)</td>
+                                <td>@record.Recorder</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </section>
+        </section>
+
+        <section class="nursing-care-detail" aria-label="แบบฟอร์มรายละเอียดการพยาบาล">
+            @if (SelectedRecord is not null)
+            {
+                <div class="nursing-care-form">
+                    <div class="nursing-care-entry-row">
+                        <label for="nursing-record-date">วันที่บันทึก</label>
+                        <input id="nursing-record-date" type="datetime-local" @bind="SelectedRecord.DateValue" @bind:event="oninput" />
+                    </div>
+                    <div class="nursing-care-entry-row">
+                        <label for="nursing-service">หน่วยบริการ</label>
+                        <input id="nursing-service" type="text" @bind="SelectedRecord.Service" @bind:event="oninput" />
+                    </div>
+                    <div class="nursing-care-entry-row">
+                        <label for="nursing-activity">กิจกรรม</label>
+                        <div class="nursing-activity-combobox" @onfocusout="CloseActivityDropdown">
+                            <div class="nursing-activity-input-wrap">
+                                <input id="nursing-activity" type="search"
+                                       value="@(activityDropdownOpen ? activitySearch : GetActivityDisplay(SelectedRecord))"
+                                       placeholder="ค้นหารหัสหรือชื่อกิจกรรม..."
+                                       @onfocus="OpenActivityDropdown"
+                                       @onclick="OpenActivityDropdown"
+                                       @oninput="UpdateActivitySearch" />
+                                <button type="button" class="nursing-activity-toggle"
+                                        aria-label="แสดงรายการกิจกรรม"
+                                        @onmousedown:preventDefault="true"
+                                        @onclick="ToggleActivityDropdown">▾</button>
+                            </div>
+                            @if (activityDropdownOpen)
+                            {
+                                <div class="nursing-activity-table-wrap">
+                                    <table class="nursing-activity-table">
+                                        <thead><tr><th>รหัส</th><th>ชื่อ</th></tr></thead>
+                                        <tbody>
+                                            @foreach (var item in FilteredActivityOptions)
+                                            {
+                                                <tr @onmousedown:preventDefault="true" @onclick="() => SelectActivity(item)">
+                                                    <td>@item.Code</td>
+                                                    <td>@item.Name</td>
+                                                </tr>
+                                            }
+                                            @if (!FilteredActivityOptions.Any())
+                                            {
+                                                <tr><td colspan="2" class="nursing-activity-empty">ไม่พบรายการที่ค้นหา</td></tr>
+                                            }
+                                        </tbody>
+                                    </table>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                    <div class="nursing-care-entry-row">
+                        <label for="nursing-recorder">ผู้บันทึก</label>
+                        <input id="nursing-recorder" type="text" @bind="SelectedRecord.Recorder" @bind:event="oninput" />
+                    </div>
+                    <div class="nursing-care-note-row">
+                        <div class="nursing-care-note-actions">
+                            <span>หมายเหตุ</span>
+                            <button type="button" class="nursing-care-voice-button" aria-label="บันทึกเสียง"><NavIcon Icon="mic" /> Voice</button>
+                        </div>
+                        <textarea id="nursing-note" rows="4" @bind="SelectedRecord.Note" @bind:event="oninput"></textarea>
+                    </div>
+                    <section class="nursing-care-staff-section">
+                        <header class="nursing-care-staff-heading">
+                            <strong>เจ้าหน้าที่</strong>
+                            <div class="nursing-care-staff-actions">
+                                <button type="button" class="nursing-care-staff-add" aria-label="เพิ่มเจ้าหน้าที่" title="เพิ่มเจ้าหน้าที่" @onclick="AddStaff"><NavIcon Icon="user-plus" /></button>
+                                <button type="button" class="nursing-care-staff-remove" aria-label="ลบเจ้าหน้าที่" title="ลบเจ้าหน้าที่" @onclick="RemoveStaff" disabled="@(staffEntries.Count == 0)"><NavIcon Icon="user-minus" /></button>
+                            </div>
+                        </header>
+                        <table class="nursing-care-staff-table">
+                            <thead><tr><th>เจ้าหน้าที่</th><th>หมายเหตุ</th></tr></thead>
+                            <tbody>
+                                @for (var i = 0; i < staffEntries.Count; i++)
+                                {
+                                    var staff = staffEntries[i];
+                                    <tr @key="staff">
+                                        <td><input type="text" aria-label="เจ้าหน้าที่" @bind="staff.Name" /></td>
+                                        <td><input type="text" aria-label="หมายเหตุเจ้าหน้าที่" @bind="staff.Note" /></td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </section>
+                </div>
+            }
+        </section>
+    </div>
+</main>
+
+@code {
+    private List<NursingRecord> records = new()
+    {
+        new() { DisplayDate = "18/11/2569 08:15", DateValue = new DateTime(2026, 11, 18, 8, 15, 0), Service = "หอผู้ป่วยอายุรกรรมหญิง", Activity = "Nurse Note", ActivityCode = "LEGACY_NURSE_NOTE", Recorder = "นางสาว wxxx ใจxxx", Note = "ผู้ป่วยรู้สึกตัวดี พูดคุยตอบคำถามได้ รับประทานอาหารเข้าได้ประมาณครึ่งถาด แนะนำให้พักผ่อนและแจ้งเจ้าหน้าที่เมื่อมีอาการผิดปกติ" },
+        new() { DisplayDate = "18/11/2569 06:40", DateValue = new DateTime(2026, 11, 18, 6, 40, 0), Service = "หอผู้ป่วยอายุรกรรมหญิง", Activity = "Progress Note", ActivityCode = "LEGACY_PROGRESS_NOTE", Recorder = "นาย Sxxx วัxxx" },
+        new() { DisplayDate = "17/11/2569 20:25", DateValue = new DateTime(2026, 11, 17, 20, 25, 0), Service = "หอผู้ป่วยศัลยกรรมทั่วไป", Activity = "Nurse Note", ActivityCode = "LEGACY_NURSE_NOTE", Recorder = "นางสาว kxxx แสxxx" },
+        new() { DisplayDate = "17/11/2569 16:10", DateValue = new DateTime(2026, 11, 17, 16, 10, 0), Service = "หอผู้ป่วยศัลยกรรมทั่วไป", Activity = "Nursing Care", ActivityCode = "LEGACY_NURSING_CARE", Recorder = "นางสาว nxxx พุxxx" },
+        new() { DisplayDate = "17/11/2569 12:05", DateValue = new DateTime(2026, 11, 17, 12, 5, 0), Service = "หอผู้ป่วยพิเศษ", Activity = "Nurse Note", ActivityCode = "LEGACY_NURSE_NOTE", Recorder = "นาย fxxxx คำxxx" },
+        new() { DisplayDate = "16/11/2569 22:30", DateValue = new DateTime(2026, 11, 16, 22, 30, 0), Service = "หอผู้ป่วยอายุรกรรมชาย", Activity = "Progress Note", ActivityCode = "LEGACY_PROGRESS_NOTE", Recorder = "นางสาว sxxx มีxxx" },
+        new() { DisplayDate = "16/11/2569 14:45", DateValue = new DateTime(2026, 11, 16, 14, 45, 0), Service = "หอผู้ป่วยอายุรกรรมชาย", Activity = "Nursing Care", ActivityCode = "LEGACY_NURSING_CARE", Recorder = "นาย lxxx ศรีxxx" },
+        new() { DisplayDate = "15/11/2569 09:20", DateValue = new DateTime(2026, 11, 15, 9, 20, 0), Service = "หอผู้ป่วยพิเศษ", Activity = "Nurse Note", ActivityCode = "LEGACY_NURSE_NOTE", Recorder = "นางสาว zxxx บุญxxx" }
+    };
+
+    private readonly List<ActivityOption> activityOptions = new()
+    {
+        new("0001", "สอนล้างจมูก"),
+        new("0002", "การหยอดยาหู"),
+        new("001", "เปลี่ยนจากรถนั่งเป็นรถนอนส่ง Observe"),
+        new("002", "รายงานแพทย์ ตามอาการเร่งด่วน"),
+        new("003", "ดูแลให้ออกซิเจน canula"),
+        new("004", "ดูแลเปลี่ยนเป็นรถนั่ง"),
+        new("006", "ออกนัดพบแพทย์"),
+        new("01", "ดูแลให้O2 Canula 3 LPM"),
+        new("01RT", "ประเมินผู้ป่วย"),
+        new("02", "ดูแลให้O2 Canula 5 LPM"),
+        new("03", "ดูแลให้O2 Mask with bag 10 LPM"),
+        new("04", "ดูแลให้ผู้ป่วยเปลี่ยนเป็นรถเข็นนั่ง"),
+        new("05", "ดูแลให้ผู้ป่วยเปลี่ยนเป็นเปลนอน"),
+        new("06", "ให้คำแนะนำขั้นตอนรับบริการแก่ผู้ป่วยและญาติ"),
+        new("07", "ประสานงานส่งต่อข้อมูลให้พยาบาลประจำหน่วยงานที่Consultไปรับทราบ"),
+        new("0701", "Laryngoscope"),
+        new("08", "ให้คำแนะนำการปฏิบัติตัวเมื่อมีภาวะความดันโลหิตสูง"),
+        new("09", "ดูแลให้ผู้ป่วยRestและประเมินสัญญาณชีพซ้ำ"),
+        new("101", "ส่งพบแพทย์ตามลำดับ"),
+        new("103", "ส่งบพแพทย์ตามความเร่งด่วน"),
+        new("104", "แนะนำตรวจเต้านมทุกเดือน"),
+        new("A101", "ดูแลให้ O2 Canula 3 LPM"),
+        new("A102", "ดูแลให้ O2 Canula 5 LPM"),
+        new("A103", "ดูแลให้ O2 Mask c bag 10 LPM")
+    };
+
+    private string GetActivityDisplay(NursingRecord record)
+    {
+        var option = activityOptions.FirstOrDefault(x => x.Code == record.ActivityCode);
+        return option is null ? record.Activity : $"{option.Code} - {option.Name}";
+    }
+
+    private bool activityDropdownOpen;
+    private string activitySearch = "";
+
+    private IEnumerable<ActivityOption> FilteredActivityOptions =>
+        activityOptions.Where(x =>
+            string.IsNullOrWhiteSpace(activitySearch) ||
+            x.Code.Contains(activitySearch, StringComparison.OrdinalIgnoreCase) ||
+            x.Name.Contains(activitySearch, StringComparison.OrdinalIgnoreCase));
+
+    private void OpenActivityDropdown()
+    {
+        activityDropdownOpen = true;
+        activitySearch = "";
+    }
+
+    private void ToggleActivityDropdown()
+    {
+        activityDropdownOpen = !activityDropdownOpen;
+        if (activityDropdownOpen) activitySearch = "";
+    }
+
+    private void UpdateActivitySearch(ChangeEventArgs args)
+    {
+        activitySearch = args.Value?.ToString() ?? "";
+        activityDropdownOpen = true;
+    }
+
+    private void SelectActivity(ActivityOption item)
+    {
+        if (SelectedRecord is null) return;
+        SelectedRecord.ActivityCode = item.Code;
+        SelectedRecord.Activity = $"{item.Code} - {item.Name}";
+        activitySearch = "";
+        activityDropdownOpen = false;
+    }
+
+    private void CloseActivityDropdown(FocusEventArgs args)
+    {
+        activityDropdownOpen = false;
+        activitySearch = "";
+    }
+
+    private NursingRecord? SelectedRecord { get; set; }
+    private NursingRecord? backupRecord;
+    private string saveStatus = "บันทึกแล้ว";
+    private List<StaffEntry> staffEntries = new() { new StaffEntry() };
+
+    protected override void OnInitialized()
+    {
+        SelectedRecord = records.FirstOrDefault();
+        SaveBackup();
+    }
+
+    private void SelectRecord(NursingRecord record)
+    {
+        SelectedRecord = record;
+        staffEntries = new() { new StaffEntry() };
+        SaveBackup();
+        saveStatus = "กำลังดูรายละเอียด";
+    }
+
+    private void AddRecord()
+    {
+        var record = new NursingRecord
+        {
+            DateValue = DateTime.Now,
+            DisplayDate = DateTime.Now.AddYears(543).ToString("dd/MM/yyyy HH:mm"),
+            Service = "",
+            Activity = "Nurse Note",
+            Recorder = "",
+            Note = ""
+        };
+        records.Insert(0, record);
+        SelectedRecord = record;
+        staffEntries = new() { new StaffEntry() };
+        SaveBackup();
+        saveStatus = "รายการใหม่";
+    }
+
+    private void DeleteRecord()
+    {
+        if (SelectedRecord is null) return;
+        records.Remove(SelectedRecord);
+        SelectedRecord = records.FirstOrDefault();
+        SaveBackup();
+        saveStatus = "ลบรายการแล้ว";
+    }
+
+    private void SaveRecord()
+    {
+        if (SelectedRecord is null) return;
+        var selectedActivity = activityOptions.FirstOrDefault(x => x.Code == SelectedRecord.ActivityCode);
+        if (selectedActivity is not null)
+            SelectedRecord.Activity = $"{selectedActivity.Code} - {selectedActivity.Name}";
+        else if (SelectedRecord.ActivityCode == "LEGACY_NURSE_NOTE")
+            SelectedRecord.Activity = "Nurse Note";
+        else if (SelectedRecord.ActivityCode == "LEGACY_NURSING_CARE")
+            SelectedRecord.Activity = "Nursing Care";
+        else if (SelectedRecord.ActivityCode == "LEGACY_PROGRESS_NOTE")
+            SelectedRecord.Activity = "Progress Note";
+        SelectedRecord.DisplayDate = SelectedRecord.DateValue.AddYears(543).ToString("dd/MM/yyyy HH:mm");
+        saveStatus = "บันทึกแล้ว";
+        SaveBackup();
+    }
+
+    private void UndoRecord()
+    {
+        if (SelectedRecord is null || backupRecord is null) return;
+        SelectedRecord.CopyFrom(backupRecord);
+        saveStatus = "ย้อนกลับแล้ว";
+    }
+
+    private void ResetSelection()
+    {
+        SelectedRecord = records.FirstOrDefault();
+        if (SelectedRecord is not null) SaveBackup();
+        saveStatus = "แสดงรายการล่าสุด";
+    }
+
+    private void SaveBackup()
+    {
+        backupRecord = SelectedRecord?.Clone();
+    }
+
+    private void AddStaff() => staffEntries.Add(new StaffEntry());
+
+    private void RemoveStaff()
+    {
+        if (staffEntries.Count > 0) staffEntries.RemoveAt(staffEntries.Count - 1);
+    }
+
+    private sealed class NursingRecord
+    {
+        public string DisplayDate { get; set; } = "";
+        public DateTime DateValue { get; set; }
+        public string Service { get; set; } = "";
+        public string Activity { get; set; } = "";
+        public string ActivityCode { get; set; } = "";
+        public string Recorder { get; set; } = "";
+        public string Note { get; set; } = "";
+
+        public NursingRecord Clone() => new()
+        {
+            DisplayDate = DisplayDate, DateValue = DateValue, Service = Service,
+            Activity = Activity, ActivityCode = ActivityCode, Recorder = Recorder, Note = Note
+        };
+
+        public void CopyFrom(NursingRecord other)
+        {
+            DisplayDate = other.DisplayDate; DateValue = other.DateValue;
+            Service = other.Service; Activity = other.Activity; ActivityCode = other.ActivityCode;
+            Recorder = other.Recorder; Note = other.Note;
+        }
+    }
+
+    private sealed record ActivityOption(string Code, string Name);
+
+    private sealed class StaffEntry
+    {
+        public string Name { get; set; } = "";
+        public string Note { get; set; } = "";
+    }
+}

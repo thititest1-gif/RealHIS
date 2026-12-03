@@ -16,75 +16,36 @@
 @code {
     private bool _isNavigating = true;
     private int _navigationVersion;
-
-    protected override void OnInitialized()
-    {
-        Navigation.LocationChanged += HandleLocationChanged;
-    }
-
+    protected override void OnInitialized() => Navigation.LocationChanged += HandleLocationChanged;
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
-        if (firstRender)
-        {
-            await HideInitialSkeletonAsync();
-        }
+        if (firstRender) await HideInitialSkeletonAsync();
     }
-
     private async void HandleLocationChanged(object? sender, Microsoft.AspNetCore.Components.Routing.LocationChangedEventArgs e)
     {
         var version = Interlocked.Increment(ref _navigationVersion);
-        await InvokeAsync(() =>
-        {
-            _isNavigating = true;
-            StateHasChanged();
-        });
+        await InvokeAsync(() => { _isNavigating = true; StateHasChanged(); });
         await Task.Delay(280);
-        if (version == _navigationVersion)
-        {
-            await InvokeAsync(() =>
-            {
-                _isNavigating = false;
-                StateHasChanged();
-            });
-        }
+        if (version == _navigationVersion) await InvokeAsync(() => { _isNavigating = false; StateHasChanged(); });
     }
-
     private async Task HideInitialSkeletonAsync()
     {
         var version = _navigationVersion;
         await Task.Delay(280);
-        if (version == _navigationVersion)
-        {
-            _isNavigating = false;
-            StateHasChanged();
-        }
+        if (version == _navigationVersion) { _isNavigating = false; StateHasChanged(); }
     }
-
-    public void Dispose()
-    {
-        Navigation.LocationChanged -= HandleLocationChanged;
-    }
-
+    public void Dispose() => Navigation.LocationChanged -= HandleLocationChanged;
     private string CurrentPage => new Uri(Navigation.Uri).AbsolutePath switch
     {
-        "/" => "dashboard",
-        "/assessment" => "assessment",
-        "/documents" => "documents",
-        "/nursing-care" => "nursing-care",
-        "/health-assessment" => "health-assessment",
-        "/workspace" => "workspace",
-        _ => "content"
+        "/" => "dashboard", "/assessment" => "assessment", "/documents" => "documents",
+        "/health-assessment" => "health-assessment", "/workspace" => "workspace",
+        "/nursing-care" => "nursing-care", _ => "content"
     };
     private bool IsDoctorStationPage => CurrentPage is "workspace" or "assessment" or "documents" or "health-assessment" or "nursing-care";
-
     private string PageTitle => CurrentPage switch
     {
-        "dashboard" => "หน้าหลัก",
-        "assessment" => "ฟอร์มประเมิน",
-        "documents" => "เอกสารผู้ป่วย",
-        "nursing-care" => "การพยาบาล",
-        "health-assessment" => "Health Assessment",
-        _ => "ตรวจผู้ป่วยใน"
+        "dashboard" => "หน้าหลัก", "assessment" => "ฟอร์มประเมิน", "documents" => "เอกสารผู้ป่วย",
+        "health-assessment" => "Health Assessment", "nursing-care" => "การพยาบาล", _ => "ตรวจผู้ป่วยใน"
     };
     [Inject] private NavigationManager Navigation { get; set; } = default!;
 }

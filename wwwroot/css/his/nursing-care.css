@@ -1,0 +1,805 @@
+/* Nursing Care — compact HIS layout */
+.his-main-content:has(.nursing-care-page){
+  min-width:0;
+  min-height:calc(100vh - 54px);
+  padding:0!important;
+  overflow-x:clip;
+  background:#f4f6f7;
+}
+.nursing-care-page{
+  width:100%;
+  min-width:0;
+  min-height:calc(100vh - 54px);
+  margin:0!important;
+  padding:0!important;
+  color:#20272d;
+  font-family:"Sarabun",sans-serif;
+}
+.nursing-care-content{
+  position:relative;
+  top:-50px;
+  display:grid;
+  grid-template-columns:200px minmax(420px,1fr) minmax(350px,390px);
+  align-items:start;
+  gap:10px;
+  width:100%;
+  min-width:0;
+  min-height:calc(100vh - 112px);
+  margin:0;
+  padding:2px 14px 24px 12px;
+  box-sizing:border-box;
+  background:#f4f6f7;
+}
+
+/* Left: keep the original shared PatientProfile styling from nursing-workspace.css */
+.nursing-care-patient{
+  grid-column:1;
+  grid-row:1;
+  min-width:0;
+}
+
+/* Center: toolbar and record table in one block */
+.nursing-care-center-block{
+  grid-column:2;
+  grid-row:1;
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+  min-height:calc(100vh - 128px);
+  overflow:hidden;
+  border:1px solid #d5dde3;
+  border-radius:4px;
+  background:#fff;
+}
+.nursing-care-toolbar{
+  position:static;
+  display:flex;
+  flex:0 0 40px;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  min-width:0;
+  height:40px;
+  padding:0 9px;
+  border:0;
+  border-bottom:1px solid #dce2e6;
+  background:#fff;
+}
+.nursing-care-toolbar-actions{display:flex;align-items:center;gap:4px;min-width:0}
+.nursing-care-toolbar-actions button{
+  display:grid;
+  place-items:center;
+  width:29px;
+  height:29px;
+  padding:0;
+  border:1px solid transparent;
+  border-radius:3px;
+  background:transparent;
+  color:#39464e;
+  cursor:pointer;
+}
+.nursing-care-toolbar-actions button:hover{
+  border-color:#d5e0e7;
+  background:#f1f5f7;
+  color:#263f50;
+}
+.nursing-care-toolbar-actions button:nth-child(3){
+  color:#456f8b;
+}
+.nursing-care-toolbar-actions .lucide-icon{
+  display:block;
+  width:17px;
+  height:17px;
+  background-color:currentColor;
+  mask:var(--lucide-icon) center/contain no-repeat;
+  -webkit-mask:var(--lucide-icon) center/contain no-repeat;
+}
+.nursing-care-toolbar-divider{
+  height:21px;
+  margin:0 3px;
+  border-left:1px solid #dce2e6;
+}
+.nursing-care-save-status{
+  flex:0 0 auto;
+  color:#68747d;
+  font-size:10px;
+}
+.nursing-care-records{
+  flex:1 1 auto;
+  min-width:0;
+  min-height:0;
+  overflow:auto;
+  border:0;
+  background:#fff;
+}
+.nursing-care-record-table,
+.nursing-care-staff-table{
+  width:100%;
+  border-collapse:collapse;
+  table-layout:fixed;
+  font-family:"Sarabun",sans-serif;
+}
+.nursing-care-record-table th{
+  height:34px;
+  padding:5px 8px;
+  border:0;
+  border-bottom:1px solid #d5dde3;
+  background:#f1f4f6;
+  color:#252d33;
+  font-size:10px;
+  font-weight:600;
+  text-align:left;
+  white-space:nowrap;
+}
+.nursing-care-record-table td{
+  height:34px;
+  padding:5px 8px;
+  border:0;
+  border-bottom:1px solid #e5e9ec;
+  background:#fff;
+  color:#303a41;
+  font-size:10px;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.nursing-care-record-table tbody tr{cursor:pointer}
+.nursing-care-record-table tbody tr.selected td{background:#eaf1f5;color:#172b38}
+.nursing-care-record-table tbody tr:not(.selected):hover td{background:#f6f8f9}
+.nursing-care-record-table th:nth-child(1){width:23%}
+.nursing-care-record-table th:nth-child(2){width:31%}
+.nursing-care-record-table th:nth-child(3){width:20%}
+.nursing-care-record-table th:nth-child(4){width:26%}
+
+/* Right: nursing record form */
+.nursing-care-detail{
+  grid-column:3;
+  grid-row:1;
+  min-width:0;
+  min-height:calc(100vh - 128px);
+  overflow:auto;
+  border:1px solid #d5dde3;
+  border-radius:4px;
+  background:#fff;
+}
+.nursing-care-form{
+  display:flex;
+  flex-direction:column;
+  gap:9px;
+  min-width:0;
+  padding:11px;
+}
+.nursing-care-entry-row{
+  display:grid;
+  grid-template-columns:88px minmax(0,1fr);
+  align-items:center;
+  gap:7px;
+  min-width:0;
+}
+.nursing-care-entry-row>label,
+.nursing-care-note-actions>span{
+  color:#333e46;
+  font-size:10px;
+  font-weight:500;
+}
+.nursing-care-entry-row input,
+.nursing-care-entry-row select,
+.nursing-care-note-row textarea,
+.nursing-care-staff-table input{
+  width:100%;
+  min-width:0;
+  box-sizing:border-box;
+  border:1px solid #cfd8de;
+  border-radius:3px;
+  outline:0;
+  background:#fff;
+  color:#26343d;
+  font:11px "Sarabun",sans-serif;
+}
+.nursing-care-entry-row input,
+.nursing-care-entry-row select{
+  height:30px;
+  padding:4px 7px;
+}
+.nursing-care-entry-row input:focus,
+.nursing-care-entry-row select:focus,
+.nursing-care-note-row textarea:focus,
+.nursing-care-staff-table input:focus{
+  border-color:#7899ad;
+  box-shadow:0 0 0 1px rgba(69,111,139,.08);
+}
+.nursing-care-note-row{
+  display:grid;
+  grid-template-columns:88px minmax(0,1fr);
+  align-items:start;
+  gap:7px;
+  min-width:0;
+}
+.nursing-care-note-actions{
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  gap:6px;
+}
+.nursing-care-note-actions>span{padding-top:4px}
+.nursing-care-note-row textarea{
+  min-height:112px;
+  height:112px;
+  padding:7px;
+  resize:vertical;
+  line-height:1.5;
+}
+.nursing-care-voice-button{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  min-height:27px;
+  padding:3px 6px;
+  border:1px solid #cfd8de;
+  border-radius:3px;
+  background:#fff;
+  color:#456f8b;
+  font:10px "Sarabun",sans-serif;
+  cursor:pointer;
+}
+.nursing-care-voice-button:hover{background:#f1f5f7}
+.nursing-care-voice-button .lucide-icon{
+  width:15px;
+  height:15px;
+  background-color:currentColor;
+  mask:var(--lucide-icon) center/contain no-repeat;
+  -webkit-mask:var(--lucide-icon) center/contain no-repeat;
+}
+.nursing-care-staff-section{
+  min-width:0;
+  margin-top:3px;
+  border:1px solid #d5dde3;
+}
+.nursing-care-staff-heading{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  min-height:32px;
+  padding:0 8px;
+  border-bottom:1px solid #dce2e6;
+  background:#f3f6f7;
+}
+.nursing-care-staff-heading strong{
+  color:#252d33;
+  font-size:10px;
+  font-weight:600;
+}
+.nursing-care-staff-actions{display:flex;align-items:center;gap:4px}
+.nursing-care-staff-actions button{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:4px;
+  min-width:25px;
+  height:25px;
+  padding:0 6px;
+  border:0;
+  border-radius:3px;
+  background:transparent;
+  cursor:pointer;
+}
+.nursing-care-staff-actions button:hover{background:#e8edf0}
+.nursing-care-staff-remove{
+  color:#c34a4a;
+  font:10px "Sarabun",sans-serif;
+}
+.nursing-care-staff-remove .lucide-icon{
+  width:14px;
+  height:14px;
+}
+.nursing-care-staff-actions .lucide-icon{
+  width:16px;
+  height:16px;
+  background-color:currentColor;
+  mask:var(--lucide-icon) center/contain no-repeat;
+  -webkit-mask:var(--lucide-icon) center/contain no-repeat;
+}
+.nursing-care-staff-add{color:#287b58}
+.nursing-care-staff-remove{color:#c34a4a}
+.nursing-care-staff-table th{
+  height:29px;
+  padding:4px 7px;
+  border-bottom:1px solid #e1e6e9;
+  background:#fff;
+  color:#333e46;
+  font-size:10px;
+  font-weight:500;
+  text-align:left;
+}
+.nursing-care-staff-table td{height:30px;padding:0}
+.nursing-care-staff-table input{
+  height:29px;
+  padding:3px 6px;
+  border:0;
+  border-radius:0;
+}
+
+/* Responsive layout */
+@media(max-width:1180px){
+  .nursing-care-content{
+    grid-template-columns:200px minmax(300px,1fr) minmax(300px,350px);
+    gap:8px;
+  }
+  .nursing-care-entry-row,.nursing-care-note-row{grid-template-columns:78px minmax(0,1fr);gap:6px}
+  .nursing-care-form{padding:9px}
+}
+@media(max-width:900px){
+  .nursing-care-content{
+    grid-template-columns:200px minmax(0,1fr);
+    grid-template-rows:auto auto;
+  }
+  .nursing-care-patient{grid-column:1;grid-row:1 / 3}
+  .nursing-care-center-block{grid-column:2;grid-row:1;min-height:340px}
+  .nursing-care-detail{grid-column:2;grid-row:2;min-height:0}
+}
+@media(max-width:600px){
+  .nursing-care-content{
+    grid-template-columns:minmax(0,1fr);
+    grid-template-rows:auto auto auto;
+    padding:10px;
+  }
+  .nursing-care-patient{grid-column:1;grid-row:1;position:static;width:100%;max-width:none}
+  .nursing-care-center-block{grid-column:1;grid-row:2;min-height:280px}
+  .nursing-care-detail{grid-column:1;grid-row:3}
+}
+
+/* Neutral Lucide icon tone */
+.nursing-care-page .lucide-icon{
+  background-color:#68747c!important;
+}
+
+/* Staff controls: clean Lucide icons without button frames or backgrounds */
+.nursing-care-staff-actions{
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  padding:0;
+  border:0;
+  border-radius:0;
+  background:transparent;
+}
+.nursing-care-staff-actions button{
+  display:grid;
+  place-items:center;
+  width:22px;
+  min-width:22px;
+  height:22px;
+  padding:0;
+  border:0;
+  border-radius:0;
+  background:transparent!important;
+  color:#68747c;
+  cursor:pointer;
+}
+.nursing-care-staff-actions button + button{
+  margin:0;
+  border:0;
+}
+.nursing-care-staff-actions button:hover{
+  background:transparent!important;
+  color:#34434d;
+}
+.nursing-care-staff-actions button .lucide-icon{
+  display:block;
+  width:17px;
+  height:17px;
+  background-color:currentColor!important;
+  mask:var(--lucide-icon) center/contain no-repeat;
+  -webkit-mask:var(--lucide-icon) center/contain no-repeat;
+}
+.nursing-care-staff-actions .nursing-care-staff-add,
+.nursing-care-staff-actions .nursing-care-staff-remove{
+  color:#68747c;
+}
+
+
+/* Final visual polish — keep the three-column HIS structure and shared patient card */
+.nursing-care-center-block,
+.nursing-care-detail{
+  border:1px solid #d8e0e5;
+  border-radius:5px;
+  box-shadow:0 1px 2px rgba(24,39,50,.035);
+}
+.nursing-care-toolbar{
+  min-height:42px;
+  flex-basis:42px;
+  height:42px;
+  padding:0 10px;
+  background:#fbfcfd;
+}
+.nursing-care-toolbar-actions{
+  gap:5px;
+}
+.nursing-care-toolbar-actions button{
+  width:30px;
+  height:30px;
+  color:#596873;
+  transition:background-color .12s ease,color .12s ease;
+}
+.nursing-care-toolbar-actions button:hover{
+  border-color:transparent;
+  border-radius:4px;
+  background:#edf2f5;
+  color:#304d60;
+}
+.nursing-care-toolbar-actions button:nth-child(3){
+  color:#456f8b;
+}
+.nursing-care-save-status{
+  padding:3px 7px;
+  border-radius:3px;
+  background:#f1f5f3;
+  color:#587365;
+  font-size:10px;
+}
+.nursing-care-record-table th{
+  position:sticky;
+  top:0;
+  z-index:1;
+  height:36px;
+  padding:6px 9px;
+  background:#f3f6f8;
+  color:#35424a;
+  font-size:10.5px;
+  letter-spacing:.05px;
+}
+.nursing-care-record-table td{
+  height:36px;
+  padding:6px 9px;
+  color:#3d484f;
+  font-size:10.5px;
+}
+.nursing-care-record-table tbody tr.selected td{
+  background:#eaf1f5;
+  color:#263f50;
+}
+.nursing-care-record-table tbody tr.selected td:first-child{
+  box-shadow:inset 3px 0 #6f91a6;
+}
+.nursing-care-detail{
+  background:#fff;
+}
+.nursing-care-form{
+  gap:11px;
+  padding:13px 12px;
+}
+.nursing-care-entry-row,
+.nursing-care-note-row{
+  column-gap:9px;
+}
+.nursing-care-entry-row>label,
+.nursing-care-note-actions>span{
+  color:#39464e;
+  font-size:10.5px;
+}
+.nursing-care-entry-row input,
+.nursing-care-entry-row select,
+.nursing-care-note-row textarea,
+.nursing-care-staff-table input{
+  border-color:#d2dbe1;
+  background:#fff;
+  color:#26343d;
+  transition:border-color .12s ease,box-shadow .12s ease;
+}
+.nursing-care-entry-row input,
+.nursing-care-entry-row select{
+  height:31px;
+  padding:5px 8px;
+}
+.nursing-care-entry-row input:focus,
+.nursing-care-entry-row select:focus,
+.nursing-care-note-row textarea:focus,
+.nursing-care-staff-table input:focus{
+  border-color:#7899ad;
+  box-shadow:0 0 0 2px rgba(69,111,139,.09);
+}
+.nursing-care-note-row textarea{
+  min-height:120px;
+  height:120px;
+  padding:8px 9px;
+  line-height:1.6;
+}
+.nursing-care-voice-button{
+  min-height:28px;
+  border-color:#d4dde3;
+  background:#f9fbfc;
+  color:#526d7e;
+}
+.nursing-care-voice-button:hover{
+  background:#edf3f6;
+}
+.nursing-care-staff-section{
+  margin-top:2px;
+  overflow:hidden;
+  border:1px solid #d8e0e5;
+  border-radius:4px;
+}
+.nursing-care-staff-heading{
+  min-height:34px;
+  padding:0 9px;
+  border-bottom:1px solid #e0e6ea;
+  background:#f5f7f8;
+}
+.nursing-care-staff-heading strong{
+  color:#35424a;
+  font-size:10.5px;
+}
+.nursing-care-staff-table th{
+  height:30px;
+  padding:5px 8px;
+  background:#fbfcfd;
+  color:#59656d;
+  font-size:10px;
+}
+.nursing-care-staff-table td{
+  border-top:1px solid #edf0f2;
+}
+.nursing-care-staff-table input{
+  height:31px;
+  padding:4px 8px;
+}
+
+
+
+
+
+
+/* Staff table: clearly separated columns, header and editable cells */
+.nursing-care-staff-table{
+  border-collapse:separate;
+  border-spacing:0;
+  table-layout:fixed;
+}
+.nursing-care-staff-table thead th{
+  height:32px;
+  padding:6px 9px;
+  border-bottom:1px solid #cbd5dc;
+  background:#eaf0f4;
+  color:#263943;
+  font-size:11px;
+  font-weight:600;
+}
+.nursing-care-staff-table th:first-child,
+.nursing-care-staff-table td:first-child{
+  width:46%;
+  border-right:1px solid #d8e0e5;
+}
+.nursing-care-staff-table th:last-child,
+.nursing-care-staff-table td:last-child{
+  width:54%;
+}
+.nursing-care-staff-table tbody tr td{
+  height:38px;
+  padding:4px 6px;
+  border-bottom:1px solid #e1e7eb;
+  background:#fff;
+}
+.nursing-care-staff-table tbody tr:last-child td{
+  border-bottom:0;
+}
+.nursing-care-staff-table tbody tr:focus-within td{
+  background:#f8fbfd;
+}
+.nursing-care-staff-table input{
+  display:block;
+  width:100%;
+  height:30px;
+  padding:4px 8px;
+  border:1px solid #cbd6dd;
+  border-radius:3px;
+  background:#fff;
+  color:#26343d;
+  font:11px "Sarabun",sans-serif;
+}
+.nursing-care-staff-table input::placeholder{
+  color:#89969e;
+}
+.nursing-care-staff-table input:focus{
+  border-color:#7899ad;
+  outline:0;
+  box-shadow:0 0 0 2px rgba(69,111,139,.10);
+}
+
+
+/* Flatten staff table: avoid input boxes nested inside the staff panel */
+.nursing-care-staff-section{
+  border:1px solid #d8e0e5;
+  border-radius:3px;
+  box-shadow:none;
+}
+.nursing-care-staff-heading{
+  background:#f7f9fa;
+}
+.nursing-care-staff-table thead th{
+  background:#fff;
+  border-bottom:1px solid #d8e0e5;
+  color:#3d4a52;
+}
+.nursing-care-staff-table th:first-child,
+.nursing-care-staff-table td:first-child{
+  border-right:1px solid #e1e7eb;
+}
+.nursing-care-staff-table tbody tr td{
+  padding:0 8px;
+  background:#fff;
+  border-bottom:1px solid #e7ecef;
+}
+.nursing-care-staff-table input{
+  height:34px;
+  padding:4px 2px;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  box-shadow:none;
+}
+.nursing-care-staff-table input:focus{
+  border:0;
+  border-radius:0;
+  outline:0;
+  background:#f8fafb;
+  box-shadow:inset 0 -2px #7899ad;
+}
+.nursing-care-staff-table tbody tr:focus-within td{
+  background:#fff;
+}
+
+
+/* Compact staff rows and input height */
+.nursing-care-staff-table thead th{
+  height:26px;
+  padding:3px 8px;
+}
+.nursing-care-staff-table tbody tr td{
+  height:27px;
+  padding:0 8px;
+}
+.nursing-care-staff-table input{
+  height:24px;
+  min-height:24px;
+  padding:2px 2px;
+  line-height:20px;
+}
+
+
+/* Activity selector: searchable HIS-style code/name dropdown table */
+.nursing-activity-combobox{
+  position:relative;
+  width:100%;
+  min-width:0;
+}
+.nursing-activity-input-wrap{
+  position:relative;
+  display:flex;
+  align-items:center;
+  width:100%;
+}
+.nursing-activity-input-wrap input{
+  width:100%;
+  height:30px;
+  min-height:30px;
+  padding:5px 34px 5px 9px;
+  border:1px solid #cbd6dd;
+  border-radius:3px;
+  background:#fff;
+  color:#26343d;
+  font:11px "Sarabun",sans-serif;
+}
+.nursing-activity-input-wrap input:focus{
+  border-color:#7899ad;
+  outline:0;
+  box-shadow:0 0 0 2px rgba(69,111,139,.10);
+}
+.nursing-activity-input-wrap input::-webkit-search-cancel-button{
+  display:none;
+}
+.nursing-activity-toggle{
+  position:absolute;
+  top:0;
+  right:0;
+  display:grid;
+  place-items:center;
+  width:30px;
+  height:30px;
+  padding:0;
+  border:0;
+  background:transparent;
+  color:#56636b;
+  cursor:pointer;
+  font-size:0;
+}
+.nursing-activity-toggle::after{
+  content:"";
+  width:7px;
+  height:7px;
+  margin-top:-4px;
+  border-right:1.5px solid currentColor;
+  border-bottom:1.5px solid currentColor;
+  transform:rotate(45deg);
+}
+.nursing-activity-table-wrap{
+  position:absolute;
+  top:calc(100% + 3px);
+  left:0;
+  z-index:100;
+  width:100%;
+  max-height:260px;
+  overflow:auto;
+  border:1px solid #cbd6dd;
+  background:#fff;
+  box-shadow:0 4px 10px rgba(0,0,0,.12);
+}
+.nursing-activity-table{
+  width:100%;
+  border-collapse:collapse;
+  color:#26343d;
+  font:11px "Sarabun",sans-serif;
+}
+.nursing-activity-table th,
+.nursing-activity-table td{
+  padding:6px 9px;
+  border-bottom:1px solid #e3e8eb;
+  text-align:left;
+  vertical-align:top;
+}
+.nursing-activity-table th{
+  position:sticky;
+  top:0;
+  z-index:1;
+  background:#f1f4f6;
+  color:#34434d;
+  font-weight:600;
+}
+.nursing-activity-table th:first-child,
+.nursing-activity-table td:first-child{
+  width:72px;
+  white-space:nowrap;
+}
+.nursing-activity-table tbody tr{
+  cursor:pointer;
+}
+.nursing-activity-table tbody tr:hover{
+  background:#eaf4fb;
+}
+.nursing-activity-empty{
+  color:#78838b;
+  text-align:center!important;
+  cursor:default;
+}
+
+/* Narrow the activity code column slightly */
+.nursing-activity-table th:first-child,
+.nursing-activity-table td:first-child{
+  width:54px;
+}
+
+/* Match the dropdown chevron used by other HIS fields */
+.nursing-activity-toggle::after{
+  width:12px;
+  height:12px;
+  margin:0;
+  border:0;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%235b6b78' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;
+  background-position:center;
+  transform:none;
+}
+
+
+/* Precisely center the activity dropdown chevron inside its toggle */
+.nursing-activity-toggle::after{
+  display:block;
+  position:absolute;
+  top:50%;
+  left:50%;
+  width:12px;
+  height:12px;
+  margin:0;
+  transform:translate(-50%,-50%);
+  background-position:center;
+}

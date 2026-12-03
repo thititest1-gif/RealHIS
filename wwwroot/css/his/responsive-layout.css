@@ -1,4 +1,4 @@
-﻿/* 90 - Responsive Layout: tablet and mobile behavior across pages */
+/* 90 - Responsive Layout: tablet and mobile behavior across pages */
 
 /* ==========================================================
    HIS responsive layout
@@ -35,7 +35,6 @@ html, body, .his-main-content,
 .assessment-page,
 .patient-documents,
 .patient-workspace,
-.nursing-care-workspace,
 .health-assessment-workspace,
 .doctor-station-page {
     box-sizing: border-box;
@@ -242,7 +241,6 @@ html, body, .his-main-content,
     .patient-documents,
     .doctor-station-page,
     .his-main-content .patient-workspace,
-    .nursing-care-workspace,
     .health-assessment-workspace {
         width: 100% !important;
         max-width: 100% !important;
@@ -513,25 +511,7 @@ html, body, .his-main-content,
         grid-template-columns: minmax(0, 1fr) !important;
         gap: 4px;
     }
-
-    .nursing-care-workspace {
-        grid-template-columns: minmax(0, 1fr) !important;
-        gap: 8px;
-    }
-
-    .nursing-care-panel,
-    .nursing-record-list,
-    .nursing-note-editor {
-        min-width: 0;
-        max-width: 100%;
-    }
-
-    .nursing-record-list {
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
-    }
-
-    /* Common form controls */
+/* Common form controls */
     .patient-columns,
     .patient-column,
     .data-card,
@@ -912,12 +892,7 @@ html, body, .his-main-content,
 
     .assessment-document-scroll,
     .documents-gallery-panel,
-    .nursing-record-list {
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
-    }
-
-    .doctor-station-tabs-shell {
+.doctor-station-tabs-shell {
         min-width: 0 !important;
         max-width: 100% !important;
     }
