@@ -5532,3 +5532,282 @@
 .health-assessment-workspace .ha-assessment-sheet .lucide-icon {
   background-color: #68747c !important;
 }
+
+
+/* Health Assessment — organize the upper workspace */
+.health-assessment-workspace .health-assessment-panel {
+  gap: 10px;
+}
+
+.health-assessment-workspace .ha-page-tabs {
+  display: flex;
+  align-items: end;
+  flex-wrap: nowrap;
+  gap: 4px;
+  min-height: 36px;
+  padding: 0 2px;
+  border-bottom: 1px solid #cfd6dc;
+}
+
+.health-assessment-workspace .ha-page-tabs button {
+  min-height: 32px;
+  padding: 5px 13px;
+  border: 1px solid transparent;
+  border-bottom: 0;
+  border-radius: 3px 3px 0 0;
+  background: transparent;
+  color: #252b30 !important;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.health-assessment-workspace .ha-page-tabs button:hover {
+  background: #f1f4f6;
+}
+
+.health-assessment-workspace .ha-page-tabs button.active {
+  position: relative;
+  z-index: 1;
+  border-color: #cfd6dc;
+  border-bottom: 1px solid #fff;
+  margin-bottom: -1px;
+  background: #fff;
+  color: #111 !important;
+  font-weight: 700;
+}
+
+.health-assessment-workspace .ha-top-layout {
+  grid-template-columns: minmax(0, 1fr) 108px;
+  gap: 10px;
+  align-items: stretch;
+}
+
+.health-assessment-workspace .ha-document-area {
+  height: 316px;
+  box-shadow: none;
+}
+
+.health-assessment-workspace .ha-document-toolbar {
+  min-height: 42px;
+  flex-wrap: nowrap;
+  gap: 8px;
+  padding-right: 8px;
+}
+
+.health-assessment-workspace .ha-document-toolbar > strong {
+  flex: 0 0 auto;
+  padding: 0 14px;
+}
+
+.health-assessment-workspace .ha-document-toolbar > label {
+  flex: 0 0 auto;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.health-assessment-workspace .ha-document-toolbar input[type="datetime-local"] {
+  width: 190px;
+  max-width: none;
+}
+
+.health-assessment-workspace .ha-icon-tools {
+  flex: 0 0 auto;
+  gap: 2px;
+}
+
+.health-assessment-workspace .ha-icon-tools button {
+  width: 27px;
+  height: 27px;
+}
+
+.health-assessment-workspace .ha-document-content {
+  grid-template-columns: minmax(180px, 220px) minmax(0, 1fr);
+}
+
+.health-assessment-workspace .ha-document-list {
+  background: #fbfcfd;
+}
+
+.health-assessment-workspace .ha-document-item input {
+  min-height: 34px;
+  padding: 7px 10px;
+}
+
+.health-assessment-workspace .ha-document-content > textarea {
+  padding: 12px 14px;
+}
+
+.health-assessment-workspace .ha-score-list {
+  height: 316px;
+  align-self: stretch;
+  box-shadow: none;
+}
+
+.health-assessment-workspace .ha-score-list button {
+  flex: 1 1 0;
+  min-height: 28px;
+  padding: 3px 5px;
+  line-height: 1.25;
+}
+
+.health-assessment-workspace .ha-pain-section {
+  box-shadow: none;
+}
+
+.health-assessment-workspace .ha-pain-heading {
+  min-height: 38px;
+  padding: 0 10px;
+}
+
+.health-assessment-workspace .ha-pain-labels {
+  padding-top: 7px;
+  padding-bottom: 6px;
+  background: #f8fafb;
+}
+
+.health-assessment-workspace .ha-pain-list {
+  padding: 4px 0 6px;
+}
+
+.health-assessment-workspace .ha-pain-entry {
+  padding: 2px 0;
+}
+
+.health-assessment-workspace .ha-tabs {
+  margin-top: 1px;
+  margin-bottom: -10px;
+  gap: 3px;
+}
+
+.health-assessment-workspace .ha-tabs button {
+  min-width: 82px;
+  padding: 6px 16px;
+  border-radius: 3px 3px 0 0;
+}
+
+.health-assessment-workspace .ha-assessment-sheet {
+  padding: 10px;
+  box-shadow: none;
+}
+
+@media (max-width: 1100px) {
+  .health-assessment-workspace .ha-document-toolbar {
+    flex-wrap: wrap;
+  }
+
+  .health-assessment-workspace .ha-icon-tools {
+    margin-left: auto;
+  }
+}
+
+@media (max-width: 760px) {
+  .health-assessment-workspace .ha-top-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .health-assessment-workspace .ha-document-area {
+    height: 316px;
+  }
+
+  .health-assessment-workspace .ha-score-list {
+    height: auto;
+  }
+}
+
+@media (max-width: 620px) {
+  .health-assessment-workspace .ha-document-toolbar {
+    flex-wrap: wrap;
+  }
+
+  .health-assessment-workspace .ha-page-tabs {
+    overflow-x: auto;
+  }
+}
+
+
+/* Match Nursing: patient profile starts at the workspace content top */
+.health-assessment-workspace .ha-workspace-content .nursing-patient-only {
+  margin-top: 0 !important;
+}
+
+
+/* Fine-tune patient card to sit 40px higher */
+.health-assessment-workspace .ha-workspace-content .nursing-patient-only {
+  margin-top: -40px !important;
+}
+
+
+/* Move patient card another 20px upward */
+.health-assessment-workspace .ha-workspace-content .nursing-patient-only {
+  margin-top: -60px !important;
+}
+
+
+/* Move patient card another 40px upward */
+.health-assessment-workspace .ha-workspace-content .nursing-patient-only {
+  margin-top: -100px !important;
+}
+
+
+/* Fine adjustment: lower patient card by 5px */
+.health-assessment-workspace .ha-workspace-content .nursing-patient-only {
+  margin-top: -95px !important;
+}
+
+
+/* Shift the Health Assessment main workspace slightly left */
+.health-assessment-workspace .health-assessment-panel.nursing-workspace-main {
+  position: relative;
+  left: -10px;
+}
+
+
+/* Shift Health Assessment patient card left */
+.health-assessment-workspace .ha-workspace-content .nursing-patient-only {
+  transform: translateX(-10px);
+}
+
+
+/* Move Health Assessment main workspace 10px further left */
+.health-assessment-workspace .health-assessment-panel.nursing-workspace-main {
+  left: -20px;
+}
+
+
+/* Expand the Health Assessment panel by 10px without shifting it further */
+.health-assessment-workspace .health-assessment-panel.nursing-workspace-main {
+  left: -10px;
+  width: calc(100% + 10px);
+}
+
+
+/* Extend the Health Assessment panel to the right as well */
+.health-assessment-workspace .health-assessment-panel.nursing-workspace-main {
+  left: -10px;
+  width: calc(100% + 20px);
+}
+
+
+/* Widen Health Assessment panel another 10px toward the right */
+.health-assessment-workspace .health-assessment-panel.nursing-workspace-main {
+  width: calc(100% + 30px);
+}
+
+
+/* Let the Health Assessment panel reach the right edge of the page */
+.health-assessment-workspace .ha-workspace-content {
+  padding-right: 0;
+}
+.health-assessment-workspace .health-assessment-panel.nursing-workspace-main {
+  left: -10px;
+  width: calc(100% + 10px);
+  box-sizing: border-box;
+}
+
+
+/* Expand Health Assessment panel 10px further to the left, keeping right edge fixed */
+.health-assessment-workspace .health-assessment-panel.nursing-workspace-main {
+  left: -20px;
+  width: calc(100% + 20px);
+}

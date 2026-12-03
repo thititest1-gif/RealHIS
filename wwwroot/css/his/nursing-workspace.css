@@ -3004,3 +3004,186 @@
   }
 }
 
+
+
+
+/* Workspace composition: spacing and alignment only */
+.nursing-workspace-content {
+  column-gap: 18px;
+}
+
+.workspace-main-actions {
+  flex-wrap: wrap;
+  row-gap: 6px;
+  column-gap: 7px;
+}
+
+.workspace-columns {
+  column-gap: 12px;
+}
+
+.workspace-column {
+  gap: 11px;
+}
+
+.ws-card {
+  padding: 9px;
+}
+
+.ws-card-heading {
+  gap: 7px;
+  margin-bottom: 8px;
+}
+
+.ws-two-fields {
+  column-gap: 8px;
+  row-gap: 7px;
+}
+
+.ws-field-label {
+  margin-top: 8px;
+}
+
+.ws-fields-bottom {
+  margin-top: 8px;
+}
+
+.ws-vitals {
+  column-gap: 6px;
+  row-gap: 6px;
+}
+
+.ws-history-row {
+  gap: 6px;
+  padding: 4px 0;
+}
+
+@media (max-width: 1150px) {
+  .nursing-workspace-content {
+    column-gap: 18px;
+  }
+  .workspace-columns {
+    column-gap: 10px;
+  }
+}
+
+/* Increase breathing room between patient profile and workspace */
+.nursing-workspace-content {
+  column-gap: 32px;
+}
+
+@media (max-width: 1150px) {
+  .nursing-workspace-content {
+    column-gap: 22px;
+  }
+}
+
+
+/* PI / PE action button colors */
+.ws-btn-opd-pi {
+  background: #0f766e;
+}
+.ws-btn-opd-pi:hover {
+  background: #0b625c;
+}
+.ws-btn-opd-pe {
+  background: #4967a8;
+}
+.ws-btn-opd-pe:hover {
+  background: #3b568f;
+}
+
+/* Keep PI and PE action buttons visually consistent */
+.ws-btn-opd-pi,
+.ws-btn-opd-pe {
+  background: #0f766e;
+}
+.ws-btn-opd-pi:hover,
+.ws-btn-opd-pe:hover {
+  background: #0b625c;
+}
+
+
+/* Nursing workspace: restrained shared action palette */
+.nursing-workspace-page .ws-btn-primary,
+.nursing-workspace-page .ws-btn-green,
+.nursing-workspace-page .ws-doctor-actions .ws-btn-consult,
+.nursing-workspace-page .ws-btn-opd-pi,
+.nursing-workspace-page .ws-btn-opd-pe {
+  background: #176b70 !important;
+  border-color: #176b70 !important;
+  color: #fff !important;
+}
+.nursing-workspace-page .ws-btn-primary:hover,
+.nursing-workspace-page .ws-btn-green:hover,
+.nursing-workspace-page .ws-doctor-actions .ws-btn-consult:hover,
+.nursing-workspace-page .ws-btn-opd-pi:hover,
+.nursing-workspace-page .ws-btn-opd-pe:hover {
+  background: #12585c !important;
+  border-color: #12585c !important;
+}
+.nursing-workspace-page .workspace-main-actions .ws-btn-danger,
+.nursing-workspace-page .ws-confirm-back {
+  background: #737d85 !important;
+  border-color: #737d85 !important;
+}
+.nursing-workspace-page .ws-delete,
+.nursing-workspace-page .ws-confirm-submit {
+  background: #c44747 !important;
+  border-color: #c44747 !important;
+}
+
+
+/* Revert the unified workspace action palette */
+.nursing-workspace-page .ws-btn-primary,
+.nursing-workspace-page .ws-doctor-actions .ws-btn-primary {
+  background: #1976d2 !important;
+  border-color: #1976d2 !important;
+}
+.nursing-workspace-page .ws-btn-green,
+.nursing-workspace-page .ws-doctor-actions .ws-btn-green {
+  background: #2e7d32 !important;
+  border-color: #2e7d32 !important;
+}
+.nursing-workspace-page .ws-doctor-actions .ws-btn-consult {
+  background: #6a4c93 !important;
+  border-color: #6a4c93 !important;
+}
+.nursing-workspace-page .ws-btn-opd-pi,
+.nursing-workspace-page .ws-btn-opd-pe {
+  background: #0f766e !important;
+  border-color: #0f766e !important;
+}
+.nursing-workspace-page .workspace-main-actions .ws-btn-danger,
+.nursing-workspace-page .ws-confirm-back {
+  background: #68737d !important;
+  border-color: #68737d !important;
+}
+.nursing-workspace-page .ws-delete,
+.nursing-workspace-page .ws-confirm-submit {
+  background: #d32f2f !important;
+  border-color: #d32f2f !important;
+}
+
+
+/* Nudge the nursing patient card slightly left without moving the workspace */
+.nursing-workspace-page .nursing-patient-only {
+  transform: translateX(-8px);
+}
+
+/* Fine-tune patient card position: 2px further left */
+.nursing-workspace-page .nursing-patient-only {
+  transform: translateX(-10px);
+}
+
+
+/* Bring the center and right workspace columns closer to the patient card */
+.nursing-workspace-page .nursing-workspace-content {
+  column-gap: 22px;
+}
+
+
+/* Tighten the patient-to-workspace spacing a little further */
+.nursing-workspace-page .nursing-workspace-content {
+  column-gap: 16px;
+}

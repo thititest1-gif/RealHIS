@@ -1377,3 +1377,94 @@
   font: 13px "Sarabun", sans-serif;
   text-align: center;
 }
+
+
+/* Keep Assessment list aligned when the main sidebar collapses */
+.doctor-station-page > .assessment-page .assessment-list-panel {
+  left: 232px !important;
+}
+#nav-toggle:checked ~ .doctor-station-page > .assessment-page .assessment-list-panel {
+  left: 82px !important;
+}
+@media (max-width: 620px) {
+  .doctor-station-page > .assessment-page .assessment-list-panel {
+    left: 10px !important;
+  }
+}
+
+
+/* Sidebar toggle lives before .his-main-content in MainLayout */
+#nav-toggle:checked ~ .his-main-content .doctor-station-page > .assessment-page .assessment-list-panel {
+  left: 82px !important;
+}
+
+
+/* Smooth the Assessment list movement with the sidebar toggle */
+.doctor-station-page > .assessment-page .assessment-list-panel {
+  transition: left 0.25s ease !important;
+  will-change: left;
+}
+
+
+/* Move the Assessment form list slightly closer to the left edge */
+.doctor-station-page > .assessment-page .assessment-list-panel {
+  left: 222px !important;
+}
+#nav-toggle:checked ~ .his-main-content .doctor-station-page > .assessment-page .assessment-list-panel {
+  left: 72px !important;
+}
+
+
+/* Revert the latest Assessment list horizontal adjustment */
+.doctor-station-page > .assessment-page .assessment-list-panel {
+  left: 232px !important;
+}
+#nav-toggle:checked ~ .his-main-content .doctor-station-page > .assessment-page .assessment-list-panel {
+  left: 82px !important;
+}
+
+
+/* Bring the right assessment workspace closer to the form list */
+.assessment-page {
+  column-gap: 4px !important;
+}
+
+
+/* Tighten the gap between the assessment list and right workspace further */
+.assessment-page {
+  column-gap: 0 !important;
+}
+
+
+/* Revert the last assessment workspace gap adjustment */
+.assessment-page {
+  column-gap: 4px !important;
+}
+
+
+/* Shift the actual assessment document content slightly left */
+.assessment-page .assessment-document-scroll .assessment-paper {
+  transform: translateX(-12px);
+}
+
+
+/* Fine-tune assessment paper position */
+.assessment-page .assessment-document-scroll .assessment-paper {
+  transform: translateX(-20px);
+}
+
+
+/* Revert assessment paper position to its prior 12px shift */
+.assessment-page .assessment-document-scroll .assessment-paper {
+  transform: translateX(-12px);
+}
+
+
+/* Position the assessment workspace, not the paper inside it */
+.assessment-page .assessment-workspace {
+  margin-left: -12px;
+  width: calc(100% + 12px);
+}
+.assessment-page .assessment-document-scroll .assessment-paper {
+  transform: none;
+}

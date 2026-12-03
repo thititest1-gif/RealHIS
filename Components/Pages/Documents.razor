@@ -35,7 +35,7 @@
             <header class="documents-gallery-toolbar">
                 <div class="documents-gallery-heading">
                     <h1>เอกสารผู้ป่วย</h1>
-                    <span>@category · @Filtered.Count รายการ</span>
+                    <span>@(category == "ทั้งหมด" ? "OPD" : category) · @Filtered.Count รายการ</span>
                 </div>
                 <div class="documents-gallery-actions">
                     <button type="button" class="documents-sort-button" @onclick="ToggleSort">
@@ -89,13 +89,31 @@
 
             @if (selectedDocument is not null)
             {
-                <footer class="document-selection">
-                    <div class="document-selection-info">
-                        <NavIcon Icon="file-text" />
-                        <span>@selectedDocument.Date · @selectedDocument.Title</span>
+                <section class="document-detail" aria-live="polite">
+                    <div class="document-detail-heading">
+                        <div class="document-selection-info">
+                            <NavIcon Icon="file-text" />
+                            <strong>@selectedDocument.Title</strong>
+                        </div>
+                        <button type="button" class="document-detail-close" @onclick="CloseSelection" aria-label="ปิดรายละเอียด">×</button>
                     </div>
-                    <button type="button" @onclick="CloseSelection">ปิด</button>
-                </footer>
+                    <div class="document-detail-content">
+                        <div class="document-detail-preview">
+                            <span class="document-detail-paper">
+                                <NavIcon Icon="file-text" />
+                                <strong>@selectedDocument.Title</strong>
+                                <small>ตัวอย่างเอกสาร</small>
+                                <i></i><i></i><i></i><i></i>
+                            </span>
+                        </div>
+                        <div class="document-detail-meta">
+                            <div><span>วันที่เอกสาร</span><strong>@selectedDocument.Date</strong></div>
+                            <div><span>เวลา</span><strong>@selectedDocument.Time</strong></div>
+                            <div><span>ประเภท</span><strong>@CategoryFor(selectedDocument)</strong></div>
+                            <p>รายการนี้เป็นข้อมูลตัวอย่าง ยังไม่มีไฟล์เอกสารต้นฉบับให้เปิดหรือดาวน์โหลด</p>
+                        </div>
+                    </div>
+                </section>
             }
         </section>
     </section>
@@ -108,7 +126,7 @@
     private readonly Category[] Categories =
     {
         new("ผู้ป่วย", 8), new("เอกสารสิทธิ", 1), new("ใบยินยอมผู้ป่วย", 2), new("ใบยินยอม Visit", 1),
-        new("OPD", 4), new("หัตถการ OPD", 2), new("IPD", 3), new("หัตถการ IPD", 1),
+        new("OPD", 5), new("หัตถการ OPD", 2), new("IPD", 3), new("หัตถการ IPD", 1),
         new("ผลแล็บนอก", 1), new("ผลรายการแล็บนอก", 0), new("เอกสารยา", 1), new("เอกสาร Lab นอก รพ.", 0),
         new("เอกสาร Patho นอก รพ.", 0), new("เอกสาร X-Ray นอก รพ.", 0), new("ผ่าตัด", 1), new("วิสัญญี", 1),
         new("Refer Out", 0), new("เอกสาร X-Ray", 0), new("Rehab", 1), new("ผลรังสีรักษาจาก RIS", 0)
@@ -152,12 +170,36 @@
     private string sortOrder = "newest";
     private Document? selectedDocument;
 
+    private static readonly string[] DocumentCategoryMap =
+    {
+        "ผู้ป่วย", "ผู้ป่วย", "ผู้ป่วย", "ผู้ป่วย", "ผู้ป่วย", "ผู้ป่วย", "ผู้ป่วย", "ผู้ป่วย",
+        "เอกสารสิทธิ",
+        "ใบยินยอมผู้ป่วย", "ใบยินยอมผู้ป่วย",
+        "ใบยินยอม Visit",
+        "OPD", "OPD", "OPD", "OPD",
+        "หัตถการ OPD", "หัตถการ OPD",
+        "IPD", "IPD", "IPD",
+        "หัตถการ IPD",
+        "ผลแล็บนอก",
+        "เอกสารยา",
+        "ผ่าตัด",
+        "วิสัญญี",
+        "Rehab"
+    };
+
     private List<Document> Filtered => (sortOrder == "newest"
         ? DocumentItems.OrderByDescending(SortDate)
         : DocumentItems.OrderBy(SortDate))
+        .Where(d => category == "ทั้งหมด" || CategoryFor(d) == category)
         .Where(d => string.IsNullOrWhiteSpace(query) ||
                     (d.Date + " " + d.Time + " " + d.Title).Contains(query, StringComparison.OrdinalIgnoreCase))
         .ToList();
+
+    private string CategoryFor(Document document)
+    {
+        var index = Array.IndexOf(DocumentItems, document);
+        return index >= 0 && index < DocumentCategoryMap.Length ? DocumentCategoryMap[index] : "ผู้ป่วย";
+    }
 
     private static DateTime SortDate(Document document)
     {
