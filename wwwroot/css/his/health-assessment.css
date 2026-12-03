@@ -5811,3 +5811,49 @@
   left: -20px;
   width: calc(100% + 20px);
 }
+
+
+/* Widen Health Assessment panel 10px to the right; keep its left edge fixed */
+.health-assessment-workspace .health-assessment-panel.nursing-workspace-main {
+  left: -20px;
+  width: calc(100% + 30px);
+  box-sizing: border-box;
+}
+
+
+/* Widen Health Assessment panel another 10px to the right */
+.health-assessment-workspace .health-assessment-panel.nursing-workspace-main {
+  left: -20px;
+  width: calc(100% + 40px);
+  box-sizing: border-box;
+}
+
+
+/* Widen Health Assessment panel another 50px to the right */
+.health-assessment-workspace .health-assessment-panel.nursing-workspace-main {
+  left: -20px;
+  width: calc(100% + 90px);
+  box-sizing: border-box;
+}
+
+
+/* Revert right-side widening attempts; restore previous panel size */
+.health-assessment-workspace .health-assessment-panel.nursing-workspace-main {
+  left: -20px;
+  width: calc(100% + 20px);
+  box-sizing: border-box;
+}
+
+
+/* Extend Health Assessment content container into the unused right gutter */
+.health-assessment-workspace .ha-workspace-content {
+  width: calc(100% + 14px) !important;
+  padding-right: 0 !important;
+  box-sizing: border-box;
+}
+
+
+/* Extend Health Assessment content container another 14px to the right */
+.health-assessment-workspace .ha-workspace-content {
+  width: calc(100% + 28px) !important;
+}
