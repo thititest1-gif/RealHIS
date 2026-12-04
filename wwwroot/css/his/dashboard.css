@@ -512,3 +512,23 @@
   .dash-panel-icon { width: 32px; height: 32px; flex-basis: 32px; }
   .quick-grid button span { width: 32px; height: 32px; flex-basis: 32px; }
 }
+
+
+/* Desktop dashboard: use the available screen height instead of leaving a large empty area below */
+@media (min-width: 1251px) {
+    .dashboard-page {
+        display: flex;
+        flex-direction: column;
+        min-height: calc(100vh - 54px);
+    }
+
+    .dashboard-bottom-grid {
+        flex: 1 1 auto;
+        align-content: stretch;
+    }
+
+    .dashboard-bottom-grid > .dashboard-panel {
+        height: 100%;
+        box-sizing: border-box;
+    }
+}

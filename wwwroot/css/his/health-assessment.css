@@ -7294,3 +7294,180 @@
     scroll-behavior: auto !important;
   }
 }
+
+
+
+
+.health-assessment-workspace .ha-document-toolbar > label .ha-required-mark {
+    color: #dc3545 !important;
+}
+
+/* Keep N/A checkbox close to its label */
+.health-assessment-workspace .ha-field.ha-field-check {
+    grid-template-columns: max-content max-content !important;
+    justify-content: start !important;
+    align-items: center !important;
+    column-gap: 8px !important;
+}
+.health-assessment-workspace .ha-field.ha-field-check > label:first-child {
+    text-align: left !important;
+    white-space: nowrap;
+}
+.health-assessment-workspace .ha-field.ha-field-check > input[type="checkbox"] {
+    justify-self: start;
+    margin: 0 !important;
+}
+
+/* N/A row: keep checkbox immediately beside its label */
+.health-assessment-workspace .ha-field.ha-field-check {
+    display: flex !important;
+    flex-direction: row !important;
+    justify-content: flex-start !important;
+    align-items: center !important;
+    gap: 8px !important;
+    width: max-content !important;
+    max-width: 100% !important;
+    min-height: 36px !important;
+}
+.health-assessment-workspace .ha-field.ha-field-check > label:first-child {
+    padding: 0 !important;
+    margin: 0 !important;
+    text-align: left !important;
+    white-space: nowrap !important;
+}
+.health-assessment-workspace .ha-field.ha-field-check > input[type="checkbox"] {
+    flex: 0 0 auto !important;
+    margin: 0 !important;
+}
+
+/* Health Assessment: delete-document trash button uses a white icon */
+.health-assessment-workspace .ha-icon-tools button[title="ลบเอกสาร"] {
+  background: #c93636 !important;
+  border-color: #c93636 !important;
+  color: #fff !important;
+}
+.health-assessment-workspace .ha-icon-tools button[title="ลบเอกสาร"] .lucide-icon {
+  color: #fff !important;
+  background-color: #fff !important;
+}
+.health-assessment-workspace .ha-icon-tools button[title="ลบเอกสาร"]:hover {
+  background: #a92727 !important;
+  border-color: #a92727 !important;
+  color: #fff !important;
+}
+
+/* Target the trash icon by its Lucide asset, avoiding localized title text */
+.health-assessment-workspace .ha-icon-tools button:has(.lucide-icon[style*="trash-2"]) {
+  background: #c93636 !important;
+  border-color: #c93636 !important;
+  color: #fff !important;
+}
+.health-assessment-workspace .ha-icon-tools button:has(.lucide-icon[style*="trash-2"]) .lucide-icon {
+  background-color: #fff !important;
+}
+.health-assessment-workspace .ha-icon-tools button:has(.lucide-icon[style*="trash-2"]):hover {
+  background: #a92727 !important;
+  border-color: #a92727 !important;
+  color: #fff !important;
+}
+
+
+/* Document delete action: explicit class avoids fragile icon/title selectors */
+.health-assessment-workspace .ha-icon-tools button.ha-document-delete,
+.health-assessment-workspace .ha-icon-tools button.ha-document-delete:hover,
+.health-assessment-workspace .ha-icon-tools button.ha-document-delete:focus-visible {
+  background: #c93636 !important;
+  background-color: #c93636 !important;
+  border: 1px solid #c93636 !important;
+  color: #fff !important;
+}
+.health-assessment-workspace .ha-icon-tools button.ha-document-delete .lucide-icon {
+  background-color: #fff !important;
+  color: #fff !important;
+  -webkit-mask: var(--lucide-icon) center / contain no-repeat !important;
+  mask: var(--lucide-icon) center / contain no-repeat !important;
+  opacity: 1 !important;
+}
+.health-assessment-workspace .ha-icon-tools button.ha-document-delete:hover {
+  background: #a92727 !important;
+  background-color: #a92727 !important;
+  border-color: #a92727 !important;
+}
+
+
+/* Render document trash as a real SVG so its fill is explicitly white */
+.health-assessment-workspace .ha-icon-tools button.ha-document-delete > svg.ha-solid-icon {
+  display: block !important;
+  width: 16px !important;
+  height: 16px !important;
+  fill: #ffffff !important;
+  color: #ffffff !important;
+  stroke: none !important;
+  opacity: 1 !important;
+}
+.health-assessment-workspace .ha-icon-tools button.ha-document-delete > svg.ha-solid-icon path {
+  fill: #ffffff !important;
+  stroke: none !important;
+}
+
+/* Pain history delete icon: solid white trash glyph */
+.health-assessment-workspace .ha-pain-delete > svg.ha-solid-icon {
+  display: block !important;
+  width: 15px !important;
+  height: 15px !important;
+  fill: #fff !important;
+  color: #fff !important;
+  stroke: none !important;
+  opacity: 1 !important;
+}
+.health-assessment-workspace .ha-pain-delete > svg.ha-solid-icon path {
+  fill: #fff !important;
+  stroke: none !important;
+}
+
+/* Document toolbar: plain red trash icon, no button background */
+.health-assessment-workspace .ha-icon-tools button.ha-document-delete,
+.health-assessment-workspace .ha-icon-tools button.ha-document-delete:hover,
+.health-assessment-workspace .ha-icon-tools button.ha-document-delete:focus,
+.health-assessment-workspace .ha-icon-tools button.ha-document-delete:focus-visible,
+.health-assessment-workspace .ha-icon-tools button.ha-document-delete:active {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  color: #dc3545 !important;
+}
+.health-assessment-workspace .ha-icon-tools button.ha-document-delete .lucide-icon {
+  width: 17px !important;
+  height: 17px !important;
+  background-color: #dc3545 !important;
+  color: #dc3545 !important;
+  -webkit-mask: var(--lucide-icon) center / contain no-repeat !important;
+  mask: var(--lucide-icon) center / contain no-repeat !important;
+}
+.health-assessment-workspace .ha-icon-tools button.ha-document-delete:hover .lucide-icon {
+  background-color: #b42332 !important;
+}
+
+/* Explicit red outline trash for document toolbar */
+.health-assessment-workspace .ha-icon-tools button.ha-document-delete > svg.ha-document-trash-icon {
+  display: block !important;
+  width: 18px !important;
+  height: 18px !important;
+  fill: none !important;
+  stroke: #dc3545 !important;
+  stroke-width: 2 !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+  color: #dc3545 !important;
+}
+.health-assessment-workspace .ha-icon-tools button.ha-document-delete:hover > svg.ha-document-trash-icon {
+  stroke: #b42332 !important;
+}
+
+/* Document toolbar trash icon: black */
+.health-assessment-workspace .ha-icon-tools button.ha-document-delete > svg.ha-document-trash-icon,
+.health-assessment-workspace .ha-icon-tools button.ha-document-delete:hover > svg.ha-document-trash-icon {
+  stroke: #111111 !important;
+  color: #111111 !important;
+}

@@ -119,3 +119,10 @@
     overflow-x: hidden !important;
     overflow-y: auto !important;
 }
+
+
+/* Sidebar: remove visual category headings; keep menu items only */
+.sidebar.module-sidebar > .module-nav-heading,
+.sidebar.module-sidebar .module-nav-heading {
+    display: none !important;
+}

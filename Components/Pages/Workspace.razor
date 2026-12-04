@@ -14,18 +14,15 @@
 
         <section class="nursing-workspace-main">
             <div class="workspace-main-actions">
-                <button type="button" class="ws-btn ws-btn-green" @onclick="SaveWorkspace"><svg class="ws-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h12l4 4v14H3V3z" /><path d="M7 3v6h10V3M7 21v-8h10v8" /></svg>บันทึกข้อมูล</button>
-                <button type="button" class="ws-btn ws-btn-primary" @onclick="PrintCertificate"><svg class="ws-icon"
-                                                                                                     viewBox="0 0 24 24" aria-hidden="true">
-                    <path
-                    d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
-                    <path d="M6 14h12v8H6z" />
-                </svg>พิมพ์ใบรับรอง</button>
-                <button type="button" class="ws-toggle @(AutoVitals ? "is-active" : "")"
-                        @onclick="ToggleAutoVitals"><i></i>Auto Weight &amp; Height from OPD</button>
-                <button type="button" class="ws-toggle @(AutoScreening ? "is-active" : "")"
-                        @onclick="ToggleAutoScreening"><i></i>Auto Screening OPD</button>
-                <button type="button" class="ws-btn ws-btn-danger" @onclick="RequestResetWorkspace"><svg class="ws-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v5M14 11v5" /></svg>ยกเลิกการแก้ไข</button>
+                <div class="workspace-actions-left">
+                    <button type="button" class="ws-btn ws-top-action ws-action-cancel" @onclick="RequestResetWorkspace">ยกเลิกการแก้ไข</button>
+                </div>
+                <div class="workspace-actions-right">
+                    <button type="button" class="ws-btn ws-top-action ws-action-save" @onclick="SaveWorkspace">บันทึกข้อมูล</button>
+                    <button type="button" class="ws-btn ws-top-action ws-action-print" @onclick="PrintCertificate">พิมพ์ใบรับรอง</button>
+                    <button type="button" class="ws-btn ws-top-action ws-action-auto" @onclick="ToggleAutoVitals">Auto Weight &amp; Height from OPD</button>
+                    <button type="button" class="ws-btn ws-top-action ws-action-auto" @onclick="ToggleAutoScreening">Auto Screening OPD</button>
+                </div>
             </div>
 
             @if (!string.IsNullOrWhiteSpace(ActionMessage))

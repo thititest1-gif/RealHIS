@@ -1,4 +1,4 @@
-[Reading 678 lines from start (total: 678 lines, 0 remaining)]
+﻿[Reading 678 lines from start (total: 678 lines, 0 remaining)]
 
 [Reading 678 lines from start (total: 678 lines, 0 remaining)]
 
@@ -38,7 +38,7 @@
                             <label>วันที่ <span class="ha-required-mark">*</span><input type="datetime-local" @bind="documentDate" /></label>
                             <div class="ha-icon-tools">
                                 <button type="button" title="เพิ่มเอกสาร" @onclick="AddDocument"><NavIcon Icon="file-plus-2" /></button>
-                                <button type="button" title="ลบเอกสาร" @onclick="DeleteDocument"><NavIcon Icon="trash-2" /></button>
+                                <button type="button" class="ha-document-delete" title="ลบเอกสาร" @onclick="DeleteDocument"><svg class="ha-document-trash-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2m-11 0 1 14h12l1-14M10 11v6m4-6v6" /></svg></button>
                                 <button type="button" title="บันทึก" @onclick="Save"><NavIcon Icon="save" /></button>
                                 <button type="button" title="ย้อนกลับ" @onclick="Undo"><NavIcon Icon="undo-2" /></button>
                                 <i></i>
@@ -88,7 +88,7 @@
                                         <input @bind="row.Date" aria-label="วันที่สังเกต" />
                                         <input type="number" min="0" max="10" @bind="row.Score" aria-label="Pain Score" />
                                         <input @bind="row.Care" aria-label="การจัดการความเจ็บปวด" />
-                                        <button type="button" class="ha-pain-delete" title="ลบรายการนี้" @onclick:stopPropagation="true" @onclick="() => DeletePain(row.Id)"><NavIcon Icon="trash-2" /></button>
+                                        <button type="button" class="ha-pain-delete" title="ลบรายการนี้" @onclick:stopPropagation="true" @onclick="() => DeletePain(row.Id)"><HealthAssessmentIcon Icon="trash-2" /></button>
                                     </div>
                                 </div>
                             }
@@ -117,7 +117,7 @@
                                     {
                                         var field = group.Fields[fieldIndex];
                                         var key = $"{groupIndex}-{fieldIndex}";
-                                        <div class="ha-field">
+                                        <div class="ha-field @(field.Type == "check" ? "ha-field-check" : "")">
                                             <label>@field.Label</label>
                                             @if (field.Type == "radio")
                                             {
@@ -358,7 +358,13 @@
             }
             else
             {
-                <section class="ha-assessment-sheet" aria-label="แบบประเมินที่เลือก"></section>
+                <section class="ha-assessment-sheet ha-empty-state" aria-label="แบบประเมินที่เลือก">
+                    <div class="ha-empty-state-content">
+                        <span class="ha-empty-state-icon"><NavIcon Icon="clipboard-list" /></span>
+                        <strong>PI (Pressure Injury)</strong>
+                        <p>ส่วนแบบประเมินแผลกดทับยังไม่มีแบบฟอร์มในระบบ</p>
+                    </div>
+                </section>
             }
         </section>
     </div>
@@ -708,3 +714,6 @@
     private void AddScore(string label) => description += (description.Length > 0 ? "\n" : "") + label + "=";
     private async Task Print() => await JS.InvokeVoidAsync("window.print");
 }
+
+
+

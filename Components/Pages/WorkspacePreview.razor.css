@@ -1,0 +1,1093 @@
+﻿.wpx-page{--ink:#17272c;--muted:#5e6d70;--line:#d8e2df;--canvas:#f1f5f3;--teal:#087f86;--teal-dark:#066b72;--soft:#e7f1ee;min-height:100vh;background:var(--canvas);color:var(--ink);padding:26px clamp(14px,2.5vw,38px) 46px;font-family:inherit}
+.wpx-header,.wpx-patient-area,.wpx-nav,.wpx-top-grid,.wpx-main-grid,.wpx-footer-actions{max-width:1680px;margin-left:auto;margin-right:auto}
+.wpx-header{display:flex;align-items:flex-end;justify-content:space-between;gap:22px;margin-bottom:19px}
+.wpx-eyebrow{display:block;font-size:10px;letter-spacing:.13em;font-weight:800;color:#60736d}
+.wpx-header h1{font-size:27px;line-height:1.15;letter-spacing:-.035em;margin:7px 0 5px;font-weight:750;color:#17272c}
+.wpx-header p{margin:0;color:var(--muted);font-size:12px}
+.wpx-toolbar,.wpx-bed-actions,.wpx-doctor-actions,.wpx-footer-actions>div{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.wpx-btn{min-height:35px;padding:0 13px;border:1px solid #c8d6d1;border-radius:3px;font-size:11px;font-weight:750;cursor:pointer;transition:background .16s ease,border-color .16s ease,color .16s ease}
+.wpx-btn-save,.wpx-btn-teal{background:var(--teal);border-color:var(--teal);color:white}.wpx-btn-save:hover,.wpx-btn-teal:hover{background:var(--teal-dark);border-color:var(--teal-dark)}
+.wpx-btn-print{background:#fff;color:#31464a}.wpx-btn-print:hover,.wpx-btn-outline:hover{background:#e8f2ef;border-color:#9abbb2}
+.wpx-btn-reset{background:transparent;color:#58676a}.wpx-btn-reset:hover{background:#f9e9e7;border-color:#d5aaa4;color:#963e36}
+.wpx-btn-outline{background:#fff;color:#236a6d}
+.wpx-message{max-width:1680px;margin:0 auto 12px;padding:10px 13px;border:1px solid #b8d8d0;background:#e6f3ee;color:#235c4b;font-size:12px}
+.wpx-patient-area{display:grid;grid-template-columns:minmax(250px,.85fr) minmax(0,2fr);gap:12px;margin-bottom:13px;align-items:start}
+.wpx-patient-card,.wpx-patient-meta{background:#fff;border:1px solid var(--line);padding:14px 16px;min-width:0}
+.wpx-patient-card{border-top:3px solid #668d80}.wpx-patient-card-label{font-size:9px;letter-spacing:.14em;font-weight:800;color:#74837e;margin-bottom:9px}
+.wpx-patient-card ::deep .patient-profile{box-shadow:none!important;border:0!important;padding:0!important}.wpx-patient-card ::deep .patient-profile{display:grid;grid-template-columns:76px minmax(0,1fr);column-gap:12px;row-gap:10px;align-items:center;min-width:0}
+.wpx-patient-card ::deep .patient-photo{width:76px;height:76px;display:grid;place-items:center;overflow:hidden;background:#e8f1fb;border:1px solid #d8e5f4}
+.wpx-patient-card ::deep .patient-photo svg{display:block;width:64px;height:64px;max-width:100%;fill:#83a9d3}
+.wpx-patient-card ::deep .patient-identity{min-width:0}
+.wpx-patient-card ::deep .patient-identity strong{display:flex;align-items:center;gap:6px;font-size:13px;color:#17272c}
+.wpx-patient-card ::deep .patient-gender-symbol{width:15px;height:15px;fill:none;stroke:#4f7fae;stroke-width:1.8}
+.wpx-patient-card ::deep .patient-tags{margin-top:5px}
+.wpx-patient-card ::deep .patient-details{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px;margin:0}
+.wpx-patient-card ::deep .patient-details>div,.wpx-patient-card ::deep .patient-admit-summary>div{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid #e5ece8;min-width:0}
+.wpx-patient-card ::deep .patient-details dt,.wpx-patient-card ::deep .patient-admit-summary span{display:flex;align-items:center;gap:5px;color:#64736f;font-size:10px;min-width:0}
+.wpx-patient-card ::deep .patient-details dd,.wpx-patient-card ::deep .patient-admit-summary strong{margin:0;color:#24383c;font-size:10px;text-align:right;overflow-wrap:anywhere}
+.wpx-patient-card ::deep .patient-info-icon{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.6;flex:0 0 auto}
+.wpx-patient-card ::deep .patient-admit-summary{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px;padding:7px 9px;background:#f1f6f3;border:1px solid #e0e9e4}
+.wpx-patient-meta{align-self:start}
+@media(max-width:620px){.wpx-patient-card ::deep .patient-profile{grid-template-columns:64px minmax(0,1fr)}.wpx-patient-card ::deep .patient-photo{width:64px;height:64px}.wpx-patient-card ::deep .patient-photo svg{width:56px;height:56px}}
+.wpx-patient-meta{background:#e7efeb;border-top:3px solid #8aa99d}
+.wpx-meta-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:11px}
+.wpx-live-dot{font-size:10px;color:#2d6d55;font-weight:700}
+.wpx-meta-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px 16px}
+.wpx-meta-grid>div{display:flex;flex-direction:column;gap:4px;min-width:0}
+.wpx-meta-grid span{font-size:10px;color:#65746f}.wpx-meta-grid strong{font-size:11px;line-height:1.35;color:#263b3c;overflow-wrap:anywhere}
+.wpx-meta-note{grid-column:1/-1}
+.wpx-bed-actions{margin-top:12px;padding-top:10px;border-top:1px solid #d2dfd9}
+.wpx-icon-btn{height:34px;width:34px;border:1px solid #e2c7c2;background:#fff;color:#a34d43;font-size:20px;cursor:pointer}
+.wpx-nav{display:flex;gap:22px;overflow-x:auto;border-bottom:1px solid #d5e0dc;margin-bottom:13px;padding:0 5px}
+.wpx-nav a{padding:10px 1px 9px;color:#58696b;text-decoration:none;font-size:11px;font-weight:650;white-space:nowrap;border-bottom:2px solid transparent}
+.wpx-nav a:hover{color:var(--teal)}.wpx-nav a:focus-visible{outline:2px solid #087f86;outline-offset:2px}
+.wpx-top-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(340px,.9fr);gap:12px;margin-bottom:12px}
+.wpx-main-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(400px,.95fr);gap:12px;align-items:start}
+.wpx-main-col,.wpx-side-col{display:grid;gap:12px;min-width:0}
+.wpx-panel{background:#fff;border:1px solid var(--line);padding:17px 18px;min-width:0;box-shadow:0 2px 6px rgba(28,58,49,.025)}
+.wpx-panel-admit{background:#fff;border-top:3px solid #8aa99d}.wpx-panel-vitals{background:#edf3f0;border-top:3px solid #8aa99d}
+.wpx-panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:15px}
+.wpx-panel-head h2{font-size:15px;line-height:1.25;margin:5px 0 0;font-weight:750;letter-spacing:-.02em;color:#1c3033}
+.wpx-required-note,.wpx-muted{font-size:10px;color:#697875}.wpx-required-note{color:#a65a4c}
+.wpx-fields-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.wpx-page label{display:flex;flex-direction:column;gap:6px;font-size:11px;font-weight:700;color:#34474a;min-width:0}
+.wpx-page label b{color:#b34e42}
+.wpx-page input,.wpx-page select,.wpx-page textarea{width:100%;min-width:0;min-height:35px;padding:8px 9px;border:1px solid #cedbd6;border-radius:2px;background:#fff;color:#24383c;font:inherit;font-size:11px;font-weight:400;outline:none;transition:border-color .15s ease,box-shadow .15s ease}
+.wpx-page textarea{resize:vertical;line-height:1.5;min-height:82px}
+.wpx-page input:focus,.wpx-page select:focus,.wpx-page textarea:focus{border-color:#087f86;box-shadow:0 0 0 3px rgba(8,127,134,.13)}
+.wpx-triage-wrap{margin:13px 0}.wpx-label{font-size:11px;font-weight:750;margin-bottom:7px}.wpx-label b{color:#b34e42}
+.wpx-triage{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+.wpx-triage button{min-width:0;min-height:53px;border:1px solid #d8e0dc;background:#f8faf9;color:#3b4b4d;padding:7px 3px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+.wpx-triage button strong{font-size:10px}.wpx-triage button small{font-size:8px;color:#6d7a76}.wpx-triage button.selected{background:#e2f1ed;border:2px solid #087f86;color:#075d63}
+.wpx-cc-field{margin-bottom:12px}.wpx-cc-field>label{margin-bottom:6px}
+.wpx-cc-picker{position:relative;display:flex}
+.wpx-cc-picker input{padding-right:40px}.wpx-cc-toggle{position:absolute;right:0;top:0;height:35px;width:37px;border:0;background:transparent;color:#526766;font-size:17px;cursor:pointer}
+.wpx-cc-results{position:absolute;top:calc(100% + 3px);left:0;right:0;max-height:230px;overflow:auto;background:#fff;border:1px solid #cbd8d3;box-shadow:0 8px 20px rgba(20,45,40,.12);z-index:30}
+.wpx-cc-results table{width:100%;border-collapse:collapse;font-size:11px}.wpx-cc-results th,.wpx-cc-results td{text-align:left;padding:7px 9px;border-bottom:1px solid #edf1ef}.wpx-cc-results tr:hover{background:#edf6f2;cursor:pointer}
+.wpx-auto-actions{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px}
+.wpx-switch{display:inline-flex;align-items:center;gap:6px;border:1px solid #d0dcd7;background:#fff;color:#50615e;padding:6px 8px;font-size:9px;cursor:pointer}
+.wpx-switch i{width:18px;height:10px;border-radius:10px;background:#c8d2ce;position:relative}.wpx-switch i:after{content:"";position:absolute;top:1px;left:1px;width:8px;height:8px;border-radius:50%;background:#fff;transition:left .15s}
+.wpx-switch.on{border-color:#91beb2;color:#17645e;background:#e4f2ed}.wpx-switch.on i{background:#087f86}.wpx-switch.on i:after{left:9px}
+.wpx-fields-vitals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.wpx-fields-vitals label:nth-child(3),.wpx-fields-vitals label:nth-child(4){color:#17666a}
+.wpx-fields-vitals label:nth-child(3) input,.wpx-fields-vitals label:nth-child(4) input{background:#e0efeb;font-weight:750}
+.wpx-helper{font-size:9px;color:#667773;margin:10px 0 0}
+.wpx-note-block{border-top:1px solid #e4ebe7;padding-top:12px;margin-top:12px}.wpx-note-block:first-of-type{border-top:0;padding-top:0;margin-top:0}
+.wpx-note-title{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:7px}.wpx-note-title strong{font-size:12px;color:#293d40}
+.wpx-small-btn{min-height:28px;padding:0 9px;border:1px solid #cbd9d4;background:#f7faf8;color:#28696a;font-size:10px;font-weight:700;cursor:pointer;margin-left:5px}
+.wpx-small-btn:hover{background:#e5f2ee;border-color:#9abeb2}.wpx-small-btn.wpx-pi{color:#277b72}.wpx-small-btn.wpx-pe{color:#365bb1}
+.wpx-pi-pe{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:9px}
+.wpx-pi-pe>div{padding:10px;background:#f2f6f4;border:1px solid #e0e8e3;min-width:0}
+.wpx-pi-pe b{font-size:10px;color:#286b67}.wpx-pi-pe p{font-size:10px;line-height:1.45;color:#596b68;margin:5px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.wpx-history-list{display:grid}
+.wpx-history-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;padding:11px 0;border-top:1px solid #e6ece9}
+.wpx-history-row:first-child{border-top:0}.wpx-history-row>div:first-child{display:flex;flex-direction:column;gap:6px;min-width:0}.wpx-history-row strong{font-size:11px;color:#34474a}
+.wpx-detail-input{max-width:360px}
+.wpx-yesno{display:flex;gap:4px;white-space:nowrap}.wpx-yesno button{min-width:49px;min-height:29px;padding:0 8px;border:1px solid #d4ded9;background:#f7faf8;color:#586965;font-size:10px;cursor:pointer}
+.wpx-yesno button.active{background:#e3f1eb;border-color:#9cc8b5;color:#236b4d;font-weight:750}.wpx-yesno button.active.yes{background:#f8e9e5;border-color:#dfb4a9;color:#994c40}
+.wpx-substance-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.wpx-substance-card{border:1px solid #e1e9e5;background:#f8faf9;padding:11px;display:grid;gap:9px}.wpx-substance-card>strong{font-size:11px}
+.wpx-substance-card label{margin-top:2px}.wpx-history-selects{margin-top:12px}.wpx-full-label{margin-top:12px}
+.wpx-table-scroll{overflow-x:auto}
+.wpx-data-table{width:100%;border-collapse:collapse;min-width:530px}
+.wpx-data-table th{padding:8px 6px;background:#f1f5f3;color:#586b66;font-size:9px;font-weight:750;text-align:left;border-bottom:1px solid #dce6e1;white-space:nowrap}
+.wpx-data-table td{padding:6px;border-bottom:1px solid #e9efec}
+.wpx-data-table input,.wpx-data-table select{min-height:31px;padding:5px 6px;font-size:10px}
+.wpx-data-table .wpx-quantity{width:60px}.wpx-delete{width:28px;height:28px;border:1px solid #e3c9c4;background:#fff;color:#a54e43;font-size:17px;cursor:pointer}
+.wpx-doctor-actions{margin:-4px 0 9px}.wpx-order-block{margin-top:11px}.wpx-order-block:first-of-type{margin-top:0}
+.wpx-order-block label{display:block}.wpx-order-block label span{float:right;color:#64736f;font-size:9px;font-weight:500}.wpx-order-block textarea{margin-top:6px}
+.wpx-footer-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:13px;padding:13px 16px;background:#e6efeb;border:1px solid #d3e0da}
+.wpx-save-state{font-size:11px;color:#536761}
+.wpx-btn:focus-visible,.wpx-small-btn:focus-visible,.wpx-switch:focus-visible,.wpx-icon-btn:focus-visible,.wpx-delete:focus-visible,.wpx-yesno button:focus-visible,.wpx-triage button:focus-visible{outline:3px solid rgba(8,127,134,.28);outline-offset:2px}
+@media(max-width:1200px){.wpx-main-grid{grid-template-columns:1fr}.wpx-side-col{grid-template-columns:1fr 1fr}.wpx-side-col>.wpx-panel:last-child{grid-column:1/-1}}
+@media(max-width:850px){.wpx-patient-area{grid-template-columns:1fr}.wpx-top-grid{grid-template-columns:1fr}.wpx-meta-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.wpx-header{align-items:flex-start;flex-direction:column}}
+@media(max-width:620px){.wpx-page{padding:18px 10px 30px}.wpx-panel{padding:14px}.wpx-side-col{grid-template-columns:1fr}.wpx-side-col>.wpx-panel:last-child{grid-column:auto}.wpx-fields-2,.wpx-substance-grid{grid-template-columns:1fr}.wpx-fields-vitals{grid-template-columns:repeat(2,minmax(0,1fr))}.wpx-triage{grid-template-columns:repeat(5,minmax(0,1fr))}.wpx-triage button small{font-size:7px}.wpx-history-row{grid-template-columns:1fr;gap:8px}.wpx-yesno{justify-content:flex-start}.wpx-pi-pe{grid-template-columns:1fr}.wpx-footer-actions{align-items:flex-start;flex-direction:column}.wpx-meta-grid{gap:8px}.wpx-toolbar{width:100%}.wpx-toolbar .wpx-btn{flex:1;padding:0 7px;font-size:10px}}
+@media(prefers-reduced-motion:reduce){.wpx-page *{transition:none!important}}
+
+
+
+/* =========================================================
+   WORKSPACE PREVIEW — WHITE / BLACK / BLUE VISUAL SYSTEM
+   Presentation-only overrides. Existing markup and handlers stay intact.
+   ========================================================= */
+.wpx-page{
+  --ink:#111827;--muted:#667085;--line:#d9e0e8;--canvas:#f4f6f9;
+  --blue:#1769c2;--blue-dark:#1255a0;--blue-soft:#eaf2fc;
+  --blue-pale:#f5f8fd;--soft:#f7f9fc;
+  background:var(--canvas);color:var(--ink);
+  padding:22px clamp(14px,2vw,30px) 38px;
+}
+.wpx-header{align-items:center;margin-bottom:16px;gap:18px}
+.wpx-eyebrow{color:#667085;font-size:9px;letter-spacing:.12em}
+.wpx-header h1{font-size:24px;letter-spacing:-.025em;color:#101828;margin:5px 0 4px}
+.wpx-header p{font-size:12px;color:#667085}
+.wpx-toolbar{gap:6px}
+.wpx-btn{min-height:34px;padding:0 12px;border-radius:3px;font-size:11px;font-weight:700}
+.wpx-btn-save,.wpx-btn-teal{background:var(--blue);border-color:var(--blue);color:#fff}
+.wpx-btn-save:hover,.wpx-btn-teal:hover{background:var(--blue-dark);border-color:var(--blue-dark)}
+.wpx-btn-print,.wpx-btn-outline{background:#fff;color:#1d2939;border-color:#cbd5e1}
+.wpx-btn-print:hover,.wpx-btn-outline:hover{background:var(--blue-soft);border-color:#8bb5e8;color:#164f91}
+.wpx-btn-reset{background:#fff;color:#475467;border-color:#d0d5dd}
+.wpx-btn-reset:hover{background:#f2f4f7;border-color:#98a2b3;color:#101828}
+.wpx-message{border:1px solid #b8d2f1;background:#eff6ff;color:#174b83}
+.wpx-patient-area{grid-template-columns:minmax(255px, .78fr) minmax(0,2fr);gap:12px;margin-bottom:12px;align-items:start}
+.wpx-patient-card,.wpx-patient-meta{background:#fff;border:1px solid var(--line);padding:13px 14px;min-width:0}
+.wpx-patient-card{border-top:3px solid var(--blue)}
+.wpx-patient-card-label{color:#667085;font-size:9px;margin-bottom:10px}
+.wpx-patient-card ::deep .patient-profile{gap:9px 11px}
+.wpx-patient-card ::deep .patient-photo{background:#edf4fd;border:1px solid #d8e6f7}
+.wpx-patient-card ::deep .patient-photo svg{fill:#6e9bd1}
+.wpx-patient-card ::deep .patient-identity strong{color:#101828;font-size:13px}
+.wpx-patient-card ::deep .patient-gender-symbol{stroke:var(--blue)}
+.wpx-patient-card ::deep .patient-tags .tag-blue{background:var(--blue-soft);color:#174f91;border:1px solid #c8dcf5;border-radius:2px}
+.wpx-patient-card ::deep .patient-details>div,.wpx-patient-card ::deep .patient-admit-summary>div{border-color:#edf0f4;padding:6px 0}
+.wpx-patient-card ::deep .patient-details dt,.wpx-patient-card ::deep .patient-admit-summary span{color:#667085}
+.wpx-patient-card ::deep .patient-details dd,.wpx-patient-card ::deep .patient-admit-summary strong{color:#1d2939}
+.wpx-patient-card ::deep .patient-admit-summary{background:#f5f8fd;border:1px solid #e1eaf6;border-radius:2px}
+.wpx-patient-meta{background:#fff;border-top:3px solid #8bb5e8;align-self:start}
+.wpx-meta-head{margin-bottom:12px}
+.wpx-live-dot{color:#1769c2}
+.wpx-meta-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 18px}
+.wpx-meta-grid span{font-size:10px;color:#667085}
+.wpx-meta-grid strong{font-size:12px;color:#101828;font-weight:700}
+.wpx-bed-actions{border-color:#e4e7ec;margin-top:12px;padding-top:10px;gap:6px}
+.wpx-icon-btn{width:34px;height:34px;border:1px solid #d0d5dd;border-radius:2px;color:#475467;background:#fff}
+.wpx-nav{gap:24px;border-color:#d0d5dd;margin-bottom:12px;padding:0 4px}
+.wpx-nav a{padding:10px 1px 9px;color:#475467;font-size:11px;border-bottom-width:2px}
+.wpx-nav a:hover{color:var(--blue)}
+.wpx-nav a:focus-visible{outline-color:var(--blue)}
+.wpx-nav a:active,.wpx-nav a:focus{border-bottom-color:var(--blue)}
+.wpx-top-grid{grid-template-columns:minmax(0,1.2fr) minmax(320px,.9fr);gap:12px;margin-bottom:12px}
+.wpx-main-grid{grid-template-columns:minmax(0,1.2fr) minmax(360px,.92fr);gap:12px}
+.wpx-main-col,.wpx-side-col{gap:12px}
+.wpx-panel{background:#fff;border:1px solid var(--line);padding:15px 16px;box-shadow:none;border-radius:2px}
+.wpx-panel-admit,.wpx-panel-vitals{background:#fff;border-top:3px solid #8bb5e8}
+.wpx-panel-head{margin-bottom:13px;padding-bottom:10px;border-bottom:1px solid #edf0f4}
+.wpx-panel-head h2{font-size:14px;color:#101828;letter-spacing:-.01em;margin-top:4px}
+.wpx-required-note,.wpx-muted{font-size:10px;color:#667085}
+.wpx-required-note,.wpx-page label b,.wpx-label b{color:#c2413b}
+.wpx-fields-2{gap:10px}
+.wpx-page label{font-size:11px;color:#344054;font-weight:650;gap:5px}
+.wpx-page input,.wpx-page select,.wpx-page textarea{min-height:36px;padding:8px 10px;border:1px solid #cfd6df;border-radius:2px;background:#fff;color:#101828;font-size:11px}
+.wpx-page textarea{min-height:84px;line-height:1.5}
+.wpx-page input:hover,.wpx-page select:hover,.wpx-page textarea:hover{border-color:#98a2b3}
+.wpx-page input:focus,.wpx-page select:focus,.wpx-page textarea:focus{border-color:var(--blue);box-shadow:0 0 0 2px rgba(23,105,194,.14)}
+.wpx-triage-wrap{margin:13px 0}
+.wpx-label{font-size:11px;color:#344054}
+.wpx-triage{gap:6px}
+.wpx-triage button{min-height:52px;border:1px solid #d0d5dd;border-radius:2px;background:#fff;color:#344054}
+.wpx-triage button:hover{border-color:#8bb5e8;background:#f5f9ff}
+.wpx-triage button strong{font-size:10px}
+.wpx-triage button small{font-size:8px;color:#667085}
+.wpx-triage button.selected{background:var(--blue-soft);border:1px solid var(--blue);color:#174f91}
+.wpx-triage button.selected small{color:#315f96}
+.wpx-cc-results{border-color:#cfd6df;box-shadow:0 8px 20px rgba(16,24,40,.12)}
+.wpx-cc-results th{background:#f5f7fa;color:#344054}
+.wpx-cc-results tr:hover{background:#eff6ff}
+.wpx-auto-actions{gap:6px}
+.wpx-switch{border:1px solid #d0d5dd;border-radius:2px;color:#344054;background:#fff}
+.wpx-switch.on{border-color:#9fc2ec;color:#174f91;background:#eff6ff}
+.wpx-switch.on i{background:var(--blue)}
+.wpx-fields-vitals{gap:10px}
+.wpx-fields-vitals label:nth-child(3),.wpx-fields-vitals label:nth-child(4){color:#174f91}
+.wpx-fields-vitals label:nth-child(3) input,.wpx-fields-vitals label:nth-child(4) input{background:#eff6ff;border-color:#d5e5f8;color:#174f91}
+.wpx-helper{color:#667085}
+.wpx-note-block{border-color:#eaecf0}
+.wpx-note-title strong{font-size:12px;color:#101828}
+.wpx-small-btn{border:1px solid #cbd5e1;background:#fff;color:#17579e;border-radius:2px}
+.wpx-small-btn:hover{background:#eff6ff;border-color:#8bb5e8}
+.wpx-small-btn.wpx-pi{color:#17579e}.wpx-small-btn.wpx-pe{color:#344054}
+.wpx-pi-pe>div{background:#f7f9fc;border:1px solid #e4e7ec;border-radius:2px}
+.wpx-pi-pe b{color:#17579e}.wpx-pi-pe p{color:#475467}
+.wpx-history-row{border-color:#eaecf0}
+.wpx-history-row strong{color:#1d2939}
+.wpx-yesno button{border:1px solid #d0d5dd;background:#fff;color:#475467;border-radius:2px}
+.wpx-yesno button.active{background:#eff6ff;border-color:#8bb5e8;color:#174f91}
+.wpx-yesno button.active.yes{background:#fff4f2;border-color:#f0b7ae;color:#a33a32}
+.wpx-substance-card{border:1px solid #e4e7ec;background:#f8fafc;border-radius:2px}
+.wpx-data-table th{background:#f2f5f9;color:#344054;border-color:#dfe4ea}
+.wpx-data-table td{border-color:#eaecf0}
+.wpx-data-table input,.wpx-data-table select{border-radius:2px}
+.wpx-delete{border:1px solid #d0d5dd;background:#fff;color:#667085;border-radius:2px}
+.wpx-delete:hover{border-color:#e3a39a;background:#fff4f2;color:#a33a32}
+.wpx-footer-actions{background:#fff;border:1px solid var(--line);padding:12px 15px;border-radius:2px}
+.wpx-save-state{color:#475467}
+.wpx-btn:focus-visible,.wpx-small-btn:focus-visible,.wpx-switch:focus-visible,.wpx-icon-btn:focus-visible,.wpx-delete:focus-visible,.wpx-yesno button:focus-visible,.wpx-triage button:focus-visible{outline:2px solid rgba(23,105,194,.45);outline-offset:2px}
+
+/* Keep all legacy dialogs consistent with the new palette. */
+.ws-opd-modal,.ws-validation-modal,.ws-confirm-modal,.ws-admit-modal,.ws-move-modal{border:1px solid #d0d5dd!important;border-radius:3px!important;box-shadow:0 18px 48px rgba(16,24,40,.2)!important}
+.ws-opd-modal-header,.ws-admit-header,.ws-move-header{border-color:#e4e7ec!important}
+.ws-opd-modal-header h3,.ws-admit-header h3,.ws-move-header h3,.ws-confirm-modal h3,.ws-validation-modal h3{color:#101828!important}
+.ws-opd-modal-save,.ws-validation-actions button,.ws-confirm-submit,.ws-admit-submit,.ws-move-submit{background:#1769c2!important;border-color:#1769c2!important;color:#fff!important;border-radius:2px!important}
+.ws-opd-modal-cancel,.ws-confirm-back,.ws-admit-cancel,.ws-move-cancel{background:#fff!important;border:1px solid #cfd6df!important;color:#344054!important;border-radius:2px!important}
+.ws-opd-modal textarea,.ws-admit-modal input,.ws-admit-modal select,.ws-admit-modal textarea,.ws-move-modal input,.ws-move-modal select,.ws-move-modal textarea{border-color:#cfd6df!important;border-radius:2px!important;color:#101828!important}
+.ws-move-current{background:#f2f6fb!important;border-color:#dce5f0!important}
+.ws-success-toast{border-color:#b8d2f1!important;background:#eff6ff!important;color:#174b83!important}
+
+/* Responsive spacing */
+@media(max-width:1200px){
+ .wpx-main-grid{grid-template-columns:1fr}
+ .wpx-side-col{grid-template-columns:1fr 1fr}
+ .wpx-side-col>.wpx-panel:last-child{grid-column:1/-1}
+}
+@media(max-width:850px){
+ .wpx-patient-area{grid-template-columns:1fr}
+ .wpx-top-grid{grid-template-columns:1fr}
+ .wpx-meta-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .wpx-header{align-items:flex-start;flex-direction:column}
+}
+@media(max-width:620px){
+ .wpx-page{padding:16px 10px 28px}
+ .wpx-header h1{font-size:21px}
+ .wpx-panel{padding:13px}
+ .wpx-side-col{grid-template-columns:1fr}
+ .wpx-side-col>.wpx-panel:last-child{grid-column:auto}
+ .wpx-fields-2,.wpx-substance-grid{grid-template-columns:1fr}
+ .wpx-fields-vitals{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .wpx-history-row{grid-template-columns:1fr;gap:8px}
+ .wpx-pi-pe{grid-template-columns:1fr}
+ .wpx-footer-actions{align-items:flex-start;flex-direction:column}
+ .wpx-toolbar{width:100%}
+ .wpx-toolbar .wpx-btn{flex:1;padding:0 7px;font-size:10px}
+}
+
+/* Single-page section index: informational only, no route navigation. */
+.wpx-nav{display:flex;flex-wrap:wrap;gap:0 24px;align-items:center;border-bottom:1px solid #d0d5dd;margin-bottom:12px;padding:0 4px}
+.wpx-nav span{display:inline-flex;align-items:center;min-height:38px;padding:9px 1px;color:#475467;font-size:11px;font-weight:650;white-space:nowrap;border-bottom:2px solid transparent;cursor:default}
+.wpx-nav span:first-child{color:#17579e;border-bottom-color:#1769c2}
+
+
+/* Workspace layout refinement — tighter rhythm, better use of available width */
+.wpx-page{
+  --line:#d8e0e9;
+  --canvas:#f3f6fa;
+  --blue:#1769c2;
+  --blue-soft:#edf4fd;
+  padding:18px clamp(16px,1.8vw,28px) 30px;
+}
+.wpx-header,.wpx-patient-area,.wpx-nav,.wpx-top-grid,.wpx-main-grid,.wpx-footer-actions{
+  max-width:1760px;
+}
+.wpx-header{margin-bottom:13px}
+.wpx-header h1{font-size:23px}
+.wpx-patient-area{
+  grid-template-columns:minmax(275px,.82fr) minmax(0,2fr);
+  gap:10px;margin-bottom:10px;
+}
+.wpx-patient-card,.wpx-patient-meta{padding:12px 14px}
+.wpx-patient-meta{background:#fff}
+.wpx-meta-grid{gap:10px 22px}
+.wpx-bed-actions{margin-top:9px;padding-top:9px}
+.wpx-nav{margin-bottom:10px;gap:0 28px}
+.wpx-nav span{min-height:34px;padding:7px 1px}
+.wpx-top-grid{
+  grid-template-columns:minmax(0,1.08fr) minmax(360px,.92fr);
+  gap:10px;margin-bottom:10px;
+}
+.wpx-main-grid{
+  grid-template-columns:minmax(0,1.08fr) minmax(0,.98fr);
+  gap:10px;align-items:start;
+}
+.wpx-main-col,.wpx-side-col{gap:10px}
+.wpx-panel{
+  padding:14px 15px;
+  border-color:#d8e0e9;
+  background:#fff;
+}
+.wpx-panel-admit,.wpx-panel-vitals{
+  border-top:3px solid #8bb5e8;
+}
+.wpx-panel-vitals{background:#f8faff}
+.wpx-panel-head{
+  margin-bottom:11px;padding-bottom:8px;
+}
+.wpx-panel-head h2{font-size:13px}
+.wpx-eyebrow{font-size:9px}
+.wpx-fields-2{gap:9px}
+.wpx-page label{gap:4px}
+.wpx-page input,.wpx-page select{min-height:34px;padding:7px 9px}
+.wpx-page textarea{min-height:76px}
+.wpx-triage-wrap{margin:10px 0}
+.wpx-triage button{min-height:48px}
+.wpx-auto-actions{margin-bottom:9px}
+.wpx-fields-vitals{gap:8px}
+.wpx-helper{margin-top:7px}
+.wpx-note-block{padding-top:10px;margin-top:10px}
+.wpx-note-title{margin-bottom:6px}
+.wpx-pi-pe{gap:7px;margin-top:7px}
+.wpx-pi-pe>div{padding:8px}
+.wpx-history-row{padding:9px 0}
+.wpx-substance-card{padding:9px;gap:7px}
+.wpx-history-selects{margin-top:9px}
+.wpx-full-label{margin-top:9px}
+.wpx-table-scroll{width:100%;overflow-x:auto}
+.wpx-data-table{width:100%;min-width:0;table-layout:fixed}
+.wpx-data-table th{padding:7px 5px;font-size:9px}
+.wpx-data-table td{padding:5px 4px}
+.wpx-data-table input,.wpx-data-table select{
+  width:100%;min-width:0;min-height:30px;padding:5px 4px;font-size:10px;
+}
+.wpx-data-table th:last-child,.wpx-data-table td:last-child{width:34px}
+.wpx-data-table .wpx-quantity{width:100%}
+.wpx-doctor-actions{margin:-2px 0 7px}
+.wpx-order-block{margin-top:9px}
+.wpx-order-block textarea{min-height:82px}
+.wpx-footer-actions{margin-top:10px;padding:10px 13px}
+.wpx-page button{transition:background-color .15s ease,border-color .15s ease,color .15s ease}
+.wpx-page button:focus-visible,.wpx-page a:focus-visible{
+  outline:2px solid rgba(23,105,194,.42);outline-offset:2px;
+}
+@media(min-width:1500px){
+  .wpx-main-grid{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
+  .wpx-patient-area{grid-template-columns:minmax(290px,.78fr) minmax(0,2fr)}
+}
+@media(max-width:1200px){
+  .wpx-main-grid{grid-template-columns:1fr}
+  .wpx-side-col{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .wpx-side-col>.wpx-panel:last-child{grid-column:1/-1}
+  .wpx-data-table{min-width:520px}
+}
+@media(max-width:850px){
+  .wpx-patient-area,.wpx-top-grid{grid-template-columns:1fr}
+  .wpx-meta-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .wpx-header{align-items:flex-start;flex-direction:column}
+  .wpx-side-col{grid-template-columns:1fr}
+  .wpx-side-col>.wpx-panel:last-child{grid-column:auto}
+}
+@media(max-width:620px){
+  .wpx-page{padding:14px 9px 24px}
+  .wpx-panel{padding:12px}
+  .wpx-fields-2,.wpx-substance-grid{grid-template-columns:1fr}
+  .wpx-fields-vitals{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .wpx-history-row{grid-template-columns:1fr;gap:7px}
+}
+
+/* Patient profile — full-width horizontal layout */
+.wpx-patient-area{
+  grid-template-columns:minmax(0,1fr);
+  gap:8px;
+  align-items:stretch;
+}
+.wpx-patient-card{
+  padding:10px 14px;
+  border-top:3px solid #1769c2;
+}
+.wpx-patient-card-label{
+  margin:0 0 8px;
+}
+.wpx-patient-card ::deep .patient-profile{
+  display:grid;
+  grid-template-columns:68px minmax(135px,.55fr) minmax(260px,1fr) minmax(420px,1.65fr);
+  grid-template-rows:auto 1fr;
+  column-gap:14px;
+  row-gap:4px;
+  align-items:center;
+}
+.wpx-patient-card ::deep .patient-photo{
+  grid-column:1;
+  grid-row:1 / span 2;
+  width:64px;
+  height:64px;
+}
+.wpx-patient-card ::deep .patient-photo svg{
+  width:54px;
+  height:54px;
+}
+.wpx-patient-card ::deep .patient-identity{
+  grid-column:2;
+  grid-row:1 / span 2;
+  align-self:center;
+}
+.wpx-patient-card ::deep .patient-identity strong{
+  font-size:13px;
+  line-height:1.4;
+}
+.wpx-patient-card ::deep .patient-tags{margin-top:7px}
+.wpx-patient-card ::deep .patient-details{
+  grid-column:3;
+  grid-row:1 / span 2;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:0 12px;
+  align-self:center;
+}
+.wpx-patient-card ::deep .patient-details>div,
+.wpx-patient-card ::deep .patient-admit-summary>div{
+  padding:5px 0;
+}
+.wpx-patient-card ::deep .patient-admit-summary{
+  grid-column:4;
+  grid-row:1 / span 2;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:0 12px;
+  align-self:stretch;
+  align-content:center;
+  padding:5px 10px;
+}
+.wpx-patient-meta{
+  padding:10px 14px;
+}
+.wpx-meta-head{margin-bottom:8px}
+.wpx-meta-grid{
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:8px 18px;
+}
+.wpx-bed-actions{margin-top:8px;padding-top:8px}
+@media(max-width:1100px){
+  .wpx-patient-card ::deep .patient-profile{
+    grid-template-columns:64px minmax(130px,.55fr) minmax(0,1fr);
+  }
+  .wpx-patient-card ::deep .patient-details{
+    grid-column:3;
+    grid-row:1 / span 2;
+  }
+  .wpx-patient-card ::deep .patient-admit-summary{
+    grid-column:1 / -1;
+    grid-row:auto;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+  }
+  .wpx-meta-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:700px){
+  .wpx-patient-card ::deep .patient-profile{
+    grid-template-columns:60px minmax(0,1fr);
+    row-gap:8px;
+  }
+  .wpx-patient-card ::deep .patient-photo{
+    grid-column:1;grid-row:1;width:56px;height:56px;
+  }
+  .wpx-patient-card ::deep .patient-identity{
+    grid-column:2;grid-row:1;
+  }
+  .wpx-patient-card ::deep .patient-details{
+    grid-column:1 / -1;grid-row:2;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+  .wpx-patient-card ::deep .patient-admit-summary{
+    grid-column:1 / -1;grid-row:3;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+  .wpx-meta-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+/* Increase patient card vertical breathing room */
+.wpx-patient-card{
+  min-height:184px;
+  padding:15px 16px;
+}
+.wpx-patient-card-label{margin-bottom:12px}
+.wpx-patient-card ::deep .patient-profile{
+  min-height:138px;
+  column-gap:18px;
+  row-gap:8px;
+}
+.wpx-patient-card ::deep .patient-photo{
+  width:76px;
+  height:76px;
+}
+.wpx-patient-card ::deep .patient-photo svg{
+  width:64px;
+  height:64px;
+}
+.wpx-patient-card ::deep .patient-details>div{
+  padding:9px 0;
+}
+.wpx-patient-card ::deep .patient-admit-summary{
+  padding:10px 12px;
+  gap:3px 14px;
+}
+.wpx-patient-card ::deep .patient-admit-summary>div{
+  padding:8px 0;
+}
+@media(max-width:1100px){
+  .wpx-patient-card{min-height:0}
+  .wpx-patient-card ::deep .patient-profile{min-height:0}
+}
+@media(max-width:700px){
+  .wpx-patient-card{padding:12px}
+  .wpx-patient-card ::deep .patient-photo{width:56px;height:56px}
+  .wpx-patient-card ::deep .patient-photo svg{width:48px;height:48px}
+}
+
+/* Enlarge patient portrait */
+.wpx-patient-card ::deep .patient-photo{
+  width:112px;
+  height:112px;
+  border-radius:50%;
+  flex-shrink:0;
+}
+.wpx-patient-card ::deep .patient-photo svg,
+.wpx-patient-card ::deep .patient-photo img{
+  width:96px;
+  height:96px;
+  object-fit:cover;
+}
+.wpx-patient-card ::deep .patient-profile{
+  grid-template-columns:116px minmax(150px,.58fr) minmax(260px,1fr) minmax(420px,1.65fr);
+}
+@media(max-width:1100px){
+  .wpx-patient-card ::deep .patient-profile{
+    grid-template-columns:112px minmax(130px,.55fr) minmax(0,1fr);
+  }
+  .wpx-patient-card ::deep .patient-photo{width:104px;height:104px}
+  .wpx-patient-card ::deep .patient-photo svg,
+  .wpx-patient-card ::deep .patient-photo img{width:90px;height:90px}
+}
+@media(max-width:700px){
+  .wpx-patient-card ::deep .patient-profile{grid-template-columns:76px minmax(0,1fr)}
+  .wpx-patient-card ::deep .patient-photo{width:68px;height:68px}
+  .wpx-patient-card ::deep .patient-photo svg,
+  .wpx-patient-card ::deep .patient-photo img{width:58px;height:58px}
+}
+
+/* Patient portrait — square, softly muted treatment */
+.wpx-patient-card ::deep .patient-photo{
+  width:112px;
+  height:112px;
+  border-radius:8px;
+  overflow:hidden;
+  background:#e8edf3;
+  border:1px solid #d5dce5;
+  box-shadow:none;
+}
+.wpx-patient-card ::deep .patient-photo img,
+.wpx-patient-card ::deep .patient-photo svg{
+  width:100%;
+  height:100%;
+  border-radius:0;
+  object-fit:cover;
+  filter:saturate(.72) contrast(.96);
+}
+@media(max-width:1100px){
+  .wpx-patient-card ::deep .patient-photo{width:104px;height:104px}
+}
+@media(max-width:700px){
+  .wpx-patient-card ::deep .patient-photo{width:68px;height:68px}
+}
+
+
+/* Workspace visual refinement — remove decorative grey micro-headings */
+.wpx-header>.wpx-header-copy .wpx-eyebrow,
+.wpx-header .wpx-eyebrow,
+.wpx-patient-card-label,
+.wpx-panel-head .wpx-eyebrow,
+.wpx-meta-head .wpx-eyebrow,
+.wpx-panel-head .wpx-muted{
+  display:none!important;
+}
+.wpx-header{
+  align-items:center;
+  margin-bottom:16px;
+}
+.wpx-header h1{
+  margin:0 0 5px;
+  color:#111827;
+  font-size:24px;
+  font-weight:750;
+  letter-spacing:-.035em;
+}
+.wpx-header p{
+  color:#475467;
+  font-size:12px;
+}
+.wpx-panel{
+  border:1px solid #dce2e9;
+  border-radius:3px;
+  box-shadow:none;
+  padding:16px 17px;
+}
+.wpx-panel-head{
+  margin:0 0 14px;
+  padding:0 0 10px;
+  border:0;
+  border-bottom:1px solid #e6eaf0;
+  align-items:center;
+}
+.wpx-panel-head h2{
+  margin:0;
+  color:#111827;
+  font-size:15px;
+  line-height:1.35;
+  font-weight:700;
+  letter-spacing:-.015em;
+}
+.wpx-required-note{
+  color:#b42318;
+  font-size:10px;
+  font-weight:600;
+}
+.wpx-patient-card{
+  padding:14px 16px;
+  border:1px solid #dce2e9;
+  border-top:2px solid #1769c2;
+}
+.wpx-patient-meta{
+  border:1px solid #dce2e9;
+  border-top:2px solid #8bb5e8;
+  background:#fff;
+}
+.wpx-meta-head{
+  margin-bottom:10px;
+}
+.wpx-live-dot{
+  color:#344054;
+  font-size:12px;
+  font-weight:700;
+}
+.wpx-meta-grid span{
+  color:#475467;
+  font-size:10px;
+}
+.wpx-meta-grid strong{
+  color:#111827;
+  font-size:12px;
+  font-weight:650;
+}
+.wpx-nav{
+  border-bottom:1px solid #dce2e9;
+}
+.wpx-nav span{
+  color:#344054;
+  font-size:11px;
+  font-weight:650;
+}
+.wpx-nav span:first-child{
+  color:#1558a6;
+}
+.wpx-note-block{
+  border-color:#e6eaf0;
+}
+.wpx-note-title strong,
+.wpx-history-row strong,
+.wpx-substance-card>strong{
+  color:#111827;
+}
+.wpx-helper,.wpx-save-state{
+  color:#475467;
+}
+.wpx-data-table th{
+  background:#f7f9fc;
+  color:#344054;
+}
+.wpx-substance-card,
+.wpx-pi-pe>div{
+  background:#fff;
+  border-color:#e2e7ee;
+}
+.wpx-footer-actions{
+  background:#fff;
+  border:1px solid #dce2e9;
+  border-radius:3px;
+}
+@media(max-width:620px){
+  .wpx-header h1{font-size:21px}
+  .wpx-panel{padding:13px}
+}
+
+/* Clinical workspace concept — editorial command surface */
+.wpx-page{
+  background:
+    linear-gradient(90deg,rgba(23,105,194,.045) 1px,transparent 1px) 0 0/32px 32px,
+    #f1f4f8;
+  padding:22px clamp(18px,2.2vw,36px) 34px;
+}
+.wpx-header{
+  position:relative;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:24px;
+  margin:0 auto 18px;
+  padding:16px 18px 16px 22px;
+  max-width:1760px;
+  background:#fff;
+  border:1px solid #d9e1eb;
+  border-left:5px solid #1769c2;
+}
+.wpx-header h1{font-size:25px;letter-spacing:-.04em}
+.wpx-header p{margin:0;color:#536174;font-size:12px}
+.wpx-toolbar{display:flex;gap:7px;flex-wrap:wrap}
+.wpx-toolbar .wpx-btn,.wpx-footer-actions .wpx-btn{
+  min-height:36px;padding:0 15px;border-radius:3px;font-size:11px;font-weight:700;
+}
+.wpx-patient-area,.wpx-nav,.wpx-top-grid,.wpx-main-grid,.wpx-footer-actions{
+  margin-left:auto;margin-right:auto;
+}
+.wpx-patient-card{
+  position:relative;
+  background:#fff;
+  border:1px solid #d6dee8;
+  border-top:0;
+  border-left:4px solid #1769c2;
+  padding:18px 20px;
+}
+.wpx-patient-meta{
+  border:1px solid #d6dee8;
+  border-top:0;
+  border-left:4px solid #111827;
+  padding:14px 18px;
+}
+.wpx-meta-head{display:flex;align-items:center;justify-content:space-between}
+.wpx-live-dot{font-size:13px;font-weight:750;color:#111827}
+.wpx-meta-grid{gap:12px 24px}
+.wpx-meta-grid>div{padding:4px 0 4px 11px;border-left:1px solid #dce5ef}
+.wpx-meta-grid span{display:block;margin-bottom:4px;font-size:10px;letter-spacing:.01em}
+.wpx-meta-grid strong{font-size:13px}
+.wpx-bed-actions{border:0;padding-top:12px}
+.wpx-nav{
+  display:flex;gap:0;
+  margin-top:15px;margin-bottom:15px;
+  padding:0 8px;
+  background:#172536;
+  border:0;
+}
+.wpx-nav span{
+  min-height:39px;padding:0 17px;
+  color:#dce6f2;border:0;
+  border-right:1px solid rgba(255,255,255,.12);
+  font-size:11px;font-weight:650;
+}
+.wpx-nav span:first-child{
+  color:#fff;background:#1769c2;border:0;
+}
+.wpx-top-grid{
+  grid-template-columns:minmax(0,1.12fr) minmax(360px,.88fr);
+  gap:14px;margin-bottom:14px;
+}
+.wpx-main-grid{
+  grid-template-columns:minmax(0,1.12fr) minmax(360px,.88fr);
+  gap:14px;
+}
+.wpx-main-col,.wpx-side-col{gap:14px}
+.wpx-panel{
+  position:relative;
+  padding:17px 18px 18px;
+  border:1px solid #d6dee8;
+  border-radius:3px;
+  background:#fff;
+  box-shadow:0 2px 7px rgba(18,38,63,.035);
+}
+.wpx-panel:before{
+  content:"";
+  position:absolute;left:-1px;top:14px;bottom:14px;
+  width:3px;background:#c6d9ef;
+}
+.wpx-panel-admit:before,.wpx-panel-vitals:before{background:#1769c2}
+.wpx-panel-head{
+  min-height:30px;
+  margin-bottom:15px;padding:0 0 11px;
+  border-bottom:1px solid #e3e9f0;
+}
+.wpx-panel-head h2{font-size:15px;font-weight:750;letter-spacing:-.025em}
+.wpx-panel-head .wpx-btn{min-height:31px;padding:0 11px;font-size:10px}
+.wpx-page label{color:#263548;font-size:11px;font-weight:700}
+.wpx-page input,.wpx-page select,.wpx-page textarea{
+  border-color:#cbd5e1;background:#fbfcfe;border-radius:3px;
+  color:#111827;font-size:11px;
+}
+.wpx-page input:focus,.wpx-page select:focus,.wpx-page textarea:focus{
+  background:#fff;border-color:#1769c2;box-shadow:0 0 0 3px rgba(23,105,194,.12);
+}
+.wpx-triage button{border-radius:3px;min-height:54px}
+.wpx-triage button.selected{background:#1769c2;color:#fff;border-color:#1769c2}
+.wpx-triage button.selected small{color:#e7f1ff}
+.wpx-auto-actions{display:flex;flex-wrap:wrap}
+.wpx-switch{border-radius:3px;padding:7px 10px;font-size:10px}
+.wpx-switch.on{background:#e8f2ff;border-color:#8bb5e8;color:#174f91}
+.wpx-fields-vitals label:nth-child(3) input,.wpx-fields-vitals label:nth-child(4) input{
+  background:#eaf2fc;border-color:#c8dcf3;color:#124f91;font-weight:750;
+}
+.wpx-note-block{padding-top:13px;margin-top:13px;border-top:1px solid #e7ecf2}
+.wpx-note-title{display:flex;align-items:center;justify-content:space-between}
+.wpx-note-title strong{font-size:12px;font-weight:750}
+.wpx-small-btn{border-radius:3px;font-size:10px;padding:5px 9px}
+.wpx-pi-pe>div{background:#f4f7fb;border:1px solid #e0e7ef}
+.wpx-history-row{padding:12px 0}
+.wpx-yesno button{min-width:48px;border-radius:3px;font-size:10px}
+.wpx-yesno button.active{background:#1769c2;border-color:#1769c2;color:#fff}
+.wpx-yesno button.active.yes{background:#b42318;border-color:#b42318;color:#fff}
+.wpx-substance-card{background:#f7f9fc;border-radius:3px;padding:12px}
+.wpx-data-table{border:1px solid #e0e6ed}
+.wpx-data-table th{background:#edf3fa;color:#23364d;font-size:10px}
+.wpx-data-table td{background:#fff}
+.wpx-footer-actions{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-top:14px;padding:13px 17px;
+  border:1px solid #d6dee8;border-left:4px solid #1769c2;
+  border-radius:3px;background:#fff;
+}
+.wpx-save-state{font-size:11px;font-weight:700}
+.wpx-btn-save{background:#1769c2!important;border-color:#1769c2!important;color:#fff!important}
+.wpx-btn-print{background:#172536!important;border-color:#172536!important;color:#fff!important}
+.wpx-btn-reset{background:#fff!important;border:1px solid #cbd5e1!important;color:#344054!important}
+@media(max-width:1100px){
+  .wpx-top-grid,.wpx-main-grid{grid-template-columns:1fr}
+}
+@media(max-width:850px){
+  .wpx-header{align-items:flex-start;flex-direction:column}
+  .wpx-toolbar{width:100%}
+  .wpx-nav{overflow-x:auto;flex-wrap:nowrap}
+  .wpx-nav span{flex:0 0 auto}
+}
+@media(max-width:620px){
+  .wpx-page{padding:12px 8px 22px}
+  .wpx-header{padding:14px}
+  .wpx-panel{padding:14px}
+  .wpx-footer-actions{align-items:flex-start;gap:10px;flex-direction:column}
+}
+
+
+/* Workspace Preview — redesigned clinical form patterns */
+.wpx-panel-admit{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(260px,.82fr);
+  grid-template-rows:auto auto auto;
+  align-content:start;
+  column-gap:18px;
+}
+.wpx-panel-admit>.wpx-panel-head{grid-column:1/-1}
+.wpx-panel-admit>.wpx-intake-fields{grid-column:1/-1;grid-row:2;max-width:100%}
+.wpx-panel-admit>.wpx-intake-triage{grid-column:1/-1;grid-row:3}
+.wpx-panel-admit>.wpx-intake-complaint{grid-column:1/-1;grid-row:4}
+.wpx-panel-admit>.wpx-fields-2:last-child{grid-column:1/-1}
+.wpx-intake-fields{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:12px 16px;margin-bottom:15px;
+}
+.wpx-intake-fields label,.wpx-intake-complaint>label{
+  display:flex;flex-direction:column;gap:6px;
+}
+.wpx-intake-fields input,.wpx-intake-fields select,
+.wpx-intake-complaint input{
+  min-height:39px;padding:8px 11px;
+}
+.wpx-intake-triage{margin:2px 0 15px}
+.wpx-intake-triage .wpx-label{margin-bottom:8px;font-size:11px}
+.wpx-triage{gap:7px}
+.wpx-triage button{
+  min-height:58px;display:flex;flex-direction:column;justify-content:center;
+  gap:3px;padding:7px 5px;background:#f7f9fc;border:1px solid #dce4ed;
+}
+.wpx-triage button strong{font-size:12px}
+.wpx-triage button small{font-size:9px}
+.wpx-cc-field{min-width:0}
+.wpx-cc-results{z-index:20}
+.wpx-panel-vitals{
+  display:flex;flex-direction:column;
+}
+.wpx-vitals-metrics{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:10px;margin-top:12px;
+}
+.wpx-vitals-metrics label{
+  display:flex;flex-direction:column;gap:7px;
+  padding:10px 11px 9px;background:#f7f9fc;
+  border:1px solid #e1e7ef;border-radius:4px;
+  color:#536174;font-size:10px;
+}
+.wpx-vitals-metrics label input{
+  width:100%;min-width:0;min-height:34px;
+  padding:5px 7px;background:#fff;border:1px solid #d7e0eb;
+  font-size:17px;font-weight:750;color:#101828;
+  font-variant-numeric:tabular-nums;
+}
+.wpx-vitals-metrics label:nth-child(3),
+.wpx-vitals-metrics label:nth-child(4){
+  background:#eaf2fc;border-color:#c9dcf2;
+}
+.wpx-vitals-metrics label:nth-child(3) input,
+.wpx-vitals-metrics label:nth-child(4) input{
+  border:0;background:transparent;color:#14569c;
+  font-size:21px;padding-left:0;
+}
+.wpx-vitals-metrics label:nth-child(5){grid-column:1/-1}
+.wpx-vitals-metrics label:nth-child(5) input{max-width:180px}
+.wpx-auto-actions{gap:7px;margin-bottom:5px}
+.wpx-helper{margin-top:auto;padding-top:12px;color:#68778a;font-size:10px}
+.wpx-document-section{
+  position:relative;margin:0;padding:15px 0 16px 17px;
+  border-top:1px solid #e5eaf0;
+}
+.wpx-document-section:first-of-type{border-top:0;padding-top:0}
+.wpx-document-section:before{
+  content:"";position:absolute;left:0;top:17px;bottom:17px;
+  width:3px;border-radius:2px;background:#b8cce3;
+}
+.wpx-document-ih:before{background:#1769c2}
+.wpx-document-plan:before{background:#159a9a}
+.wpx-document-opd:before{background:#7b61a8}
+.wpx-document-section .wpx-note-title{
+  min-height:28px;margin-bottom:9px;
+}
+.wpx-document-section .wpx-note-title strong{
+  color:#142235;font-size:13px;
+}
+.wpx-document-section textarea{
+  display:block;width:100%;min-height:104px;resize:vertical;
+  padding:12px 13px;line-height:1.65;
+  background:#fbfcfe;border:1px solid #d7e0ea;
+  border-radius:3px;font-size:12px;
+}
+.wpx-document-plan textarea{min-height:120px}
+.wpx-document-opd textarea{min-height:84px}
+.wpx-document-section textarea:focus{
+  background:#fff;border-color:#1769c2;
+  box-shadow:inset 3px 0 #1769c2,0 0 0 2px rgba(23,105,194,.08);
+}
+.wpx-document-section .wpx-small-btn{background:#f2f5f9;border-color:#dbe3ec;color:#344054}
+.wpx-pi-pe{margin-top:10px}
+.wpx-pi-pe>div{min-height:66px;padding:10px 12px;border-radius:3px}
+.wpx-history-list{display:flex;flex-direction:column;gap:0}
+.wpx-history-item{
+  display:grid;grid-template-columns:minmax(0,1fr) auto;
+  align-items:center;gap:14px;padding:13px 2px;
+  border-bottom:1px solid #e8edf3;
+}
+.wpx-history-item:last-child{border-bottom:0}
+.wpx-history-item>div:first-child{
+  display:flex;flex-direction:column;gap:8px;min-width:0;
+}
+.wpx-history-item strong{font-size:12px;color:#172536}
+.wpx-history-item .wpx-detail-input{
+  width:100%;max-width:100%;min-height:34px;
+  padding:7px 10px;background:#f8fafc;
+}
+.wpx-history-item .wpx-yesno{
+  display:flex;gap:5px;padding:3px;background:#f1f4f8;border-radius:4px;
+}
+.wpx-history-item .wpx-yesno button{
+  min-width:48px;min-height:29px;background:transparent;border-color:transparent;
+}
+.wpx-history-item .wpx-yesno button.active:not(.yes){
+  background:#fff;color:#1769c2;border-color:#c9d9eb;
+}
+.wpx-history-item .wpx-yesno button.active.yes{
+  background:#1769c2;border-color:#1769c2;color:#fff;
+}
+.wpx-substance-grid{gap:10px}
+.wpx-substance-question{
+  display:grid;grid-template-columns:1fr auto;
+  align-items:center;gap:10px 14px;
+  padding:13px 14px;background:#f8fafc;
+  border:1px solid #e0e7ef;border-radius:4px;
+}
+.wpx-substance-question>strong{font-size:12px;color:#172536}
+.wpx-substance-question>.wpx-yesno{display:flex;gap:5px}
+.wpx-substance-question>label{
+  grid-column:1/-1;display:grid;grid-template-columns:130px minmax(0,1fr);
+  align-items:center;gap:10px;margin-top:2px;
+}
+.wpx-substance-question select{min-height:34px}
+.wpx-history-selects{margin-top:14px}
+.wpx-history-selects label{display:flex;flex-direction:column;gap:6px}
+.wpx-full-label{display:flex;flex-direction:column;gap:6px;margin-top:12px}
+.wpx-order-composer{
+  padding:13px 0 3px;border-top:1px solid #e5eaf0;
+}
+.wpx-order-composer label{
+  display:flex;flex-direction:column;gap:8px;
+  color:#172536;font-size:12px;font-weight:750;
+}
+.wpx-order-composer label span{
+  align-self:flex-end;margin-top:-25px;color:#7b8796;
+  font-size:10px;font-weight:500;
+}
+.wpx-order-composer textarea{
+  min-height:112px;padding:12px 13px;
+  background:linear-gradient(#fbfcfe,#fbfcfe);
+  border:1px solid #d8e1eb;border-radius:3px;
+  line-height:1.6;font-size:12px;
+}
+.wpx-order-composer textarea:focus{border-color:#1769c2}
+.wpx-side-col .wpx-panel-head{align-items:center}
+.wpx-side-col .wpx-data-table input,
+.wpx-side-col .wpx-data-table select{min-height:32px;padding:5px 7px}
+.wpx-side-col .wpx-panel{overflow:visible}
+@media(min-width:1500px){
+  .wpx-panel-admit{grid-template-columns:minmax(0,1fr) minmax(300px,.9fr)}
+  .wpx-vitals-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:1100px){
+  .wpx-panel-admit{display:block}
+  .wpx-vitals-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:620px){
+  .wpx-intake-fields{grid-template-columns:1fr}
+  .wpx-vitals-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .wpx-history-item{grid-template-columns:1fr;gap:9px}
+  .wpx-history-item>.wpx-yesno{justify-self:start}
+  .wpx-substance-question{grid-template-columns:1fr}
+  .wpx-substance-question>label{grid-template-columns:1fr}
+}
+
+
+/* Match Doctor Station's compact, neutral action buttons */
+.wpx-toolbar,.wpx-footer-actions>div:last-child{
+  display:flex;align-items:center;gap:3px;flex-wrap:wrap;
+}
+.wpx-toolbar .wpx-btn,.wpx-footer-actions .wpx-btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  gap:6px;min-height:29px;height:29px;
+  padding:0 9px;border:1px solid transparent!important;
+  border-radius:4px;background:transparent!important;
+  color:#20272b!important;font-size:11px;font-weight:550;
+  line-height:1;box-shadow:none!important;
+  transition:background .14s ease,border-color .14s ease;
+}
+.wpx-toolbar .wpx-btn:hover,.wpx-footer-actions .wpx-btn:hover{
+  border-color:#d8dee3!important;background:#f2f4f5!important;
+  color:#111!important;
+}
+.wpx-toolbar .wpx-btn .lucide-icon,
+.wpx-footer-actions .wpx-btn .lucide-icon{
+  width:15px;height:15px;flex:0 0 15px;
+  background-color:#20272b;
+}
+.wpx-toolbar .wpx-btn-save,
+.wpx-footer-actions .wpx-btn-save{
+  color:#20272b!important;background:transparent!important;
+  border-color:transparent!important;
+}
+.wpx-toolbar .wpx-btn-print,
+.wpx-footer-actions .wpx-btn-print,
+.wpx-toolbar .wpx-btn-reset,
+.wpx-footer-actions .wpx-btn-reset{
+  color:#20272b!important;background:transparent!important;
+  border-color:transparent!important;
+}
+.wpx-toolbar .wpx-btn-save:hover,
+.wpx-toolbar .wpx-btn-print:hover,
+.wpx-toolbar .wpx-btn-reset:hover,
+.wpx-footer-actions .wpx-btn-save:hover,
+.wpx-footer-actions .wpx-btn-print:hover,
+.wpx-footer-actions .wpx-btn-reset:hover{
+  border-color:#d8dee3!important;background:#f2f4f5!important;
+}
+
+/* Restore Workspace Preview action buttons to the blue / navy / outline reference */
+.wpx-toolbar .wpx-btn,.wpx-footer-actions .wpx-btn{
+ display:inline-flex;align-items:center;justify-content:center;gap:7px;
+ min-height:35px;height:35px;padding:0 14px;border:1px solid #c7d5e5!important;
+ border-radius:4px;font-size:11px;font-weight:750;line-height:1;
+ box-shadow:none!important;
+}
+.wpx-toolbar .wpx-btn-save,.wpx-footer-actions .wpx-btn-save{
+ background:#1769c2!important;border-color:#1769c2!important;color:#fff!important;
+}
+.wpx-toolbar .wpx-btn-save:hover,.wpx-footer-actions .wpx-btn-save:hover{
+ background:#1258a5!important;border-color:#1258a5!important;
+}
+.wpx-toolbar .wpx-btn-print,.wpx-footer-actions .wpx-btn-print{
+ background:#17283d!important;border-color:#17283d!important;color:#fff!important;
+}
+.wpx-toolbar .wpx-btn-print:hover,.wpx-footer-actions .wpx-btn-print:hover{
+ background:#243d5a!important;border-color:#243d5a!important;
+}
+.wpx-toolbar .wpx-btn-reset,.wpx-footer-actions .wpx-btn-reset{
+ background:#fff!important;border-color:#c7d5e5!important;color:#26384b!important;
+}
+.wpx-toolbar .wpx-btn-reset:hover,.wpx-footer-actions .wpx-btn-reset:hover{
+ background:#f1f5fa!important;border-color:#9db9d8!important;
+}
+.wpx-toolbar .wpx-btn .lucide-icon,.wpx-footer-actions .wpx-btn .lucide-icon{
+ width:15px;height:15px;flex:0 0 15px;background-color:currentColor;
+}

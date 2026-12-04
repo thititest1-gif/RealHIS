@@ -3451,3 +3451,125 @@
   padding-top: 7px;
   padding-bottom: 7px;
 }
+
+
+/* Doctor Station top actions — unified blue buttons, text only */
+.nursing-workspace-page .workspace-main-actions > .ws-top-action {
+  min-height: 34px;
+  padding: 7px 12px;
+  border: 1px solid #1769b5;
+  border-radius: 4px;
+  background: #1769c2;
+  color: #fff;
+  font-family: "Sarabun", sans-serif;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.2;
+  box-shadow: none;
+  gap: 0;
+}
+.nursing-workspace-page .workspace-main-actions > .ws-top-action:hover {
+  background: #12589f;
+  border-color: #12589f;
+  box-shadow: 0 1px 3px rgba(20, 55, 90, .18);
+}
+.nursing-workspace-page .workspace-main-actions > .ws-top-action:active {
+  background: #104d8b;
+}
+
+/* Doctor Station action bar — cancel left, primary actions right */
+.nursing-workspace-page .workspace-main-actions { display:flex; align-items:center; justify-content:space-between; gap:12px; width:100%; }
+.nursing-workspace-page .workspace-actions-left,
+.nursing-workspace-page .workspace-actions-right { display:flex; align-items:center; gap:7px; min-width:0; }
+.nursing-workspace-page .workspace-actions-right { margin-left:auto; justify-content:flex-end; }
+.nursing-workspace-page .workspace-main-actions .ws-top-action {
+  min-height:34px; padding:6px 12px; border:1px solid transparent; border-radius:5px;
+  font-family:"Sarabun",sans-serif; font-size:11px; font-weight:600; line-height:1.25;
+  white-space:nowrap; box-shadow:none; transition:background-color .15s ease,border-color .15s ease,color .15s ease;
+}
+.nursing-workspace-page .workspace-main-actions .ws-action-save { color:#fff; background:#1769c2; border-color:#1769c2; }
+.nursing-workspace-page .workspace-main-actions .ws-action-save:hover { background:#12589f; border-color:#12589f; }
+.nursing-workspace-page .workspace-main-actions .ws-action-print { color:#fff; background:#34465a; border-color:#34465a; }
+.nursing-workspace-page .workspace-main-actions .ws-action-print:hover { background:#26384c; border-color:#26384c; }
+.nursing-workspace-page .workspace-main-actions .ws-action-auto { color:#1762a8; background:#edf5fc; border-color:#c7dced; }
+.nursing-workspace-page .workspace-main-actions .ws-action-auto:hover { color:#104d86; background:#dcecf9; border-color:#a9cbe7; }
+.nursing-workspace-page .workspace-main-actions .ws-action-cancel { color:#9b3434; background:#fff; border-color:#dfbcbc; }
+.nursing-workspace-page .workspace-main-actions .ws-action-cancel:hover { color:#842626; background:#fff1f1; border-color:#cf9999; }
+@media (max-width:900px) {
+  .nursing-workspace-page .workspace-main-actions { flex-wrap:wrap; }
+  .nursing-workspace-page .workspace-actions-right { flex-wrap:wrap; }
+}
+
+/* Swap action groups: main actions left, cancel right */
+.nursing-workspace-page .workspace-main-actions {
+  flex-direction: row-reverse;
+}
+.nursing-workspace-page .workspace-actions-right {
+  margin-left: 0;
+  margin-right: auto;
+  justify-content: flex-start;
+}
+.nursing-workspace-page .workspace-actions-left {
+  margin-left: auto;
+}
+
+/* Cancel action — solid red button */
+.nursing-workspace-page .workspace-main-actions .ws-action-cancel {
+  color: #fff;
+  background: #c93636;
+  border-color: #c93636;
+}
+.nursing-workspace-page .workspace-main-actions .ws-action-cancel:hover {
+  color: #fff;
+  background: #a92727;
+  border-color: #a92727;
+}
+.nursing-workspace-page .workspace-main-actions .ws-action-cancel:active {
+  background: #8f2020;
+  border-color: #8f2020;
+}
+
+/* Auto OPD actions — white background, black text and border */
+.nursing-workspace-page .workspace-main-actions .ws-action-auto {
+  color: #111;
+  background: #fff;
+  border: 1px solid #222;
+}
+.nursing-workspace-page .workspace-main-actions .ws-action-auto:hover {
+  color: #000;
+  background: #f3f4f6;
+  border-color: #111;
+}
+.nursing-workspace-page .workspace-main-actions .ws-action-auto:active {
+  background: #e5e7eb;
+  border-color: #111;
+}
+
+
+/* Small green status dots for Auto OPD actions */
+.nursing-workspace-page .workspace-main-actions .ws-action-auto .ws-status-dot {
+  display:inline-block;
+  width:8px;
+  height:8px;
+  min-width:8px;
+  border-radius:50%;
+  background:#22a447;
+  box-shadow:0 0 0 2px rgba(34,164,71,.14);
+  margin-right:7px;
+  vertical-align:middle;
+}
+
+
+/* Force visible green indicator on both Auto OPD buttons */
+.nursing-workspace-page .workspace-main-actions .ws-action-auto::before {
+  content: "" !important;
+  display: inline-block !important;
+  width: 9px !important;
+  height: 9px !important;
+  min-width: 9px !important;
+  border-radius: 50% !important;
+  background: #20a447 !important;
+  margin-right: 7px !important;
+  vertical-align: middle !important;
+  box-shadow: 0 0 0 2px rgba(32,164,71,.18) !important;
+}

@@ -3,15 +3,13 @@
     <a class="brand" href="/" aria-label="SOFTCON">
         <img class="brand-logo" src="/images/softcon-logo.png" alt="SOFTCON" />
     </a>
-    <div class="module-nav-heading">หน้าหลัก</div>
-    <nav class="module-nav-list dashboard-nav-list" aria-label="หน้าหลัก">
+    <nav class="module-nav-list dashboard-nav-list" aria-label="เมนูหลัก">
         <a class="module-nav-item module-nav-link dashboard-nav-link @(Navigation.ToBaseRelativePath(Navigation.Uri).TrimEnd('/') == string.Empty ? "active" : "")" href="/">
             <i class="module-nav-icon"><NavIcon Icon="layout-dashboard" /></i>
             <span class="module-nav-label">Dashboard</span>
         </a>
     </nav>
-    <div class="module-nav-heading module-nav-heading-system">เมนูระบบ</div>
-    <nav class="module-nav-list system-nav-list" aria-label="เมนูระบบ">
+    <nav class="module-nav-list system-nav-list" aria-label="รายการเมนู">
         @foreach (var module in Modules)
         {
             if (module == "หน่วยบริการปฐมภูมิ")
@@ -169,6 +167,13 @@
                         }
                     </div>
                 </div>
+            }
+            else if (module == "Help")
+            {
+                <a class="module-nav-item module-nav-link" href="/workspace-preview">
+                    <i class="module-nav-icon"><NavIcon Icon="@GetModuleIcon(module)" /></i>
+                    <span class="module-nav-label">@module</span>
+                </a>
             }
             else
             {

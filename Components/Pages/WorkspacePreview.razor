@@ -1,0 +1,1013 @@
+@page "/workspace-preview"
+@using System.Linq
+@inject IJSRuntime JS
+
+<PageTitle>Workspace Preview</PageTitle>
+
+<main class="wpx-page">
+    <header class="wpx-header">
+        <div>
+            <div class="wpx-eyebrow">INPATIENT CARE / WORKSPACE</div>
+            <h1>พื้นที่ทำงานผู้ป่วยใน</h1>
+            <p>ข้อมูลรับเข้า การประเมิน การรักษา และบันทึกการดูแลผู้ป่วย</p>
+        </div>
+        <div class="wpx-toolbar">
+            <button class="wpx-btn wpx-btn-save" @onclick="SaveWorkspace" type="button"><NavIcon Icon="save" />บันทึกข้อมูล</button>
+            <button class="wpx-btn wpx-btn-print" @onclick="PrintCertificate" type="button"><NavIcon Icon="printer" />พิมพ์ใบรับรอง</button>
+            <button class="wpx-btn wpx-btn-reset" @onclick="RequestResetWorkspace" type="button"><NavIcon Icon="rotate-ccw" />ยกเลิกการแก้ไข</button>
+        </div>
+    </header>
+
+    @if (!string.IsNullOrWhiteSpace(ActionMessage))
+    {
+        <div class="wpx-message" role="status" aria-live="polite">@ActionMessage</div>
+    }
+
+    <section class="wpx-patient-area">
+        <div class="wpx-patient-card">
+            <div class="wpx-patient-card-label">PATIENT PROFILE</div>
+            <PatientProfile />
+        </div>
+        <div class="wpx-patient-meta">
+            <div class="wpx-meta-head"><span class="wpx-eyebrow">ADMISSION OVERVIEW</span><span class="wpx-live-dot">ข้อมูลการนอนโรงพยาบาล</span></div>
+            <div class="wpx-meta-grid">
+                <div><span>หอผู้ป่วย / เตียงปัจจุบัน</span><strong>@CurrentWardBed</strong></div>
+                <div><span>ชั้น</span><strong>@CurrentWardFloor</strong></div>
+                <div><span>กลุ่มผู้ป่วย</span><strong>@CurrentWardGroup</strong></div>
+                <div><span>วันที่รับเข้าหอ</span><strong>@CurrentWardAdmitDate.ToString("dd/MM/yyyy HH:mm")</strong></div>
+                <div class="wpx-meta-note"><span>หมายเหตุหอผู้ป่วย</span><strong>@CurrentWardNote</strong></div>
+            </div>
+            <div class="wpx-bed-actions">
+                <button type="button" class="wpx-btn wpx-btn-teal" @onclick="OpenAdmitModal">＋ รับเข้าหอ</button>
+                <button type="button" class="wpx-btn wpx-btn-outline" @onclick="OpenMoveBedModal">ย้ายหอ / เตียง</button>
+                <button type="button" class="wpx-btn wpx-btn-outline" @onclick="SwapBed">สลับเตียง</button>
+                <button type="button" class="wpx-icon-btn" title="ยกเลิกการเข้าหอ" aria-label="ยกเลิกการเข้าหอ" @onclick="RequestCancelAdmit">×</button>
+            </div>
+        </div>
+    </section>
+
+    <div class="wpx-nav" aria-label="หมวดข้อมูลในหน้านี้">
+        <span>รับผู้ป่วย</span>
+        <span>บันทึกการรักษา</span>
+        <span>ประเมินและประวัติ</span>
+        <span>การดูแล</span>
+        <span>Order</span>
+    </div>
+
+    <section class="wpx-top-grid" id="wpx-admission">
+        <article class="wpx-panel wpx-panel-admit">
+            <header class="wpx-panel-head"><div><span class="wpx-eyebrow">01 / ADMISSION</span><h2>ข้อมูลการรับผู้ป่วย</h2></div><span class="wpx-required-note">* จำเป็นต้องระบุ</span></header>
+            <div class="wpx-fields-2 wpx-intake-fields">
+                <label>ประเภทผู้ป่วย <b>*</b>
+                    <select @bind="PatientType" @bind:after="MarkChanged">
+                        <option value="">เลือกประเภทผู้ป่วย</option>
+                        <option>ผู้ป่วยระยะพักฟื้น</option><option>ผู้ป่วยที่อยู่ในภาวะเจ็บป่วยแต่ไม่รุนแรง</option>
+                        <option>ผู้ป่วยที่อยู่ในภาวะกึ่งอันตราย</option><option>ผู้ป่วยที่อยู่ในภาวะอันตราย</option><option>ผู้ป่วยที่อยู่ในภาวะวิกฤติ</option>
+                    </select>
+                </label>
+                <label>ลักษณะการมา
+                    <select @bind="ArrivalType" @bind:after="MarkChanged">
+                        <option value="">เลือกลักษณะการมา</option><option>เดินได้</option><option>รถเข็นนั่ง</option><option>รถเข็นนั่ง (Oxygen)</option>
+                        <option>เปลนอน</option><option>เปลนอน (Oxygen)</option><option>ไม่มีผู้ป่วยมา</option>
+                    </select>
+                </label>
+            </div>
+            <div class="wpx-triage-wrap wpx-intake-triage">
+                <div class="wpx-label">ระดับความฉุกเฉิน <b>*</b></div>
+                <div class="wpx-triage">
+                    <button type="button" class="@(TriageLevel == 1 ? "selected" : "")" @onclick="() => SetTriage(1)"><strong>Level 1</strong><small>Resuscitation</small></button>
+                    <button type="button" class="@(TriageLevel == 2 ? "selected" : "")" @onclick="() => SetTriage(2)"><strong>Level 2</strong><small>Emergency</small></button>
+                    <button type="button" class="@(TriageLevel == 3 ? "selected" : "")" @onclick="() => SetTriage(3)"><strong>Level 3</strong><small>Urgent</small></button>
+                    <button type="button" class="@(TriageLevel == 4 ? "selected" : "")" @onclick="() => SetTriage(4)"><strong>Level 4</strong><small>Semi-Urgent</small></button>
+                    <button type="button" class="@(TriageLevel == 5 ? "selected" : "")" @onclick="() => SetTriage(5)"><strong>Level 5</strong><small>Non-urgent</small></button>
+                </div>
+            </div>
+            <div class="wpx-cc-field wpx-intake-complaint">
+                <label for="wpx-cc">CC (Chief Complaint) <b>*</b></label>
+                <div class="wpx-cc-picker" @onfocusout="CloseChiefComplaintDropdown">
+                    <input id="wpx-cc" value="@(ChiefComplaintDropdownOpen ? ChiefComplaintSearch : ChiefComplaint)" placeholder="ค้นหาหรือเลือก Chief Complaint"
+                           @onfocus="OpenChiefComplaintSearch" @onclick="EnsureChiefComplaintDropdownOpen" @oninput="UpdateChiefComplaintSearch" />
+                    <button type="button" class="wpx-cc-toggle" aria-label="แสดงรายการ CC" @onmousedown:preventDefault="true" @onclick="ToggleChiefComplaintDropdown">⌄</button>
+                    @if (ChiefComplaintDropdownOpen)
+                    {
+                        <div class="wpx-cc-results">
+                            <table><thead><tr><th>รหัส</th><th>รายการ</th></tr></thead><tbody>
+                                @foreach (var item in FilteredChiefComplaintOptions)
+                                {
+                                    <tr @onmousedown:preventDefault="true" @onclick="() => SelectChiefComplaint(item)"><td>@item.Code</td><td>@item.Name</td></tr>
+                                }
+                                @if (!FilteredChiefComplaintOptions.Any()) { <tr><td colspan="2">ไม่พบรายการ</td></tr> }
+                            </tbody></table>
+                        </div>
+                    }
+                </div>
+            </div>
+            <div class="wpx-fields-2">
+                <label>วันที่คาดว่าจะจำหน่าย<input type="date" @bind="ExpectedDischarge" @bind:after="MarkChanged" /></label>
+                <label>หมายเหตุ<input @bind="AdmissionNote" @bind:after="MarkChanged" /></label>
+            </div>
+        </article>
+
+        <article class="wpx-panel wpx-panel-vitals">
+            <header class="wpx-panel-head"><div><span class="wpx-eyebrow">02 / VITAL SIGNS</span><h2>สัญญาณชีพและสัดส่วนร่างกาย</h2></div></header>
+            <div class="wpx-auto-actions">
+                <button type="button" class="wpx-switch @(AutoVitals ? "on" : "")" @onclick="ToggleAutoVitals"><i></i>Auto Weight &amp; Height from OPD</button>
+                <button type="button" class="wpx-switch @(AutoScreening ? "on" : "")" @onclick="ToggleAutoScreening"><i></i>Auto Screening OPD</button>
+            </div>
+            <div class="wpx-fields-vitals wpx-vitals-metrics">
+                <label>น้ำหนัก (กก.)<input type="number" min="0" step="0.1" @bind="Weight" @bind:after="CalculateBodyMetrics" placeholder="0.0" /></label>
+                <label>ส่วนสูง (ซม.)<input type="number" min="0" step="0.1" @bind="Height" @bind:after="CalculateBodyMetrics" placeholder="0.0" /></label>
+                <label>BMI<input value="@BMI" readonly placeholder="—" /></label>
+                <label>BSA<input value="@BSA" readonly placeholder="—" /></label>
+                <label>รอบเอว (ซม.)<input type="number" min="0" step="0.1" @bind="Waist" @bind:after="MarkChanged" placeholder="0.0" /></label>
+            </div>
+            <p class="wpx-helper">BMI และ BSA คำนวณอัตโนมัติเมื่อระบุน้ำหนักและส่วนสูง</p>
+        </article>
+    </section>
+
+    <section class="wpx-main-grid" id="wpx-clinical">
+        <div class="wpx-main-col">
+            <article class="wpx-panel">
+                <header class="wpx-panel-head"><div><span class="wpx-eyebrow">03 / CLINICAL RECORD</span><h2>บันทึกการรักษา</h2></div><span class="wpx-muted">Clinical notes</span></header>
+                <div class="wpx-note-block wpx-document-section wpx-document-ih">
+                    <div class="wpx-note-title"><strong>IH</strong><div><button type="button" class="wpx-small-btn" @onclick="CopyIH">แบบบันทึก</button><button type="button" class="wpx-small-btn" @onclick="CopyTreatment">ทำซ้ำ</button><button type="button" class="wpx-small-btn" @onclick="ShowIHHistory">Hx of IH</button></div></div>
+                    <textarea @bind="IHNote" @bind:after="MarkChanged" rows="4" placeholder="กรอกบันทึก IH"></textarea>
+                </div>
+                <div class="wpx-note-block wpx-document-section wpx-document-plan">
+                    <div class="wpx-note-title"><strong>แผนการรักษา</strong><button type="button" class="wpx-small-btn" @onclick="CopyTreatment">ทำซ้ำ</button></div>
+                    <textarea @bind="TreatmentPlan" @bind:after="MarkChanged" rows="4" placeholder="กรอกแผนการรักษา"></textarea>
+                </div>
+                <div class="wpx-note-block wpx-document-section wpx-document-opd">
+                    <div class="wpx-note-title"><strong>ข้อมูล OPD</strong><div><button type="button" class="wpx-small-btn wpx-pi" @onclick='() => OpenOPDModal("PI")'>PI</button><button type="button" class="wpx-small-btn wpx-pe" @onclick='() => OpenOPDModal("PE")'>PE</button></div></div>
+                    <textarea @bind="OPDNote" @bind:after="MarkChanged" rows="3" placeholder="กรอกข้อมูล OPD"></textarea>
+                    <div class="wpx-pi-pe"><div><b>PI · Present Illness</b><p>@(string.IsNullOrWhiteSpace(PIText) ? "ยังไม่มีข้อมูล" : PIText)</p></div><div><b>PE · Physical Examination</b><p>@(string.IsNullOrWhiteSpace(PEText) ? "ยังไม่มีข้อมูล" : PEText)</p></div></div>
+                </div>
+            </article>
+
+            <article class="wpx-panel" id="wpx-assessment">
+                <header class="wpx-panel-head"><div><span class="wpx-eyebrow">04 / MEDICAL HISTORY</span><h2>ประวัติสุขภาพและความเสี่ยง</h2></div></header>
+                <div class="wpx-history-list">
+                    <div class="wpx-history-row wpx-history-item"><div><strong>แพ้ยาหรือสิ่งสัมผัส</strong>@if (DrugAllergy) { <input class="wpx-detail-input" @bind="DrugAllergyNote" @bind:after="MarkChanged" placeholder="ระบุรายละเอียดการแพ้ยา / สิ่งสัมผัส" /> }</div><div class="wpx-yesno"><button type="button" class="@(!DrugAllergy ? "active" : "")" @onclick="() => SetDrugAllergy(false)">ไม่มี</button><button type="button" class="@(DrugAllergy ? "active yes" : "")" @onclick="() => SetDrugAllergy(true)">ใช่</button></div></div>
+                    <div class="wpx-history-row wpx-history-item"><div><strong>แพ้อาหาร / อื่น ๆ</strong>@if (FoodAllergy) { <input class="wpx-detail-input" @bind="OtherAllergyNote" @bind:after="MarkChanged" placeholder="ระบุรายละเอียดการแพ้อาหาร / อื่น ๆ" /> }</div><div class="wpx-yesno"><button type="button" class="@(!FoodAllergy ? "active" : "")" @onclick="() => SetFoodAllergy(false)">ไม่มี</button><button type="button" class="@(FoodAllergy ? "active yes" : "")" @onclick="() => SetFoodAllergy(true)">ใช่</button></div></div>
+                    <div class="wpx-history-row wpx-history-item"><div><strong>มีโรคประจำตัว</strong>@if (HasChronicDisease) { <input class="wpx-detail-input" @bind="ChronicDiseaseNote" @bind:after="MarkChanged" placeholder="ระบุโรคประจำตัว" /> }</div><div class="wpx-yesno"><button type="button" class="@(!HasChronicDisease ? "active" : "")" @onclick="() => SetChronicDisease(false)">ไม่มี</button><button type="button" class="@(HasChronicDisease ? "active yes" : "")" @onclick="() => SetChronicDisease(true)">ใช่</button></div></div>
+                    <div class="wpx-history-row wpx-history-item"><div><strong>ยาที่ใช้อยู่ปัจจุบัน</strong>@if (HasCurrentMedication) { <input class="wpx-detail-input" @bind="CurrentMedicationNote" @bind:after="MarkChanged" placeholder="รายละเอียด / Med Reconcile" /> }</div><div class="wpx-yesno"><button type="button" class="@(!HasCurrentMedication ? "active" : "")" @onclick="() => SetCurrentMedication(false)">ไม่มี</button><button type="button" class="@(HasCurrentMedication ? "active yes" : "")" @onclick="() => SetCurrentMedication(true)">มี</button></div></div>
+                </div>
+            </article>
+
+            <article class="wpx-panel">
+                <header class="wpx-panel-head"><div><span class="wpx-eyebrow">05 / SUBSTANCE HISTORY</span><h2>ประวัติการใช้ยาและสารเสพติด</h2></div></header>
+                <div class="wpx-substance-grid">
+                    <div class="wpx-substance-card wpx-substance-question"><strong>บุหรี่</strong><div class="wpx-yesno"><button type="button" class="@(Smoking == "ไม่สูบ" ? "active" : "")" @onclick='() => SetSmoking("ไม่สูบ")'>ไม่สูบ</button><button type="button" class="@(Smoking == "สูบ" ? "active yes" : "")" @onclick='() => SetSmoking("สูบ")'>สูบ</button></div>
+                        @if (Smoking == "สูบ") { <label>ความถี่ในการสูบบุหรี่ <b>*</b><select @bind="SmokingFrequency" @bind:after="MarkChanged"><option value="">เลือกความถี่</option><option>สูบบางครั้ง</option><option>สูบประจำ</option><option>เลิกสูบ</option></select></label> }
+                    </div>
+                    <div class="wpx-substance-card wpx-substance-question"><strong>เหล้า</strong><div class="wpx-yesno"><button type="button" class="@(Alcohol == "ไม่ดื่ม" ? "active" : "")" @onclick='() => SetAlcohol("ไม่ดื่ม")'>ไม่ดื่ม</button><button type="button" class="@(Alcohol == "ดื่ม" ? "active yes" : "")" @onclick='() => SetAlcohol("ดื่ม")'>ดื่ม</button></div>
+                        @if (Alcohol == "ดื่ม") { <label>ความถี่ในการดื่ม <b>*</b><select @bind="AlcoholFrequency" @bind:after="MarkChanged"><option value="">เลือกความถี่</option><option>ดื่มทุกวัน</option><option>ดื่มบ่อยครั้ง</option><option>ดื่มเป็นบางครั้ง</option><option>นานๆครั้ง</option></select></label> }
+                    </div>
+                </div>
+                <div class="wpx-fields-2 wpx-history-selects">
+                    <label>ประวัติการใช้ยาอื่น / แพทย์ทางเลือก
+                        <select @bind="TobaccoHistory" @bind:after="MarkChanged"><option value="">เลือกรายการ</option><option>1 - ไม่มี</option><option>2 - มี</option><option>2.1 - มี_สมุนไพรไทย</option><option>2.2 - มี_สมุนไพรจีน</option><option>2.3 - มี_ยาบำรุง</option><option>2.4 - มี_วิตามิน/อาหารเสริม</option><option>2.5 - มี_อื่นๆ</option></select>
+                    </label>
+                    <label>ประวัติการใช้ยาละลายลิ่มเลือด
+                        <select @bind="SubstanceHistory" @bind:after="MarkChanged"><option value="">เลือกรายการ</option><option>1 - มี</option><option>2 - ไม่มี</option><option>3 - ไม่ทราบ/ไม่ได้นำยามา</option></select>
+                    </label>
+                </div>
+                <label class="wpx-full-label">สิ่งเสพติด<select @bind="SubstanceNote" @bind:after="MarkChanged"><option value="">เลือกรายการ</option><option value="เหล้า">เหล้า</option><option value="บุหรี่">บุหรี่</option><option value="กัญชา">กัญชา</option></select></label>
+            </article>
+        </div>
+
+        <aside class="wpx-side-col" id="wpx-care">
+            <article class="wpx-panel">
+                <header class="wpx-panel-head"><div><span class="wpx-eyebrow">06 / DEVICES</span><h2>อุปกรณ์ที่ติดตัวมา</h2></div><button type="button" class="wpx-btn wpx-btn-teal" @onclick="AddDevice">＋ เพิ่มอุปกรณ์</button></header>
+                <div class="wpx-table-scroll"><table class="wpx-data-table"><thead><tr><th>รายการอุปกรณ์</th><th>เริ่มต้น</th><th>สิ้นสุด</th><th>จำนวน</th><th></th></tr></thead><tbody>
+                    @foreach (var device in Devices)
+                    {
+                        <tr><td><select @bind="device.Name" @bind:after="MarkChanged"><option value="">เลือกอุปกรณ์</option>@foreach (var item in DeviceOptions) { <option value="@item">@item</option> }</select></td>
+                            <td><input type="date" @bind="device.StartDate" @bind:after="MarkChanged" /></td><td><input type="date" @bind="device.EndDate" @bind:after="MarkChanged" /></td>
+                            <td><input class="wpx-quantity" type="number" min="0" @bind="device.Quantity" @bind:after="MarkChanged" /></td>
+                            <td><button type="button" class="wpx-delete" aria-label="ลบอุปกรณ์" @onclick="() => RequestRemoveDevice(device.Id)">×</button></td></tr>
+                    }
+                </tbody></table></div>
+            </article>
+
+            <article class="wpx-panel">
+                <header class="wpx-panel-head"><div><span class="wpx-eyebrow">07 / CARE TEAM</span><h2>แพทย์ที่ดูแล</h2></div><button type="button" class="wpx-btn wpx-btn-teal" @onclick="AddDoctor">＋ เพิ่มแพทย์</button></header>
+                <div class="wpx-doctor-actions"><button type="button" class="wpx-small-btn" @onclick="SetPrimaryDoctor">กำหนดเจ้าของไข้</button><button type="button" class="wpx-small-btn" @onclick="AddConsultDoctor">เพิ่มแพทย์ที่ปรึกษา</button></div>
+                <div class="wpx-table-scroll"><table class="wpx-data-table"><thead><tr><th>ชื่อแพทย์</th><th>บทบาท</th><th>เริ่ม</th><th>ถึง</th><th></th></tr></thead><tbody>
+                    @foreach (var doctor in Doctors)
+                    {
+                        <tr><td><input @bind="doctor.Name" @bind:after="MarkChanged" placeholder="ชื่อแพทย์" /></td><td><select @bind="doctor.Role" @bind:after="MarkChanged"><option>แพทย์ที่ปรึกษา</option><option>แพทย์ประจำบ้าน</option><option>แพทย์เจ้าของไข้</option></select></td><td><input type="date" @bind="doctor.StartDate" @bind:after="MarkChanged" /></td><td><input type="date" @bind="doctor.EndDate" @bind:after="MarkChanged" /></td><td><button type="button" class="wpx-delete" aria-label="ลบแพทย์" @onclick="() => RequestRemoveDoctor(doctor.Id)">×</button></td></tr>
+                    }
+                </tbody></table></div>
+            </article>
+
+            <article class="wpx-panel" id="wpx-orders">
+                <header class="wpx-panel-head"><div><span class="wpx-eyebrow">08 / ORDERS</span><h2>คำสั่งการรักษา</h2></div><button type="button" class="wpx-btn wpx-btn-outline" @onclick="OpenDoctorOrder">เปิด Doctor Order ↗</button></header>
+                <div class="wpx-order-block wpx-order-composer"><label>Order 1 Day <span>@CountLines(OrderOneDay) รายการ</span><textarea rows="5" @bind="OrderOneDay" @bind:after="MarkChanged" placeholder="กรอกรายการ Order 1 Day"></textarea></label></div>
+                <div class="wpx-order-block wpx-order-composer"><label>Order for Continuous <span>@CountLines(OrderContinuous) รายการ</span><textarea rows="5" @bind="OrderContinuous" @bind:after="MarkChanged" placeholder="กรอกรายการ Order for Cont."></textarea></label></div>
+            </article>
+        </aside>
+    </section>
+
+    <footer class="wpx-footer-actions">
+        <span class="wpx-save-state">@((IsSaved) ? "บันทึกข้อมูลแล้ว" : "มีข้อมูลที่ยังไม่ได้บันทึก")</span>
+        <div><button type="button" class="wpx-btn wpx-btn-reset" @onclick="RequestResetWorkspace">ยกเลิกการแก้ไข</button><button type="button" class="wpx-btn wpx-btn-save" @onclick="SaveWorkspace">บันทึกข้อมูล</button></div>
+    </footer>
+</main>
+
+@if (ShowOPDModal)
+        {
+            <div class="ws-opd-overlay" role="presentation" @onclick="CloseOPDModal">
+                <section class="ws-opd-modal" role="dialog" aria-modal="true" aria-labelledby="ws-opd-modal-title" @onclick:stopPropagation="true">
+                    <header class="ws-opd-modal-header">
+                        <h3 id="ws-opd-modal-title">@(EditingOPDSection == "PI" ? "PI - Present Illness" : "PE - Physical Examination")</h3>
+                        <button type="button" aria-label="ปิดหน้าต่าง" @onclick="CloseOPDModal">×</button>
+                    </header>
+                    <div class="ws-opd-modal-body">
+                        <textarea id="ws-opd-entry" @bind="OPDModalText" placeholder="กรอกข้อความ"></textarea>
+                    </div>
+                    <footer class="ws-opd-modal-actions">
+                        <button type="button" class="ws-opd-modal-cancel" @onclick="CloseOPDModal">ยกเลิก</button>
+                        <button type="button" class="ws-opd-modal-save" @onclick="SaveOPDModal">บันทึก</button>
+                    </footer>
+                </section>
+            </div>
+        }
+
+        @if (ShowValidationModal)
+        {
+            <div class="ws-validation-overlay" role="presentation" @onclick="CloseValidationModal">
+                <section class="ws-validation-modal" role="alertdialog" aria-modal="true" aria-labelledby="ws-validation-title" @onclick:stopPropagation="true">
+                    <div class="ws-validation-icon" aria-hidden="true">!</div>
+                    <h3 id="ws-validation-title">กรอกข้อมูลไม่ครบ</h3>
+                    <p>กรุณากรอกข้อมูลที่มีเครื่องหมาย * ให้ครบก่อนบันทึก</p>
+                    <div class="ws-validation-actions">
+                        <button type="button" @onclick="CloseValidationModal">ตกลง</button>
+                    </div>
+                </section>
+            </div>
+        }
+
+        @if (ShowSuccessToast)
+        {
+            <div class="ws-success-toast" role="status" aria-live="polite">
+                <span class="ws-success-toast-icon" aria-hidden="true">✓</span>
+                <span>@SuccessToastMessage</span>
+            </div>
+        }
+
+        @if (ShowConfirmModal)
+        {
+            <div class="ws-confirm-overlay" role="presentation" @onclick="CloseConfirmModal">
+                <section class="ws-confirm-modal" role="dialog" aria-modal="true" aria-labelledby="ws-confirm-title" @onclick:stopPropagation="true">
+                    <h3 id="ws-confirm-title">@((PendingAction switch { "admit" => "ยืนยันการรับผู้ป่วยเข้าหอ", "closeAdmit" => "ยืนยันการยกเลิกรับเข้าหอ", "reset" => "ยืนยันการยกเลิกการแก้ไข", "closeMove" => "ยืนยันการยกเลิกย้ายหอ", "cancelAdmit" => "ยืนยันการยกเลิกเข้าหอ", _ => "ยืนยันการลบรายการ" }))</h3>
+                    <p>@ConfirmMessage</p>
+                    <div class="ws-confirm-actions">
+                        <button type="button" class="ws-confirm-back" @onclick="CloseConfirmModal">กลับ</button>
+                        <button type="button" class="ws-confirm-submit" @onclick="ConfirmPendingAction">ยืนยัน</button>
+                    </div>
+                </section>
+            </div>
+        }
+
+        @if (ShowAdmitModal)
+        {
+            <div class="ws-admit-overlay" role="presentation" @onclick="RequestCloseAdmitModal">
+                <section class="ws-admit-modal" role="dialog" aria-modal="true" aria-labelledby="ws-admit-title" @onclick:stopPropagation="true">
+                    <header class="ws-admit-header">
+                        <h3 id="ws-admit-title">รับผู้ป่วยเข้าหอผู้ป่วย</h3>
+                        <button type="button" class="ws-admit-close" aria-label="ปิดหน้าต่าง" @onclick="RequestCloseAdmitModal">×</button>
+                    </header>
+                    <div class="ws-admit-body">
+                        <label class="ws-admit-row ws-admit-note">
+                            <span>หมายเหตุความต้องการเตียง</span>
+                            <textarea @bind="AdmitBedNote"></textarea>
+                        </label>
+                        <label class="ws-admit-row">
+                            <span>กลุ่มผู้ป่วยตามการรักษาพยาบาล <b class="ws-required">*</b></span>
+                            <select @bind="AdmitPatientGroup">
+                                <option value="">เลือกกลุ่มผู้ป่วย</option>
+                                <option>ผู้ป่วยระยะพักฟื้น</option>
+                                <option>ผู้ป่วยที่อยู่ในภาวะเจ็บป่วยแต่ไม่รุนแรง</option>
+                                <option>ผู้ป่วยที่อยู่ในภาวะกึ่งอันตราย</option>
+                                <option>ผู้ป่วยที่อยู่ในภาวะอันตราย</option>
+                                <option>ผู้ป่วยที่อยู่ในภาวะวิกฤติ</option>
+                            </select>
+                        </label>
+                        <label class="ws-admit-row">
+                            <span>หอผู้ป่วย <b class="ws-required">*</b></span>
+                            <input @bind="AdmitWard" placeholder="เลือกหรือกรอกหอผู้ป่วย" />
+                        </label>
+                        <div class="ws-admit-row">
+                            <label for="ws-admit-bed">หมายเลขเตียง <b class="ws-required">*</b></label>
+                            <div class="ws-admit-bed-line">
+                                <input id="ws-admit-bed" @bind="AdmitBedNumber" />
+                                <button type="button" class="ws-admit-recheck" @onclick="RecheckAdmitBed">Re-Check</button>
+                            </div>
+                            @if (!string.IsNullOrWhiteSpace(AdmitBedCheckMessage))
+                            {
+                                <small class="ws-admit-hint">@AdmitBedCheckMessage</small>
+                            }
+                        </div>
+                        <label class="ws-admit-row">
+                            <span>วัน เวลาที่รับเข้าหอ <b class="ws-required">*</b></span>
+                            <input type="datetime-local" @bind="AdmitDateTime" />
+                        </label>
+                        <label class="ws-admit-row">
+                            <span>ผู้รับเข้าหอ</span>
+                            <input value="นาย admXX 131 [soft131]" readonly />
+                        </label>
+                        <label class="ws-admit-row">
+                            <span>วันที่บันทึก</span>
+                            <input type="datetime-local" @bind="AdmitRecordDate" readonly />
+                        </label>
+                    </div>
+                    <footer class="ws-admit-footer">
+                        <button type="button" class="ws-admit-submit" @onclick="RequestConfirmAdmitToWard">✔ ตกลง</button>
+                        <button type="button" class="ws-admit-cancel" @onclick="RequestCloseAdmitModal">✖ ยกเลิก</button>
+                    </footer>
+                </section>
+            </div>
+        }
+
+        @if (ShowMoveBedModal)
+        {
+            <div class="ws-move-overlay" role="presentation" @onclick="RequestCloseMoveBedModal">
+                <section class="ws-move-modal" role="dialog" aria-modal="true" aria-labelledby="ws-move-title" @onclick:stopPropagation="true">
+                    <header class="ws-move-header">
+                        <h3 id="ws-move-title">ย้ายหอผู้ป่วย</h3>
+                        <button type="button" class="ws-move-close" aria-label="ปิดหน้าต่าง" @onclick="RequestCloseMoveBedModal">×</button>
+                    </header>
+                    <div class="ws-move-content">
+                        <aside class="ws-move-current">
+                            <strong>หอผู้ป่วยเดิม</strong>
+                            <p>เตียง: @CurrentWardBed</p>
+                            <p>ชั้น: @CurrentWardFloor</p>
+                            <p>กลุ่มผู้ป่วย: @CurrentWardGroup</p>
+                            <p>หมายเหตุ: @CurrentWardNote</p>
+                            <p>วันที่รับเข้าหอ: @CurrentWardAdmitDate.ToString("dd/MM/yyyy HH:mm")</p>
+                        </aside>
+                        <div class="ws-move-form">
+                            <div class="ws-move-row">
+                                <label for="ws-move-ward">หอผู้ป่วย <b class="ws-required">*</b></label>
+                                <div class="ws-move-ward-dropdown">
+                                    <button id="ws-move-ward" type="button" class="ws-move-ward-trigger" aria-expanded="@MoveWardDropdownOpen" @onclick="ToggleMoveWardDropdown">
+                                        <span>@(string.IsNullOrWhiteSpace(MoveWard) ? "เลือกหอผู้ป่วย" : MoveWard)</span>
+                                        <span class="ws-move-ward-chevron"></span>
+                                    </button>
+                                    @if (MoveWardDropdownOpen)
+                                    {
+                                        <div class="ws-move-ward-menu">
+                                            <table>
+                                                <thead><tr><th>รหัส</th><th>ชื่อหอผู้ป่วย</th></tr></thead>
+                                                <tbody>
+                                                    @foreach (var ward in MoveWardOptions)
+                                                    {
+                                                        <tr @onclick="() => SelectMoveWard(ward.Code, ward.Name)">
+                                                            <td>@ward.Code</td><td>@ward.Name</td>
+                                                        </tr>
+                                                    }
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    }
+                                </div>
+                            </div>
+                            <div class="ws-move-row">
+                                <label for="ws-move-bed">เตียง <b class="ws-required">*</b></label>
+                                <div class="ws-move-bed-line">
+                                    <input id="ws-move-bed" @bind="MoveBedNumber" />
+                                    <button type="button" class="ws-move-recheck" @onclick="RecheckMoveBed">Re-Check</button>
+                                </div>
+                                @if (!string.IsNullOrWhiteSpace(MoveBedCheckMessage))
+                                {
+                                    <small>@MoveBedCheckMessage</small>
+                                }
+                            </div>
+                            <label class="ws-move-row">
+                                <span>วัน เวลาที่รับเข้าหอ <b class="ws-required">*</b></span>
+                                <input type="datetime-local" @bind="MoveDateTime" />
+                            </label>
+                            <div class="ws-move-row">
+                                <label for="ws-move-patient-type">ประเภทผู้ป่วยใน <b class="ws-required">*</b></label>
+                                <div class="ws-move-ward-dropdown">
+                                    <button id="ws-move-patient-type" type="button" class="ws-move-ward-trigger" aria-expanded="@MovePatientTypeDropdownOpen" @onclick="ToggleMovePatientTypeDropdown">
+                                        <span>@(string.IsNullOrWhiteSpace(MovePatientType) ? "เลือกประเภทผู้ป่วยใน" : MovePatientType)</span>
+                                        <span class="ws-move-ward-chevron"></span>
+                                    </button>
+                                    @if (MovePatientTypeDropdownOpen)
+                                    {
+                                        <div class="ws-move-ward-menu">
+                                            <table>
+                                                <thead><tr><th>รหัส</th><th>ชื่อประเภทผู้ป่วยใน</th></tr></thead>
+                                                <tbody>
+                                                    @foreach (var item in MovePatientTypeOptions)
+                                                    {
+                                                        <tr @onclick="() => SelectMovePatientType(item.Code, item.Name)">
+                                                            <td>@item.Code</td><td>@item.Name</td>
+                                                        </tr>
+                                                    }
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    }
+                                </div>
+                            </div>
+                            <label class="ws-move-row ws-move-note">
+                                <span>หมายเหตุหอผู้ป่วย</span>
+                                <textarea @bind="MoveWardNote"></textarea>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="ws-move-meta">
+                        <label>ครั้งที่ย้าย<input value="@MoveCount" readonly /></label>
+                        <label><span>ผู้บันทึก <b class="ws-required">*</b></span><input @bind="MoveRecorder" /></label>
+                        <label>วันที่บันทึก<input value="@(MoveRecordDate.ToString("dd/MM/yyyy HH:mm"))" readonly /></label>
+                        <label class="ws-move-reason">หมายเหตุการย้าย<textarea @bind="MoveReason"></textarea></label>
+                    </div>
+                    <footer class="ws-move-footer">
+                        <button type="button" class="ws-move-submit" @onclick="ConfirmMoveBed">✔ ตกลง</button>
+                        <button type="button" class="ws-move-cancel" @onclick="RequestCloseMoveBedModal">✖ ยกเลิก</button>
+                    </footer>
+                </section>
+            </div>
+        }
+
+
+
+@code {
+    private sealed class DeviceRow
+    {
+        public int Id { get; set; }
+        public string Name { get; set; } = ""; public DateTime?
+StartDate
+        { get; set; }
+        public DateTime? EndDate { get; set; }
+        public int Quantity { get; set; } = 1;
+    }
+    private sealed class DoctorRow
+    {
+        public int Id { get; set; }
+        public string Name { get; set; } = ""; public string Role
+        {
+            get; set;
+        } = "แพทย์ประจำบ้าน"; public DateTime? StartDate { get; set; }
+        public DateTime? EndDate { get; set; }
+    }
+
+    private string PatientType { get; set; } = "";
+    private string ArrivalType { get; set; } = "";
+    private int TriageLevel { get; set; } = 0;
+    private string ChiefComplaint { get; set; } = "";
+    private string ChiefComplaintSearch { get; set; } = "";
+    private bool ChiefComplaintDropdownOpen { get; set; }
+    private void OpenChiefComplaintSearch(FocusEventArgs args)
+    {
+        ChiefComplaintSearch = "";
+        ChiefComplaintDropdownOpen = true;
+    }
+    private void EnsureChiefComplaintDropdownOpen()
+    {
+        if (!ChiefComplaintDropdownOpen)
+        {
+            ChiefComplaintSearch = "";
+            ChiefComplaintDropdownOpen = true;
+        }
+    }
+    private void CloseChiefComplaintDropdown(FocusEventArgs args)
+    {
+        ChiefComplaintDropdownOpen = false;
+    }
+    private void ToggleChiefComplaintDropdown()
+    {
+        ChiefComplaintDropdownOpen = !ChiefComplaintDropdownOpen;
+        if (ChiefComplaintDropdownOpen) ChiefComplaintSearch = "";
+    }
+    private void UpdateChiefComplaintSearch(ChangeEventArgs args)
+    {
+        ChiefComplaintSearch = args.Value?.ToString() ?? "";
+        ChiefComplaintDropdownOpen = true;
+    }
+    private void ClearChiefComplaintSearch()
+    {
+        ChiefComplaintSearch = "";
+        ChiefComplaintDropdownOpen = true;
+    }
+    private IEnumerable<(string Code, string Name)> FilteredChiefComplaintOptions =>
+        ChiefComplaintOptions.Where(item =>
+            string.IsNullOrWhiteSpace(ChiefComplaintSearch) ||
+            item.Code.Contains(ChiefComplaintSearch, StringComparison.OrdinalIgnoreCase) ||
+            item.Name.Contains(ChiefComplaintSearch, StringComparison.OrdinalIgnoreCase));
+    private readonly (string Code, string Name)[] ChiefComplaintOptions =
+    {
+        ("00.01ERAd", "Admit ward Ortho"),
+        ("00.02ERAd", "Admit ward ICU"),
+        ("00.03ERAd", "Admit ward จักษุ"),
+        ("00.04ERAd", "Admit ward ENT"),
+        ("00.05ERAd", "Admit ward Med 1"),
+        ("00.06ERAd", "Admit ward Med 2"),
+        ("00.07ERAd", "Admit ward IMC"),
+        ("00.08ERAd", "Admit ward ศัลยกรรม"),
+        ("00.09ERAd", "Admit ward Palliative"),
+        ("00.10ERAd", "Admit ward พ.90"),
+        ("000.00ERAO", "AO ward Ortho เพื่อรอตรวจพรุ่งนี้"),
+        ("000.01ERAO", "AO ward จักษุ เพื่อรอตรวจพรุ่งนี้"),
+        ("000.02ERAO", "AO ward ENT เพื่อรอตรวจพรุ่งนี้"),
+        ("000.03ERAO", "AO ward ศัลยกรรม เพื่อรอตรวจพรุ่งนี้"),
+        ("000.05ERAO", "AO ward Med 1 เพื่อรอตรวจพรุ่งนี้"),
+        ("000.06ERAO", "AO ward Med 2 เพื่อรอตรวจพรุ่งนี้"),
+        ("000.07ERAO", "AO ward IMC เพื่อรอตรวจพรุ่งนี้"),
+        ("000.08ERAO", "AO ward ortho เพื่อไปตรวจรพ.อื่น"),
+        ("000.09ERAO", "AO ward จักษุ เพื่อไปตรวจรพ.อื่น"),
+        ("000.10ERAO", "AO ward ENT เพื่อไปตรวจรพ.อื่น"),
+        ("000.11ERAO", "AO ward ศัลยกรรม เพื่อไปตรวจรพ.อื่น"),
+        ("000.12ERAO", "AO ward Med 1 เพื่อไปตรวจรพ.อื่น"),
+        ("000.13ERAO", "AO ward Med 2 เพื่อไปตรวจรพ.อื่น"),
+        ("000.14ERAO", "AO ward Ortho เพื่อไป MRI ที่ศูนย์รัชวิภา"),
+        ("000.15ERAO", "AO ward ENT เพื่อรอกลับวัด"),
+        ("000.16ERAO", "AO ward ortho เพื่อรอกลับวัด"),
+        ("000.17ERAO", "AO ward จักษุ เพื่อรอกลับวัด"),
+        ("000.18ERAO", "AO ward ศัลยกรรม เพื่อรอกลับวัด"),
+        ("000.19ERAO", "AO ward ENT เพื่อรอกลับวัด"),
+        ("000.20ERAO", "AO ward Med 1 เพื่อรอกลับวัด"),
+        ("000.21ERAO", "AO ward Med 2 เพื่อรอกลับวัด"),
+        ("000.22ERAO", "AO ward ortho เพื่อรอล้างไต"),
+        ("000.23ERAO", "AO ward จักษุ เพื่อรอล้างไต"),
+        ("000.24ERAO", "AO ward ENT เพื่อรอล้างไต"),
+        ("000.25ERAO", "AO ward ศัลยกรรม เพื่อรอล้างไต"),
+        ("000.26ERAO", "AO ward Med 1 เพื่อรอล้างไต"),
+        ("000.27ERAO", "AO ward Med 2 เพื่อรอล้างไต"),
+        ("000.28ERAO", "AO ward พ.90 เพื่อรอตรวจพรุ่งนี้"),
+        ("001.01ERRe", "รับ Refer"),
+        ("001.02ERRe", "Refer ไปสถาบันประสาทวิทยา")
+    };
+    private void SelectChiefComplaint((string Code, string Name) item)
+    {
+        ChiefComplaint = $"{item.Code} - {item.Name}";
+        ChiefComplaintSearch = "";
+        ChiefComplaintDropdownOpen = false;
+        MarkChanged();
+    }
+    private void SelectAlternativeMedicine(string value)
+    {
+        TobaccoHistory = value;
+        MarkChanged();
+    }
+    private void SelectThrombolyticHistory(string value)
+    {
+        SubstanceHistory = value;
+        MarkChanged();
+    }
+    private void SelectSubstanceNote(string value)
+    {
+        SubstanceNote = value;
+        MarkChanged();
+    }
+    private DateTime? ExpectedDischarge { get; set; }
+    private string AdmissionNote { get; set; } = "";
+    private string BedNote { get; set; } = "";
+    private bool ShowMoveBedModal { get; set; }
+    private bool ConfirmCloseMoveBedModal { get; set; }
+    private string CurrentWardBed { get; set; } = "ยังไม่มีข้อมูล";
+    private string CurrentWardFloor { get; set; } = "-";
+    private string CurrentWardGroup { get; set; } = "-";
+    private string CurrentWardNote { get; set; } = "-";
+    private DateTime CurrentWardAdmitDate { get; set; } = DateTime.Now;
+    private sealed class WardOption
+    {
+        public string Code { get; set; } = "";
+        public string Name { get; set; } = "";
+    }
+    private readonly List<WardOption> MoveWardOptions = new()
+    {
+        new() { Code = "20130", Name = "หอสงฆ์อาพาธ โสต ศอ นาสิก" },
+        new() { Code = "20140", Name = "หอสงฆ์อาพาธอายุรกรรม 2" },
+        new() { Code = "20170", Name = "หอผู้ป่วย ODS Cataract" },
+        new() { Code = "20180", Name = "IPD Temple ward" },
+        new() { Code = "20010", Name = "หอพิเศษ 90 ปี" },
+        new() { Code = "20020", Name = "หอสงฆ์อาพาธจักษุ" },
+        new() { Code = "20040", Name = "หอสงฆ์อาพาธอายุรกรรม 1" },
+        new() { Code = "20050", Name = "หอฟื้นฟูสมรรถภาพพระอาพาธ" },
+        new() { Code = "20080", Name = "หอสงฆ์อาพาธศัลยกรรมกระดูก" },
+        new() { Code = "20090", Name = "หอสงฆ์อาพาธศัลยกรรมทั่วไปและทางเดินปัสสาวะ" },
+        new() { Code = "20110", Name = "หอสงฆ์อาพาธหนัก" },
+        new() { Code = "20120", Name = "หออภิบาลคุณภาพชีวิต" }
+    };
+    private bool MoveWardDropdownOpen { get; set; }
+    private void ToggleMoveWardDropdown() => MoveWardDropdownOpen = !MoveWardDropdownOpen;
+    private void SelectMoveWard(string code, string name)
+    {
+        MoveWard = $"{code} - {name}";
+        MoveWardDropdownOpen = false;
+        MarkChanged();
+    }
+    private string MoveWard { get; set; } = "";
+    private string MoveBedNumber { get; set; } = "";
+    private DateTime MoveDateTime { get; set; } = DateTime.Now;
+    private sealed class MovePatientTypeOption
+    {
+        public string Code { get; set; } = "";
+        public string Name { get; set; } = "";
+    }
+    private readonly List<MovePatientTypeOption> MovePatientTypeOptions = new()
+    {
+        new() { Code = "1", Name = "ผู้ป่วยระยะพักฟื้น" },
+        new() { Code = "2", Name = "ผู้ป่วยที่อยู่ในภาวะเจ็บป่วยแต่ไม่รุนแรง" },
+        new() { Code = "3", Name = "ผู้ป่วยที่อยู่ในภาวะกึ่งอันตราย" },
+        new() { Code = "4", Name = "ผู้ป่วยที่อยู่ในภาวะอันตราย" },
+        new() { Code = "5", Name = "ผู้ป่วยที่อยู่ในภาวะวิกฤติ" }
+    };
+    private bool MovePatientTypeDropdownOpen { get; set; }
+    private void ToggleMovePatientTypeDropdown() => MovePatientTypeDropdownOpen = !MovePatientTypeDropdownOpen;
+    private void SelectMovePatientType(string code, string name)
+    {
+        MovePatientType = $"{code} - {name}";
+        MovePatientTypeDropdownOpen = false;
+        MarkChanged();
+    }
+    private string MovePatientType { get; set; } = "";
+    private string MoveWardNote { get; set; } = "";
+    private string MoveReason { get; set; } = "";
+    private string MoveRecorder { get; set; } = "นาย admXX 131 [soft131]";
+    private int MoveCount { get; set; } = 1;
+    private DateTime MoveRecordDate { get; set; } = DateTime.Now;
+    private string MoveBedCheckMessage { get; set; } = "";
+    private bool ShowAdmitModal { get; set; }
+    private string AdmitBedNote { get; set; } = "";
+    private string AdmitPatientGroup { get; set; } = "";
+    private string AdmitWard { get; set; } = "";
+    private string AdmitBedNumber { get; set; } = "";
+    private DateTime AdmitDateTime { get; set; } = DateTime.Now;
+    private DateTime AdmitRecordDate { get; set; } = DateTime.Now;
+    private string AdmitBedCheckMessage { get; set; } = "";
+    private string IHNote { get; set; } = "";
+    private string TreatmentPlan { get; set; } = "";
+    private string OPDNote { get; set; } = "";
+    private string PIText { get; set; } = "";
+    private string PEText { get; set; } = "";
+    private string OrderOneDay { get; set; } = "";
+    private string OrderContinuous { get; set; } = "";
+    private decimal? Weight { get; set; }
+    private decimal? Height { get; set; }
+    private decimal? Waist { get; set; }
+    private string BMI => Weight > 0 && Height > 0 ? ((double)Weight.Value / Math.Pow((double)Height.Value / 100d,
+2)).ToString("0.00") : "";
+    private string BSA => Weight > 0 && Height > 0 ? Math.Sqrt((double)(Weight.Value * Height.Value /
+3600m)).ToString("0.00") : "";
+    private string DrugAllergyNote { get; set; } = "";
+    private string OtherAllergyNote { get; set; } = "";
+    private string ChronicDiseaseNote { get; set; } = "";
+    private string CurrentMedicationNote { get; set; } = "";
+    private bool DrugAllergy { get; set; }
+    private bool FoodAllergy { get; set; }
+    private bool HasChronicDisease { get; set; }
+    private bool HasCurrentMedication { get; set; }
+    private string Smoking { get; set; } = "ไม่สูบ";
+    private string Alcohol { get; set; } = "ไม่ดื่ม";
+    private string SmokingFrequency { get; set; } = "";
+    private string AlcoholFrequency { get; set; } = "";
+    private string TobaccoHistory { get; set; } = "";
+    private string SubstanceHistory { get; set; } = "";
+    private string SubstanceNote { get; set; } = "";
+    private bool AutoVitals { get; set; }
+    private bool AutoScreening { get; set; }
+    private bool IsSaved { get; set; }
+    private string ActionMessage { get; set; } = "";
+    private bool ShowConfirmModal { get; set; }
+    private string PendingAction { get; set; } = "";
+    private int PendingItemId { get; set; }
+    private string ConfirmMessage { get; set; } = "";
+    private readonly string[] DeviceOptions =
+    {
+        "Oxygen canula",
+        "Oxygen Mask with bag",
+        "HFNC",
+        "NIV",
+        "IVF1",
+        "IVF2",
+        "IVF3",
+        "IVF4",
+        "IVF5",
+        "NG tube",
+        "Colostomy",
+        "Gastrostomy",
+        "Retained Foley catheter1",
+        "Retained Foley catheter2",
+        "Retained Foley catheter3",
+        "Retained Foley catheter4",
+        "PCN",
+        "Port A Cath",
+        "Urostomy bag",
+        "TT-tube",
+        "Jejonostomy",
+        "PTBD",
+        "PEG",
+        "tracheostomy",
+        "Radivac drain",
+        "central catheter1",
+        "central catheter2",
+        "central catheter3",
+        "Double Lumen Catheter",
+        "Endotracheal tube1",
+        "Endotracheal tube2",
+        "Endotracheal tube3",
+        "NSS LOCK",
+        "Perm Cath",
+        "Tunnel Cuffed Cathete"
+    };
+    private int NextDeviceId { get; set; } = 2;
+    private int OpenDeviceDropdownId { get; set; }
+    private void ToggleDeviceDropdown(int id) => OpenDeviceDropdownId = OpenDeviceDropdownId == id ? 0 : id;
+    private void SelectDevice(DeviceRow device, string item)
+    {
+        device.Name = item;
+        OpenDeviceDropdownId = 0;
+        MarkChanged();
+    }
+    private int NextDoctorId { get; set; } = 2;
+    private List<DeviceRow> Devices { get; set; } = new() { new() { Id = 1 } };
+    private List<DoctorRow> Doctors { get; set; } = new() { new() { Id = 1, Name = "นาย admXX 130", Role = "แพทย์เจ้าของไข้" } };
+
+    private void MarkChanged() { IsSaved = false; ActionMessage = ""; }
+    private void SetTriage(int level) { TriageLevel = level; MarkChanged(); }
+    private void CalculateBodyMetrics() => MarkChanged();
+    private void ToggleAutoVitals()
+    {
+        AutoVitals = !AutoVitals; MarkChanged(); ActionMessage = AutoVitals ?
+"ยังไม่มีข้อมูลน้ำหนัก/ส่วนสูงจาก OPD ที่เชื่อมต่อ" : "";
+    }
+    private void ToggleAutoScreening()
+    {
+        AutoScreening = !AutoScreening; MarkChanged(); ActionMessage = AutoScreening ?
+"Auto Screening ยังรอเชื่อมข้อมูล OPD" : "";
+    }
+    private void OpenAdmitModal()
+    {
+        AdmitBedNote = "";
+        AdmitPatientGroup = "";
+        AdmitWard = "";
+        AdmitBedNumber = "";
+        AdmitDateTime = DateTime.Now;
+        AdmitRecordDate = DateTime.Now;
+        AdmitBedCheckMessage = "";
+        ShowAdmitModal = true;
+    }
+    private void CloseAdmitModal() => ShowAdmitModal = false;
+    private void RequestCloseAdmitModal()
+    {
+        PendingAction = "closeAdmit";
+        ConfirmMessage = "ต้องการยกเลิกการรับเข้าหอและปิดหน้าต่างหรือไม่? ข้อมูลที่กรอกในหน้าต่างนี้จะไม่ถูกบันทึก";
+        ShowConfirmModal = true;
+    }
+    private void RecheckAdmitBed()
+    {
+        AdmitBedCheckMessage = string.IsNullOrWhiteSpace(AdmitBedNumber)
+            ? "กรุณาระบุหมายเลขเตียงก่อนตรวจสอบ"
+            : "ตรวจสอบข้อมูลจำลองแล้ว กรุณายืนยันกับเจ้าหน้าที่หอผู้ป่วย";
+    }
+    private void RequestConfirmAdmitToWard()
+    {
+        if (string.IsNullOrWhiteSpace(AdmitPatientGroup) || string.IsNullOrWhiteSpace(AdmitWard) ||
+            string.IsNullOrWhiteSpace(AdmitBedNumber))
+        {
+            AdmitBedCheckMessage = "กรุณากรอกข้อมูลที่มีเครื่องหมาย * ให้ครบก่อนยืนยัน";
+            return;
+        }
+
+        PendingAction = "admit";
+        ConfirmMessage = $"ต้องการยืนยันรับผู้ป่วยเข้าหอ {AdmitWard} เตียง {AdmitBedNumber} ใช่หรือไม่?";
+        ShowConfirmModal = true;
+    }
+    private void ConfirmAdmitToWard()
+    {
+        CurrentWardBed = $"{AdmitWard} / เตียง {AdmitBedNumber}";
+        CurrentWardGroup = AdmitPatientGroup;
+        CurrentWardNote = AdmitBedNote;
+        CurrentWardAdmitDate = AdmitDateTime;
+        BedNote = $"รับเข้าหอผู้ป่วย{Environment.NewLine}" +
+                  $"กลุ่มผู้ป่วย: {AdmitPatientGroup}{Environment.NewLine}" +
+                  $"หอผู้ป่วย: {AdmitWard}{Environment.NewLine}" +
+                  $"หมายเลขเตียง: {AdmitBedNumber}{Environment.NewLine}" +
+                  $"หมายเหตุความต้องการเตียง: {AdmitBedNote}{Environment.NewLine}" +
+                  $"วันเวลาที่รับเข้าหอ: {AdmitDateTime:dd/MM/yyyy HH:mm}{Environment.NewLine}" +
+                  $"ผู้รับเข้าหอ: นาย admXX 131 [soft131]{Environment.NewLine}" +
+                  $"วันที่บันทึก: {AdmitRecordDate:dd/MM/yyyy HH:mm}";
+        ShowAdmitModal = false;
+        MarkChanged();
+    }
+    private void OpenMoveBedModal()
+    {
+        MoveWard = "";
+        MoveBedNumber = "";
+        MoveDateTime = DateTime.Now;
+        MovePatientType = "";
+        MoveWardNote = "";
+        MoveReason = "";
+        MoveRecordDate = DateTime.Now;
+        MoveBedCheckMessage = "";
+        ShowMoveBedModal = true;
+    }
+    private void CloseMoveBedModal()
+    {
+        ShowMoveBedModal = false;
+        ConfirmCloseMoveBedModal = false;
+    }
+    private void RequestCloseMoveBedModal()
+    {
+        PendingAction = "closeMove";
+        ConfirmMessage = "ต้องการยกเลิกการย้ายหอผู้ป่วยและปิดหน้าต่างใช่หรือไม่?";
+        ShowConfirmModal = true;
+    }
+    private void RecheckMoveBed()
+    {
+        MoveBedCheckMessage = string.IsNullOrWhiteSpace(MoveBedNumber)
+            ? "กรุณาระบุหมายเลขเตียงก่อนตรวจสอบ"
+            : "ตรวจสอบข้อมูลจำลองแล้ว กรุณายืนยันกับเจ้าหน้าที่หอผู้ป่วย";
+    }
+    private void ConfirmMoveBed()
+    {
+        if (string.IsNullOrWhiteSpace(MoveWard) || string.IsNullOrWhiteSpace(MoveBedNumber) ||
+            string.IsNullOrWhiteSpace(MoveRecorder) || string.IsNullOrWhiteSpace(MovePatientType))
+        {
+            MoveBedCheckMessage = "กรุณากรอกข้อมูลที่มีเครื่องหมาย * ให้ครบ";
+            return;
+        }
+        BedNote = $"ย้ายหอ/เตียง{Environment.NewLine}" +
+                  $"หอผู้ป่วยเดิม: {CurrentWardBed}{Environment.NewLine}" +
+                  $"หอผู้ป่วยใหม่: {MoveWard}{Environment.NewLine}" +
+                  $"เตียงใหม่: {MoveBedNumber}{Environment.NewLine}" +
+                  $"วันเวลาที่ย้าย: {MoveDateTime:dd/MM/yyyy HH:mm}{Environment.NewLine}" +
+                  $"ประเภทผู้ป่วยใน: {MovePatientType}{Environment.NewLine}" +
+                  $"หมายเหตุหอผู้ป่วย: {MoveWardNote}{Environment.NewLine}" +
+                  $"ครั้งที่ย้าย: {MoveCount}{Environment.NewLine}" +
+                  $"หมายเหตุการย้าย: {MoveReason}{Environment.NewLine}" +
+                  $"ผู้บันทึก: {MoveRecorder}{Environment.NewLine}" +
+                  $"วันที่บันทึก: {MoveRecordDate:dd/MM/yyyy HH:mm}";
+        CurrentWardBed = $"{MoveWard} / เตียง {MoveBedNumber}";
+        CurrentWardAdmitDate = MoveDateTime;
+        CurrentWardGroup = MovePatientType;
+        CurrentWardNote = MoveWardNote;
+        MoveCount++;
+        ShowMoveBedModal = false;
+        MarkChanged();
+    }
+    private void SwapBed() { BedNote = "บันทึกคำขอสลับเตียง (ข้อมูลจำลอง)"; MarkChanged(); }
+    private bool ShowOPDModal { get; set; }
+    private string EditingOPDSection { get; set; } = "";
+    private string OPDModalText { get; set; } = "";
+
+    private void OpenOPDModal(string section)
+    {
+        EditingOPDSection = section;
+        OPDModalText = section == "PI" ? PIText : PEText;
+        ShowOPDModal = true;
+    }
+
+    private void CloseOPDModal()
+    {
+        ShowOPDModal = false;
+        EditingOPDSection = "";
+        OPDModalText = "";
+    }
+
+    private void SaveOPDModal()
+    {
+        if (EditingOPDSection == "PI") PIText = OPDModalText.Trim();
+        else if (EditingOPDSection == "PE") PEText = OPDModalText.Trim();
+        CloseOPDModal();
+        MarkChanged();
+    }
+    private void OpenDoctorOrder() => ActionMessage = "Doctor Order ยังเป็นหน้าจอจำลอง";
+    private void CopyIH()
+    {
+        if (string.IsNullOrWhiteSpace(IHNote)) ActionMessage = "ยังไม่มีบันทึก IH ให้ทำซ้ำ";
+        else
+        {
+            TreatmentPlan = IHNote; MarkChanged();
+        }
+    }
+    private void CopyTreatment()
+    {
+        if (string.IsNullOrWhiteSpace(TreatmentPlan)) ActionMessage =
+"ยังไม่มีแผนการรักษาให้ทำซ้ำ";
+        else { IHNote = TreatmentPlan; MarkChanged(); }
+    }
+    private void ShowIHHistory() => ActionMessage = "ประวัติ IH ยังไม่มีข้อมูลจำลอง";
+    private void SetDrugAllergy(bool value) { DrugAllergy = value; MarkChanged(); }
+    private void SetFoodAllergy(bool value) { FoodAllergy = value; MarkChanged(); }
+    private void SetChronicDisease(bool value) { HasChronicDisease = value; MarkChanged(); }
+    private void SetCurrentMedication(bool value) { HasCurrentMedication = value; MarkChanged(); }
+    private void SetSmoking(string value)
+    {
+        Smoking = value;
+        if (value != "สูบ") SmokingFrequency = "";
+        MarkChanged();
+    }
+    private void SetAlcohol(string value)
+    {
+        Alcohol = value;
+        if (value != "ดื่ม") AlcoholFrequency = "";
+        MarkChanged();
+    }
+    private void AddDevice() { Devices.Add(new DeviceRow { Id = NextDeviceId++ }); MarkChanged(); }
+    private void RequestRemoveDevice(int id) { PendingAction = "device"; PendingItemId = id; ConfirmMessage = "ต้องการลบอุปกรณ์รายการนี้ใช่หรือไม่?"; ShowConfirmModal = true; }
+    private void RemoveDevice(int id) { Devices.RemoveAll(x => x.Id == id); MarkChanged(); }
+    private void AddDoctor() { Doctors.Add(new DoctorRow { Id = NextDoctorId++ }); MarkChanged(); }
+    private void AddConsultDoctor()
+    {
+        Doctors.Add(new DoctorRow { Id = NextDoctorId++, Role = "แพทย์ที่ปรึกษา" }); MarkChanged();
+    }
+    private void SetPrimaryDoctor()
+    {
+        if (Doctors.Count == 0) AddDoctor(); foreach (var doctor in Doctors) doctor.Role =
+"แพทย์ประจำบ้าน"; Doctors[0].Role = "แพทย์เจ้าของไข้"; MarkChanged();
+    }
+    private void RequestRemoveDoctor(int id) { PendingAction = "doctor"; PendingItemId = id; ConfirmMessage = "ต้องการลบรายชื่อแพทย์รายการนี้ใช่หรือไม่?"; ShowConfirmModal = true; }
+    private void RemoveDoctor(int id) { Doctors.RemoveAll(x => x.Id == id); MarkChanged(); }
+    private int CountLines(string value) => string.IsNullOrWhiteSpace(value) ? 0 : value.Split('\n',
+StringSplitOptions.RemoveEmptyEntries).Length;
+    private async Task PrintCertificate() => await JS.InvokeVoidAsync("window.print");
+    private async Task SaveWorkspace()
+    {
+        var hasMissingRequiredField =
+            string.IsNullOrWhiteSpace(PatientType) ||
+            TriageLevel == 0 ||
+            string.IsNullOrWhiteSpace(ChiefComplaint) ||
+            (Smoking == "สูบ" && string.IsNullOrWhiteSpace(SmokingFrequency)) ||
+            (Alcohol == "ดื่ม" && string.IsNullOrWhiteSpace(AlcoholFrequency));
+
+        if (hasMissingRequiredField)
+        {
+            IsSaved = false;
+            ActionMessage = "";
+            ShowValidationModal = true;
+            return;
+        }
+
+        IsSaved = true;
+        ActionMessage = "";
+        await ShowSuccessToastAsync("บันทึกข้อมูลไว้ในหน้าจอแล้ว");
+    }
+    private void RequestResetWorkspace() { PendingAction = "reset"; ConfirmMessage = "ต้องการยกเลิกการแก้ไขและล้างข้อมูลในฟอร์มใช่หรือไม่?"; ShowConfirmModal = true; }
+    private void RequestCancelAdmit() { PendingAction = "cancelAdmit"; ConfirmMessage = "ต้องการยกเลิกการเข้าหอผู้ป่วยและล้างข้อมูลเตียงที่บันทึกไว้ใช่หรือไม่?"; ShowConfirmModal = true; }
+    private void CancelAdmit() { BedNote = ""; CurrentWardBed = "ยังไม่มีข้อมูล"; CurrentWardFloor = "-"; CurrentWardGroup = "-"; CurrentWardNote = "-"; CurrentWardAdmitDate = DateTime.Now; MarkChanged(); }
+    private void CloseConfirmModal() { ShowConfirmModal = false; PendingAction = ""; PendingItemId = 0; }
+    private async Task ConfirmPendingAction()
+    {
+        var action = PendingAction;
+        var itemId = PendingItemId;
+        CloseConfirmModal();
+        if (action == "device") RemoveDevice(itemId);
+        else if (action == "doctor") RemoveDoctor(itemId);
+        else if (action == "reset") await ResetWorkspace();
+        else if (action == "closeMove") CloseMoveBedModal();
+        else if (action == "closeAdmit") CloseAdmitModal();
+        else if (action == "cancelAdmit") CancelAdmit();
+        else if (action == "admit") ConfirmAdmitToWard();
+    }
+    private async Task ResetWorkspace()
+    {
+        PatientType = ArrivalType = ChiefComplaint = AdmissionNote = BedNote = IHNote = TreatmentPlan = OPDNote = PIText =
+PEText = OrderOneDay = OrderContinuous = "";
+        ChiefComplaintSearch = ""; ChiefComplaintDropdownOpen = false;
+        TriageLevel = 0; ExpectedDischarge = null; Weight = Height = Waist = null;
+        DrugAllergy = FoodAllergy = HasChronicDisease = HasCurrentMedication = false;
+        DrugAllergyNote = OtherAllergyNote = ChronicDiseaseNote = CurrentMedicationNote = TobaccoHistory = SubstanceHistory =
+SubstanceNote = "";
+        Smoking = "ไม่สูบ"; Alcohol = "ไม่ดื่ม";
+        SmokingFrequency = AlcoholFrequency = "";
+        Devices = new() { new() { Id = NextDeviceId++ } };
+        Doctors = new() { new() { Id = NextDoctorId++, Name = "นาย admXX 130", Role = "แพทย์เจ้าของไข้" } };
+        CurrentWardBed = "ยังไม่มีข้อมูล"; CurrentWardFloor = CurrentWardGroup = CurrentWardNote = "-";
+        CurrentWardAdmitDate = DateTime.Now; MoveCount = 1; MoveRecorder = "นาย admXX 131 [soft131]";
+        ShowAdmitModal = ShowMoveBedModal = ShowConfirmModal = false;
+        MoveWardDropdownOpen = MovePatientTypeDropdownOpen = false; OpenDeviceDropdownId = 0;
+        PendingAction = ""; PendingItemId = 0; ConfirmMessage = "";
+        AutoVitals = AutoScreening = IsSaved = false; ActionMessage = "";
+        await ShowSuccessToastAsync("ล้างข้อมูลในฟอร์มแล้ว");
+    }
+
+    private bool ShowValidationModal { get; set; }
+    private void CloseValidationModal() => ShowValidationModal = false;
+
+    private bool ShowSuccessToast { get; set; }
+    private string SuccessToastMessage { get; set; } = "";
+    private int ToastVersion { get; set; }
+
+    private async Task ShowSuccessToastAsync(string message)
+    {
+        var version = ++ToastVersion;
+        SuccessToastMessage = message;
+        ShowSuccessToast = true;
+        await Task.Delay(2200);
+        if (version == ToastVersion)
+        {
+            ShowSuccessToast = false;
+            SuccessToastMessage = "";
+        }
+    }
+}
+
+
+
+

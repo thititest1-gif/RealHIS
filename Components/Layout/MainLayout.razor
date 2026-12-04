@@ -1,4 +1,4 @@
-@inherits LayoutComponentBase
+﻿@inherits LayoutComponentBase
 @implements IDisposable
 <input type="checkbox" id="nav-toggle" class="nav-toggle" />
 <Topbar PageTitle="@PageTitle" ShowDoctorActions="@IsDoctorStationPage" />
@@ -39,13 +39,14 @@
     {
         "/" => "dashboard", "/assessment" => "assessment", "/documents" => "documents",
         "/health-assessment" => "health-assessment", "/workspace" => "workspace",
-        "/nursing-care" => "nursing-care", _ => "content"
+        "/workspace-preview" => "workspace", "/nursing-care" => "nursing-care", _ => "content"
     };
     private bool IsDoctorStationPage => CurrentPage is "workspace" or "assessment" or "documents" or "health-assessment" or "nursing-care";
     private string PageTitle => CurrentPage switch
     {
         "dashboard" => "หน้าหลัก", "assessment" => "ฟอร์มประเมิน", "documents" => "เอกสารผู้ป่วย",
-        "health-assessment" => "Health Assessment", "nursing-care" => "การพยาบาล", _ => "ตรวจผู้ป่วยใน"
+        "health-assessment" => "Health Assessment", "nursing-care" => "การพยาบาล", _ => "พยาบาล"
     };
     [Inject] private NavigationManager Navigation { get; set; } = default!;
 }
+
