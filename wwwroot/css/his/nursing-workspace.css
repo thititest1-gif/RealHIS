@@ -1,4 +1,4 @@
-/* 30 - Nursing Workspace: nursing form layout, fields, dialogs and actions */
+﻿/* 30 - Nursing Workspace: nursing form layout, fields, dialogs and actions */
 
 /* Use one consistent dropdown arrow across all Nursing Workspace selects */
 .nursing-workspace-page select {
@@ -3186,4 +3186,268 @@
 /* Tighten the patient-to-workspace spacing a little further */
 .nursing-workspace-page .nursing-workspace-content {
   column-gap: 16px;
+}
+
+/* Workspace Preview โ€” Operations Consulting visual direction. Original fields and actions are retained. */
+.workspace-preview-page {
+  background: #eceef1;
+  color: #171b24;
+  padding-top: 96px !important;
+}
+.his-main-content:has(.workspace-preview-page) {
+  background: #eceef1;
+}
+.workspace-preview-page .nursing-workspace-content {
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 18px;
+  padding: 0 18px 28px 14px;
+}
+.workspace-preview-page .nursing-patient-only {
+  top: 142px;
+}
+.workspace-preview-page .nursing-patient-only .patient-profile {
+  border: 1px solid #d5d8df;
+  border-radius: 4px;
+  box-shadow: none;
+}
+.workspace-preview-page .nursing-workspace-main {
+  margin-top: -70px;
+}
+.workspace-preview-page .workspace-main-actions {
+  background: transparent;
+  border-bottom: 1px solid #c8cbd2;
+  padding: 0 0 9px;
+  margin-bottom: 10px;
+}
+.workspace-preview-page .ws-card {
+  border: 1px solid #d9dbe0;
+  border-radius: 4px;
+  box-shadow: none;
+  padding: 10px;
+  background: #fff;
+}
+.workspace-preview-page .workspace-column:first-child .ws-card:nth-child(1) { background: #f5f0e6; }
+.workspace-preview-page .workspace-column:first-child .ws-card:nth-child(2) { background: #f0eee8; }
+.workspace-preview-page .workspace-column:last-child .ws-card:nth-child(1) { background: #e7eaf7; }
+.workspace-preview-page .ws-card-heading {
+  color: #171b24;
+  font-size: 12px;
+  letter-spacing: .01em;
+  padding-bottom: 7px;
+  border-bottom: 1px solid rgba(35,42,54,.18);
+}
+.workspace-preview-page .ws-two-fields input,
+.workspace-preview-page .ws-two-fields select,
+.workspace-preview-page .ws-field-label input,
+.workspace-preview-page .ws-field-label select,
+.workspace-preview-page .ws-vitals input,
+.workspace-preview-page .ws-history-row input,
+.workspace-preview-page .ws-table-inputs input,
+.workspace-preview-page .ws-doctor-inputs input,
+.workspace-preview-page .ws-doctor-inputs select,
+.workspace-preview-page .ws-textarea {
+  border: 1px solid #cfd3da;
+  border-radius: 3px;
+  background-color: rgba(255,255,255,.88);
+  color: #171b24;
+}
+.workspace-preview-page .ws-btn { border-radius: 3px; }
+.workspace-preview-page .ws-btn-primary { background: #354bd8; }
+.workspace-preview-page .ws-btn-green { background: #287b62; }
+.workspace-preview-page .ws-btn-danger { background: #a94743; }
+.workspace-preview-page .ws-toggle { border-radius: 3px; border: 1px solid #d2d5dc; }
+.workspace-preview-page .ws-vitals label,
+.workspace-preview-page .ws-vitals label.is-blue { background: rgba(255,255,255,.66); border: 1px solid #d8dbe1; border-radius: 3px; }
+.workspace-preview-page .ws-two-panels > div,
+.workspace-preview-page .ws-order-grid > div { border-radius: 3px; }
+@media (max-width: 900px) {
+  .workspace-preview-page .nursing-workspace-content { grid-template-columns: 180px minmax(0,1fr); gap: 12px; }
+}
+@media (max-width: 680px) {
+  .workspace-preview-page .nursing-workspace-content { grid-template-columns: minmax(0,1fr); }
+  .workspace-preview-page .nursing-workspace-main { margin-top: 0; }
+  .workspace-preview-page .nursing-patient-only { position: static; }
+}
+
+/* Doctor Station — button-only refinement */
+.nursing-workspace-page .ws-btn {
+  min-height: 36px;
+  padding: 7px 13px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  font-family: "Sarabun", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: 0;
+  gap: 7px;
+  box-shadow: 0 1px 2px rgba(20, 35, 55, .10);
+  transition: background-color .15s ease, border-color .15s ease, box-shadow .15s ease, transform .12s ease;
+}
+.nursing-workspace-page .workspace-main-actions > .ws-btn {
+  min-height: 39px;
+  padding: 8px 15px;
+  font-size: 12.5px;
+}
+.nursing-workspace-page .ws-toggle {
+  min-height: 36px;
+  padding: 7px 12px;
+  border: 1px solid #c8d2df;
+  border-radius: 5px;
+  background: #fff;
+  color: #253448;
+  font-family: "Sarabun", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  gap: 8px;
+  transition: background-color .15s ease, border-color .15s ease, box-shadow .15s ease;
+}
+.nursing-workspace-page .ws-toggle:hover {
+  background: #f2f7fc;
+  border-color: #8ba9c8;
+}
+.nursing-workspace-page .ws-toggle.active,
+.nursing-workspace-page .ws-toggle[aria-pressed="true"] {
+  background: #eaf3fc;
+  border-color: #7ba7d2;
+  color: #174f83;
+}
+.nursing-workspace-page .ws-history-row button {
+  min-width: 62px;
+  min-height: 34px;
+  padding: 6px 12px;
+  border-radius: 5px;
+  font-family: "Sarabun", sans-serif;
+  font-size: 11.5px;
+  font-weight: 600;
+}
+.nursing-workspace-page .ws-triage button {
+  min-width: 46px;
+  min-height: 48px;
+  padding: 6px 9px;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.nursing-workspace-page .ws-delete {
+  min-width: 34px;
+  min-height: 34px;
+  border-radius: 5px;
+}
+.nursing-workspace-page .ws-btn:hover,
+.nursing-workspace-page .ws-history-row button:hover,
+.nursing-workspace-page .ws-triage button:hover,
+.nursing-workspace-page .ws-delete:hover {
+  box-shadow: 0 2px 5px rgba(20, 35, 55, .16);
+}
+.nursing-workspace-page button:focus-visible {
+  outline: 2px solid #287fc2;
+  outline-offset: 2px;
+}
+.nursing-workspace-page button:active {
+  transform: translateY(1px);
+}
+@media (max-width: 680px) {
+  .nursing-workspace-page .ws-btn,
+  .nursing-workspace-page .workspace-main-actions > .ws-btn,
+  .nursing-workspace-page .ws-toggle {
+    min-height: 39px;
+    padding: 8px 12px;
+  }
+}
+
+/* Doctor Station — reduce button sizing */
+.nursing-workspace-page .ws-btn {
+  min-height: 30px;
+  padding: 5px 10px;
+  border-radius: 4px;
+  font-size: 11px;
+  gap: 5px;
+}
+.nursing-workspace-page .workspace-main-actions > .ws-btn {
+  min-height: 33px;
+  padding: 6px 12px;
+  font-size: 11.5px;
+}
+.nursing-workspace-page .ws-toggle {
+  min-height: 30px;
+  padding: 5px 10px;
+  border-radius: 4px;
+  font-size: 11px;
+  gap: 6px;
+}
+.nursing-workspace-page .ws-history-row button {
+  min-width: 54px;
+  min-height: 29px;
+  padding: 4px 9px;
+  border-radius: 4px;
+  font-size: 10.5px;
+}
+.nursing-workspace-page .ws-triage button {
+  min-width: 40px;
+  min-height: 42px;
+  padding: 5px 7px;
+  border-radius: 4px;
+  font-size: 11px;
+}
+.nursing-workspace-page .ws-delete {
+  min-width: 29px;
+  min-height: 29px;
+  border-radius: 4px;
+}
+@media (max-width: 680px) {
+  .nursing-workspace-page .ws-btn,
+  .nursing-workspace-page .workspace-main-actions > .ws-btn,
+  .nursing-workspace-page .ws-toggle {
+    min-height: 34px;
+    padding: 6px 10px;
+  }
+}
+
+/* Yes / No choice buttons — compact sizing */
+.nursing-workspace-page .ws-history-row button.ws-no,
+.nursing-workspace-page .ws-history-row button.ws-yes {
+  min-width: 48px;
+  width: auto;
+  min-height: 27px;
+  height: 27px;
+  padding: 3px 9px;
+  border-radius: 4px;
+  font-size: 10px;
+  line-height: 1.1;
+  font-weight: 600;
+}
+
+
+/* Medical history Yes / No buttons — slightly taller */
+.nursing-workspace-page .ws-medical-history-actions button.ws-no,
+.nursing-workspace-page .ws-medical-history-actions button.ws-yes {
+  height: 31px;
+  min-height: 31px;
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+/* Smoking choice buttons — match the taller medical-history controls */
+.nursing-workspace-page .ws-substance-item:first-child .ws-substance-options button {
+  height: 31px;
+  min-height: 31px;
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+/* Triage level labels — slightly smaller typography */
+.nursing-workspace-page .ws-triage span,
+.nursing-workspace-page .ws-triage button {
+  font-size: 8.5px;
+}
+.nursing-workspace-page .ws-triage small {
+  font-size: 7.5px;
+}
+
+/* Auto OPD toggle buttons — slightly taller frame */
+.nursing-workspace-page .workspace-main-actions > .ws-toggle {
+  min-height: 34px;
+  padding-top: 7px;
+  padding-bottom: 7px;
 }
