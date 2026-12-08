@@ -201,10 +201,10 @@
                 </tbody></table></div>
             </article>
 
-            <article class="wpx-panel" id="wpx-orders">
+            <article class="wpx-panel wpx-order-panel" id="wpx-orders">
                 <header class="wpx-panel-head"><div><span class="wpx-eyebrow">08 / ORDERS</span><h2>คำสั่งการรักษา</h2></div><button type="button" class="wpx-btn wpx-btn-outline" @onclick="OpenDoctorOrder">เปิด Doctor Order ↗</button></header>
-                <div class="wpx-order-block wpx-order-composer"><label>Order 1 Day <span>@CountLines(OrderOneDay) รายการ</span><textarea rows="5" @bind="OrderOneDay" @bind:after="MarkChanged" placeholder="กรอกรายการ Order 1 Day"></textarea></label></div>
-                <div class="wpx-order-block wpx-order-composer"><label>Order for Continuous <span>@CountLines(OrderContinuous) รายการ</span><textarea rows="5" @bind="OrderContinuous" @bind:after="MarkChanged" placeholder="กรอกรายการ Order for Cont."></textarea></label></div>
+                <div class="wpx-order-block wpx-order-composer"><label>Order 1 Day <span><strong class="wpx-order-count-number">@CountLines(OrderOneDay)</strong> รายการ</span><textarea rows="5" @bind="OrderOneDay" @bind:after="MarkChanged" placeholder="กรอกรายการ Order 1 Day"></textarea></label></div>
+                <div class="wpx-order-block wpx-order-composer"><label>Order for Continuous <span><strong class="wpx-order-count-number">@CountLines(OrderContinuous)</strong> รายการ</span><textarea rows="5" @bind="OrderContinuous" @bind:after="MarkChanged" placeholder="กรอกรายการ Order for Cont."></textarea></label></div>
             </article>
         </aside>
     </section>
@@ -238,9 +238,8 @@
         {
             <div class="ws-validation-overlay" role="presentation" @onclick="CloseValidationModal">
                 <section class="ws-validation-modal" role="alertdialog" aria-modal="true" aria-labelledby="ws-validation-title" @onclick:stopPropagation="true">
-                    <div class="ws-validation-icon" aria-hidden="true">!</div>
-                    <h3 id="ws-validation-title">กรอกข้อมูลไม่ครบ</h3>
-                    <p>กรุณากรอกข้อมูลที่มีเครื่องหมาย * ให้ครบก่อนบันทึก</p>
+                    <h3 id="ws-validation-title">ยังบันทึกข้อมูลไม่ได้</h3>
+                    <p>กรุณากรอกข้อมูลที่มีเครื่องหมาย <strong>*</strong> ให้ครบก่อนบันทึก</p>
                     <div class="ws-validation-actions">
                         <button type="button" @onclick="CloseValidationModal">ตกลง</button>
                     </div>
@@ -733,13 +732,14 @@ StartDate
     private void CalculateBodyMetrics() => MarkChanged();
     private void ToggleAutoVitals()
     {
-        AutoVitals = !AutoVitals; MarkChanged(); ActionMessage = AutoVitals ?
-"ยังไม่มีข้อมูลน้ำหนัก/ส่วนสูงจาก OPD ที่เชื่อมต่อ" : "";
+        AutoVitals = !AutoVitals;
+        ActionMessage = "";
+        IsSaved = false;
     }
     private void ToggleAutoScreening()
     {
-        AutoScreening = !AutoScreening; MarkChanged(); ActionMessage = AutoScreening ?
-"Auto Screening ยังรอเชื่อมข้อมูล OPD" : "";
+        // ยังไม่เชื่อมข้อมูล OPD: ไม่เปลี่ยนสถานะและไม่แสดงข้อความใด ๆ
+        ActionMessage = "";
     }
     private void OpenAdmitModal()
     {

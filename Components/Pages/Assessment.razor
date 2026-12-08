@@ -232,7 +232,7 @@
             <p>@resetConfirmMessage</p>
             <div class="assessment-confirm-actions">
                 <button type="button" class="assessment-confirm-back" @onclick="CloseResetConfirm">กลับ</button>
-                <button type="button" class="assessment-confirm-submit" @onclick="ConfirmAction">ยืนยัน</button>
+                <button type="button" class="assessment-confirm-submit @(confirmAction == "cancel" ? "is-danger" : "")" @onclick="ConfirmAction">ยืนยัน</button>
             </div>
         </section>
     </div>

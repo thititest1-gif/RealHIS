@@ -15,8 +15,11 @@
                         @Check("stress-treatment", "การเข้ารับการรักษา")
                         @Check("stress-economy", "เศรษฐกิจ")
                         @Check("stress-other", "อื่น ๆ")
-                        <input class="ha-part3-short" value='@V("stress-other-detail")' @oninput='e => SetV("stress-other-detail", e)' aria-label="ระบุสิ่งที่ทำให้ไม่สบายใจอื่น ๆ" />
                     </div>
+                    @if (B("stress-other"))
+                    {
+                        <input class="ha-part3-detail ha-part3-other-detail" value='@V("stress-other-detail")' @oninput='e => SetV("stress-other-detail", e)' placeholder="ระบุสิ่งที่ทำให้ไม่สบายใจอื่น ๆ" aria-label="ระบุสิ่งที่ทำให้ไม่สบายใจอื่น ๆ" />
+                    }
                 </div>
             </div>
             <div class="ha-part3-row">
@@ -32,8 +35,11 @@
                     <div class="ha-options ha-part3-checks">
                         @Check("coping-substance", "ใช้ยา/สารเสพติด/บุหรี่/แอลกอฮอล์/กัญชา")
                         @Check("coping-other", "อื่น ๆ")
-                        <input class="ha-part3-short" value='@V("coping-other-detail")' @oninput='e => SetV("coping-other-detail", e)' aria-label="ระบุวิธีแก้ไขอื่น ๆ" />
                     </div>
+                    @if (B("coping-other"))
+                    {
+                        <input class="ha-part3-detail ha-part3-other-detail" value='@V("coping-other-detail")' @oninput='e => SetV("coping-other-detail", e)' placeholder="ระบุวิธีแก้ไขอื่น ๆ" aria-label="ระบุวิธีแก้ไขอื่น ๆ" />
+                    }
                 </div>
             </div>
             @Problem("stress-problem")
@@ -43,9 +49,12 @@
             <h3>ค่านิยมและความเชื่อ</h3>
             <div class="ha-part3-row">
                 <label>ความเชื่อเรื่องของแสดงต่อการเจ็บป่วย</label>
-                <div class="ha-part3-control ha-options">
-                    @Radio("belief-illness", "ไม่มี") @Radio("belief-illness", "มี")
-                    <input value='@V("belief-illness-detail")' @oninput='e => SetV("belief-illness-detail", e)' />
+                <div class="ha-part3-control">
+                    <div class="ha-options">@Radio("belief-illness", "ไม่มี") @Radio("belief-illness", "มี")</div>
+                    @if (V("belief-illness") == "มี")
+                    {
+                        <input class="ha-part3-detail" value='@V("belief-illness-detail")' @oninput='e => SetV("belief-illness-detail", e)' placeholder="ระบุความเชื่อเรื่องของแสดงต่อการเจ็บป่วย" />
+                    }
                 </div>
             </div>
             <div class="ha-part3-row">
@@ -72,21 +81,22 @@
                     @Check("restrained-intubated", "Intubated ET-Tube")
                     @Check("restrained-tracheostomy", "Tracheostomy Tube")
                     @Check("restrained-other", "อื่น ๆ")
-                    <input class="ha-part3-short" value='@V("restrained-other-detail")' @oninput='e => SetV("restrained-other-detail", e)' aria-label="ระบุอื่น ๆ" />
                 </div>
+                @if (B("restrained-other"))
+                {
+                    <input class="ha-part3-detail ha-part3-other-detail" value='@V("restrained-other-detail")' @oninput='e => SetV("restrained-other-detail", e)' placeholder="ระบุรายละเอียดอื่น ๆ" aria-label="ระบุอื่น ๆ" />
+                }
                 <div class="ha-part3-row ha-part3-restrain-choice">
                     <label>จำเป็นต้องได้รับการ Restrained</label>
                     <div class="ha-options">@Radio("restrained-needed", "จำเป็น") @Radio("restrained-needed", "ไม่จำเป็น")</div>
                 </div>
                 <div class="ha-part3-neuro-grid">
-                    <div class="ha-part3-neuro-label">GCS</div>
-                    <label>E = <input value='@V("gcs-e")' @oninput='e => SetV("gcs-e", e)' /></label>
-                    <label>M = <input value='@V("gcs-m")' @oninput='e => SetV("gcs-m", e)' /></label>
-                    <label>V = <input value='@V("gcs-v")' @oninput='e => SetV("gcs-v", e)' /></label>
-                    <div></div>
+                    <label class="ha-gcs-label">GCS = <input type="text" class="ha-gcs-input" value='@V("gcs")' @oninput='e => SetV("gcs", e)' /></label>
+                    <label>E = <input type="text" class="ha-gcs-input" value='@V("gcs-e")' @oninput='e => SetV("gcs-e", e)' /></label>
+                    <label>M = <input type="text" class="ha-gcs-input" value='@V("gcs-m")' @oninput='e => SetV("gcs-m", e)' /></label>
+                    <label>V = <input type="text" class="ha-gcs-input" value='@V("gcs-v")' @oninput='e => SetV("gcs-v", e)' /></label>
                     <label>Pupil Rt <input value='@V("pupil-rt")' @oninput='e => SetV("pupil-rt", e)' /> <span>mm</span></label>
                     <div class="ha-options">@Radio("pupil-rt-status", "Normal RTL") @Radio("pupil-rt-status", "Slow") @Radio("pupil-rt-status", "Fix")</div>
-                    <div></div>
                     <label>Pupil Lt <input value='@V("pupil-lt")' @oninput='e => SetV("pupil-lt", e)' /> <span>mm</span></label>
                     <div class="ha-options">@Radio("pupil-lt-status", "Normal RTL") @Radio("pupil-lt-status", "Slow") @Radio("pupil-lt-status", "Fix")</div>
                 </div>

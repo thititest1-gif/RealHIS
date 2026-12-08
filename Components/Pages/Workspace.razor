@@ -9,28 +9,77 @@
 
     <div class="nursing-workspace-content">
         <aside class="nursing-patient-only">
-            <PatientProfile />
+            @if (IsWorkspaceLoading)
+            {
+                <div class="ws-patient-skeleton" aria-hidden="true">
+                    <div class="ws-patient-photo-skeleton"></div>
+                    <div class="ws-patient-body-skeleton">
+                        <i class="ws-skeleton-heading"></i>
+                        <i class="ws-patient-tag-skeleton"></i>
+                        @for (var i = 0; i < 10; i++)
+                        {
+                            <div class="ws-patient-line-skeleton"><i></i><span></span></div>
+                        }
+                    </div>
+                </div>
+            }
+            else
+            {
+                <PatientProfile />
+            }
         </aside>
 
         <section class="nursing-workspace-main">
-            <div class="workspace-main-actions">
-                <div class="workspace-actions-left">
-                    <button type="button" class="ws-btn ws-top-action ws-action-cancel" @onclick="RequestResetWorkspace">ยกเลิกการแก้ไข</button>
+            @if (IsWorkspaceLoading)
+            {
+                <div class="workspace-main-actions ws-actions-skeleton" aria-hidden="true">
+                    <div class="workspace-actions-left"><i class="ws-skeleton-button ws-skeleton-cancel"></i></div>
+                    <div class="workspace-actions-right">
+                        <i class="ws-skeleton-button ws-skeleton-save"></i>
+                        <i class="ws-skeleton-button ws-skeleton-print"></i>
+                        <i class="ws-skeleton-button ws-skeleton-auto"></i>
+                        <i class="ws-skeleton-button ws-skeleton-auto-short"></i>
+                    </div>
                 </div>
-                <div class="workspace-actions-right">
-                    <button type="button" class="ws-btn ws-top-action ws-action-save" @onclick="SaveWorkspace">บันทึกข้อมูล</button>
-                    <button type="button" class="ws-btn ws-top-action ws-action-print" @onclick="PrintCertificate">พิมพ์ใบรับรอง</button>
-                    <button type="button" class="ws-btn ws-top-action ws-action-auto" @onclick="ToggleAutoVitals">Auto Weight &amp; Height from OPD</button>
-                    <button type="button" class="ws-btn ws-top-action ws-action-auto" @onclick="ToggleAutoScreening">Auto Screening OPD</button>
+            }
+            else
+            {
+                <div class="workspace-main-actions">
+                    <div class="workspace-actions-left">
+                        <button type="button" class="ws-btn ws-top-action ws-action-cancel" @onclick="RequestResetWorkspace">ยกเลิกการแก้ไข</button>
+                    </div>
+                    <div class="workspace-actions-right">
+                        <button type="button" class="ws-btn ws-top-action ws-action-save" @onclick="SaveWorkspace">บันทึกข้อมูล</button>
+                        <button type="button" class="ws-btn ws-top-action ws-action-print" @onclick="PrintCertificate">พิมพ์ใบรับรอง</button>
+                        <button type="button" class="ws-btn ws-top-action ws-action-auto" @onclick="ToggleAutoVitals">Auto Weight &amp; Height from OPD</button>
+                        <button type="button" class="ws-btn ws-top-action ws-action-auto" @onclick="ToggleAutoScreening">Auto Screening OPD</button>
+                    </div>
                 </div>
-            </div>
+            }
 
             @if (!string.IsNullOrWhiteSpace(ActionMessage))
             {
                 <p class="ws-action-message" role="status" aria-live="polite">@ActionMessage</p>
             }
 
-            <div class="workspace-columns">
+            <div class="workspace-columns @(IsWorkspaceLoading ? "is-loading" : "")">
+                @if (IsWorkspaceLoading)
+                {
+                    <div class="ws-content-skeleton" aria-label="กำลังโหลดข้อมูล" aria-busy="true">
+                        <div class="ws-skeleton-column">
+                            @for (var i = 0; i < 5; i++)
+                            {
+                                <section class="ws-skeleton-card"><i class="ws-skeleton-heading"></i>@for (var j = 0; j < 5; j++) { <div class="ws-skeleton-row"><i></i><span></span></div> }</section>
+                            }
+                        </div>
+                        <div class="ws-skeleton-column">
+                            @for (var i = 0; i < 5; i++)
+                            {
+                                <section class="ws-skeleton-card"><i class="ws-skeleton-heading"></i>@for (var j = 0; j < 4; j++) { <div class="ws-skeleton-row"><i></i><span></span></div> }</section>
+                            }
+                        </div>
+                    </div>
+                }
                 <div class="workspace-column">
                     <section class="ws-card">
                         <header class="ws-card-heading"><svg class="ws-icon" viewBox="0 0 24 24" aria-hidden="true">
@@ -178,11 +227,9 @@
                             <div><button type="button" class="ws-btn ws-btn-green" @onclick="OpenAdmitModal"><svg
                                 class="ws-icon" viewBox="0 0 24 24" aria-hidden="true">
                                 <path d="M12 5v14M5 12h14" />
-                            </svg>รับเข้าหอ</button><button type="button" class="ws-btn ws-btn-primary"
-                                                        @onclick="OpenMoveBedModal"><svg class="ws-icon" viewBox="0 0 24 24" aria-hidden="true">
+                            </svg>รับเข้าหอ</button><button type="button" class="ws-btn ws-btn-outline" @onclick="OpenMoveBedModal"><svg class="ws-icon" viewBox="0 0 24 24" aria-hidden="true">
                             <path d="M7 7h14M17 3l4 4-4 4M17 17H3m4-4-4 4 4 4" />
-                        </svg>ย้ายหอ/เตียง</button><button type="button" class="ws-btn ws-btn-primary"
-                                                       @onclick="SwapBed"><svg class="ws-icon" viewBox="0 0 24 24" aria-hidden="true">
+                        </svg>ย้ายหอ/เตียง</button><button type="button" class="ws-btn ws-btn-outline" @onclick="SwapBed"><svg class="ws-icon" viewBox="0 0 24 24" aria-hidden="true">
                         <path d="m16 3 5 5-5 5M21 8H8a5 5 0 0 0 0 10h8" />
                     </svg>สลับเตียง</button><button type="button" class="ws-btn ws-btn-cancel" @onclick="RequestCancelAdmit" title="ยกเลิก" aria-label="ยกเลิก"><svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 11v6" /><path d="M14 11v6" /><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /><path d="M3 6h18" /><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></svg></button></div>
                 </header>
@@ -196,10 +243,9 @@
                     <path d="M8 3H5a2 2 0 0 0-2 2v16h18V5a2 2 0 0 0-2-2h-3" />
                     <path d="M8 3h8v4H8zM7 12h10M7 16h6" />
                 </svg>IH</span>
-                <div><button type="button" class="ws-btn ws-btn-primary"
-                                 @onclick="CopyIH">แบบบันทึก</button><button type="button"
-                                                                class="ws-btn ws-btn-primary" @onclick="CopyTreatment">ทำซ้ำ</button><button
-                    type="button" class="ws-btn ws-btn-primary" @onclick="ShowIHHistory">Hx of
+                <div><button type="button" class="ws-btn ws-btn-soft" @onclick="CopyIH">แบบบันทึก</button><button type="button"
+                                                                class="ws-btn ws-btn-soft" @onclick="CopyTreatment">ทำซ้ำ</button><button
+                    type="button" class="ws-btn ws-btn-order-primary" @onclick="ShowIHHistory">Hx of
                     IH</button></div>
                 </header>
                 <textarea class="ws-textarea" @bind="IHNote" @bind:after="MarkChanged"
@@ -211,8 +257,7 @@
                                                                               viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M9 3H5a2 2 0 0 0-2 2v16h18V5a2 2 0 0 0-2-2h-4" />
                     <path d="M9 3h6v4H9zM7 13l3 3 7-7" />
-                </svg>แผนการรักษา</span><button type="button" class="ws-btn ws-btn-primary"
-                                                @onclick="CopyTreatment">ทำซ้ำ</button></header>
+                </svg>แผนการรักษา</span><button type="button" class="ws-btn ws-btn-soft" @onclick="CopyTreatment">ทำซ้ำ</button></header>
                 <textarea class="ws-textarea" @bind="TreatmentPlan" @bind:after="MarkChanged"
                           placeholder="กรอกแผนการรักษา"></textarea>
             </section>
@@ -223,8 +268,8 @@
                     <path d="M14 2H6a2 2 0 0 0-2 2v16h16V8z" />
                     <path d="M14 2v6h6M8 13h8M8 17h8" />
                 </svg>ข้อมูล OPD</span>
-                <div><button type="button" class="ws-btn ws-btn-opd-pi"
-                                 @onclick='() => OpenOPDModal("PI")'>PI</button><button type="button" class="ws-btn ws-btn-opd-pe"
+                <div><button type="button" class="ws-btn ws-btn-opd-pi ws-btn-order-primary"
+                                 @onclick='() => OpenOPDModal("PI")'>PI</button><button type="button" class="ws-btn ws-btn-opd-pe ws-btn-order-primary"
                                                            @onclick='() => OpenOPDModal("PE")'>PE</button></div>
                 </header>
                 <textarea class="ws-textarea" @bind="OPDNote" @bind:after="MarkChanged"
@@ -474,9 +519,8 @@
                                                                                                @onclick="AddDoctor"><svg class="ws-icon" viewBox="0 0 24 24" aria-hidden="true">
                                                             <circle cx="12" cy="8" r="4" />
                                                             <path d="M4 21a8 8 0 0 1 16 0" />
-                                                        </svg>เพิ่มแพทย์</button><button type="button" class="ws-btn ws-btn-primary"
-                                                                                         @onclick="SetPrimaryDoctor">กำหนดเจ้าของไข้</button><button type="button"
-                                                                                                                    class="ws-btn ws-btn-consult" @onclick="AddConsultDoctor">ที่ปรึกษาประจำบ้าน</button>
+                                                        </svg>เพิ่มแพทย์</button><button type="button" class="ws-btn ws-btn-soft" @onclick="SetPrimaryDoctor">กำหนดเจ้าของไข้</button><button type="button"
+                                                                                                                    class="ws-btn ws-btn-soft" @onclick="AddConsultDoctor">ที่ปรึกษาประจำบ้าน</button>
                                                     </div>
                                                     <div class="ws-table-head ws-doctor-head">
                                                         <span>แพทย์</span><span>บทบาท</span><span>ตั้งแต่</span><span>ถึง</span><i></i>
@@ -502,8 +546,7 @@
                                                                                                               viewBox="0 0 24 24" aria-hidden="true">
                                                     <path d="M8 3H5a2 2 0 0 0-2 2v16h18V5a2 2 0 0 0-2-2h-3" />
                                                     <path d="M8 3h8v4H8zM7 12h10M7 16h6" />
-                                                </svg>Order</span><button type="button" class="ws-btn ws-btn-primary"
-                                                                              @onclick="OpenDoctorOrder">เปิด Doctor Order<svg class="ws-icon" viewBox="0 0 24 24"
+                                                </svg>Order</span><button type="button" class="ws-btn ws-btn-order-primary" @onclick="OpenDoctorOrder">เปิด Doctor Order<svg class="ws-icon" viewBox="0 0 24 24"
                                                                                                      aria-hidden="true">
                                                     <path d="M5 12h14M13 6l6 6-6 6" />
                                                 </svg></button></header>
@@ -570,7 +613,7 @@
                     <p>@ConfirmMessage</p>
                     <div class="ws-confirm-actions">
                         <button type="button" class="ws-confirm-back" @onclick="CloseConfirmModal">กลับ</button>
-                        <button type="button" class="ws-confirm-submit" @onclick="ConfirmPendingAction">ยืนยัน</button>
+                        <button type="button" class="ws-confirm-submit @(PendingAction == "admit" ? "is-primary" : "is-danger")" @onclick="ConfirmPendingAction">ยืนยัน</button>
                     </div>
                 </section>
             </div>
@@ -629,8 +672,8 @@
                         </label>
                     </div>
                     <footer class="ws-admit-footer">
-                        <button type="button" class="ws-admit-submit" @onclick="RequestConfirmAdmitToWard">✔ ตกลง</button>
-                        <button type="button" class="ws-admit-cancel" @onclick="RequestCloseAdmitModal">✖ ยกเลิก</button>
+                        <button type="button" class="ws-admit-submit" @onclick="RequestConfirmAdmitToWard">ตกลง</button>
+                        <button type="button" class="ws-admit-cancel" @onclick="RequestCloseAdmitModal">ยกเลิก</button>
                     </footer>
                 </section>
             </div>
@@ -757,6 +800,13 @@ StartDate
             get; set;
         } = "แพทย์ประจำบ้าน"; public DateTime? StartDate { get; set; }
         public DateTime? EndDate { get; set; }
+    }
+
+    private bool IsWorkspaceLoading { get; set; } = true;
+    protected override async Task OnInitializedAsync()
+    {
+        await Task.Delay(900);
+        IsWorkspaceLoading = false;
     }
 
     private string PatientType { get; set; } = "";
@@ -1037,13 +1087,13 @@ StartDate
     private void CalculateBodyMetrics() => MarkChanged();
     private void ToggleAutoVitals()
     {
-        AutoVitals = !AutoVitals; MarkChanged(); ActionMessage = AutoVitals ?
-"ยังไม่มีข้อมูลน้ำหนัก/ส่วนสูงจาก OPD ที่เชื่อมต่อ" : "";
+        AutoVitals = !AutoVitals;
+        MarkChanged();
     }
     private void ToggleAutoScreening()
     {
-        AutoScreening = !AutoScreening; MarkChanged(); ActionMessage = AutoScreening ?
-"Auto Screening ยังรอเชื่อมข้อมูล OPD" : "";
+        AutoScreening = !AutoScreening;
+        MarkChanged();
     }
     private void OpenAdmitModal()
     {

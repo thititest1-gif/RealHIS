@@ -4880,7 +4880,7 @@
 
 .health-assessment-workspace .ha-part3-neuro-grid {
   display: grid;
-  grid-template-columns: 42px minmax(85px, .7fr) minmax(85px, .7fr) minmax(85px, .7fr);
+  grid-template-columns: 42px repeat(4, minmax(85px, .7fr));
   gap: 6px 9px;
   align-items: center;
   padding: 8px 0;
@@ -7470,4 +7470,445 @@
 .health-assessment-workspace .ha-icon-tools button.ha-document-delete:hover > svg.ha-document-trash-icon {
   stroke: #111111 !important;
   color: #111111 !important;
+}
+
+
+/* Health Assessment: document label navy accent */
+.health-assessment-workspace .ha-document-toolbar > strong {
+  background: #11118b !important;
+}
+
+/* Remove the blue protruding accent bars from Health Assessment section headers */
+.health-assessment-workspace .ha-assessment-group h3,
+.health-assessment-workspace .ha-cognition-group h3 {
+  border-left: 0 !important;
+}
+
+
+/* Health Assessment: muted blue-gray selected state */
+.health-assessment-workspace .ha-document-item.selected,
+.health-assessment-workspace .ha-pain-entry.selected {
+  background: #EAF1F5 !important;
+  border-color: #6F91A6 !important;
+  border-left: 1px solid #6F91A6 !important;
+  box-shadow: none !important;
+}
+.health-assessment-workspace .ha-document-item.selected input,
+.health-assessment-workspace .ha-pain-entry.selected,
+.health-assessment-workspace .ha-fall-score-options label.selected,
+.health-assessment-workspace .ha-fall-score-cell.selected,
+.health-assessment-workspace .ha-fall-muscle-option .ha-fall-muscle-score.selected {
+  color: #26343D !important;
+}
+.health-assessment-workspace .ha-fall-score-options label.selected,
+.health-assessment-workspace .ha-fall-score-cell.selected,
+.health-assessment-workspace .ha-fall-muscle-option .ha-fall-muscle-score.selected {
+  background: #EAF1F5 !important;
+  border-color: #6F91A6 !important;
+}
+
+
+/* Remove the blue left-edge accent from Gordon assessment section headers */
+.health-assessment-workspace .ha-part2-group h3,
+.health-assessment-workspace .ha-part3-group h3,
+.health-assessment-workspace .ha-part3-side-group h3 {
+  border-left: 0 !important;
+}
+
+/* Gordon Part 3: show detail fields only when the related option is selected */
+.health-assessment-workspace .ha-part3-detail {
+  display: block;
+  width: 100%;
+  max-width: 150px;
+  min-width: 0;
+  min-height: 32px;
+  box-sizing: border-box;
+  margin-top: 2px;
+  padding: 5px 9px;
+  border: 1px solid #cbd3dc;
+  border-radius: 3px;
+  background: #fff;
+  color: #111;
+  font: 12px 'Sarabun', sans-serif;
+}
+.health-assessment-workspace .ha-part3-detail:focus {
+  outline: none;
+  border-color: #7895ad;
+  box-shadow: 0 0 0 2px rgba(75, 110, 140, .12);
+}
+.health-assessment-workspace .ha-part3-neuro-grid > label input {
+  min-height: 30px;
+  box-sizing: border-box;
+  padding: 4px 6px;
+  border: 1px solid #cbd3dc;
+  border-radius: 3px;
+  background: #fff;
+  font: 12px 'Sarabun', sans-serif;
+}
+.health-assessment-workspace .ha-part3-detail { max-width: 420px; }
+.health-assessment-workspace .ha-part3-other-detail { max-width: 150px; }
+
+/* Compact single-line field shown only after selecting "อื่น ๆ" */
+.health-assessment-workspace .ha-part3-control > input.ha-part3-other-detail,
+.health-assessment-workspace .ha-part3-restrained > input.ha-part3-other-detail {
+  display: inline-block !important;
+  flex: 0 0 240px !important;
+  width: 240px !important;
+  min-width: 240px !important;
+  max-width: 240px !important;
+  height: 30px !important;
+  min-height: 30px !important;
+  max-height: 30px !important;
+  box-sizing: border-box !important;
+  margin: 3px 0 2px !important;
+  padding: 4px 8px !important;
+  resize: none !important;
+  overflow: hidden !important;
+  border: 1px solid #cbd3dc !important;
+  border-radius: 3px !important;
+  background: #fff !important;
+  color: #111 !important;
+  font: 12px 'Sarabun', sans-serif !important;
+  line-height: 22px !important;
+}
+
+/* GCS total plus E/M/V entry fields */
+.health-assessment-workspace .ha-part3-layout .ha-part3-neuro-grid {
+  grid-template-columns: repeat(4, minmax(90px, 1fr));
+}
+.health-assessment-workspace .ha-part3-layout .ha-part3-neuro-grid label input.ha-gcs-input {
+  display: inline-block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  width: 48px !important;
+  min-width: 48px !important;
+  max-width: 48px !important;
+  height: 30px !important;
+  min-height: 30px !important;
+  padding: 3px 5px !important;
+  border: 1px solid #cbd3dc !important;
+  border-radius: 3px !important;
+  background: #fff !important;
+  color: #111 !important;
+  text-align: center !important;
+  box-sizing: border-box !important;
+}
+
+
+/* Part 3: final alignment and neutral clinical styling */
+.health-assessment-workspace .ha-part3-layout {
+  grid-template-columns: minmax(0, 1.85fr) minmax(300px, 1fr);
+  gap: 12px;
+  align-items: start;
+}
+.health-assessment-workspace .ha-part3-group,
+.health-assessment-workspace .ha-part3-side-group {
+  border: 1px solid #cfd5da;
+  border-radius: 3px;
+  overflow: hidden;
+  background: #fff;
+}
+.health-assessment-workspace .ha-part3-group h3,
+.health-assessment-workspace .ha-part3-side-group h3 {
+  min-height: 30px;
+  display: flex;
+  align-items: center;
+  padding: 6px 10px;
+  background: #f1f2f3;
+  color: #111 !important;
+  font-size: 12px;
+  border-bottom: 1px solid #d8dde1;
+}
+.health-assessment-workspace .ha-part3-layout .ha-part3-row {
+  grid-template-columns: minmax(155px, 190px) minmax(0, 1fr);
+  column-gap: 14px;
+  row-gap: 7px;
+  padding: 9px 12px;
+}
+.health-assessment-workspace .ha-part3-layout .ha-part3-row > label:first-child {
+  color: #222;
+  font-size: 11.5px;
+  text-align: right;
+}
+.health-assessment-workspace .ha-part3-layout .ha-part3-control {
+  gap: 5px;
+}
+.health-assessment-workspace .ha-part3-layout .ha-options {
+  column-gap: 14px;
+  row-gap: 5px;
+}
+.health-assessment-workspace .ha-part3-layout .ha-options label {
+  min-height: 24px;
+  color: #222;
+  font-size: 11.5px;
+}
+.health-assessment-workspace .ha-part3-layout .ha-part3-neuro-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px 14px;
+  padding: 10px 12px;
+  background: #f7f8f9;
+  border: 1px solid #e0e4e7;
+}
+.health-assessment-workspace .ha-part3-layout .ha-part3-neuro-grid > label {
+  min-width: 0;
+  font-size: 11.5px;
+  font-weight: 600;
+}
+.health-assessment-workspace .ha-part3-layout .ha-part3-neuro-grid > label:not(.ha-gcs-label) {
+  grid-column: 1;
+}
+.health-assessment-workspace .ha-part3-layout .ha-part3-neuro-grid > .ha-options {
+  grid-column: 2 / -1;
+  justify-content: flex-start;
+}
+.health-assessment-workspace .ha-part3-layout .ha-part3-neuro-grid input:not([type="radio"]):not([type="checkbox"]) {
+  width: 52px;
+  min-width: 52px;
+  max-width: 52px;
+  height: 30px;
+  min-height: 30px;
+}
+.health-assessment-workspace .ha-part3-layout .ha-part3-note {
+  width: calc(100% - 20px);
+  min-height: 145px;
+  margin: 10px;
+  padding: 9px 10px;
+  border: 1px solid #cfd5da;
+  border-radius: 3px;
+  background: #fff;
+}
+.health-assessment-workspace .ha-part3-layout .ha-part3-address {
+  min-height: 90px;
+}
+.health-assessment-workspace .ha-part3-layout .ha-part3-contact {
+  gap: 8px;
+  padding: 10px;
+  background: #fff;
+}
+.health-assessment-workspace .ha-part3-layout .ha-part3-contact label {
+  grid-template-columns: 56px minmax(0, 1fr);
+  gap: 10px;
+  font-size: 11.5px;
+}
+.health-assessment-workspace .ha-part3-layout .ha-part3-contact input,
+.health-assessment-workspace .ha-part3-layout .ha-part3-assessor input {
+  width: 100%;
+  min-width: 0;
+  height: 30px;
+  min-height: 30px;
+  box-sizing: border-box;
+  border: 1px solid #cfd5da;
+  border-radius: 3px;
+  background: #fff;
+  color: #111;
+  padding: 4px 8px;
+  font: 12px 'Sarabun', sans-serif;
+}
+.health-assessment-workspace .ha-part3-layout .ha-part3-assessor {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  padding: 0 4px;
+  font-size: 11.5px;
+}
+@media (max-width: 620px) {
+  .health-assessment-workspace .ha-part3-layout .ha-part3-neuro-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .health-assessment-workspace .ha-part3-layout .ha-part3-neuro-grid > label:not(.ha-gcs-label) {
+    grid-column: 1;
+  }
+}
+
+.health-assessment-workspace .ha-part3-layout {
+  gap: 12px;
+  align-items: start;
+}
+.health-assessment-workspace .ha-part3-left,
+.health-assessment-workspace .ha-part3-right {
+  min-width: 0;
+  gap: 10px;
+}
+.health-assessment-workspace .ha-part3-group,
+.health-assessment-workspace .ha-part3-side-group {
+  min-width: 0;
+}
+.health-assessment-workspace .ha-part3-layout .ha-part3-row {
+  grid-template-columns: minmax(145px, 175px) minmax(0, 1fr);
+  column-gap: 12px;
+  row-gap: 6px;
+  padding: 9px 12px;
+}
+.health-assessment-workspace .ha-part3-layout .ha-part3-row > label:first-child {
+  padding-top: 4px;
+  line-height: 1.45;
+}
+.health-assessment-workspace .ha-part3-layout .ha-part3-control {
+  gap: 6px;
+}
+.health-assessment-workspace .ha-part3-layout .ha-options {
+  gap: 4px 12px;
+  align-items: center;
+}
+.health-assessment-workspace .ha-part3-layout .ha-options label,
+.health-assessment-workspace .ha-part3-layout .ha-part3-checks label {
+  min-height: 23px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  line-height: 1.4;
+}
+.health-assessment-workspace .ha-part3-layout input:not([type="radio"]):not([type="checkbox"]) {
+  min-height: 30px;
+  height: 30px;
+  box-sizing: border-box;
+}
+.health-assessment-workspace .ha-part3-layout .ha-part3-other-detail,
+.health-assessment-workspace .ha-part3-layout .ha-part3-detail {
+  width: 240px;
+  max-width: 100%;
+  min-width: 0;
+}
+.health-assessment-workspace .ha-part3-layout .ha-part3-restrained {
+  padding: 8px 12px;
+}
+.health-assessment-workspace .ha-part3-layout .ha-part3-neuro-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 7px 10px;
+  padding: 9px 10px;
+}
+.health-assessment-workspace .ha-part3-layout .ha-part3-neuro-grid > label {
+  gap: 5px;
+  min-width: 0;
+}
+.health-assessment-workspace .ha-part3-layout .ha-part3-neuro-grid input.ha-gcs-input {
+  width: 48px !important;
+  min-width: 48px !important;
+  max-width: 48px !important;
+  height: 30px !important;
+  min-height: 30px !important;
+}
+.health-assessment-workspace .ha-part3-layout .ha-part3-contact {
+  gap: 7px;
+  padding: 9px 12px 11px;
+}
+.health-assessment-workspace .ha-part3-layout .ha-part3-contact label {
+  grid-template-columns: 68px minmax(0, 1fr);
+  gap: 9px;
+}
+.health-assessment-workspace .ha-part3-layout .ha-part3-note {
+  width: calc(100% - 20px);
+  margin: 10px;
+  box-sizing: border-box;
+}
+.health-assessment-workspace .ha-part3-layout .ha-part3-assessor {
+  gap: 8px;
+  padding: 5px 4px;
+}
+@media (max-width: 620px) {
+  .health-assessment-workspace .ha-part3-layout .ha-part3-row {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 5px;
+    padding: 8px 10px;
+  }
+  .health-assessment-workspace .ha-part3-layout .ha-part3-neuro-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+
+
+/* Part 3 final overrides: align fields and use neutral HIS surfaces */
+.health-assessment-workspace .ha-part3-layout { grid-template-columns: minmax(0, 1.85fr) minmax(300px, 1fr); gap: 12px; align-items: start; }
+.health-assessment-workspace .ha-part3-group,
+.health-assessment-workspace .ha-part3-side-group { border: 1px solid #cfd5da; border-radius: 3px; overflow: hidden; background: #fff; }
+.health-assessment-workspace .ha-part3-group h3,
+.health-assessment-workspace .ha-part3-side-group h3 { min-height: 30px; display: flex; align-items: center; padding: 6px 10px; background: #f1f2f3; color: #111 !important; font-size: 12px; border-bottom: 1px solid #d8dde1; }
+.health-assessment-workspace .ha-part3-layout .ha-part3-row { grid-template-columns: minmax(155px, 190px) minmax(0, 1fr); column-gap: 14px; row-gap: 7px; padding: 9px 12px; }
+.health-assessment-workspace .ha-part3-layout .ha-part3-row > label:first-child { color: #222; font-size: 11.5px; text-align: right; }
+.health-assessment-workspace .ha-part3-layout .ha-part3-control { gap: 5px; }
+.health-assessment-workspace .ha-part3-layout .ha-options { column-gap: 14px; row-gap: 5px; }
+.health-assessment-workspace .ha-part3-layout .ha-options label { min-height: 24px; color: #222; font-size: 11.5px; }
+.health-assessment-workspace .ha-part3-layout .ha-part3-neuro-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px 14px; padding: 10px 12px; background: #f7f8f9; border: 1px solid #e0e4e7; }
+.health-assessment-workspace .ha-part3-layout .ha-part3-neuro-grid > label { min-width: 0; font-size: 11.5px; font-weight: 600; }
+.health-assessment-workspace .ha-part3-layout .ha-part3-neuro-grid > label:not(.ha-gcs-label) { grid-column: 1; }
+.health-assessment-workspace .ha-part3-layout .ha-part3-neuro-grid > .ha-options { grid-column: 2 / -1; justify-content: flex-start; }
+.health-assessment-workspace .ha-part3-layout .ha-part3-neuro-grid input:not([type="radio"]):not([type="checkbox"]) { width: 52px; min-width: 52px; max-width: 52px; height: 30px; min-height: 30px; }
+.health-assessment-workspace .ha-part3-layout .ha-part3-note { width: calc(100% - 20px); min-height: 145px; margin: 10px; padding: 9px 10px; border: 1px solid #cfd5da; border-radius: 3px; background: #fff; }
+.health-assessment-workspace .ha-part3-layout .ha-part3-address { min-height: 90px; }
+.health-assessment-workspace .ha-part3-layout .ha-part3-contact { gap: 8px; padding: 10px; background: #fff; }
+.health-assessment-workspace .ha-part3-layout .ha-part3-contact label { grid-template-columns: 56px minmax(0, 1fr); gap: 10px; font-size: 11.5px; }
+.health-assessment-workspace .ha-part3-layout .ha-part3-contact input,
+.health-assessment-workspace .ha-part3-layout .ha-part3-assessor input { width: 100%; min-width: 0; height: 30px; min-height: 30px; box-sizing: border-box; border: 1px solid #cfd5da; border-radius: 3px; background: #fff; color: #111; padding: 4px 8px; font: 12px 'Sarabun', sans-serif; }
+.health-assessment-workspace .ha-part3-layout .ha-part3-assessor { display: grid; grid-template-columns: 56px minmax(0, 1fr); align-items: center; gap: 10px; padding: 0 4px; font-size: 11.5px; }
+@media (max-width: 620px) {
+ .health-assessment-workspace .ha-part3-layout { grid-template-columns: minmax(0, 1fr); }
+ .health-assessment-workspace .ha-part3-layout .ha-part3-row { grid-template-columns: minmax(0, 1fr); }
+ .health-assessment-workspace .ha-part3-layout .ha-part3-neuro-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+ .health-assessment-workspace .ha-part3-layout .ha-part3-neuro-grid > label:not(.ha-gcs-label) { grid-column: auto; }
+ .health-assessment-workspace .ha-part3-layout .ha-part3-neuro-grid > .ha-options { grid-column: 1 / -1; }
+}
+
+
+
+/* Part 3: keep GCS, E, M and V on one horizontal line */
+.health-assessment-workspace .ha-part3-layout .ha-part3-neuro-grid {
+  grid-template-columns: repeat(4, max-content);
+  justify-content: start;
+  align-items: center;
+  column-gap: 22px;
+  row-gap: 10px;
+}
+.health-assessment-workspace .ha-part3-layout .ha-part3-neuro-grid > label:nth-child(-n+4) {
+  grid-row: 1;
+  display: inline-flex;
+  grid-column: auto !important;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.health-assessment-workspace .ha-part3-layout .ha-part3-neuro-grid > label:nth-child(1) { grid-column: 1; }
+.health-assessment-workspace .ha-part3-layout .ha-part3-neuro-grid > label:nth-child(2) { grid-column: 2; }
+.health-assessment-workspace .ha-part3-layout .ha-part3-neuro-grid > label:nth-child(3) { grid-column: 3; }
+.health-assessment-workspace .ha-part3-layout .ha-part3-neuro-grid > label:nth-child(4) { grid-column: 4; }
+.health-assessment-workspace .ha-part3-layout .ha-part3-neuro-grid > label:nth-child(n+5) { grid-column: 1; }
+.health-assessment-workspace .ha-part3-layout .ha-part3-neuro-grid > .ha-options { grid-column: 2 / -1; }
+@media (max-width: 620px) {
+  .health-assessment-workspace .ha-part3-layout .ha-part3-neuro-grid {
+    grid-template-columns: repeat(4, max-content);
+    column-gap: 12px;
+    overflow-x: auto;
+  }
+}
+
+
+/* Part 3: distribute GCS / E / M / V evenly across the row */
+.health-assessment-workspace .ha-part3-layout .ha-part3-neuro-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  width: 100%;
+  justify-content: stretch;
+  column-gap: 0;
+  align-items: center;
+}
+.health-assessment-workspace .ha-part3-layout .ha-part3-neuro-grid > label:nth-child(-n+4) {
+  width: 100%;
+  min-width: 0;
+  justify-content: center;
+  box-sizing: border-box;
+}
+.health-assessment-workspace .ha-part3-layout .ha-part3-neuro-grid > label:nth-child(1),
+.health-assessment-workspace .ha-part3-layout .ha-part3-neuro-grid > label:nth-child(2),
+.health-assessment-workspace .ha-part3-layout .ha-part3-neuro-grid > label:nth-child(3),
+.health-assessment-workspace .ha-part3-layout .ha-part3-neuro-grid > label:nth-child(4) {
+  grid-row: 1;
+}
+@media (max-width: 620px) {
+  .health-assessment-workspace .ha-part3-layout .ha-part3-neuro-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    overflow-x: visible;
+  }
+  .health-assessment-workspace .ha-part3-layout .ha-part3-neuro-grid > label:nth-child(-n+4) {
+    justify-content: center;
+  }
 }

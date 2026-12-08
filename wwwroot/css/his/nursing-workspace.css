@@ -1061,9 +1061,6 @@
 .ws-substance-item {
   min-width: 0;
   padding: 8px;
-  border: 1px solid #e4ebf1;
-  border-radius: 6px;
-  background: #f8fafb;
 }
 
 .ws-substance-label {
@@ -3572,4 +3569,56 @@
   margin-right: 7px !important;
   vertical-align: middle !important;
   box-shadow: 0 0 0 2px rgba(32,164,71,.18) !important;
+}
+
+/* Nursing Workspace: limit the agreed action palette to the controls shown in this workspace */
+.nursing-workspace-page .workspace-main-actions .ws-action-save {
+  background: #11118b !important;
+  border-color: #11118b !important;
+  color: #fff !important;
+}
+.nursing-workspace-page .workspace-main-actions .ws-action-save:hover {
+  background: #0d0d70 !important;
+  border-color: #0d0d70 !important;
+}
+.nursing-workspace-page .ws-btn-outline {
+  background: #fff !important;
+  border: 1px solid #333 !important;
+  color: #111 !important;
+}
+.nursing-workspace-page .ws-btn-outline:hover {
+  background: #f3f4f6 !important;
+  border-color: #111 !important;
+  color: #111 !important;
+}
+.nursing-workspace-page .ws-btn-green {
+  background: #15803d !important;
+  border-color: #15803d !important;
+  color: #fff !important;
+}
+.nursing-workspace-page .ws-btn-green:hover {
+  background: #166534 !important;
+  border-color: #166534 !important;
+}
+/* Nursing Workspace: IH actions use white surfaces with black outlines */
+.nursing-workspace-page .ws-btn-soft {
+  background: #fff !important;
+  border: 1px solid #333 !important;
+  color: #111 !important;
+}
+.nursing-workspace-page .ws-btn-soft:hover {
+  background: #f3f4f6 !important;
+  border-color: #111 !important;
+  color: #111 !important;
+}
+/* Nursing Workspace: Doctor Order primary action */
+.nursing-workspace-page .ws-btn-order-primary {
+  background: #11118b !important;
+  border: 1px solid #11118b !important;
+  color: #fff !important;
+}
+.nursing-workspace-page .ws-btn-order-primary:hover {
+  background: #0d0d70 !important;
+  border-color: #0d0d70 !important;
+  color: #fff !important;
 }

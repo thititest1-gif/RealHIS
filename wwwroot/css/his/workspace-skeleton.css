@@ -1,0 +1,143 @@
+/* Workspace content-only skeleton: keep patient card and action buttons visible */
+.workspace-columns.is-loading {
+    position: relative;
+    min-height: 620px;
+}
+.workspace-columns.is-loading > .workspace-column {
+    visibility: hidden;
+}
+.ws-content-skeleton {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: minmax(0, 0.82fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 10px;
+    pointer-events: none;
+}
+.ws-skeleton-column {
+    display: grid;
+    min-width: 0;
+    gap: 10px;
+}
+.ws-skeleton-card {
+    min-height: 115px;
+    padding: 12px;
+    border: 1px solid #e1e5e9;
+    border-radius: 5px;
+    background: #fff;
+}
+.ws-skeleton-heading,
+.ws-skeleton-row i,
+.ws-skeleton-row span {
+    display: block;
+    border-radius: 3px;
+    background: linear-gradient(100deg, #e9edf1 25%, #f7f9fb 45%, #e9edf1 65%);
+    background-size: 220% 100%;
+    animation: doctor-skeleton-shimmer 1.35s ease-in-out infinite;
+}
+.ws-skeleton-heading {
+    width: 42%;
+    height: 14px;
+    margin: 1px 0 18px;
+}
+.ws-skeleton-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 12px 0;
+}
+.ws-skeleton-row i {
+    flex: 0 0 28%;
+    height: 9px;
+}
+.ws-skeleton-row span {
+    flex: 1;
+    height: 26px;
+}
+@media (max-width: 1100px) {
+    .ws-content-skeleton { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+    .workspace-columns.is-loading { min-height: 760px; }
+    .ws-content-skeleton { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .ws-skeleton-heading, .ws-skeleton-row i, .ws-skeleton-row span { animation: none; }
+}
+
+/* Full Workspace loading placeholders: patient card and action toolbar */
+.ws-patient-skeleton {
+    width: 200px;
+    max-width: 200px;
+    overflow: hidden;
+    border: 1px solid #d7e0e7;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(24,39,52,.06);
+}
+.ws-patient-photo-skeleton {
+    height: 140px;
+    background: linear-gradient(100deg,#e7edf3 25%,#f5f8fb 45%,#e7edf3 65%);
+    background-size: 220% 100%;
+    animation: doctor-skeleton-shimmer 1.35s ease-in-out infinite;
+}
+.ws-patient-body-skeleton { padding: 11px 12px; }
+.ws-patient-body-skeleton > .ws-skeleton-heading {
+    width: 58%;
+    height: 13px;
+    margin: 2px 0 9px;
+}
+.ws-patient-tag-skeleton {
+    display: block;
+    width: 82px;
+    height: 18px;
+    margin-bottom: 12px;
+    border-radius: 4px;
+    background: linear-gradient(100deg,#e9edf1 25%,#f7f9fb 45%,#e9edf1 65%);
+    background-size: 220% 100%;
+    animation: doctor-skeleton-shimmer 1.35s ease-in-out infinite;
+}
+.ws-patient-line-skeleton {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    height: 31px;
+    border-top: 1px solid #e8edf2;
+}
+.ws-patient-line-skeleton i,
+.ws-patient-line-skeleton span,
+.ws-skeleton-button {
+    display: block;
+    border-radius: 4px;
+    background: linear-gradient(100deg,#e9edf1 25%,#f7f9fb 45%,#e9edf1 65%);
+    background-size: 220% 100%;
+    animation: doctor-skeleton-shimmer 1.35s ease-in-out infinite;
+}
+.ws-patient-line-skeleton i { width: 44%; height: 8px; }
+.ws-patient-line-skeleton span { width: 28%; height: 9px; }
+.ws-actions-skeleton { justify-content: space-between; }
+.ws-actions-skeleton .workspace-actions-left,
+.ws-actions-skeleton .workspace-actions-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.ws-skeleton-button { height: 42px; border-radius: 6px; }
+.ws-skeleton-cancel { width: 122px; }
+.ws-skeleton-save { width: 100px; }
+.ws-skeleton-print { width: 112px; }
+.ws-skeleton-auto { width: 252px; }
+.ws-skeleton-auto-short { width: 182px; }
+@media (max-width: 900px) {
+    .ws-actions-skeleton { flex-wrap: wrap; }
+    .ws-skeleton-auto { width: 210px; }
+    .ws-skeleton-auto-short { width: 160px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .ws-patient-photo-skeleton, .ws-patient-tag-skeleton,
+    .ws-patient-line-skeleton i, .ws-patient-line-skeleton span,
+    .ws-skeleton-button { animation: none; }
+}

@@ -1,0 +1,156 @@
+/* Shared modal action hierarchy for the HIS application */
+:root {
+  --his-modal-primary: #11118b;
+  --his-modal-primary-hover: #0d0d70;
+  --his-modal-secondary-border: #333333;
+  --his-modal-secondary-hover: #f3f4f6;
+  --his-modal-danger: #dc2626;
+  --his-modal-danger-hover: #b91c1c;
+  --his-modal-success: #15803d;
+  --his-modal-success-hover: #166534;
+}
+
+/* Shared sizing and focus behavior: only modal action rows */
+.ws-confirm-actions,
+.ws-opd-modal-actions,
+.ws-validation-actions,
+.ws-admit-footer,
+.ws-move-footer,
+.ws-swap-footer,
+.ha-pain-modal-footer,
+.assessment-confirm-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ws-confirm-actions button,
+.ws-opd-modal-actions button,
+.ws-validation-actions button,
+.ws-admit-footer button,
+.ws-move-footer button,
+.ws-swap-footer button,
+.ha-pain-modal-footer button,
+.assessment-confirm-actions button {
+  box-sizing: border-box;
+  min-width: 88px;
+  height: 38px !important;
+  min-height: 38px !important;
+  padding: 7px 14px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  font: 500 12px/1.35 "Sarabun", sans-serif;
+  cursor: pointer;
+  box-shadow: none;
+  transition: background-color .15s ease, border-color .15s ease, color .15s ease;
+}
+
+.ws-confirm-actions button:focus-visible,
+.ws-opd-modal-actions button:focus-visible,
+.ws-validation-actions button:focus-visible,
+.ws-admit-footer button:focus-visible,
+.ws-move-footer button:focus-visible,
+.ws-swap-footer button:focus-visible,
+.ha-pain-modal-footer button:focus-visible,
+.assessment-confirm-actions button:focus-visible {
+  outline: 2px solid rgba(17, 17, 139, .35);
+  outline-offset: 2px;
+}
+
+.ws-confirm-actions button:disabled,
+.ws-opd-modal-actions button:disabled,
+.ws-validation-actions button:disabled,
+.ws-admit-footer button:disabled,
+.ws-move-footer button:disabled,
+.ws-swap-footer button:disabled,
+.ha-pain-modal-footer button:disabled,
+.assessment-confirm-actions button:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+/* Secondary / dismiss actions */
+.ws-confirm-actions .ws-confirm-back,
+.ws-opd-modal-actions .ws-opd-modal-cancel,
+.ws-admit-footer .ws-admit-cancel,
+.ws-move-footer .ws-move-cancel,
+.ws-swap-footer .ws-swap-cancel,
+.ha-pain-modal-footer .ha-pain-modal-cancel,
+.assessment-confirm-actions .assessment-confirm-back {
+  background: #fff !important;
+  border: 1px solid var(--his-modal-secondary-border) !important;
+  color: #111 !important;
+}
+.ws-confirm-actions .ws-confirm-back:hover,
+.ws-opd-modal-actions .ws-opd-modal-cancel:hover,
+.ws-admit-footer .ws-admit-cancel:hover,
+.ws-move-footer .ws-move-cancel:hover,
+.ws-swap-footer .ws-swap-cancel:hover,
+.ha-pain-modal-footer .ha-pain-modal-cancel:hover,
+.assessment-confirm-actions .assessment-confirm-back:hover {
+  background: var(--his-modal-secondary-hover) !important;
+  border-color: #111 !important;
+  color: #111 !important;
+}
+
+/* Primary confirm / save actions */
+.ws-confirm-actions .ws-confirm-submit.is-primary,
+.ws-opd-modal-actions .ws-opd-modal-save,
+.ws-validation-actions button,
+.ws-admit-footer .ws-admit-submit,
+.ws-move-footer .ws-move-submit,
+.ws-swap-footer .ws-swap-submit,
+.ha-pain-modal-footer .ha-pain-modal-save,
+.assessment-confirm-actions .assessment-confirm-submit:not(.is-danger) {
+  background: var(--his-modal-primary) !important;
+  border: 1px solid var(--his-modal-primary) !important;
+  color: #fff !important;
+}
+.ws-confirm-actions .ws-confirm-submit.is-primary:hover,
+.ws-opd-modal-actions .ws-opd-modal-save:hover,
+.ws-validation-actions button:hover,
+.ws-admit-footer .ws-admit-submit:hover,
+.ws-move-footer .ws-move-submit:hover,
+.ws-swap-footer .ws-swap-submit:hover,
+.ha-pain-modal-footer .ha-pain-modal-save:hover,
+.assessment-confirm-actions .assessment-confirm-submit:not(.is-danger):hover {
+  background: var(--his-modal-primary-hover) !important;
+  border-color: var(--his-modal-primary-hover) !important;
+  color: #fff !important;
+}
+
+/* Destructive confirmations */
+.ws-confirm-actions .ws-confirm-submit.is-danger,
+.assessment-confirm-actions .assessment-confirm-submit.is-danger {
+  background: var(--his-modal-danger) !important;
+  border: 1px solid var(--his-modal-danger) !important;
+  color: #fff !important;
+}
+.ws-confirm-actions .ws-confirm-submit.is-danger:hover,
+.assessment-confirm-actions .assessment-confirm-submit.is-danger:hover {
+  background: var(--his-modal-danger-hover) !important;
+  border-color: var(--his-modal-danger-hover) !important;
+  color: #fff !important;
+}
+
+/* Add/create actions are green, distinct from ordinary confirmation */
+.assessment-confirm-actions .assessment-picker-submit {
+  background: var(--his-modal-success) !important;
+  border: 1px solid var(--his-modal-success) !important;
+  color: #fff !important;
+}
+.assessment-confirm-actions .assessment-picker-submit:hover {
+  background: var(--his-modal-success-hover) !important;
+  border-color: var(--his-modal-success-hover) !important;
+  color: #fff !important;
+}
+
+/* Keep primary action on the right in the pain-score modal */
+.ha-pain-modal-footer {
+  flex-direction: row-reverse;
+  padding: 10px 12px !important;
+  border-top: 1px solid #e5e7eb;
+  background: #fff !important;
+}

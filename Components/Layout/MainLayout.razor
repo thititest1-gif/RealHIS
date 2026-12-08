@@ -4,7 +4,7 @@
 <Topbar PageTitle="@PageTitle" ShowDoctorActions="@IsDoctorStationPage" />
 <div class="sidebar-mount" style="display: contents;"><NavMenu /></div>
 <main class="his-main-content">
-    @if (_isNavigating)
+    @if (_isNavigating && CurrentPage != "workspace")
     {
         <PageSkeleton Page="@CurrentPage" />
     }

@@ -94,8 +94,17 @@
 .wpx-data-table td{padding:6px;border-bottom:1px solid #e9efec}
 .wpx-data-table input,.wpx-data-table select{min-height:31px;padding:5px 6px;font-size:10px}
 .wpx-data-table .wpx-quantity{width:60px}.wpx-delete{width:28px;height:28px;border:1px solid #e3c9c4;background:#fff;color:#a54e43;font-size:17px;cursor:pointer}
-.wpx-doctor-actions{margin:-4px 0 9px}.wpx-order-block{margin-top:11px}.wpx-order-block:first-of-type{margin-top:0}
-.wpx-order-block label{display:block}.wpx-order-block label span{float:right;color:#64736f;font-size:9px;font-weight:500}.wpx-order-block textarea{margin-top:6px}
+.wpx-doctor-actions{margin:-4px 0 9px}
+/* Orders: keep one clear panel and remove the nested-card appearance. */
+.wpx-order-panel{box-shadow:none;border-color:#d8dde3;padding:15px 17px}
+.wpx-order-panel .wpx-panel-head{margin-bottom:12px}
+.wpx-order-block{margin:14px 0 0;padding:0;border:0;background:transparent;box-shadow:none}
+.wpx-order-block:first-of-type{margin-top:0}
+.wpx-order-block label{display:block;color:#20242b;font-size:11px;font-weight:700}
+.wpx-order-block label span{float:right;color:#68717d;font-size:10px;font-weight:500;font-style:normal}
+.wpx-order-count-number{color:#11118b;font-weight:700;font-style:normal}
+.wpx-order-block textarea{margin-top:7px;min-height:76px;border:1px solid #d5d9df;border-radius:3px;background:#fff;color:#20242b;box-shadow:none}
+.wpx-order-block textarea:focus{border-color:#11118b;box-shadow:0 0 0 2px rgba(17,17,139,.08)}
 .wpx-footer-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:13px;padding:13px 16px;background:#e6efeb;border:1px solid #d3e0da}
 .wpx-save-state{font-size:11px;color:#536761}
 .wpx-btn:focus-visible,.wpx-small-btn:focus-visible,.wpx-switch:focus-visible,.wpx-icon-btn:focus-visible,.wpx-delete:focus-visible,.wpx-yesno button:focus-visible,.wpx-triage button:focus-visible{outline:3px solid rgba(8,127,134,.28);outline-offset:2px}
@@ -1090,4 +1099,74 @@
 }
 .wpx-toolbar .wpx-btn .lucide-icon,.wpx-footer-actions .wpx-btn .lucide-icon{
  width:15px;height:15px;flex:0 0 15px;background-color:currentColor;
+}
+
+
+/* Validation dialog — balanced, centered alert layout */
+.wpx-page .ws-validation-overlay{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  background:rgba(17,24,39,.48);
+  backdrop-filter:blur(2px);
+}
+.wpx-page .ws-validation-modal{
+  box-sizing:border-box;
+  width:min(360px,100%);
+  padding:25px 25px 22px;
+  border:1px solid #d9dde3;
+  border-radius:7px;
+  background:#fff;
+  box-shadow:0 16px 42px rgba(0,0,0,.18);
+  text-align:center;
+  font-family:"Sarabun",sans-serif;
+  animation:wpx-validation-in .16s ease-out;
+}
+.wpx-page .ws-validation-modal h3{
+  margin:0;
+  color:#171717;
+  font-size:17px;
+  line-height:1.45;
+  font-weight:700;
+}
+.wpx-page .ws-validation-modal p{
+  margin:10px auto 0;
+  max-width:290px;
+  color:#555;
+  font-size:13px;
+  line-height:1.7;
+}
+.wpx-page .ws-validation-modal p strong{
+  color:#dc2626;
+  font-weight:700;
+}
+.wpx-page .ws-validation-actions{
+  display:flex;
+  justify-content:center;
+  margin-top:19px;
+}
+.wpx-page .ws-validation-actions button{
+  box-sizing:border-box;
+  min-width:104px;
+  height:36px;
+  padding:0 20px;
+  border:1px solid #11118b;
+  border-radius:4px;
+  background:#11118b;
+  color:#fff;
+  font:600 12px "Sarabun",sans-serif;
+  cursor:pointer;
+}
+.wpx-page .ws-validation-actions button:hover{
+  background:#0d0d70;
+  border-color:#0d0d70;
+}
+.wpx-page .ws-validation-actions button:focus-visible{
+  outline:2px solid rgba(17,17,139,.35);
+  outline-offset:2px;
+}
+@keyframes wpx-validation-in{
+  from{opacity:0;transform:translateY(5px)}
+  to{opacity:1;transform:translateY(0)}
 }
