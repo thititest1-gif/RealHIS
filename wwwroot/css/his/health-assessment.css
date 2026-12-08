@@ -7912,3 +7912,160 @@
     justify-content: center;
   }
 }
+
+
+/* Health Assessment — monochrome palette aligned with Nursing Care */
+.health-assessment-workspace {
+  --ha-navy: #30363b;
+  --ha-text: #20272d;
+  --ha-line: #d5dadd;
+  --ha-line-soft: #e7eaec;
+  --ha-head: #f1f3f4;
+  --ha-focus: #737b81;
+  --ha-note: #fff;
+  color: #20272d;
+}
+.health-assessment-workspace .ha-document-area,
+.health-assessment-workspace .ha-pain-section,
+.health-assessment-workspace .ha-assessment-sheet,
+.health-assessment-workspace .ha-score-list {
+  border-color: #d5dadd;
+  box-shadow: none;
+}
+.health-assessment-workspace .ha-document-toolbar,
+.health-assessment-workspace .ha-pain-heading,
+.health-assessment-workspace .ha-part3-group h3,
+.health-assessment-workspace .ha-part3-side-group h3 {
+  background: #f1f3f4;
+  color: #20272d;
+}
+.health-assessment-workspace .ha-document-toolbar > strong {
+  background: #30363b;
+  color: #fff !important;
+}
+.health-assessment-workspace .ha-document-list {
+  background: #fafafa;
+}
+.health-assessment-workspace .ha-document-item:hover,
+.health-assessment-workspace .ha-score-list button:hover,
+.health-assessment-workspace .ha-icon-tools button:hover,
+.health-assessment-workspace .ha-pain-tools button:hover {
+  background: #f0f1f2;
+  color: #20272d !important;
+  border-color: #d5dadd;
+}
+.health-assessment-workspace .ha-document-item.selected {
+  background: #e9ebed;
+  box-shadow: inset 3px 0 0 #555d63;
+}
+.health-assessment-workspace .ha-document-item.selected input {
+  color: #20272d !important;
+}
+.health-assessment-workspace .ha-page-tabs,
+.health-assessment-workspace .ha-tabs {
+  background: #f1f3f4;
+  border-color: #d5dadd;
+}
+.health-assessment-workspace .ha-page-tabs button,
+.health-assessment-workspace .ha-tabs button {
+  border-color: #d5dadd;
+  background: #fff;
+  color: #30363b !important;
+}
+.health-assessment-workspace .ha-page-tabs button:hover,
+.health-assessment-workspace .ha-tabs button:hover {
+  background: #eceeef;
+  color: #111 !important;
+}
+.health-assessment-workspace .ha-page-tabs button.active,
+.health-assessment-workspace .ha-tabs button.active {
+  background: #30363b;
+  border-color: #30363b;
+  color: #fff !important;
+}
+.health-assessment-workspace .ha-assessment-group h3,
+.health-assessment-workspace .ha-assessment-group-header {
+  background: #f1f3f4;
+  color: #20272d !important;
+  border-color: #d5dadd;
+}
+.health-assessment-workspace input:not([type="radio"]):not([type="checkbox"]):focus,
+.health-assessment-workspace select:focus,
+.health-assessment-workspace textarea:focus {
+  border-color: #737b81 !important;
+  box-shadow: 0 0 0 1px rgba(48, 54, 59, .12) !important;
+}
+.health-assessment-workspace input[type="radio"],
+.health-assessment-workspace input[type="checkbox"],
+.health-assessment-workspace .ha-pain-face-row input {
+  accent-color: #30363b;
+}
+.health-assessment-workspace .ha-part3-layout .ha-part3-neuro-grid {
+  background: #f5f6f7;
+  border-color: #e0e3e5;
+}
+.health-assessment-workspace .ha-part3-layout .ha-part3-row,
+.health-assessment-workspace .ha-part3-layout .ha-part3-contact {
+  background: #fff;
+}
+.health-assessment-workspace .ha-part3-layout .ha-part3-row > label:first-child,
+.health-assessment-workspace .ha-part3-layout .ha-options label {
+  color: #252b30;
+}
+.health-assessment-workspace .ha-pain-heading {
+  border-bottom-color: #d5dadd;
+}
+.health-assessment-workspace .ha-pain-labels {
+  background: #f1f3f4;
+  color: #30363b;
+}
+.health-assessment-workspace .ha-pain-entry.selected {
+  background: #f0f1f2;
+}
+.health-assessment-workspace .ha-pain-delete {
+  background: #555d63;
+  color: #fff;
+}
+.health-assessment-workspace .ha-pain-delete:hover {
+  background: #30363b;
+}
+
+
+/* Pain history only: red delete button */
+.health-assessment-workspace .ha-pain-delete {
+  background: #c93636 !important;
+  border-color: #c93636 !important;
+  color: #fff !important;
+}
+.health-assessment-workspace .ha-pain-delete:hover {
+  background: #a92727 !important;
+  border-color: #a92727 !important;
+  color: #fff !important;
+}
+
+
+/* Health Assessment page tabs: remove blue accents, keep neutral grayscale */
+.health-assessment-workspace .ha-page-tabs {
+  background: #f1f3f4 !important;
+  border-color: #d5dadd !important;
+  box-shadow: none !important;
+}
+.health-assessment-workspace .ha-page-tabs button,
+.health-assessment-workspace .ha-page-tabs button:hover {
+  background: #fff !important;
+  border-color: #d5dadd !important;
+  color: #30363b !important;
+  box-shadow: none !important;
+}
+.health-assessment-workspace .ha-page-tabs button.active,
+.health-assessment-workspace .ha-page-tabs button.active:hover {
+  background: #30363b !important;
+  border-color: #30363b !important;
+  color: #fff !important;
+  box-shadow: none !important;
+}
+.health-assessment-workspace .ha-page-tabs button::before,
+.health-assessment-workspace .ha-page-tabs button::after {
+  border-color: #d5dadd !important;
+  box-shadow: none !important;
+}
