@@ -3622,3 +3622,68 @@
   border-color: #0d0d70 !important;
   color: #fff !important;
 }
+
+/* Doctor Order counters: deep navy */
+.ws-order-grid em {
+  background: #11118b;
+  color: #fff;
+}
+
+
+/* Print certificate — prominent charcoal action, distinct from navy save button */
+.nursing-workspace-page .workspace-main-actions .ws-action-print {
+  color: #fff !important;
+  background: #171717 !important;
+  border-color: #171717 !important;
+}
+.nursing-workspace-page .workspace-main-actions .ws-action-print:hover {
+  color: #fff !important;
+  background: #333 !important;
+  border-color: #333 !important;
+}
+.nursing-workspace-page .workspace-main-actions .ws-action-print:active {
+  background: #000 !important;
+  border-color: #000 !important;
+}
+
+
+/* Print certificate — dark gray action */
+.nursing-workspace-page .workspace-main-actions .ws-action-print {
+  color: #fff !important;
+  background: #374151 !important;
+  border-color: #374151 !important;
+}
+.nursing-workspace-page .workspace-main-actions .ws-action-print:hover {
+  color: #fff !important;
+  background: #1f2937 !important;
+  border-color: #1f2937 !important;
+}
+.nursing-workspace-page .workspace-main-actions .ws-action-print:active {
+  background: #111827 !important;
+  border-color: #111827 !important;
+}
+
+
+/* OPD note input — provide more room for clinical text */
+.nursing-workspace-page .ws-opd-textarea {
+  height: 100px;
+  min-height: 100px;
+}
+
+/* Target only the textarea inside the OPD card */
+.nursing-workspace-page .ws-card:has(.ws-heading-between) > .ws-textarea {
+  height: 100px;
+  min-height: 100px;
+}
+
+/* Workspace form panels: shift the card frames upward by 10px */
+.nursing-workspace-page .workspace-columns {
+  transform: translateY(-10px);
+}
+
+
+/* Move the workspace action bar up together with the form panels */
+.nursing-workspace-page .workspace-main-actions {
+  transform: translateY(-10px);
+}
+

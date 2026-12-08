@@ -812,6 +812,11 @@ StartDate
     private string PatientType { get; set; } = "";
     private string ArrivalType { get; set; } = "";
     private int TriageLevel { get; set; } = 0;
+    private void SetTriage(int level)
+    {
+        TriageLevel = TriageLevel == level ? 0 : level;
+        MarkChanged();
+    }
     private string ChiefComplaint { get; set; } = "";
     private string ChiefComplaintSearch { get; set; } = "";
     private bool ChiefComplaintDropdownOpen { get; set; }
@@ -1083,7 +1088,6 @@ StartDate
     private List<DoctorRow> Doctors { get; set; } = new() { new() { Id = 1, Name = "นาย admXX 130", Role = "แพทย์เจ้าของไข้" } };
 
     private void MarkChanged() { IsSaved = false; ActionMessage = ""; }
-    private void SetTriage(int level) { TriageLevel = level; MarkChanged(); }
     private void CalculateBodyMetrics() => MarkChanged();
     private void ToggleAutoVitals()
     {
@@ -1361,3 +1365,4 @@ SubstanceNote = "";
         }
     }
 }
+
