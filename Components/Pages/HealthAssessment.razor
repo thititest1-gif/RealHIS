@@ -211,24 +211,22 @@
                 <section class="ha-fall-form">
                     <div class="ha-fall-toolbar">
                         <div class="ha-fall-toolbar-actions">
-                            <button type="button" title="บันทึกข้อมูล" @onclick="SaveFall"><NavIcon Icon="save" /></button>
+                            <button type="button" title="บันทึกข้อมูล" @onclick="SaveFallAsync"><NavIcon Icon="save" /></button>
                             <button type="button" title="ยกเลิก" @onclick="CancelFall"><NavIcon Icon="undo-2" /></button>
                             <span>@(fallSaved ? "บันทึกแล้ว" : "")</span>
                         </div>
                     </div>
-                    @if (showFallIncompleteAlert)
-                    {
-                        <div class="ha-fall-validation-alert" role="alert">
-                            <NavIcon Icon="alert-circle" />
-                            <span>กรุณาเลือกข้อมูลให้ครบถ้วนก่อนบันทึก</span>
-                        </div>
-                    }
 
                     <section class="ha-record-header">
                         <div class="ha-record-history">
                             <table>
                                 <thead><tr><th>วันที่</th><th>Score</th><th>สถานะ</th></tr></thead>
-                                <tbody><tr><td>2/12/2569 09:38</td><td>27</td><td>เสร็จ</td></tr></tbody>
+                                <tbody>
+                                    @foreach (var record in fallHistory.OrderByDescending(x => x.SavedAt))
+                                    {
+                                        <tr><td>@FormatFallDate(record.Date)</td><td>@record.Score</td><td>@record.Status</td></tr>
+                                    }
+                                </tbody>
                             </table>
                         </div>
                         <div class="ha-record-fields">
@@ -369,6 +367,25 @@
         </section>
     </div>
 
+    @if (showFallIncompleteModal)
+    {
+        <div class="ha-fall-modal-backdrop" @onclick="CloseFallIncompleteModal">
+            <section class="ha-fall-alert-modal" role="alertdialog" aria-modal="true" aria-labelledby="ha-fall-alert-title" @onclick:stopPropagation="true">
+                <header class="ha-fall-alert-heading" id="ha-fall-alert-title">
+                    <span class="ha-fall-alert-icon">!</span>
+                    <span class="ha-fall-alert-title-group">
+                        <strong>ข้อมูลไม่ครบ</strong>
+                    </span>
+                </header>
+                <div class="ha-fall-alert-body">
+                    <p>กรุณาประเมินให้ครบก่อนบันทึก</p>
+                </div>
+                <footer class="ha-fall-alert-footer">
+                    <button type="button" @onclick="CloseFallIncompleteModal">รับทราบ</button>
+                </footer>
+            </section>
+        </div>
+    }
     @if (showPainScoreModal)
     {
         <div class="ha-pain-modal-backdrop" @onclick="ClosePainScoreModal">
@@ -441,6 +458,13 @@
     private sealed record FieldDef(string Label, string Type, string[] Options);
     private sealed record GroupDef(string Title, FieldDef[] Fields);
     private sealed class PainRow { public int Id { get; set; } public string Shift { get; set; } = "เช้า"; public string Date { get; set; } = ""; public int Score { get; set; } public string Care { get; set; } = ""; }
+    private sealed class FallHistoryRow
+    {
+        public DateTime Date { get; set; }
+        public DateTime SavedAt { get; set; }
+        public int Score { get; set; }
+        public string Status { get; set; } = "เสร็จ";
+    }
     private sealed class FallRiskRow
     {
         public string Number { get; set; } = "";
@@ -520,7 +544,9 @@
     private string fallAssessor = "นาย admXX 131 [soft131]";
     private string fallNote = "";
     private bool fallSaved;
-    private bool showFallIncompleteAlert;
+    private bool showFallIncompleteModal;
+    private List<FallHistoryRow> fallHistory = new();
+    private static string FormatFallDate(DateTime value) => $"{value.Day:00}/{value.Month:00}/{value.Year + 543} {value:HH:mm}";
     private List<FallRiskRow> fallRows = new()
     {
         new() { Number = "1", Description = "อายุ > 60 ปี", MaxScore = 2 },
@@ -613,18 +639,19 @@
     private void ShowGordon() => activePage = "gordon";
     private void ShowFall() => activePage = "fall";
     private void ShowPressureInjury() => activePage = "pressure-injury";
-    private void SaveFall()
+    private async Task SaveFallAsync()
     {
         if (!fallComplete)
         {
             fallSaved = false;
-            showFallIncompleteAlert = true;
+            showFallIncompleteModal = true;
             return;
         }
 
-        showFallIncompleteAlert = false;
+        fallHistory.Add(new FallHistoryRow { Date = fallDate, SavedAt = DateTime.Now, Score = fallTotal, Status = "เสร็จ" });
         fallSaved = true;
     }
+    private void CloseFallIncompleteModal() => showFallIncompleteModal = false;
     private void CancelFall()
     {
         fallDate = new DateTime(2026, 12, 2, 8, 15, 0);
@@ -633,7 +660,6 @@
         foreach (var row in fallRows) { row.Score = null; row.Value = ""; row.SecondaryValue = ""; }
         fallMuscleScore = null;
         fallSaved = false;
-        showFallIncompleteAlert = false;
     }
     private void AddPain()
     {

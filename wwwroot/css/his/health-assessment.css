@@ -1,13 +1,13 @@
-[Reading 4146 lines from start (total: 4146 lines, 0 remaining)]
+﻿[Reading 4146 lines from start (total: 4146 lines, 0 remaining)]
 
 /* ==========================================================================
    Health Assessment page
-   - ขอบเขตทุกกฎอยู่ใต้ .health-assessment-workspace
-   - base.css บังคับสีข้อความเป็น #000 ด้วย !important ภายใน .patient-workspace
-     จึงต้องใช้ !important เฉพาะ declaration "color" ที่ต้องการสีอื่นเท่านั้น
-   - ลำดับส่วน: base layout → responsive → workspace alignment → shared visual
-     → Pain Scores → Fall Risk / cognition → final visual overrides → patient card
-   - กฎช่วงท้ายเป็น override ตามลำดับ cascade อย่าย้ายขึ้นไปปนกับกฎฐาน
+   - เธเธญเธเน€เธเธ•เธ—เธธเธเธเธเธญเธขเธนเนเนเธ•เน .health-assessment-workspace
+   - base.css เธเธฑเธเธเธฑเธเธชเธตเธเนเธญเธเธงเธฒเธกเน€เธเนเธ #000 เธ”เนเธงเธข !important เธ เธฒเธขเนเธ .patient-workspace
+     เธเธถเธเธ•เนเธญเธเนเธเน !important เน€เธเธเธฒเธฐ declaration "color" เธ—เธตเนเธ•เนเธญเธเธเธฒเธฃเธชเธตเธญเธทเนเธเน€เธ—เนเธฒเธเธฑเนเธ
+   - เธฅเธณเธ”เธฑเธเธชเนเธงเธ: base layout โ’ responsive โ’ workspace alignment โ’ shared visual
+     โ’ Pain Scores โ’ Fall Risk / cognition โ’ final visual overrides โ’ patient card
+   - เธเธเธเนเธงเธเธ—เนเธฒเธขเน€เธเนเธ override เธ•เธฒเธกเธฅเธณเธ”เธฑเธ cascade เธญเธขเนเธฒเธขเนเธฒเธขเธเธถเนเธเนเธเธเธเธเธฑเธเธเธเธเธฒเธ
    ========================================================================== */
 
 .health-assessment-workspace {
@@ -30,7 +30,7 @@
   gap: 12px;
 }
 
-/* ---------- การ์ดหลัก ---------- */
+/* ---------- เธเธฒเธฃเนเธ”เธซเธฅเธฑเธ ---------- */
 .health-assessment-workspace .ha-document-area,
 .health-assessment-workspace .ha-pain-section,
 .health-assessment-workspace .ha-assessment-sheet,
@@ -54,7 +54,7 @@
   flex-direction: column;
 }
 
-/* ---------- ช่องกรอกร่วม ---------- */
+/* ---------- เธเนเธญเธเธเธฃเธญเธเธฃเนเธงเธก ---------- */
 .health-assessment-workspace .ha-field input:not([type="radio"]):not([type="checkbox"]),
 .health-assessment-workspace .ha-field select,
 .health-assessment-workspace .ha-field textarea,
@@ -93,7 +93,7 @@
   box-shadow: 0 0 0 2px rgba(75, 145, 183, .16);
 }
 
-/* ---------- ปุ่มไอคอน ---------- */
+/* ---------- เธเธธเนเธกเนเธญเธเธญเธ ---------- */
 .health-assessment-workspace .ha-icon-tools button,
 .health-assessment-workspace .ha-pain-tools button {
   width: 28px;
@@ -119,7 +119,7 @@
   stroke-width: 1.8;
 }
 
-/* ---------- ส่วนบน: เอกสาร + รายการคะแนน ---------- */
+/* ---------- เธชเนเธงเธเธเธ: เน€เธญเธเธชเธฒเธฃ + เธฃเธฒเธขเธเธฒเธฃเธเธฐเนเธเธ ---------- */
 .health-assessment-workspace .ha-top-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 104px;
@@ -293,7 +293,7 @@
   color: var(--ha-navy) !important;
 }
 
-/* ---------- บันทึกความเจ็บปวด ---------- */
+/* ---------- เธเธฑเธเธ—เธถเธเธเธงเธฒเธกเน€เธเนเธเธเธงเธ” ---------- */
 .health-assessment-workspace .ha-pain-heading {
   min-height: 40px;
   display: flex;
@@ -391,7 +391,7 @@
   stroke: #fff;
 }
 
-/* ---------- แถบเลือกหน้าแบบประเมิน ---------- */
+/* ---------- เนเธ–เธเน€เธฅเธทเธญเธเธซเธเนเธฒเนเธเธเธเธฃเธฐเน€เธกเธดเธ ---------- */
 .health-assessment-workspace .ha-page-tabs {
   display: flex;
   flex-wrap: wrap;
@@ -420,7 +420,7 @@
   font-weight: 700;
 }
 
-/* ---------- แท็บส่วนย่อย ---------- */
+/* ---------- เนเธ—เนเธเธชเนเธงเธเธขเนเธญเธข ---------- */
 .health-assessment-workspace .ha-tabs {
   display: flex;
   margin-bottom: -12px;
@@ -452,7 +452,7 @@
   color: var(--ha-navy) !important;
 }
 
-/* ---------- ฟอร์มประเมิน ---------- */
+/* ---------- เธเธญเธฃเนเธกเธเธฃเธฐเน€เธกเธดเธ ---------- */
 .health-assessment-workspace .ha-assessment-sheet {
   min-height: 0;
   padding: 12px;
@@ -711,7 +711,7 @@
   min-height: 25px;
 }
 
-/* ---------- Responsive (breakpoint เดิม: 1100 / 900 / 620) ---------- */
+/* ---------- Responsive (breakpoint เน€เธ”เธดเธก: 1100 / 900 / 620) ---------- */
 @media (max-width: 1100px) {
   .health-assessment-workspace .ha-top-layout {
     grid-template-columns: minmax(0, 1fr) 88px;
@@ -1356,7 +1356,7 @@
   .ha-pain-modal-meta { grid-template-columns: 1fr; }
 }
 
-/* Pain Scores — refined layout */
+/* Pain Scores โ€” refined layout */
 .ha-pain-modal {
   width: min(980px, 96vw);
   max-height: min(740px, 94vh);
@@ -1687,7 +1687,7 @@
 .ha-pain-face-10 { background-position: 95.5% 35%; }
 
 
-/* ขยายภาพใบหน้าให้เต็มพื้นที่แสดงผลมากขึ้น */
+/* เธเธขเธฒเธขเธ เธฒเธเนเธเธซเธเนเธฒเนเธซเนเน€เธ•เนเธกเธเธทเนเธเธ—เธตเนเนเธชเธ”เธเธเธฅเธกเธฒเธเธเธถเนเธ */
 .ha-pain-face {
   background-size: 720% auto;
   background-position-y: -37%;
@@ -1700,7 +1700,7 @@
 .ha-pain-face-8  { background-position-x: 79%; }
 .ha-pain-face-10 { background-position-x: 98.4%; }
 /* =========================================================
-   Health Assessment — HIS shared visual system
+   Health Assessment โ€” HIS shared visual system
    Compact / white + pale blue / black typography
    ========================================================= */
 .health-assessment-workspace {
@@ -1823,7 +1823,7 @@
 .health-assessment-workspace .ha-pain-delete { border: 0; border-radius: 2px; background: #d83b45; color: #fff; }
 .health-assessment-workspace .ha-pain-delete:hover { background: #bd303a; }
 
-/* Pain Scores dialog — same HIS style */
+/* Pain Scores dialog โ€” same HIS style */
 .health-assessment-workspace .ha-pain-modal {
   width: min(980px, 96vw); max-height: min(740px, 94vh);
   border: 1px solid #cbd5dd; border-radius: 2px;
@@ -1863,7 +1863,7 @@
   .health-assessment-workspace .ha-pain-modal-body { grid-template-columns: minmax(0, 1fr); }
 }
 
-/* จัดปุ่มปิดหน้าต่าง Pain Scores ชิดขวาและกึ่งกลางแถบ */
+/* เธเธฑเธ”เธเธธเนเธกเธเธดเธ”เธซเธเนเธฒเธ•เนเธฒเธ Pain Scores เธเธดเธ”เธเธงเธฒเนเธฅเธฐเธเธถเนเธเธเธฅเธฒเธเนเธ–เธ */
 .health-assessment-workspace .ha-pain-modal-titlebar {
   display: flex;
   align-items: center;
@@ -1882,7 +1882,7 @@
   line-height: 1;
 }
 
-/* จัดเครื่องหมาย X ให้อยู่กึ่งกลางแนวตั้งของแถบสี */
+/* เธเธฑเธ”เน€เธเธฃเธทเนเธญเธเธซเธกเธฒเธข X เนเธซเนเธญเธขเธนเนเธเธถเนเธเธเธฅเธฒเธเนเธเธงเธ•เธฑเนเธเธเธญเธเนเธ–เธเธชเธต */
 .health-assessment-workspace .ha-pain-modal-titlebar {
   height: 36px;
   min-height: 36px;
@@ -1901,7 +1901,7 @@
   line-height: 28px;
 }
 
-/* ล็อกตำแหน่ง X ให้อยู่กึ่งกลางแถบสีจริง ๆ */
+/* เธฅเนเธญเธเธ•เธณเนเธซเธเนเธ X เนเธซเนเธญเธขเธนเนเธเธถเนเธเธเธฅเธฒเธเนเธ–เธเธชเธตเธเธฃเธดเธ เน */
 .health-assessment-workspace .ha-pain-modal-titlebar {
   position: relative !important;
   height: 36px !important;
@@ -1928,7 +1928,7 @@
   line-height: 1 !important;
 }
 
-/* วางส่วนการจัดการความเจ็บปวดใต้ฟอร์ม Pain Score เต็มความกว้าง */
+/* เธงเธฒเธเธชเนเธงเธเธเธฒเธฃเธเธฑเธ”เธเธฒเธฃเธเธงเธฒเธกเน€เธเนเธเธเธงเธ”เนเธ•เนเธเธญเธฃเนเธก Pain Score เน€เธ•เนเธกเธเธงเธฒเธกเธเธงเนเธฒเธ */
 .health-assessment-workspace .ha-pain-modal-body > .ha-pain-management {
   grid-column: 1 / -1;
   width: 100%;
@@ -1938,7 +1938,7 @@
 }
 
 
-/* แยกการจัดการความเจ็บปวดออกจากฟอร์ม Pain Score ให้อยู่ด้านล่าง */
+/* เนเธขเธเธเธฒเธฃเธเธฑเธ”เธเธฒเธฃเธเธงเธฒเธกเน€เธเนเธเธเธงเธ”เธญเธญเธเธเธฒเธเธเธญเธฃเนเธก Pain Score เนเธซเนเธญเธขเธนเนเธ”เนเธฒเธเธฅเนเธฒเธ */
 .health-assessment-workspace .ha-pain-modal > .ha-pain-management {
   display: block;
   width: 100%;
@@ -2195,7 +2195,7 @@
 }
 
 
-/* Fall assessment — HIS compact neutral-blue style */
+/* Fall assessment โ€” HIS compact neutral-blue style */
 .health-assessment-workspace .ha-fall-form {
   padding: 8px 10px 20px;
   color: #20272d;
@@ -2450,7 +2450,7 @@
   .health-assessment-workspace .ha-fall-interpretation { margin-top: 8px; }
 }
 
-/* Fall toolbar icons — match Gordon's Functional icon tools */
+/* Fall toolbar icons โ€” match Gordon's Functional icon tools */
 .health-assessment-workspace .ha-fall-toolbar-actions {
   display: flex;
   align-items: center;
@@ -2657,7 +2657,7 @@
   text-align: center;
 }
 
-/* Indent numbered sub-items (e.g. 7.1–7.9, 10.1–10.4) within the Fall table */
+/* Indent numbered sub-items (e.g. 7.1โ€“7.9, 10.1โ€“10.4) within the Fall table */
 .health-assessment-workspace .ha-fall-table .ha-fall-number.ha-fall-subitem {
   padding-left: 18px !important;
   color: #526575;
@@ -2682,8 +2682,8 @@
 
 
 /* =========================================================
-   Final page-wide polish — Health Assessment
-   ใช้เป็นชุด override กลาง เพื่อให้ทุกส่วนไปในทิศทางเดียวกัน
+   Final page-wide polish โ€” Health Assessment
+   เนเธเนเน€เธเนเธเธเธธเธ” override เธเธฅเธฒเธ เน€เธเธทเนเธญเนเธซเนเธ—เธธเธเธชเนเธงเธเนเธเนเธเธ—เธดเธจเธ—เธฒเธเน€เธ”เธตเธขเธงเธเธฑเธ
    ========================================================= */
 .health-assessment-workspace {
   --ha-ink: #171d22;
@@ -3181,7 +3181,7 @@
 
 
 /* =========================================================
-   Health Assessment — final consistency pass
+   Health Assessment โ€” final consistency pass
    ========================================================= */
 .health-assessment-workspace {
   --ha-action: #456f8b;
@@ -4147,8 +4147,8 @@
   color: #23704e !important;
 }
 
-/* ---------- ส่วนวันที่ / ผู้ประเมิน / ประวัติการประเมิน ---------- */
-/* ใช้พื้นขาว-ฟ้าอ่อน เส้นบาง และตัวอักษรดำให้เข้ากับ Nursing Workspace */
+/* ---------- เธชเนเธงเธเธงเธฑเธเธ—เธตเน / เธเธนเนเธเธฃเธฐเน€เธกเธดเธ / เธเธฃเธฐเธงเธฑเธ•เธดเธเธฒเธฃเธเธฃเธฐเน€เธกเธดเธ ---------- */
+/* เนเธเนเธเธทเนเธเธเธฒเธง-เธเนเธฒเธญเนเธญเธ เน€เธชเนเธเธเธฒเธ เนเธฅเธฐเธ•เธฑเธงเธญเธฑเธเธฉเธฃเธ”เธณเนเธซเนเน€เธเนเธฒเธเธฑเธ Nursing Workspace */
 .health-assessment-workspace .ha-record-header {
   display: grid;
   grid-template-columns: minmax(220px, 1fr) minmax(330px, 1.8fr) minmax(110px, .55fr);
@@ -4389,7 +4389,7 @@
 }
 
 
-/* Fall muscle strength options (10.1–10.4): use the same blue selected state as other score cells */
+/* Fall muscle strength options (10.1โ€“10.4): use the same blue selected state as other score cells */
 .health-assessment-workspace .ha-fall-muscle-option .ha-fall-muscle-score.selected {
   border-color: #456f8b !important;
   background: #456f8b !important;
@@ -5472,7 +5472,7 @@
 }
 
 
-/* Health Assessment — organize the upper workspace */
+/* Health Assessment โ€” organize the upper workspace */
 .health-assessment-workspace .health-assessment-panel {
   gap: 10px;
 }
@@ -5798,7 +5798,7 @@
 
 
 /* ==========================================================================
-   Health Assessment — UI/UX Pro Max refinement
+   Health Assessment โ€” UI/UX Pro Max refinement
    Clinical workspace: high contrast, compact data entry, restrained blue.
    Keep this block last: it consolidates the visual treatment without changing
    assessment values, event handlers, score logic, or PatientProfile placement.
@@ -6079,7 +6079,7 @@
   border-color: #a92727;
 }
 
-/* Gordon Part 1 — form groups and consistent field rhythm */
+/* Gordon Part 1 โ€” form groups and consistent field rhythm */
 .health-assessment-workspace .ha-assessment-sheet {
   padding: 10px;
   border-top-left-radius: 0;
@@ -6217,7 +6217,7 @@
   gap: 5px;
 }
 
-/* Gordon Part 2 — dense two-column clinical pattern */
+/* Gordon Part 2 โ€” dense two-column clinical pattern */
 .health-assessment-workspace .ha-part2-grid {
   grid-template-columns: repeat(2, minmax(0,1fr));
   gap: 10px;
@@ -6272,7 +6272,7 @@
   padding-inline: 5px;
 }
 
-/* Gordon Part 3 — assessment and summary side panel */
+/* Gordon Part 3 โ€” assessment and summary side panel */
 .health-assessment-workspace .ha-part3-layout {
   grid-template-columns: minmax(0, 1.75fr) minmax(260px, .9fr);
   gap: 10px;
@@ -6360,7 +6360,7 @@
   min-height: 30px;
 }
 
-/* Fall risk — table-first workflow with compact metadata and explicit score states */
+/* Fall risk โ€” table-first workflow with compact metadata and explicit score states */
 .health-assessment-workspace .ha-fall-form {
   padding: 0 0 16px;
   color: var(--ha-ink);
@@ -6536,7 +6536,7 @@
   color: #79551f;
 }
 
-/* Pain score modal — neutral clinical dialog, consistent control sizing */
+/* Pain score modal โ€” neutral clinical dialog, consistent control sizing */
 .health-assessment-workspace .ha-pain-modal {
   border: 1px solid #aebbc5;
   border-radius: 4px;
@@ -6658,7 +6658,7 @@
   font-size: 12px;
 }
 
-/* Responsive behavior — preserve readable clinical columns on narrow screens */
+/* Responsive behavior โ€” preserve readable clinical columns on narrow screens */
 @media (max-width: 1100px) {
   .health-assessment-workspace .ha-part2-grid {
     grid-template-columns: minmax(0,1fr);
@@ -6897,7 +6897,7 @@
 
 
 /* ==========================================================================
-   Responsive completion — Health Assessment
+   Responsive completion โ€” Health Assessment
    Keeps every section usable from wide desktop to narrow mobile screens.
    No form fields, scoring rules, or event handlers are changed.
    ========================================================================== */
@@ -7279,16 +7279,16 @@
 }
 
 /* Health Assessment: delete-document trash button uses a white icon */
-.health-assessment-workspace .ha-icon-tools button[title="ลบเอกสาร"] {
+.health-assessment-workspace .ha-icon-tools button[title="เธฅเธเน€เธญเธเธชเธฒเธฃ"] {
   background: #c93636 !important;
   border-color: #c93636 !important;
   color: #fff !important;
 }
-.health-assessment-workspace .ha-icon-tools button[title="ลบเอกสาร"] .lucide-icon {
+.health-assessment-workspace .ha-icon-tools button[title="เธฅเธเน€เธญเธเธชเธฒเธฃ"] .lucide-icon {
   color: #fff !important;
   background-color: #fff !important;
 }
-.health-assessment-workspace .ha-icon-tools button[title="ลบเอกสาร"]:hover {
+.health-assessment-workspace .ha-icon-tools button[title="เธฅเธเน€เธญเธเธชเธฒเธฃ"]:hover {
   background: #a92727 !important;
   border-color: #a92727 !important;
   color: #fff !important;
@@ -7486,7 +7486,7 @@
 .health-assessment-workspace .ha-part3-detail { max-width: 420px; }
 .health-assessment-workspace .ha-part3-other-detail { max-width: 150px; }
 
-/* Compact single-line field shown only after selecting "อื่น ๆ" */
+/* Compact single-line field shown only after selecting "เธญเธทเนเธ เน" */
 .health-assessment-workspace .ha-part3-control > input.ha-part3-other-detail,
 .health-assessment-workspace .ha-part3-restrained > input.ha-part3-other-detail {
   display: inline-block !important;
@@ -7852,7 +7852,7 @@
 }
 
 
-/* Health Assessment — monochrome palette aligned with Nursing Care */
+/* Health Assessment โ€” monochrome palette aligned with Nursing Care */
 .health-assessment-workspace {
   --ha-navy: #30363b;
   --ha-text: #20272d;
@@ -8122,4 +8122,278 @@
 /* Selected document: remove the gray side notch */
 .health-assessment-workspace .ha-document-item.selected {
   box-shadow: none !important;
+}
+
+/* Health Assessment โ€” Fall: monochrome clinical styling */
+.health-assessment-workspace .ha-fall-form {
+  color: #111 !important;
+  background: #fff !important;
+}
+.health-assessment-workspace .ha-fall-toolbar,
+.health-assessment-workspace .ha-record-header,
+.health-assessment-workspace .ha-fall-table-wrap,
+.health-assessment-workspace .ha-fall-interpretation {
+  border-color: #d8d8d8 !important;
+  border-radius: 3px !important;
+  background: #fff !important;
+  box-shadow: none !important;
+}
+.health-assessment-workspace .ha-fall-toolbar-actions {
+  background: #f5f5f5 !important;
+  border-color: #dedede !important;
+}
+.health-assessment-workspace .ha-fall-toolbar-actions button,
+.health-assessment-workspace .ha-fall-toolbar-actions button:first-child {
+  color: #222 !important;
+}
+.health-assessment-workspace .ha-fall-toolbar-actions button:hover {
+  border-color: #bdbdbd !important;
+  background: #eaeaea !important;
+}
+.health-assessment-workspace .ha-record-history th,
+.health-assessment-workspace .ha-fall-table thead th,
+.health-assessment-workspace .ha-fall-table tfoot th,
+.health-assessment-workspace .ha-fall-interpretation > strong {
+  background: #f1f1f1 !important;
+  color: #111 !important;
+  border-color: #d8d8d8 !important;
+}
+.health-assessment-workspace .ha-record-fields > label,
+.health-assessment-workspace .ha-record-cancel,
+.health-assessment-workspace .ha-record-cancel strong {
+  color: #111 !important;
+  background: #fff !important;
+}
+.health-assessment-workspace .ha-record-fields input,
+.health-assessment-workspace .ha-record-fields textarea,
+.health-assessment-workspace .ha-fall-input input {
+  border-color: #cfcfcf !important;
+  border-radius: 3px !important;
+  background: #fff !important;
+  color: #111 !important;
+  box-shadow: none !important;
+}
+.health-assessment-workspace .ha-fall-table th,
+.health-assessment-workspace .ha-fall-table td,
+.health-assessment-workspace .ha-fall-interpretation th,
+.health-assessment-workspace .ha-fall-interpretation td {
+  border-color: #dedede !important;
+}
+.health-assessment-workspace .ha-fall-table tbody tr:nth-child(even),
+.health-assessment-workspace .ha-fall-table tbody tr:hover {
+  background: #fafafa !important;
+}
+.health-assessment-workspace .ha-fall-score-cell,
+.health-assessment-workspace .ha-fall-score-options label,
+.health-assessment-workspace .ha-fall-muscle-option .ha-fall-muscle-score {
+  border: 1px solid #c9c9c9 !important;
+  border-radius: 3px !important;
+  background: #fff !important;
+  color: #111 !important;
+  box-shadow: none !important;
+}
+.health-assessment-workspace .ha-fall-score-cell.selected,
+.health-assessment-workspace .ha-fall-score-options label.selected,
+.health-assessment-workspace .ha-fall-muscle-option .ha-fall-muscle-score.selected {
+  border-color: #222 !important;
+  background: #222 !important;
+  color: #fff !important;
+}
+.health-assessment-workspace .ha-fall-score-cell input {
+  accent-color: #222 !important;
+}
+.health-assessment-workspace .ha-fall-table tfoot .ha-fall-total {
+  background: #fff !important;
+  color: #111 !important;
+}
+.health-assessment-workspace .ha-fall-interpretation tr.current {
+  background: #ededed !important;
+  box-shadow: inset 3px 0 0 #333 !important;
+}
+
+
+/* Fall selected answers: soft blue with white text */
+.health-assessment-workspace .ha-fall-score-cell.selected,
+.health-assessment-workspace .ha-fall-score-options label.selected,
+.health-assessment-workspace .ha-fall-muscle-option .ha-fall-muscle-score.selected {
+  background: #6F91A6 !important;
+  border-color: #6F91A6 !important;
+  color: #fff !important;
+}
+
+/* Keep every text node white inside selected Fall choices */
+.health-assessment-workspace .ha-fall-score-cell.selected,
+.health-assessment-workspace .ha-fall-score-cell.selected *,
+.health-assessment-workspace .ha-fall-score-options label.selected,
+.health-assessment-workspace .ha-fall-score-options label.selected *,
+.health-assessment-workspace .ha-fall-muscle-option .ha-fall-muscle-score.selected,
+.health-assessment-workspace .ha-fall-muscle-option .ha-fall-muscle-score.selected * {
+  color: #fff !important;
+}
+
+/* Fall assessment validation dialog */
+.health-assessment-workspace .ha-fall-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 12010;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(15, 23, 32, .42);
+}
+.health-assessment-workspace .ha-fall-alert-modal {
+  width: min(390px, 100%);
+  overflow: hidden;
+  border: 1px solid #c7cdd2;
+  border-radius: 4px;
+  background: #fff;
+  box-shadow: 0 14px 38px rgba(0, 0, 0, .24);
+  color: #202830;
+  font-family: 'Sarabun', sans-serif;
+}
+.health-assessment-workspace .ha-fall-alert-heading {
+  padding: 12px 16px;
+  border-bottom: 1px solid #d9dee2;
+  background: #f4f6f7;
+  font-size: 14px;
+  font-weight: 700;
+}
+.health-assessment-workspace .ha-fall-alert-body {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 22px 18px;
+  font-size: 13px;
+}
+.health-assessment-workspace .ha-fall-alert-body p { margin: 0; }
+.health-assessment-workspace .ha-fall-alert-icon {
+  display: grid;
+  flex: 0 0 34px;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border: 1px solid #d8b66b;
+  border-radius: 50%;
+  color: #a97820;
+}
+.health-assessment-workspace .ha-fall-alert-icon .lucide-icon { width: 19px; height: 19px; }
+.health-assessment-workspace .ha-fall-alert-footer {
+  display: flex;
+  justify-content: flex-end;
+  padding: 10px 14px;
+  border-top: 1px solid #e0e4e7;
+  background: #fafbfc;
+}
+.health-assessment-workspace .ha-fall-alert-footer button {
+  min-width: 76px;
+  min-height: 32px;
+  border: 1px solid #303840;
+  border-radius: 3px;
+  background: #303840;
+  color: #fff;
+  font: 600 12px 'Sarabun', sans-serif;
+  cursor: pointer;
+}
+
+/* Refined Fall validation modal */
+.health-assessment-workspace .ha-fall-modal-backdrop {
+  background: rgba(17, 24, 32, .48);
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+  animation: ha-fall-overlay-in .16s ease-out;
+}
+.health-assessment-workspace .ha-fall-alert-modal {
+  width: min(430px, 100%);
+  border: 1px solid #d8dde2;
+  border-radius: 7px;
+  box-shadow: 0 22px 60px rgba(15, 25, 35, .24), 0 3px 10px rgba(15, 25, 35, .08);
+  animation: ha-fall-dialog-in .18s ease-out;
+}
+.health-assessment-workspace .ha-fall-alert-heading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 22px 24px 17px;
+  border-bottom: 0;
+  background: #fff;
+}
+.health-assessment-workspace .ha-fall-alert-icon {
+  flex: 0 0 46px;
+  width: 46px;
+  height: 46px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff5df;
+  color: #a66e12;
+}
+.health-assessment-workspace .ha-fall-alert-icon .lucide-icon { width: 23px; height: 23px; }
+.health-assessment-workspace .ha-fall-alert-title-group {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+.health-assessment-workspace .ha-fall-alert-title-group strong {
+  color: #202a33;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.health-assessment-workspace .ha-fall-alert-title-group small {
+  color: #77818a;
+  font-size: 12px;
+  font-weight: 400;
+}
+.health-assessment-workspace .ha-fall-alert-body {
+  padding: 0 24px 22px 84px;
+  color: #4c5862;
+  font-size: 13px;
+  line-height: 1.7;
+}
+.health-assessment-workspace .ha-fall-alert-footer {
+  padding: 13px 20px;
+  border-top: 1px solid #edf0f2;
+  background: #fafbfc;
+}
+.health-assessment-workspace .ha-fall-alert-footer button {
+  min-width: 96px;
+  min-height: 35px;
+  padding: 0 18px;
+  border: 1px solid #11118b;
+  border-radius: 4px;
+  background: #11118b;
+  color: #fff;
+  font-size: 12px;
+  transition: background .15s ease, box-shadow .15s ease;
+}
+.health-assessment-workspace .ha-fall-alert-footer button:hover {
+  background: #0c0c70;
+  box-shadow: 0 2px 6px rgba(17, 17, 139, .2);
+}
+.health-assessment-workspace .ha-fall-alert-footer button:focus-visible {
+  outline: 2px solid #8a9bd4;
+  outline-offset: 2px;
+}
+@keyframes ha-fall-overlay-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes ha-fall-dialog-in { from { opacity: 0; transform: translateY(7px) scale(.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@media (prefers-reduced-motion: reduce) {
+  .health-assessment-workspace .ha-fall-modal-backdrop,
+  .health-assessment-workspace .ha-fall-alert-modal { animation: none; }
+}
+
+/* Fall incomplete modal: ensure the warning mark and button label remain visible above global button rules. */
+.health-assessment-workspace .ha-fall-alert-icon {
+  display: grid;
+  place-items: center;
+  color: #a66e12 !important;
+  font-size: 27px;
+  font-weight: 700;
+  line-height: 1;
+}
+.health-assessment-workspace .ha-fall-alert-footer button,
+.health-assessment-workspace .ha-fall-alert-footer button:hover,
+.health-assessment-workspace .ha-fall-alert-footer button:focus {
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
 }
