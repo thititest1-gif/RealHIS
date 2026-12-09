@@ -1,4 +1,4 @@
-﻿@inherits LayoutComponentBase
+@inherits LayoutComponentBase
 @implements IDisposable
 <input type="checkbox" id="nav-toggle" class="nav-toggle" />
 <Topbar PageTitle="@PageTitle" ShowDoctorActions="@IsDoctorStationPage" />
@@ -13,6 +13,7 @@
         @Body
     }
 </main>
+<SystemStatusBar />
 @code {
     private bool _isNavigating = true;
     private int _navigationVersion;
@@ -37,7 +38,7 @@
     public void Dispose() => Navigation.LocationChanged -= HandleLocationChanged;
     private string CurrentPage => new Uri(Navigation.Uri).AbsolutePath switch
     {
-        "/" => "dashboard", "/assessment" => "assessment", "/documents" => "documents",
+        "/" => "login", "/dashboard" => "dashboard", "/assessment" => "assessment", "/documents" => "documents",
         "/health-assessment" => "health-assessment", "/workspace" => "workspace",
         "/workspace-preview" => "workspace", "/nursing-care" => "nursing-care", _ => "content"
     };
@@ -49,4 +50,3 @@
     };
     [Inject] private NavigationManager Navigation { get; set; } = default!;
 }
-

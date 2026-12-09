@@ -1025,34 +1025,6 @@
   background: transparent;
   box-shadow: none;
 }
-.assessment-detail-heading {
-  grid-column: 1 / -1;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 3px 2px 12px;
-  border-bottom: 1px solid #d8e1e7;
-}
-.assessment-detail-kicker {
-  display: block;
-  margin-bottom: 2px;
-  color: #648096;
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 1.1px;
-}
-.assessment-detail-heading h2 {
-  margin: 0;
-  color: #172b3a;
-  font-size: 17px;
-  font-weight: 600;
-}
-.assessment-detail-heading p {
-  margin: 3px 0 0;
-  color: #788894;
-  font-size: 11px;
-}
 .assessment-detail-cancel {
   width: auto;
   min-width: 82px;
@@ -1150,9 +1122,6 @@
   .assessment-detail-layout {
     grid-template-columns: minmax(0, 1fr);
   }
-  .assessment-detail-heading {
-    grid-column: 1;
-  }
 }
 @media (max-width: 520px) {
   .doctor-station-page > .assessment-page .assessment-document-scroll:has(.assessment-detail-layout) {
@@ -1175,24 +1144,6 @@
 }
 .assessment-detail-layout {
   gap: 12px;
-}
-.assessment-detail-heading {
-  padding: 0 1px 10px;
-  border-bottom-color: #dfe5e9;
-}
-.assessment-detail-kicker {
-  color: #6d8798;
-  font-size: 9px;
-  letter-spacing: .8px;
-}
-.assessment-detail-heading h2 {
-  color: #17212b;
-  font-size: 16px;
-  font-weight: 600;
-}
-.assessment-detail-heading p {
-  color: #687781;
-  font-size: 11px;
 }
 .assessment-detail-left,
 .assessment-detail-middle {

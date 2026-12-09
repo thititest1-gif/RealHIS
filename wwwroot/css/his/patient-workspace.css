@@ -622,9 +622,7 @@
     font-size: 9px
 }
 
-#nav-toggle:checked ~ .patient-workspace-mount .patient-workspace {
-    margin-left: 70px
-}
+
 
 @media(max-width:1250px) {
     .patient-workspace {
@@ -1640,34 +1638,6 @@
         gap: 10px;
     }
 
-    .patient-columns {
-
-@media (max-width: 620px) {
-}
-
-@media (orientation: landscape) and (max-height: 500px) {
-
-@media (max-width: 900px) {
-}
-
-@media (max-width: 620px) {
-
-    .patient-workspace {
-        padding-bottom: 90px !important;
-    }
-}
-
-@media (orientation: landscape) and (max-height: 500px) {
-
-    .patient-workspace {
-@media (max-width: 620px) {
-    .patient-workspace { padding-bottom: 76px !important; }
-}
-@media (orientation: landscape) and (max-height: 500px) {
-@media (max-width: 620px) {
-    .patient-workspace { padding-bottom: 66px !important; }
-}
-@media (orientation: landscape) and (max-height: 500px) {
 }
 
 .doctor-actions button {
@@ -2004,8 +1974,7 @@
     .patient-workspace .patient-heading > div:first-child {
         text-align: left;
     }
-    .patient-workspace .patient-heading .heading-actions {
-
+}
 
 /* Red trash controls at the right edge of equipment and doctor card headings. */
 .patient-workspace .card-heading.split {

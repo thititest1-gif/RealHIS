@@ -487,11 +487,6 @@ StartDate
         ChiefComplaintSearch = args.Value?.ToString() ?? "";
         ChiefComplaintDropdownOpen = true;
     }
-    private void ClearChiefComplaintSearch()
-    {
-        ChiefComplaintSearch = "";
-        ChiefComplaintDropdownOpen = true;
-    }
     private IEnumerable<(string Code, string Name)> FilteredChiefComplaintOptions =>
         ChiefComplaintOptions.Where(item =>
             string.IsNullOrWhiteSpace(ChiefComplaintSearch) ||
@@ -545,21 +540,6 @@ StartDate
         ChiefComplaint = $"{item.Code} - {item.Name}";
         ChiefComplaintSearch = "";
         ChiefComplaintDropdownOpen = false;
-        MarkChanged();
-    }
-    private void SelectAlternativeMedicine(string value)
-    {
-        TobaccoHistory = value;
-        MarkChanged();
-    }
-    private void SelectThrombolyticHistory(string value)
-    {
-        SubstanceHistory = value;
-        MarkChanged();
-    }
-    private void SelectSubstanceNote(string value)
-    {
-        SubstanceNote = value;
         MarkChanged();
     }
     private DateTime? ExpectedDischarge { get; set; }
@@ -716,13 +696,6 @@ StartDate
     };
     private int NextDeviceId { get; set; } = 2;
     private int OpenDeviceDropdownId { get; set; }
-    private void ToggleDeviceDropdown(int id) => OpenDeviceDropdownId = OpenDeviceDropdownId == id ? 0 : id;
-    private void SelectDevice(DeviceRow device, string item)
-    {
-        device.Name = item;
-        OpenDeviceDropdownId = 0;
-        MarkChanged();
-    }
     private int NextDoctorId { get; set; } = 2;
     private List<DeviceRow> Devices { get; set; } = new() { new() { Id = 1 } };
     private List<DoctorRow> Doctors { get; set; } = new() { new() { Id = 1, Name = "นาย admXX 130", Role = "แพทย์เจ้าของไข้" } };

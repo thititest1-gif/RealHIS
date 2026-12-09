@@ -1,0 +1,102 @@
+@page "/workspace-setup"
+@layout AuthLayout
+@inject NavigationManager Navigation
+
+<PageTitle>เลือกการเข้าใช้งาน · SOFTCON HIS</PageTitle>
+
+<div class="setup-page">
+    <header class="setup-header">
+        <a class="setup-brand" href="/login">
+            <img src="/images/softcon-logo.png" alt="SOFTCON" />
+            <span></span>
+            <b>PHOENIX <small>DMS HIS</small></b>
+        </a>
+        <div class="setup-user">
+            <span class="setup-user-avatar">AD</span>
+            <span><b>ผู้ใช้งานระบบ</b><small>@(string.IsNullOrWhiteSpace(UsernameDisplay) ? "Administrator" : UsernameDisplay)</small></span>
+        </div>
+    </header>
+
+    <main class="setup-main">
+        <div class="setup-heading">
+            <div>
+                <h1>เลือกหน่วยงานและจุดปฏิบัติงาน</h1>
+            </div>
+        </div>
+
+        <section class="setup-section">
+            <div class="setup-section-heading">
+                <div><h2>ข้อมูลการปฏิบัติงาน</h2></div>
+            </div>
+            <div class="setup-fields-grid">
+                <label class="setup-field setup-field-wide">
+                    <span>หน่วยบริการ <em>*</em></span>
+                    <select @bind="ServiceUnit">
+                        <option value="ห้องบัตร (เวชระเบียน)">ห้องบัตร (เวชระเบียน)</option>
+                        <option value="ผู้ป่วยนอก (OPD)">ผู้ป่วยนอก (OPD)</option>
+                        <option value="ผู้ป่วยใน (IPD)">ผู้ป่วยใน (IPD)</option>
+                        <option value="ห้องฉุกเฉิน (ER)">ห้องฉุกเฉิน (ER)</option>
+                    </select>
+                </label>
+                <label class="setup-field">
+                    <span>ช่วงเวลาทำงาน <em>*</em></span>
+                    <select @bind="WorkPeriod">
+                        <option value="เวลาราชการ">เวลาราชการ</option>
+                        <option value="เวรเช้า">เวรเช้า</option>
+                        <option value="เวรบ่าย">เวรบ่าย</option>
+                        <option value="เวรดึก">เวรดึก</option>
+                    </select>
+                </label>
+                <label class="setup-field">
+                    <span>ห้องตรวจ</span>
+                    <select @bind="ExaminationRoom">
+                        <option value="">ไม่ระบุห้องตรวจ</option>
+                        <option value="ห้องตรวจ 1">ห้องตรวจ 1</option>
+                        <option value="ห้องตรวจ 2">ห้องตรวจ 2</option>
+                        <option value="ห้องตรวจ 3">ห้องตรวจ 3</option>
+                    </select>
+                </label>
+                <label class="setup-field">
+                    <span>ห้องรับชำระเงิน</span>
+                    <select @bind="PaymentRoom">
+                        <option value="">ไม่ระบุห้องรับชำระเงิน</option>
+                        <option value="ห้องรับชำระเงิน 1">ห้องรับชำระเงิน 1</option>
+                        <option value="ห้องรับชำระเงิน 2">ห้องรับชำระเงิน 2</option>
+                    </select>
+                </label>
+                <label class="setup-field">
+                    <span>คลัง</span>
+                    <select @bind="Warehouse">
+                        <option value="คลังย่อย ห้องจ่ายยาผู้ป่วยนอก">คลังย่อย ห้องจ่ายยาผู้ป่วยนอก</option>
+                        <option value="คลังยาหลัก">คลังยาหลัก</option>
+                        <option value="คลังเวชภัณฑ์">คลังเวชภัณฑ์</option>
+                    </select>
+                </label>
+            </div>
+        </section>
+
+        <div class="setup-actions">
+            <label class="setup-default-check"><input type="checkbox" @bind="RememberSelection" /><span>ตั้งค่าการเลือกนี้เป็นค่าเริ่มต้น</span></label>
+            <div>
+                <button type="button" class="setup-secondary-button" @onclick="BackToLogin">ย้อนกลับ</button>
+                <button type="button" class="setup-primary-button" @onclick="EnterSystem">
+                    <span>เข้าสู่ระบบ</span>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
+                </button>
+            </div>
+        </div>
+    </main>
+</div>
+
+@code {
+    private string UsernameDisplay { get; set; } = "";
+    private string ServiceUnit { get; set; } = "ห้องบัตร (เวชระเบียน)";
+    private string WorkPeriod { get; set; } = "เวลาราชการ";
+    private string ExaminationRoom { get; set; } = "";
+    private string PaymentRoom { get; set; } = "";
+    private string Warehouse { get; set; } = "คลังย่อย ห้องจ่ายยาผู้ป่วยนอก";
+    private bool RememberSelection { get; set; }
+
+    private void BackToLogin() => Navigation.NavigateTo("/login");
+    private void EnterSystem() => Navigation.NavigateTo("/dashboard");
+}

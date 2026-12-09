@@ -1844,15 +1844,6 @@
     pointer-events: none;
     z-index: 10021;
     transition: opacity .12s ease, transform .12s ease, visibility .12s ease;
-}
-.module-sidebar .ward-submenu-link:hover::after {
-    opacity: 1;
-    visibility: visible;
-    transform: translateY(-50%) translateX(0);
-}
-
-/* Keep the full ward menu tooltip inside the sidebar clipping boundary */
-.module-sidebar .ward-submenu-link::after {
     left: 0 !important;
     right: 0 !important;
     width: auto !important;
@@ -1860,35 +1851,16 @@
     box-sizing: border-box !important;
     overflow-wrap: anywhere !important;
     z-index: 10030 !important;
-}
-
-/* Match the full-label tooltip to the existing light blue sidebar palette */
-.module-sidebar .ward-submenu-link::after {
-    background: #ffffff !important;
-    color: #334155 !important;
-    border: 1px solid #dbe7ef !important;
-    box-shadow: 0 4px 12px rgba(36, 123, 178, .10) !important;
-}
-
-/* Use black text for the expanded level-2 description tooltip */
-.module-sidebar .ward-submenu-link::after {
-    color: #000000 !important;
-}
-
-/* Clean level-2 tooltip: solid border, no shadow */
-.module-sidebar .ward-submenu-link::after {
-    border: 1px solid #cbd5e1 !important;
-    box-shadow: none !important;
-    outline: none !important;
     background: #ffffff !important;
     color: #000000 !important;
-}
-
-/* Remove tooltip border completely */
-.module-sidebar .ward-submenu-link::after {
     border: 0 !important;
     outline: 0 !important;
     box-shadow: none !important;
+}
+.module-sidebar .ward-submenu-link:hover::after {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(-50%) translateX(0);
 }
 
 /* Center SOFTCON brand within the full sidebar content width */
@@ -1937,86 +1909,22 @@
     }
 }
 
-/* Slightly narrower expanded desktop sidebar */
-@media (min-width: 1101px) {
-    .sidebar.module-sidebar {
-        width: 222px !important;
-    }
-}
-@media (min-width: 621px) and (max-width: 900px) {
-    #nav-toggle:checked ~ .sidebar-mount .sidebar.module-sidebar {
-        width: 222px !important;
-        min-width: 222px !important;
-    }
-}
 
 
-/* Expanded sidebar width: 202px */
-@media (min-width: 1101px) {
-    .sidebar.module-sidebar {
-        width: 202px !important;
-    }
-}
-@media (min-width: 621px) and (max-width: 900px) {
-    #nav-toggle:checked ~ .sidebar-mount .sidebar.module-sidebar {
-        width: 202px !important;
-        min-width: 202px !important;
-    }
-}
 
 
-/* Fine-tune expanded sidebar width to 209px */
-@media (min-width: 1101px) {
-    .sidebar.module-sidebar {
-        width: 209px !important;
-    }
-}
-@media (min-width: 621px) and (max-width: 900px) {
-    #nav-toggle:checked ~ .sidebar-mount .sidebar.module-sidebar {
-        width: 209px !important;
-        min-width: 209px !important;
-    }
-}
 
 
-/* Small width adjustment: 212px */
-@media (min-width: 1101px) {
-    .sidebar.module-sidebar {
-        width: 212px !important;
-    }
-}
-@media (min-width: 621px) and (max-width: 900px) {
-    #nav-toggle:checked ~ .sidebar-mount .sidebar.module-sidebar {
-        width: 212px !important;
-        min-width: 212px !important;
-    }
-}
 
 
-/* Set expanded sidebar width to 222px */
-@media (min-width: 1101px) {
-    .sidebar.module-sidebar {
-        width: 222px !important;
-    }
-}
-@media (min-width: 621px) and (max-width: 900px) {
-    #nav-toggle:checked ~ .sidebar-mount .sidebar.module-sidebar {
-        width: 222px !important;
-        min-width: 222px !important;
-    }
-}
 
 
-/* Set expanded sidebar width to 222px */
-@media (min-width: 1101px) {
-    .sidebar.module-sidebar { width: 222px !important; }
-}
-@media (min-width: 621px) and (max-width: 900px) {
-    #nav-toggle:checked ~ .sidebar-mount .sidebar.module-sidebar {
-        width: 222px !important;
-        min-width: 222px !important;
-    }
-}
+
+
+
+
+
+
 
 /* Set expanded sidebar width to 218px */
 @media (min-width: 1101px) {

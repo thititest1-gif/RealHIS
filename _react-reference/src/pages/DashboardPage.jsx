@@ -374,9 +374,6 @@ export default function Dashboard({ onNavigate = () => {} }) {
           </div>
         </section>
       </section>
-      <footer className="dashboard-footer">
-        Doctor Station <span>ระบบต้นแบบสำหรับการทำงานของแพทย์</span>
-      </footer>
     </main>
   );
 }

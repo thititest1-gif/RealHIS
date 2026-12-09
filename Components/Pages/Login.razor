@@ -1,0 +1,80 @@
+@page "/"
+@page "/login"
+@layout AuthLayout
+@inject NavigationManager Navigation
+
+<PageTitle>เข้าสู่ระบบ · SOFTCON HIS</PageTitle>
+
+<div class="login-v2-page">
+    <main class="login-v2-card">
+        <section class="login-v2-brand">
+            <div class="login-v2-brand-head">
+                <img src="/images/softcon-logo.png" alt="SOFTCON" />
+                <span></span>
+                <div><b>PHOENIX</b><small>DMS HIS</small></div>
+            </div>
+
+            <div class="login-v2-brand-copy">
+                <span class="login-v2-kicker">HOSPITAL INFORMATION SYSTEM</span>
+                <h1>ระบบสารสนเทศ<br />โรงพยาบาล</h1>
+                <p>ระบบสนับสนุนการปฏิบัติงาน<br />และการให้บริการภายในโรงพยาบาล</p>
+            </div>
+            <div class="login-v2-brand-foot" aria-hidden="true"></div>
+
+        </section>
+
+        <section class="login-v2-form-side">
+            <div class="login-v2-form-content">
+                <div class="login-v2-mobile-brand">
+                    <img src="/images/softcon-logo.png" alt="SOFTCON" />
+                    <span>PHOENIX · DMS HIS</span>
+                </div>
+                <h2>เข้าสู่ระบบ</h2>
+                <p class="login-v2-description">เข้าสู่ระบบเพื่อเลือกหน่วยงานและจุดปฏิบัติงาน</p>
+
+                <div class="login-v2-fields">
+                    <label for="login-username">ชื่อผู้ใช้ <em>*</em></label>
+                    <div class="login-v2-input">
+                        <input id="login-username" type="text" @bind="Username" autocomplete="username" placeholder="กรอกชื่อผู้ใช้" />
+                    </div>
+                    <label for="login-password">รหัสผ่าน <em>*</em></label>
+                    <div class="login-v2-input">
+                        <input id="login-password" type="password" @bind="Password" autocomplete="current-password" placeholder="กรอกรหัสผ่าน" />
+                    </div>
+                    <button class="login-v2-submit" type="button" @onclick="EnterSystem">เข้าสู่ระบบ</button>
+                </div>
+
+                <div class="login-v2-divider"><span></span><b>หรือเข้าสู่ระบบด้วย</b><span></span></div>
+                <div class="login-v2-providers">
+                    <button type="button">
+                        <span class="login-v2-provider-logo thaid-logo">
+                            <img src="/images/thaid-logo.jpg" alt="ThaID" />
+                        </span>
+                        <span><strong>ThaiID</strong><small>ยืนยันตัวตนด้วย ThaiID</small></span>
+                    </button>
+                    <button type="button">
+                        <span class="login-v2-provider-logo providerid-logo" aria-hidden="true">
+                            <b>PROVIDER <i>iD</i></b>
+                        </span>
+                        <span><strong>Provider ID</strong><small>สำหรับบุคลากรทางการแพทย์</small></span>
+                    </button>
+                </div>
+            </div>
+
+            <footer class="login-v2-footer">
+                <span>© SOFTCON TECHNOLOGY</span>
+                <span>ระบบสารสนเทศโรงพยาบาล</span>
+            </footer>
+        </section>
+    </main>
+</div>
+
+@code {
+    private string Username { get; set; } = "";
+    private string Password { get; set; } = "";
+
+    private void EnterSystem()
+    {
+        Navigation.NavigateTo("/workspace-setup");
+    }
+}

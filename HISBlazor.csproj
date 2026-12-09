@@ -5,7 +5,7 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <BlazorDisableThrowNavigationException>true</BlazorDisableThrowNavigationException>
-    <DefaultItemExcludes>$(DefaultItemExcludes);_buildcheck\**</DefaultItemExcludes>
+    <DefaultItemExcludes>$(DefaultItemExcludes);_buildcheck\**;artifacts\**</DefaultItemExcludes>
   </PropertyGroup>
 
 </Project>

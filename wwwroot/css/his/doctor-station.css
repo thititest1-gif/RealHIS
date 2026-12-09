@@ -1616,11 +1616,7 @@ body:has(.doctor-print-dropdown) .doctor-station-tabs-shell {
 }
 
 
-/* Keep tabs visible and move the nursing workspace below their fixed area */
-body:has(.doctor-print-dropdown) .doctor-station-tabs-shell {
-    visibility: visible !important;
-    pointer-events: auto !important;
-}
+/* Move the nursing workspace below the fixed tab area */
 
 .nursing-workspace-main {
     margin-top: -27px !important;
@@ -1639,33 +1635,7 @@ body:has(.doctor-print-dropdown) .doctor-station-tabs-shell {
 }
 
 
-/* Documents route: override the shared Doctor Station top padding */
-.his-main-content > main.doctor-station-page.documents-page {
-    padding-top: 0 !important;
-}
-
-
-/* Fine-tune Documents page vertical position */
-.his-main-content > main.doctor-station-page.documents-page {
-    padding-top: 10px !important;
-}
-
-/* Documents page: move content 10px further down */
-.his-main-content > main.doctor-station-page.documents-page {
-    padding-top: 20px !important;
-}
-
-/* Documents page: move content 30px further down */
-.his-main-content > main.doctor-station-page.documents-page {
-    padding-top: 50px !important;
-}
-
-/* Documents page: move content another 30px down */
-.his-main-content > main.doctor-station-page.documents-page {
-    padding-top: 80px !important;
-}
-
-/* Documents page: move content another 50px down */
+/* Documents page spacing */
 .his-main-content > main.doctor-station-page.documents-page {
     padding-top: 80px !important;
     margin-left: -10px !important;

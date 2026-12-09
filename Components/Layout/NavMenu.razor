@@ -1,10 +1,10 @@
 @inject NavigationManager Navigation
 <aside class="sidebar module-sidebar">
-    <a class="brand" href="/" aria-label="SOFTCON">
+    <a class="brand" href="/dashboard" aria-label="SOFTCON">
         <img class="brand-logo" src="/images/softcon-logo.png" alt="SOFTCON" />
     </a>
     <nav class="module-nav-list dashboard-nav-list" aria-label="เมนูหลัก">
-        <a class="module-nav-item module-nav-link dashboard-nav-link @(Navigation.ToBaseRelativePath(Navigation.Uri).TrimEnd('/') == string.Empty ? "active" : "")" href="/">
+        <a class="module-nav-item module-nav-link dashboard-nav-link @(Navigation.ToBaseRelativePath(Navigation.Uri).TrimEnd('/') == "dashboard" ? "active" : "")" href="/dashboard">
             <i class="module-nav-icon"><NavIcon Icon="layout-dashboard" /></i>
             <span class="module-nav-label">Dashboard</span>
         </a>

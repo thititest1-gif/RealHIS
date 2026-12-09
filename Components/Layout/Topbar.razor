@@ -1,4 +1,5 @@
 @inject IJSRuntime JS
+@inject NavigationManager Navigation
 
 <div class="topbar-mount" style="display: contents;">
     <header class="topbar @(ShowDoctorActions ? "topbar-with-doctor-actions" : "")">
@@ -56,9 +57,9 @@
 
     private void ToggleUserMenu() => userMenuOpen = !userMenuOpen;
 
-    private async Task Logout()
+    private void Logout()
     {
         userMenuOpen = false;
-        await JS.InvokeVoidAsync("alert", "ระบบ Logout ยังไม่ได้เชื่อมต่อกับระบบยืนยันตัวตน");
+        Navigation.NavigateTo("/login", forceLoad: true);
     }
 }
