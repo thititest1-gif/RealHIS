@@ -1,4 +1,4 @@
-window.hisShell = {
+﻿window.hisShell = {
     focusSearch() {
         document.querySelector(".topbar-search input")?.focus();
     }

@@ -1,4 +1,4 @@
-/* Doctor Station workspace layout */
+﻿/* Doctor Station workspace layout */
 .his-main-content:has(.patient-workspace) {
     margin-left: 218px;
     min-height: calc(100vh - 54px);
@@ -1641,3 +1641,47 @@ body:has(.doctor-print-dropdown) .doctor-station-tabs-shell {
     margin-left: -10px !important;
 }
 
+
+
+/* Documents page: the shell already accounts for the tablet sidebar.
+   Remove the legacy second sidebar offset from the nested content. */
+@media (min-width: 621px) and (max-width: 1100px) {
+  .his-main-content > main.doctor-station-page.documents-page {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-left: 0 !important;
+    box-sizing: border-box;
+  }
+  .his-main-content .patient-documents {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-left: 0 !important;
+    box-sizing: border-box;
+  }
+}
+
+@media (max-width: 620px) {
+  .his-main-content > main.doctor-station-page.documents-page {
+    width: 100% !important;
+    margin-left: 0 !important;
+  }
+  .his-main-content .patient-documents {
+    margin-left: 0 !important;
+  }
+}
+/* iPad mini portrait: keep the fixed Doctor Station tab rail inside the content viewport. */
+@media (min-width: 621px) and (max-width: 820px) {
+  .doctor-station-tabs-shell {
+    left: 70px !important;
+    width: calc(100vw - 70px) !important;
+    max-width: calc(100vw - 70px) !important;
+    box-sizing: border-box;
+  }
+}
+
+/* Health Assessment iPad portrait: fixed tabs already occupy the upper rail. */
+@media (min-width: 621px) and (max-width: 820px) {
+  body:has(.health-assessment-workspace) .his-main-content main.doctor-station-page {
+    padding-top: 24px !important;
+  }
+}

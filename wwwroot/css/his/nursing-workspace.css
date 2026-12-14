@@ -3756,3 +3756,66 @@
 .nursing-workspace-page .ws-btn-light-outline:hover {
   border-color: #929ba4 !important;
 }
+/* Soft feedback for medical-history selections and conditional detail fields */
+.nursing-workspace-page .ws-medical-history-actions button {
+  transition: background-color .2s ease, border-color .2s ease, color .2s ease,
+              box-shadow .2s ease, transform .2s ease;
+}
+
+.nursing-workspace-page .ws-medical-history-actions button:hover {
+  transform: translateY(-1px);
+}
+
+.nursing-workspace-page .ws-medical-history-actions button:active {
+  transform: translateY(0) scale(.98);
+}
+
+.nursing-workspace-page .ws-medical-history-actions button.is-selected {
+  box-shadow: 0 1px 4px rgba(25, 45, 60, .12);
+}
+
+.nursing-workspace-page .ws-medical-history-detail {
+  animation: ws-medical-detail-in .22s ease-out both;
+}
+
+@keyframes ws-medical-detail-in {
+  from { opacity: 0; transform: translateY(-4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nursing-workspace-page .ws-medical-history-actions button,
+  .nursing-workspace-page .ws-medical-history-detail {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+/* Match smoking and alcohol choices to the soft medical-history interaction */
+.nursing-workspace-page .ws-substance-options button {
+  transition: background-color .2s ease, border-color .2s ease, color .2s ease,
+              box-shadow .2s ease, transform .2s ease;
+}
+
+.nursing-workspace-page .ws-substance-options button:hover {
+  transform: translateY(-1px);
+}
+
+.nursing-workspace-page .ws-substance-options button:active {
+  transform: translateY(0) scale(.98);
+}
+
+.nursing-workspace-page .ws-substance-options button.is-selected {
+  box-shadow: 0 1px 4px rgba(25, 45, 60, .12);
+}
+
+.nursing-workspace-page .ws-substance-item .ws-field-label {
+  animation: ws-medical-detail-in .22s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nursing-workspace-page .ws-substance-options button,
+  .nursing-workspace-page .ws-substance-item .ws-field-label {
+    animation: none !important;
+    transition: none !important;
+  }
+}

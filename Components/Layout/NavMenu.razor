@@ -1,4 +1,5 @@
-@inject NavigationManager Navigation
+﻿@inject NavigationManager Navigation
+@inject IJSRuntime JS
 <aside class="sidebar module-sidebar">
     <a class="brand" href="/dashboard" aria-label="SOFTCON">
         <img class="brand-logo" src="/images/softcon-logo.png" alt="SOFTCON" />
@@ -15,8 +16,8 @@
             if (module == "หน่วยบริการปฐมภูมิ")
             {
                 <div class="module-nav-item ward-module primary-care-module @(IsPrimaryCareSubmenuVisible ? "hover-open" : "")" @onmouseenter="OnPrimaryCareMouseEnter" @onmouseleave="OnPrimaryCareMouseLeave">
-                    <div class="module-nav-link ward-module-heading primary-care-module-heading">
-                        <div class="ward-module-main" tabindex="0" role="button" aria-expanded="@IsPrimaryCareSubmenuVisible" @onclick="TogglePrimaryCareSubmenu">
+                    <div class="module-nav-link ward-module-heading primary-care-module-heading" tabindex="0" role="button" aria-expanded="@IsPrimaryCareSubmenuVisible" @onclick="TogglePrimaryCareSubmenu">
+                        <div class="ward-module-main">
                             <i class="module-nav-icon"><NavIcon Icon="@GetModuleIcon(module)" /></i>
                             <span class="module-nav-label">@module</span>
                         </div>
@@ -33,8 +34,8 @@
             else if (module == "ทันตกรรม")
             {
                 <div class="module-nav-item ward-module dentistry-module @(IsDentistrySubmenuVisible ? "hover-open" : "")" @onmouseenter="OnDentistryMouseEnter" @onmouseleave="OnDentistryMouseLeave">
-                    <div class="module-nav-link ward-module-heading dentistry-module-heading">
-                        <div class="ward-module-main" tabindex="0" role="button" aria-expanded="@IsDentistrySubmenuVisible" @onclick="ToggleDentistrySubmenu">
+                    <div class="module-nav-link ward-module-heading dentistry-module-heading" tabindex="0" role="button" aria-expanded="@IsDentistrySubmenuVisible" @onclick="ToggleDentistrySubmenu">
+                        <div class="ward-module-main">
                             <i class="module-nav-icon"><NavIcon Icon="@GetModuleIcon(module)" /></i>
                             <span class="module-nav-label">@module</span>
                         </div>
@@ -51,8 +52,8 @@
             else if (module == "ศูนย์ผู้ป่วยใน")
             {
                 <div class="module-nav-item ward-module inpatient-center-module @(IsInpatientCenterSubmenuVisible ? "hover-open" : "")" @onmouseenter="OnInpatientCenterMouseEnter" @onmouseleave="OnInpatientCenterMouseLeave">
-                    <div class="module-nav-link ward-module-heading inpatient-center-module-heading">
-                        <div class="ward-module-main" tabindex="0" role="button" aria-expanded="@IsInpatientCenterSubmenuVisible" @onclick="ToggleInpatientCenterSubmenu">
+                    <div class="module-nav-link ward-module-heading inpatient-center-module-heading" tabindex="0" role="button" aria-expanded="@IsInpatientCenterSubmenuVisible" @onclick="ToggleInpatientCenterSubmenu">
+                        <div class="ward-module-main">
                             <i class="module-nav-icon"><NavIcon Icon="@GetModuleIcon(module)" /></i>
                             <span class="module-nav-label">@module</span>
                         </div>
@@ -69,8 +70,8 @@
             else if (module == "สวัสดิการสังคมและประกันสุขภาพ")
             {
                 <div class="module-nav-item ward-module social-welfare-module @(IsSocialWelfareSubmenuVisible ? "hover-open" : "")" @onmouseenter="OnSocialWelfareMouseEnter" @onmouseleave="OnSocialWelfareMouseLeave">
-                    <div class="module-nav-link ward-module-heading social-welfare-module-heading">
-                        <div class="ward-module-main" tabindex="0" role="button" aria-expanded="@IsSocialWelfareSubmenuVisible" @onclick="ToggleSocialWelfareSubmenu">
+                    <div class="module-nav-link ward-module-heading social-welfare-module-heading" tabindex="0" role="button" aria-expanded="@IsSocialWelfareSubmenuVisible" @onclick="ToggleSocialWelfareSubmenu">
+                        <div class="ward-module-main">
                             <i class="module-nav-icon"><NavIcon Icon="@GetModuleIcon(module)" /></i>
                             <span class="module-nav-label">@module</span>
                         </div>
@@ -87,8 +88,8 @@
             else if (module == "เวชระเบียน")
             {
                 <div class="module-nav-item ward-module medical-records-module @(IsMedicalRecordsSubmenuVisible ? "hover-open" : "")" @onmouseenter="OnMedicalRecordsMouseEnter" @onmouseleave="OnMedicalRecordsMouseLeave">
-                    <div class="module-nav-link ward-module-heading medical-records-module-heading">
-                        <div class="ward-module-main" tabindex="0" role="button" aria-expanded="@IsMedicalRecordsSubmenuVisible" @onclick="ToggleMedicalRecordsSubmenu">
+                    <div class="module-nav-link ward-module-heading medical-records-module-heading" tabindex="0" role="button" aria-expanded="@IsMedicalRecordsSubmenuVisible" @onclick="ToggleMedicalRecordsSubmenu">
+                        <div class="ward-module-main">
                             <i class="module-nav-icon"><NavIcon Icon="@GetModuleIcon(module)" /></i>
                             <span class="module-nav-label">@module</span>
                         </div>
@@ -109,8 +110,8 @@
             else if (module == "ประชาสัมพันธ์")
             {
                 <div class="module-nav-item ward-module public-relations-module @(IsPublicRelationsSubmenuVisible ? "hover-open" : "")" @onmouseenter="OnPublicRelationsMouseEnter" @onmouseleave="OnPublicRelationsMouseLeave">
-                    <div class="module-nav-link ward-module-heading public-relations-module-heading">
-                        <div class="ward-module-main" tabindex="0" role="button" aria-expanded="@IsPublicRelationsSubmenuVisible" @onclick="TogglePublicRelationsSubmenu">
+                    <div class="module-nav-link ward-module-heading public-relations-module-heading" tabindex="0" role="button" aria-expanded="@IsPublicRelationsSubmenuVisible" @onclick="TogglePublicRelationsSubmenu">
+                        <div class="ward-module-main">
                             <i class="module-nav-icon"><NavIcon Icon="@GetModuleIcon(module)" /></i>
                             <span class="module-nav-label">@module</span>
                         </div>
@@ -140,8 +141,8 @@
             else if (module == "หอผู้ป่วย")
             {
                 <div class="module-nav-item ward-module @(IsWardSubmenuVisible ? "hover-open" : "")" @onmouseenter="OnWardMouseEnter" @onmouseleave="OnWardMouseLeave">
-                    <div class="module-nav-link ward-module-heading">
-                        <div class="ward-module-main" tabindex="0" role="button" aria-expanded="@IsWardSubmenuVisible" @onclick="ToggleWardSubmenu">
+                    <div class="module-nav-link ward-module-heading" tabindex="0" role="button" aria-expanded="@IsWardSubmenuVisible" @onclick="ToggleWardSubmenu">
+                        <div class="ward-module-main">
                             <i class="module-nav-icon"><NavIcon Icon="@GetModuleIcon(module)" /></i>
                             <span class="module-nav-label">@module</span>
                         </div>
@@ -177,10 +178,10 @@
             }
             else
             {
-                <a class="module-nav-item module-nav-link" href="#">
+                <div class="module-nav-item module-nav-link" aria-disabled="true">
                     <i class="module-nav-icon"><NavIcon Icon="@GetModuleIcon(module)" /></i>
                     <span class="module-nav-label">@module</span>
-                </a>
+                </div>
             }
         }
     </nav>

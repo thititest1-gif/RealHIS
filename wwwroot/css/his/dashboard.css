@@ -1,4 +1,4 @@
-/* 10 - Dashboard: home page cards, summaries and quick actions */
+﻿/* 10 - Dashboard: home page cards, summaries and quick actions */
 
 .dashboard-page {
   box-sizing: border-box;
@@ -794,4 +794,19 @@
 .dashboard-page .dash-panel-icon:hover {
   border-color: transparent;
   background: transparent;
+}
+/* iPad mini: stack follow-up tasks vertically */
+@media (min-width: 621px) and (max-width: 1250px) {
+.dashboard-page .alerts-panel .alert-list {
+    display: block !important;
+    grid-template-columns: none !important;
+  }
+  .dashboard-page .alerts-panel .alert-list > div {
+    display: flex;
+    width: 100%;
+    border-bottom: 1px solid #e1e1e1 !important;
+  }
+  .dashboard-page .alerts-panel .alert-list > div:last-child {
+    border-bottom: 0 !important;
+  }
 }
