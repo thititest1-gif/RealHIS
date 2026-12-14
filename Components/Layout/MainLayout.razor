@@ -40,11 +40,12 @@
     {
         "/" => "login", "/dashboard" => "dashboard", "/assessment" => "assessment", "/documents" => "documents",
         "/health-assessment" => "health-assessment", "/workspace" => "workspace",
-        "/workspace-preview" => "workspace", "/nursing-care" => "nursing-care", _ => "content"
+        "/workspace-preview" => "workspace", "/nursing-care" => "nursing-care", "/notifications" => "notifications", _ => "content"
     };
     private bool IsDoctorStationPage => CurrentPage is "workspace" or "assessment" or "documents" or "health-assessment" or "nursing-care";
     private string PageTitle => CurrentPage switch
     {
+        "notifications" => "Notifications",
         "dashboard" => "หน้าหลัก", "assessment" => "ฟอร์มประเมิน", "documents" => "เอกสารผู้ป่วย",
         "health-assessment" => "Health Assessment", "nursing-care" => "การพยาบาล", _ => "พยาบาล"
     };

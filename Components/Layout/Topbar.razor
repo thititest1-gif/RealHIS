@@ -7,7 +7,7 @@
             <label class="hamburger" for="nav-toggle" aria-label="เปิดหรือปิดแถบด้านข้าง">
                 <NavIcon Icon="menu" />
             </label>
-            <div class="topbar-title">@PageTitle <span>(Doctor Station)</span></div>
+            <div class="topbar-title">@PageTitle @if (ShowDoctorActions) { <span>(Doctor Station)</span> }</div>
             <form class="topbar-search @(string.IsNullOrEmpty(searchValue) ? "" : "has-value")" role="search" @onsubmit="PreventSearch" @onsubmit:preventDefault="true">
                 <NavIcon Icon="search" />
                 <input type="text" placeholder="HN, AN, ชื่อ*, ~อายุ*..." aria-label="HN, AN, ชื่อ*, ~อายุ*" @bind="searchValue" @bind:event="oninput" />
@@ -16,9 +16,9 @@
                     <button class="search-clear" type="button" aria-label="ล้างข้อความ" @onclick="ClearSearch">×</button>
                 }
             </form>
-            <div class="topbar-notification" role="img" aria-label="แจ้งเตือน" title="แจ้งเตือน">
+            <button type="button" class="topbar-notification" aria-label="เปิดการแจ้งเตือน" title="การแจ้งเตือน" @onclick="OpenNotifications">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-2.5 7-2.5 9h17C20.5 16 18 16 18 9Z" /><path d="M9.5 21h5" /><circle class="notification-dot" cx="19" cy="5" r="2.5" /></svg>
-            </div>
+            </button>
             <div class="topbar-user-menu">
                 <button type="button" class="topbar-user" aria-expanded="@userMenuOpen" aria-haspopup="menu" @onclick="ToggleUserMenu">
                     <span class="user-icon" aria-hidden="true"><NavIcon Icon="user-round" /></span>
@@ -59,6 +59,8 @@
     }
 
     private void ToggleUserMenu() => userMenuOpen = !userMenuOpen;
+
+    private void OpenNotifications() => Navigation.NavigateTo("/notifications");
 
     private void Logout()
     {

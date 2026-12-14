@@ -1,0 +1,126 @@
+﻿@page "/notifications"
+@using Microsoft.AspNetCore.Components
+
+<PageTitle>การแจ้งเตือน</PageTitle>
+
+<main class="notification-center">
+
+
+    <section class="notification-overview" aria-label="ภาพรวมการแจ้งเตือน">
+        <article class="notification-summary-card is-expiring">
+            <span class="notification-summary-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 8v4l2.5 1.5"/><circle cx="12" cy="12" r="9"/></svg></span>
+            <span class="notification-summary-label">ยาใกล้หมดอายุ</span>
+            <strong>18</strong>
+        </article>
+        <article class="notification-summary-card is-danger">
+            <span class="notification-summary-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 2.8 19h18.4L12 3Z"/><path d="M12 9v4m0 3h.01"/></svg></span>
+            <span class="notification-summary-label">ยาหมดอายุแล้ว</span>
+            <strong>4</strong>
+        </article>
+        <article class="notification-summary-card is-stock">
+            <span class="notification-summary-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5v-9Z"/><path d="M12 12v9m-8-13.5 8 4.5 8-4.5"/></svg></span>
+            <span class="notification-summary-label">ยาใกล้หมดสต็อก</span>
+            <strong>4</strong>
+        </article>
+        <article class="notification-summary-card is-followup">
+            <span class="notification-summary-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 4h8m-8 4h8m-8 4h5"/><path d="M6 2h12a2 2 0 0 1 2 2v16l-4-2-4 2-4-2-4 2V4a2 2 0 0 1 2-2Z"/></svg></span>
+            <span class="notification-summary-label">งานที่ต้องติดตาม</span>
+            <strong>4</strong>
+        </article>
+    </section>
+
+    <section class="notification-panel" aria-labelledby="expiry-heading">
+        <div class="notification-panel-header">
+            <div><h2 id="expiry-heading">รายการยาใกล้หมดอายุและหมดอายุ</h2></div>
+
+        </div>
+
+        <div class="notification-filterbar">
+            <label class="notification-filter-field">
+                <span>คลัง</span>
+                <select @bind="selectedWarehouse" aria-label="เลือกคลัง">
+                    <option value="all">ทั้งหมด</option>
+                    <option value="opd">คลังยาย่อย ห้องจ่ายยาผู้ป่วยนอก</option>
+                    <option value="ipd">คลังยาย่อย ห้องจ่ายยาผู้ป่วยใน</option>
+                    <option value="cssd">คลังหน่วยจ่ายกลาง</option>
+                </select>
+            </label>
+            <label class="notification-filter-search">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.8" cy="8.8" r="5.8" /><path d="m13.2 13.2 4 4" /></svg>
+                <input type="search" placeholder="ค้นหาชื่อยา หรือเลข LOT" aria-label="ค้นหาชื่อยาหรือเลข LOT" @bind="searchText" @bind:event="oninput" />
+            </label>
+            <label class="notification-filter-field notification-period-field">
+                <span>ช่วงแจ้งเตือน</span>
+                <select @bind="expiryWindow" aria-label="กรองช่วงวันก่อนหมดอายุ">
+                    <option value="30">ไม่เกิน 30 วัน</option>
+                    <option value="60">ไม่เกิน 60 วัน</option>
+                    <option value="90">ไม่เกิน 90 วัน</option>
+                </select>
+            </label>
+        </div>
+
+        <div class="notification-table-wrap">
+            <table class="notification-expiry-table">
+                <thead><tr>
+                    <th>รายการยา</th><th>ชื่อสามัญ</th><th>เลข LOT</th><th>หน่วยบรรจุ</th>
+                    <th class="numeric-cell">จำนวนคงเหลือ</th><th>วันที่รับเข้าคลัง</th><th>วันที่หมดอายุ</th><th>สถานะ</th>
+                </tr></thead>
+                <tbody>
+                    @foreach (var drug in FilteredDrugs)
+                    {
+                        <tr>
+                            <td>@drug.Name</td><td>@drug.Generic</td><td>@drug.Lot</td><td>@drug.Unit</td>
+                            <td class="numeric-cell">@drug.Quantity</td><td>@drug.Received</td><td>@drug.Expiry</td>
+                            <td><span class="notification-status-pill @(drug.Expired ? "expired" : drug.DaysLeft >= 60 ? "safe" : "expiring")">@(drug.Expired ? "หมดอายุแล้ว" : $"เหลือ {drug.DaysLeft} วัน")</span></td>
+                        </tr>
+                    }
+                    @if (!FilteredDrugs.Any())
+                    {
+                        <tr><td colspan="8"><div class="notification-data-empty"><strong>ไม่พบรายการตามเงื่อนไข</strong></div></td></tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+</main>
+
+@code {
+    private string selectedWarehouse = "all";
+    private string expiryWindow = "60";
+    private string searchText = string.Empty;
+
+    private sealed record DrugAlert(string Name, string Generic, string Lot, string Unit, string Quantity, string Received, string Expiry, int DaysLeft, bool Expired, string Warehouse);
+
+    private readonly List<DrugAlert> demoDrugs = new()
+    {
+        new("Paracetamol 500 mg", "Paracetamol", "PCM2612008", "กล่อง / 1,000 เม็ด", "12 กล่อง", "15/06/2569", "20/12/2569", 6, false, "opd"),
+        new("Amoxicillin 500 mg", "Amoxicillin", "AMX2607102", "กล่อง / 500 แคปซูล", "3 กล่อง", "10/07/2569", "10/01/2570", 27, false, "opd"),
+        new("Ceftriaxone 1 g", "Ceftriaxone", "CFT2603051", "ขวด", "45 ขวด", "12/03/2569", "05/02/2570", 53, false, "cssd"),
+        new("Ibuprofen 400 mg", "Ibuprofen", "IBU2606014", "แผง / 10 เม็ด", "8 แผง", "01/06/2569", "10/12/2569", -4, true, "ipd"),
+        new("Metformin 500 mg", "Metformin", "MET2611003", "Box / 1,000 tablets", "18 boxes", "02/11/2569", "25/12/2569", 11, false, "opd"),
+        new("Omeprazole 20 mg", "Omeprazole", "OMP2610018", "Box / 500 capsules", "6 boxes", "18/10/2569", "05/01/2570", 22, false, "ipd"),
+        new("Losartan 50 mg", "Losartan", "LOS2609022", "Box / 1,000 tablets", "9 boxes", "20/09/2569", "18/01/2570", 35, false, "opd"),
+        new("Atorvastatin 20 mg", "Atorvastatin", "ATV2608011", "Box / 500 tablets", "14 boxes", "12/08/2569", "12/02/2570", 60, false, "ipd"),
+        new("Diclofenac 25 mg", "Diclofenac", "DCF2605016", "Box / 1,000 tablets", "2 boxes", "05/05/2569", "01/12/2569", -13, true, "opd"),
+        new("Vitamin B Complex", "Vitamin B Complex", "VBC2609029", "Bottle / 100 tablets", "11 bottles", "22/09/2569", "28/01/2570", 45, false, "ipd"),
+
+        new("Clopidogrel 75 mg", "Clopidogrel", "CLO2610014", "Box / 500 tablets", "10 boxes", "04/10/2569", "04/03/2570", 80, false, "opd"),
+        new("Furosemide 40 mg", "Furosemide", "FUR2609019", "Box / 1,000 tablets", "13 boxes", "12/09/2569", "14/03/2570", 90, false, "ipd"),
+        new("Cetirizine 10 mg", "Cetirizine", "CET2608026", "Box / 500 tablets", "15 boxes", "18/08/2569", "20/03/2570", 96, false, "opd"),
+        new("Dextromethorphan syrup", "Dextromethorphan", "DEX2607024", "Bottle", "32 bottles", "16/07/2569", "15/04/2570", 122, false, "ipd"),
+        new("Loratadine 10 mg", "Loratadine", "LOR2606027", "Box / 500 tablets", "8 boxes", "20/06/2569", "30/04/2570", 137, false, "opd"),
+        new("Normal Saline 0.9%", "Sodium Chloride", "NS2605018", "Bottle 1,000 ml", "40 bottles", "10/05/2569", "20/05/2570", 157, false, "ipd"),
+        new("Amlodipine 5 mg", "Amlodipine", "AML2612012", "Box / 1,000 tablets", "7 boxes", "01/12/2569", "22/12/2569", 8, false, "opd"),
+        new("Salbutamol inhaler", "Salbutamol", "SAL2611017", "Canister", "24 canisters", "14/11/2569", "12/01/2570", 29, false, "ipd"),
+        new("Ciprofloxacin 500 mg", "Ciprofloxacin", "CIP2609025", "Box / 500 tablets", "5 boxes", "25/09/2569", "10/02/2570", 58, false, "opd"),
+        new("Hydrocortisone 1% cream", "Hydrocortisone", "HYD2607019", "Tube", "16 tubes", "19/07/2569", "17/02/2570", 65, false, "ipd"),
+        new("Naproxen 250 mg", "Naproxen", "NAP2604021", "Box / 500 tablets", "4 boxes", "08/04/2569", "30/11/2569", -14, true, "opd"),
+        new("ORS powder", "Oral Rehydration Salts", "ORS2606028", "Sachet / 100", "2 boxes", "11/06/2569", "05/12/2569", -9, true, "ipd"),
+    };
+
+    private IEnumerable<DrugAlert> FilteredDrugs => demoDrugs.Where(d =>
+        (selectedWarehouse == "all" || d.Warehouse == selectedWarehouse) &&
+        (d.Expired || d.DaysLeft <= int.Parse(expiryWindow)) &&
+        (string.IsNullOrWhiteSpace(searchText) || d.Name.Contains(searchText, StringComparison.OrdinalIgnoreCase) || d.Generic.Contains(searchText, StringComparison.OrdinalIgnoreCase) || d.Lot.Contains(searchText, StringComparison.OrdinalIgnoreCase)));
+}

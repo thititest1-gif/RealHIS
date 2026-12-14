@@ -797,3 +797,60 @@
 .topbar-notification + .topbar-user-menu .topbar-user {
     margin-left: 0 !important;
 }
+/* Notification control: icon-only, no browser button frame */
+.topbar .topbar-notification {
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    display: grid !important;
+    place-items: center !important;
+    box-sizing: border-box !important;
+    width: 38px !important;
+    height: 38px !important;
+    min-width: 38px !important;
+    flex: 0 0 38px !important;
+    padding: 0 !important;
+    margin: 0 2px 0 0 !important;
+    border: 0 !important;
+    border-radius: 50% !important;
+    outline: none;
+    background: transparent !important;
+    box-shadow: none !important;
+    color: #475467 !important;
+    cursor: pointer !important;
+    transition: background-color .16s ease, color .16s ease !important;
+}
+.topbar .topbar-notification:hover {
+    background: #f2f4f7 !important;
+    color: #11118b !important;
+    transform: none !important;
+}
+.topbar .topbar-notification:focus-visible {
+    outline: 2px solid rgba(17, 17, 139, .55) !important;
+    outline-offset: 2px !important;
+}
+.topbar .topbar-notification svg {
+    display: block;
+    width: 21px !important;
+    height: 21px !important;
+    overflow: visible;
+    fill: none !important;
+    stroke: currentColor !important;
+    stroke-width: 1.75 !important;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.topbar .topbar-notification .notification-dot {
+    fill: #d92d20 !important;
+    stroke: #fff !important;
+    stroke-width: 1.7 !important;
+}
+.topbar .topbar-notification + .topbar-user-menu {
+    margin-left: 0 !important;
+}
+/* Restore notification control to its original right-side alignment */
+.topbar .topbar-notification {
+    margin-left: auto !important;
+    margin-right: 2px !important;
+    position: relative !important;
+    left: 6px !important;
+}
