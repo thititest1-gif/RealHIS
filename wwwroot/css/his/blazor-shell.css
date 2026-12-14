@@ -107,7 +107,8 @@
     scrollbar-width: none;
 }
 .system-status-bar::-webkit-scrollbar { display: none; }
-.system-status-item,`n.system-status-count {
+.system-status-item,
+.system-status-count {
     min-height: 18px;
     display: inline-flex;
     align-items: center;
@@ -119,7 +120,8 @@
 .system-status-item:first-child { padding-left: 2px; }
 .system-status-label,
 .system-status-muted { color: #687078; }
-.system-status-item strong,`n.system-status-count strong { font-weight: 500; }
+.system-status-item strong,
+.system-status-count strong { font-weight: 500; }
 .system-status-muted { font-size: 9px; }
 .system-status-count { gap: 6px; }
 .system-status-count span {
@@ -244,7 +246,7 @@
 .system-status-count {
     min-height: 20px !important;
     padding: 0 7px !important;
-    gap: 5px !important;
+    gap: 9px !important;
     border-radius: 3px !important;
 }
 .system-status-count strong { font-size: 9px !important; }
@@ -290,3 +292,33 @@
 }
 .system-status-queues .system-status-count:nth-child(5) strong,
 .system-status-queues .system-status-count:nth-child(5) span { color: #477b35 !important; }
+
+/* Keep the app shell moving as one when the sidebar is collapsed or expanded. */
+@media (min-width: 621px) {
+  .his-main-content,
+  .dashboard-page,
+  .page-skeleton-dashboard,
+  .page-skeleton-patient,
+  .page-skeleton-content,
+  .topbar-mount .topbar,
+  .system-status-bar,
+  .skeleton-nursing-tabs {
+    transition-property: margin-left, left, width, padding-left, padding-right;
+    transition-duration: .32s;
+    transition-timing-function: cubic-bezier(.22, 1, .36, 1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .his-main-content,
+  .dashboard-page,
+  .page-skeleton-dashboard,
+  .page-skeleton-patient,
+  .page-skeleton-content,
+  .topbar-mount .topbar,
+  .system-status-bar,
+  .skeleton-nursing-tabs,
+  .sidebar {
+    transition-duration: .01ms !important;
+  }
+}
