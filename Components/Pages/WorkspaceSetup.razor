@@ -1,4 +1,4 @@
-@page "/workspace-setup"
+﻿@page "/workspace-setup"
 @layout AuthLayout
 @inject NavigationManager Navigation
 
@@ -32,30 +32,42 @@
                 <label class="setup-field setup-field-wide">
                     <span>หน่วยบริการ <em>*</em></span>
                     <select @bind="ServiceUnit">
-                        <option value="ห้องบัตร (เวชระเบียน)">ห้องบัตร (เวชระเบียน)</option>
-                        <option value="ผู้ป่วยนอก (OPD)">ผู้ป่วยนอก (OPD)</option>
-                        <option value="ผู้ป่วยใน (IPD)">ผู้ป่วยใน (IPD)</option>
-                        <option value="ห้องฉุกเฉิน (ER)">ห้องฉุกเฉิน (ER)</option>
+                        <option value="00002">00002　|　ห้องบัตร (เวชระเบียน)</option>
+                        <option value="10110">10110　|　ห้องตรวจทันตกรรมชั้น 2</option>
+                        <option value="10070">10070　|　ห้องตรวจจักษุ</option>
+                        <option value="20330">20330　|　ห้องตรวจศัลยกรรมทั่วไป</option>
+                        <option value="10030">10030　|　ห้องตรวจอายุรกรรมทั่วไป</option>
+                        <option value="10060">10060　|　ห้องตรวจโสต ศอ นาสิก</option>
+                        <option value="10040">10040　|　ห้องฉุกเฉิน</option>
+                        <option value="10180">10180　|　ห้องตรวจเวชกรรมฟื้นฟู(กายภาพ)</option>
+                        <option value="20270">20270　|　ห้องตรวจเวชกรรมฟื้นฟู (ฝังเข็ม)</option>
+                        <option value="20310">20310　|　พยาธิวิทยาคลินิกและเทคนิคการแพทย์</option>
+                        <option value="20320">20320　|　ห้องรังสี</option>
+                        <option value="10430">10430　|　หน่วยคัดกรองตรวจสุขภาพนอก รพ.</option>
+                        <option value="20050">20050　|　หอฟื้นฟูสมรรถภาพพระอาพาธ</option>
+                        <option value="20100">20100　|　หน่วยไตเทียม</option>
+                        <option value="10010">10010　|　ห้องผ่าตัด</option>
+                        <option value="10280">10280　|　ห้องตรวจจุดคัดกรอง</option>
                     </select>
                 </label>
                 <label class="setup-field">
                     <span>ช่วงเวลาทำงาน <em>*</em></span>
                     <select @bind="WorkPeriod">
                         <option value="เวลาราชการ">เวลาราชการ</option>
-                        <option value="เวรเช้า">เวรเช้า</option>
-                        <option value="เวรบ่าย">เวรบ่าย</option>
-                        <option value="เวรดึก">เวรดึก</option>
+                        <option value="นอกเวลาราชการ">นอกเวลาราชการ</option>
                     </select>
                 </label>
-                <label class="setup-field">
-                    <span>ห้องตรวจ</span>
-                    <select @bind="ExaminationRoom">
+                <div class="setup-field setup-room-field">
+                    <div class="setup-room-heading"><span>ห้องตรวจ</span>
+                        <label class="setup-room-enable"><input type="checkbox" @bind="EnableExaminationRoom" /><span>เข้าตรวจ</span></label>
+                    </div>
+                    <select @bind="ExaminationRoom" disabled="@(!EnableExaminationRoom)">
                         <option value="">ไม่ระบุห้องตรวจ</option>
                         <option value="ห้องตรวจ 1">ห้องตรวจ 1</option>
                         <option value="ห้องตรวจ 2">ห้องตรวจ 2</option>
                         <option value="ห้องตรวจ 3">ห้องตรวจ 3</option>
                     </select>
-                </label>
+                </div>
                 <label class="setup-field">
                     <span>ห้องรับชำระเงิน</span>
                     <select @bind="PaymentRoom">
@@ -67,9 +79,9 @@
                 <label class="setup-field">
                     <span>คลัง</span>
                     <select @bind="Warehouse">
-                        <option value="คลังย่อย ห้องจ่ายยาผู้ป่วยนอก">คลังย่อย ห้องจ่ายยาผู้ป่วยนอก</option>
-                        <option value="คลังยาหลัก">คลังยาหลัก</option>
-                        <option value="คลังเวชภัณฑ์">คลังเวชภัณฑ์</option>
+                        <option value="คลังย่อย ห้องจ่ายยาผู้ป่วยนอก">คลังยาย่อย ห้องจ่ายยาผู้ป่วยนอก</option>
+                        <option value="คลังยาหลัก">คลังยาย่อย ห้องจ่ายยาผู้ป่วยใน</option>
+                        <option value="คลังเวชภัณฑ์">คลังหน่วยจ่ายกลาง</option>
                     </select>
                 </label>
             </div>
@@ -90,9 +102,10 @@
 
 @code {
     private string UsernameDisplay { get; set; } = "";
-    private string ServiceUnit { get; set; } = "ห้องบัตร (เวชระเบียน)";
+    private string ServiceUnit { get; set; } = "00002";
     private string WorkPeriod { get; set; } = "เวลาราชการ";
     private string ExaminationRoom { get; set; } = "";
+    private bool EnableExaminationRoom { get; set; }
     private string PaymentRoom { get; set; } = "";
     private string Warehouse { get; set; } = "คลังย่อย ห้องจ่ายยาผู้ป่วยนอก";
     private bool RememberSelection { get; set; }

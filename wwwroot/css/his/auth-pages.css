@@ -754,3 +754,29 @@ body:has(.auth-app-shell) {
  .setup-section { padding: 19px 16px; }
  .setup-actions { gap: 18px; }
 }
+
+/* Workspace setup: width only */
+.setup-main { max-width: 720px; }
+@media (max-width: 680px) {
+    .setup-main { max-width: 620px; }
+}
+
+/* Keep the dropdown indicator comfortably inset from the field border */
+.setup-field select {
+    appearance: none;
+    padding-right: 38px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%23515b68' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+}
+
+.setup-room-enable { display: inline-flex; align-items: center; gap: 7px; width: fit-content; color: #414d5a; font-size: 12px; font-weight: 500; cursor: pointer; }
+.setup-room-enable input { width: 15px; height: 15px; margin: 0; accent-color: #172f5b; }
+.setup-field select:disabled { background-color: #f5f6f8; color: #9aa2ad; cursor: not-allowed; }
+/* Workspace setup: align room opt-in with the field label */
+.setup-room-field { gap: 10px; }
+.setup-room-heading { display: flex; align-items: center; justify-content: space-between; min-height: 18px; gap: 10px; color: #34404d; font-size: 13px; font-weight: 600; }
+.setup-room-enable { display: inline-flex; align-items: center; gap: 6px; flex: 0 0 auto; color: #4b5664; font-size: 11px; font-weight: 500; white-space: nowrap; }
+.setup-room-enable input { width: 14px; height: 14px; margin: 0; accent-color: #172f5b; cursor: pointer; }
+.setup-room-field select { min-height: 44px; border-radius: 5px; }
+.setup-room-field select:disabled { background-color: #f6f7f9; color: #9aa2ad; border-color: #d8dde4; }
