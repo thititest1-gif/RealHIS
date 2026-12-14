@@ -1,4 +1,4 @@
-@page "/workspace"
+﻿@page "/workspace"
 @using System.Linq
 @inject IJSRuntime JS
 
@@ -227,9 +227,9 @@
                             <div><button type="button" class="ws-btn ws-btn-green" @onclick="OpenAdmitModal"><svg
                                 class="ws-icon" viewBox="0 0 24 24" aria-hidden="true">
                                 <path d="M12 5v14M5 12h14" />
-                            </svg>รับเข้าหอ</button><button type="button" class="ws-btn ws-btn-outline" @onclick="OpenMoveBedModal"><svg class="ws-icon" viewBox="0 0 24 24" aria-hidden="true">
+                            </svg>รับเข้าหอ</button><button type="button" class="ws-btn ws-btn-outline ws-btn-light-outline" @onclick="OpenMoveBedModal"><svg class="ws-icon" viewBox="0 0 24 24" aria-hidden="true">
                             <path d="M7 7h14M17 3l4 4-4 4M17 17H3m4-4-4 4 4 4" />
-                        </svg>ย้ายหอ/เตียง</button><button type="button" class="ws-btn ws-btn-outline" @onclick="SwapBed"><svg class="ws-icon" viewBox="0 0 24 24" aria-hidden="true">
+                        </svg>ย้ายหอ/เตียง</button><button type="button" class="ws-btn ws-btn-outline ws-btn-light-outline" @onclick="SwapBed"><svg class="ws-icon" viewBox="0 0 24 24" aria-hidden="true">
                         <path d="m16 3 5 5-5 5M21 8H8a5 5 0 0 0 0 10h8" />
                     </svg>สลับเตียง</button><button type="button" class="ws-btn ws-btn-cancel" @onclick="RequestCancelAdmit" title="ยกเลิก" aria-label="ยกเลิก"><svg class="ws-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 11v6" /><path d="M14 11v6" /><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /><path d="M3 6h18" /><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></svg></button></div>
                 </header>
@@ -243,8 +243,8 @@
                     <path d="M8 3H5a2 2 0 0 0-2 2v16h18V5a2 2 0 0 0-2-2h-3" />
                     <path d="M8 3h8v4H8zM7 12h10M7 16h6" />
                 </svg>IH</span>
-                <div><button type="button" class="ws-btn ws-btn-soft" @onclick="CopyIH">แบบบันทึก</button><button type="button"
-                                                                class="ws-btn ws-btn-soft" @onclick="CopyTreatment">ทำซ้ำ</button><button
+                <div><button type="button" class="ws-btn ws-btn-soft ws-btn-light-outline" @onclick="CopyIH">แบบบันทึก</button><button type="button"
+                                                                class="ws-btn ws-btn-soft ws-btn-light-outline" @onclick="CopyTreatment">ทำซ้ำ</button><button
                     type="button" class="ws-btn ws-btn-order-primary" @onclick="ShowIHHistory">Hx of
                     IH</button></div>
                 </header>
@@ -257,7 +257,7 @@
                                                                               viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M9 3H5a2 2 0 0 0-2 2v16h18V5a2 2 0 0 0-2-2h-4" />
                     <path d="M9 3h6v4H9zM7 13l3 3 7-7" />
-                </svg>แผนการรักษา</span><button type="button" class="ws-btn ws-btn-soft" @onclick="CopyTreatment">ทำซ้ำ</button></header>
+                </svg>แผนการรักษา</span><button type="button" class="ws-btn ws-btn-soft ws-btn-light-outline" @onclick="CopyTreatment">ทำซ้ำ</button></header>
                 <textarea class="ws-textarea" @bind="TreatmentPlan" @bind:after="MarkChanged"
                           placeholder="กรอกแผนการรักษา"></textarea>
             </section>

@@ -1,4 +1,4 @@
-/* 02 - Topbar: fixed header, search, user menu and Doctor Station actions */
+﻿/* 02 - Topbar: fixed header, search, user menu and Doctor Station actions */
 
 
 
@@ -726,4 +726,74 @@
     .topbar:not(.topbar-with-doctor-actions) .topbar-main-row {
         gap: 8px;
     }
+}
+
+/* Notification bell beside the user menu */
+.topbar-notification {
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    flex: 0 0 36px;
+    margin-left: 0;
+    color: #52616d;
+    cursor: default;
+}
+.topbar-notification svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.topbar-notification + .topbar-user-menu .topbar-user {
+    margin-left: 0;
+}
+
+/* Keep the notification bell immediately to the left of the account menu */
+.topbar-notification {
+    margin-left: auto !important;
+    margin-right: 2px !important;
+}
+.topbar-notification + .topbar-user-menu {
+    margin-left: 0 !important;
+}
+
+/* Refined notification bell */
+.topbar-notification {
+    color: #536273;
+    transition: color .15s ease, transform .15s ease;
+}
+.topbar-notification:hover {
+    color: #11118b;
+    transform: translateY(-1px);
+}
+.topbar-notification svg {
+    width: 21px;
+    height: 21px;
+    overflow: visible;
+    stroke-width: 1.65;
+}
+.topbar-notification .notification-dot {
+    fill: #d64545;
+    stroke: #fff;
+    stroke-width: 1.5;
+}
+
+/* Final notification and account alignment */
+.topbar-notification {
+    position: relative !important;
+    left: 6px !important;
+}
+
+.topbar-notification + .topbar-user-menu {
+    position: relative !important;
+    left: 0 !important;
+    margin-left: 0 !important;
+}
+
+.topbar-notification + .topbar-user-menu .topbar-user {
+    margin-left: 0 !important;
 }

@@ -3687,3 +3687,20 @@
   transform: translateY(-10px);
 }
 
+
+/* Auto OPD buttons: soften the outline without changing the button layout */
+.nursing-workspace-page .workspace-main-actions .ws-action-auto {
+  border: .75px solid #c4cbd2;
+}
+.nursing-workspace-page .workspace-main-actions .ws-action-auto:hover,
+.nursing-workspace-page .workspace-main-actions .ws-action-auto:active {
+  border-color: #929ba4;
+}
+
+/* Softer borders for bed and repeat-record actions */
+.nursing-workspace-page .ws-btn-light-outline {
+  border: .75px solid #c4cbd2 !important;
+}
+.nursing-workspace-page .ws-btn-light-outline:hover {
+  border-color: #929ba4 !important;
+}

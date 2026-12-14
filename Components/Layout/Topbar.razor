@@ -1,4 +1,4 @@
-@inject IJSRuntime JS
+﻿@inject IJSRuntime JS
 @inject NavigationManager Navigation
 
 <div class="topbar-mount" style="display: contents;">
@@ -16,6 +16,9 @@
                     <button class="search-clear" type="button" aria-label="ล้างข้อความ" @onclick="ClearSearch">×</button>
                 }
             </form>
+            <div class="topbar-notification" role="img" aria-label="แจ้งเตือน" title="แจ้งเตือน">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-2.5 7-2.5 9h17C20.5 16 18 16 18 9Z" /><path d="M9.5 21h5" /><circle class="notification-dot" cx="19" cy="5" r="2.5" /></svg>
+            </div>
             <div class="topbar-user-menu">
                 <button type="button" class="topbar-user" aria-expanded="@userMenuOpen" aria-haspopup="menu" @onclick="ToggleUserMenu">
                     <span class="user-icon" aria-hidden="true"><NavIcon Icon="user-round" /></span>

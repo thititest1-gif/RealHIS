@@ -1,4 +1,4 @@
-/* 00 - App Shell: global imports, sidebar offset and shared page frame */
+﻿/* 00 - App Shell: global imports, sidebar offset and shared page frame */
 
 @import url('https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap');
 @import url('/css/his/base.css');
@@ -107,9 +107,7 @@
     scrollbar-width: none;
 }
 .system-status-bar::-webkit-scrollbar { display: none; }
-.system-status-item,
-.system-status-count,
-.system-status-notice {
+.system-status-item,`n.system-status-count {
     min-height: 18px;
     display: inline-flex;
     align-items: center;
@@ -121,9 +119,7 @@
 .system-status-item:first-child { padding-left: 2px; }
 .system-status-label,
 .system-status-muted { color: #687078; }
-.system-status-item strong,
-.system-status-count strong,
-.system-status-notice strong { font-weight: 500; }
+.system-status-item strong,`n.system-status-count strong { font-weight: 500; }
 .system-status-muted { font-size: 9px; }
 .system-status-count { gap: 6px; }
 .system-status-count span {
@@ -133,12 +129,6 @@
     text-align: center;
     font-variant-numeric: tabular-nums;
 }
-.system-status-notice {
-    gap: 5px;
-    border-right: 0;
-    color: #8a5a16;
-}
-.system-status-notice > span { font-size: 12px; }
 .his-main-content { padding-bottom: 36px !important; }
 @media (min-width: 621px) {
     #nav-toggle:checked ~ .system-status-bar { left: 70px; }
@@ -219,22 +209,6 @@
     font-size: 11px;
     font-weight: 700 !important;
 }
-.system-status-notice {
-    min-height: 25px !important;
-    gap: 6px !important;
-    padding: 0 10px !important;
-    border: 1px solid #f0dfbd !important;
-    border-radius: 4px;
-    background: #fffaf1;
-    color: #8b5c18 !important;
-}
-.status-notice-mark {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: #c48a2c;
-}
-.system-status-notice strong { font-size: 10px !important; font-weight: 600 !important; }
 .his-main-content { padding-bottom: 40px !important; }
 @media (min-width: 621px) {
     .system-status-bar { left: 218px; }
@@ -267,17 +241,14 @@
 .system-status-label { font-size: 9px !important; }
 .system-status-muted { font-size: 8px !important; }
 .system-status-queues { gap: 4px !important; padding-left: 9px !important; }
-.system-status-count,
-.system-status-notice {
+.system-status-count {
     min-height: 20px !important;
     padding: 0 7px !important;
     gap: 5px !important;
     border-radius: 3px !important;
 }
-.system-status-count strong,
-.system-status-notice strong { font-size: 9px !important; }
+.system-status-count strong { font-size: 9px !important; }
 .system-status-count span { min-width: 13px !important; font-size: 10px !important; }
-.status-notice-mark { width: 6px; height: 6px; }
 .his-main-content { padding-bottom: 32px !important; }
 @media (max-width: 620px) {
     .system-status-bar { height: 28px !important; min-height: 28px !important; }
@@ -319,10 +290,3 @@
 }
 .system-status-queues .system-status-count:nth-child(5) strong,
 .system-status-queues .system-status-count:nth-child(5) span { color: #477b35 !important; }
-
-.system-status-queues .system-status-notice {
-    background: #fff7e8 !important;
-    border-color: #f0d8a9 !important;
-    color: #93620e !important;
-}
-.system-status-queues .system-status-notice .status-notice-mark { background: #d69a25 !important; }

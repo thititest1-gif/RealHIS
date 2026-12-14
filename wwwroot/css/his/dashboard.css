@@ -776,3 +776,22 @@
   .dashboard-page .dashboard-welcome .welcome-image { width: 39%; }
   .dashboard-page .dashboard-welcome > :not(.welcome-image):not(.welcome-watermark) { max-width: 70%; }
 }
+
+/* Dashboard section heading icons: remove the surrounding tiles */
+.dashboard-page .dash-panel-icon {
+  width: 24px;
+  height: 24px;
+  flex-basis: 24px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #555;
+}
+.dashboard-page .dash-panel-icon svg {
+  width: 21px;
+  height: 21px;
+}
+.dashboard-page .dash-panel-icon:hover {
+  border-color: transparent;
+  background: transparent;
+}
