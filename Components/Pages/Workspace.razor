@@ -275,7 +275,7 @@
                 <textarea class="ws-textarea" @bind="OPDNote" @bind:after="MarkChanged"
                           placeholder="กรอกข้อความ"></textarea>
                 <div class="ws-two-panels">
-                    <div><b>PI</b><span>@(string.IsNullOrWhiteSpace(PIText) ? "ยังไม่มีข้อมูล" : PIText)</span>
+                    <div><b>PI</b><span>@(string.IsNullOrWhiteSpace(PIText) ? "ยังไม่มีข้อมูล" : PIText.TrimStart())</span>
                     </div>
                     <div><b>PE</b><span>@(string.IsNullOrWhiteSpace(PEText) ? "ยังไม่มีข้อมูล" : PEText)</span>
                     </div>
@@ -519,8 +519,8 @@
                                                                                                @onclick="AddDoctor"><svg class="ws-icon" viewBox="0 0 24 24" aria-hidden="true">
                                                             <circle cx="12" cy="8" r="4" />
                                                             <path d="M4 21a8 8 0 0 1 16 0" />
-                                                        </svg>เพิ่มแพทย์</button><button type="button" class="ws-btn ws-btn-soft" @onclick="SetPrimaryDoctor">กำหนดเจ้าของไข้</button><button type="button"
-                                                                                                                    class="ws-btn ws-btn-soft" @onclick="AddConsultDoctor">ที่ปรึกษาประจำบ้าน</button>
+                                                        </svg>เพิ่มแพทย์</button><button type="button" class="ws-btn ws-btn-soft doctor-action-owner" @onclick="SetPrimaryDoctor">กำหนดเจ้าของไข้</button><button type="button"
+                                                                                                                    class="ws-btn ws-btn-soft doctor-action-owner" @onclick="AddConsultDoctor">ที่ปรึกษาประจำบ้าน</button>
                                                     </div>
                                                     <div class="ws-table-head ws-doctor-head">
                                                         <span>แพทย์</span><span>บทบาท</span><span>ตั้งแต่</span><span>ถึง</span><i></i>
