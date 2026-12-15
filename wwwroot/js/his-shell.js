@@ -1,6 +1,12 @@
 ﻿window.hisShell = {
     focusSearch() {
         document.querySelector(".topbar-search input")?.focus();
+    },
+    showDialog(dialog) {
+        if (dialog instanceof HTMLDialogElement && !dialog.open) dialog.showModal();
+    },
+    closeDialog(dialog) {
+        if (dialog instanceof HTMLDialogElement && dialog.open) dialog.close();
     }
 };
 

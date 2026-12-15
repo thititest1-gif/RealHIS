@@ -1,207 +1,356 @@
+@inject IJSRuntime JS
 @using Microsoft.AspNetCore.Components
 
-@if (IsOpen)
-{
-    <div class="allergy-modal-backdrop" role="presentation" @onclick="Close">
-        <section class="allergy-modal" role="dialog" aria-modal="true" aria-labelledby="allergy-title" @onclick:stopPropagation="true">
-            <header class="allergy-modal-header">
-                <div>
-                    
-                    <h2 id="allergy-title">ประวัติการแพ้ยา</h2>
-                    
-                </div>
-                <button type="button" class="allergy-close" aria-label="ปิด" @onclick="Close">×</button>
-            </header>
+<div class="drug-allergy-entry">
+    <button type="button" class="doctor-action-button" @onclick="OpenAsync" aria-haspopup="dialog">
+        <NavIcon Icon="alert-triangle" />
+        แพ้ยา
+    </button>
+</div>
 
-            <div class="allergy-toolbar">
-                <div class="allergy-search"><NavIcon Icon="search" /><input placeholder="ค้นหาชื่อสามัญยา หรือชื่อยาที่แพ้" @bind="SearchText" @bind:event="oninput" /></div>
-                <div class="allergy-toolbar-actions">
-                    <button type="button" class="allergy-button allergy-primary" @onclick="NewRecord"><NavIcon Icon="plus" /> เพิ่มประวัติ</button>
-                </div>
+<dialog class="drug-allergy-dialog" @ref="_dialog">
+    <div class="drug-allergy-window">
+        <header class="drug-allergy-header">
+            <div>
+                <h2>ประวัติการแพ้ยา</h2>
             </div>
+            <button type="button" class="drug-allergy-close" aria-label="ปิดหน้าต่าง" @onclick="CloseAsync">
+                <NavIcon Icon="x" />
+            </button>
+        </header>
 
-            <div class="allergy-summary">
-                <div><span>รายการแพ้ยาทั้งหมด</span><strong>@Records.Count</strong></div>
-                <div><span>รอประเมิน / อนุมัติ</span><strong>@Records.Count(x => !x.Approved)</strong></div>
-                <div><span>รายการที่เลือก</span><strong>@(SelectedRecord is null ? "—" : SelectedRecord.Drug)</strong></div>
-            </div>
+        <div class="drug-allergy-patient">
+            <div class="drug-allergy-patient-name"><span>ผู้ป่วยปัจจุบัน</span><strong>—</strong></div>
+            <div class="drug-allergy-patient-ids"><span>HN <strong>—</strong></span><span>AN <strong>—</strong></span></div>
+            <div class="drug-allergy-patient-state"><span>สถานะการแพ้ยา</span><strong class="drug-allergy-status"><i></i>รอประเมิน</strong></div>
+        </div>
 
-            <div class="allergy-workspace">
-                <aside class="allergy-records">
-                    <div class="allergy-section-heading"><strong>รายการประวัติแพ้ยา</strong><span>@FilteredRecords.Count รายการ</span></div>
-                    @if (FilteredRecords.Count == 0)
-                    {
-                        <div class="allergy-empty">ยังไม่มีประวัติแพ้ยา</div>
-                    }
-                    else
-                    {
-                        @foreach (var item in FilteredRecords)
-                        {
-                            <button type="button" class="allergy-record @(SelectedId == item.Id ? "selected" : "")" @onclick="() => SelectRecord(item)">
-                                <span class="allergy-record-top"><strong>@item.Drug</strong><span class="@(item.Approved ? "allergy-status-approved" : "allergy-status-pending")">@(item.Approved ? "อนุมัติแล้ว" : "รออนุมัติ")</span></span>
-                                <span>@(string.IsNullOrWhiteSpace(item.Generic) ? "ไม่ระบุชื่อสามัญ" : item.Generic)</span>
-                                <small>@(string.IsNullOrWhiteSpace(item.Severity) ? "ยังไม่ระบุระดับ" : item.Severity) · @(item.RecordDate == default ? "ยังไม่บันทึกวันที่" : item.RecordDate.ToString("dd/MM/yyyy"))</small>
-                            </button>
-                        }
-                    }
-                </aside>
+        <div class="drug-allergy-body">
+            <aside class="drug-allergy-actions">
+                <button type="button" class="drug-allergy-action drug-allergy-action-primary" @onclick="SaveAsync">
+                    <NavIcon Icon="save" />บันทึกข้อมูล
+                </button>
+                <div class="drug-allergy-action-row">
+                    <button type="button" class="drug-allergy-icon-action" title="เพิ่มประวัติ" @onclick="AddHistory"><NavIcon Icon="plus" /></button>
+                    <button type="button" class="drug-allergy-icon-action" title="ลบประวัติที่เลือก" @onclick="RemoveHistory" disabled="@(_selectedHistory < 0 || _history.Count == 0)"><NavIcon Icon="trash-2" /></button>
+                    <button type="button" class="drug-allergy-icon-action" title="ล้างแบบฟอร์ม" @onclick="ResetForm"><NavIcon Icon="undo-2" /></button>
+                    <button type="button" class="drug-allergy-icon-action" title="พิมพ์" @onclick="PrintAsync"><NavIcon Icon="printer" /></button>
+                </div>
+                <div class="drug-allergy-action-divider"></div>
+                <button type="button" class="drug-allergy-action" @onclick="SummarizeAsync"><NavIcon Icon="file-text" />สรุปความเห็นแพทย์</button>
+                <button type="button" class="drug-allergy-action" @onclick="ConfirmNaranjoAsync"><NavIcon Icon="file-check-2" />ยืนยันการทำ Naranjo</button>
+                <button type="button" class="drug-allergy-action" @onclick="CancelNaranjoAsync"><NavIcon Icon="refresh-cw" />ยกเลิกการยืนยัน</button>
+                <div class="drug-allergy-action-divider"></div>
+                <button type="button" class="drug-allergy-action" @onclick="AssessAsync"><NavIcon Icon="clipboard-list" />ประเมินการแพ้ยา</button>
+                <button type="button" class="drug-allergy-action drug-allergy-action-approve" @onclick="ApproveAsync"><NavIcon Icon="check" />อนุมัติแพ้ยา</button>
+                <button type="button" class="drug-allergy-action" @onclick="RevokeApprovalAsync"><NavIcon Icon="x" />ยกเลิกอนุมัติแพ้ยา</button>
+                <button type="button" class="drug-allergy-action drug-allergy-action-muted" @onclick="MarkNoAllergyAsync"><NavIcon Icon="minus" />ยกเลิกรายการ / ไม่แพ้ยา</button>
+            </aside>
 
-                <main class="allergy-editor">
-                    <div class="allergy-editor-scroll">
-                        <div class="allergy-section-heading"><strong>@(SelectedId is null ? "เพิ่มประวัติการแพ้ยา" : "รายละเอียดประวัติการแพ้ยา")</strong><span>ข้อมูลผู้ป่วยปัจจุบัน</span></div>
-                    <section class="allergy-interview">
-                        <div class="allergy-section-heading"><strong>สัมภาษณ์ / ซักประวัติ</strong></div>
-<div class="allergy-interview-meta">
-                            <label>วันที่ / เวลาที่ซักประวัติ<input type="datetime-local" @bind="InterviewAt" /></label>
-                            <label>หน่วยงานที่สัมภาษณ์<input @bind="InterviewDepartment" placeholder="ระบุหน่วยงานที่สัมภาษณ์" /></label>
-                            <label>ผู้ซักประวัติ<input @bind="Interviewer" placeholder="ระบุชื่อผู้ซักประวัติ" /></label>
-                        </div>
-                        <div class="allergy-interview-table-wrap">
-                            <table class="allergy-interview-table">
-                                <thead><tr><th>คำถามสัมภาษณ์</th><th>คำตอบ</th><th>ข้อมูลเพิ่มเติม</th></tr></thead>
-                                <tbody>
-                                    @for (var i = 0; i < InterviewQuestions.Length; i++)
+            <main class="drug-allergy-content">
+                <section class="drug-allergy-history">
+                    <div class="drug-allergy-section-head">
+                        <h3>ประวัติการแพ้ยา</h3>
+                        <span>@_history.Count รายการ</span>
+                    </div>
+                    <div class="drug-allergy-table-wrap">
+                        <table class="drug-allergy-table">
+                            <thead>
+                                <tr>
+                                    <th></th><th>วันที่ / เวลา</th><th>ยาที่แพ้</th><th>ชื่อสามัญ</th><th>ยา</th><th>ความรุนแรง</th><th>Naranjo's</th><th>อนุมัติ</th><th>สถานะ</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @if (_history.Count == 0)
+                                {
+                                    <tr><td colspan="9" class="drug-allergy-empty">ยังไม่มีประวัติการแพ้ยาในรายการนี้</td></tr>
+                                }
+                                else
+                                {
+                                    @foreach (var row in _history.Select((item, index) => new { item, index }))
                                     {
-                                        var index = i;
-                                        <tr><td>@InterviewQuestions[index]</td><td><select @bind="InterviewAnswers[index]"><option value="">รอการระบุ</option><option value="ใช่">ใช่</option><option value="ไม่ใช่">ไม่ใช่</option><option value="ไม่ทราบ">ไม่ทราบ</option></select></td><td><input @bind="InterviewDetails[index]" aria-label="ข้อมูลเพิ่มเติม" placeholder="ระบุข้อมูลเพิ่มเติม (ถ้ามี)" /></td></tr>
+                                        <tr class="@(row.index == _selectedHistory ? "selected" : "")" @onclick="() => SelectHistory(row.index)">
+                                            <td>›</td><td>@row.item.Date</td><td>@row.item.Drug</td><td>@row.item.Generic</td><td>@row.item.Brand</td><td>@row.item.Severity</td><td>@row.item.Score</td><td>@row.item.Approval</td><td>@row.item.Status</td>
+                                        </tr>
+                                    }
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <div class="drug-allergy-main-grid">
+                    <section class="drug-allergy-panel drug-allergy-interview">
+                        <div class="drug-allergy-section-head"><h3>สัมภาษณ์ประวัติแพ้ยา</h3><span>ซักประวัติ</span></div>
+                        <div class="drug-allergy-meta">
+                            <label><span>วันที่ / เวลาซักประวัติ</span><input type="datetime-local" @bind="_interviewDate" /></label>
+                            <label><span>หน่วยงานที่สัมภาษณ์</span><input value="หอผู้ป่วย" /></label>
+                            <label><span>ผู้ซักประวัติ</span><input value="ผู้ใช้งานปัจจุบัน" /></label>
+                        </div>
+                        <div class="drug-allergy-interview-table-wrap">
+                            <table class="drug-allergy-interview-table">
+                                <thead><tr><th>คำถาม</th><th>คำตอบ / รายละเอียด</th></tr></thead>
+                                <tbody>
+                                    @foreach (var question in InterviewQuestions)
+                                    {
+                                        <tr>
+                                            <td>@question.Question</td>
+                                            <td><input aria-label="@question.Question" @bind="question.Answer" placeholder="ระบุคำตอบ..." /></td>
+                                        </tr>
                                     }
                                 </tbody>
                             </table>
                         </div>
-                        <div class="allergy-interview-notes">
-                            <label>หมายเหตุการสัมภาษณ์<textarea @bind="InterviewNote" rows="3" placeholder="บันทึกข้อมูลเพิ่มเติมจากการสัมภาษณ์"></textarea></label>
-                            <label>ความเห็นแพทย์<textarea @bind="DoctorComment" rows="3" placeholder="ระบุความเห็นหรือข้อสังเกตของแพทย์"></textarea></label>
+                        <label class="drug-allergy-notes"><span>หมายเหตุ</span><textarea @bind="_interviewNote" rows="3"></textarea></label>
+                        <label class="drug-allergy-notes"><span>ความเห็นแพทย์</span><textarea @bind="_doctorComment" rows="3"></textarea></label>
+                    </section>
+
+                    <section class="drug-allergy-panel drug-allergy-details">
+                        <div class="drug-allergy-section-head"><h3>ข้อมูลการแพ้ยา</h3><span>รายละเอียดรายการ</span></div>
+                        <div class="drug-allergy-fields">
+                            <label><span>ชื่อสามัญยา</span><input @bind="_generic" placeholder="ค้นหาชื่อสามัญยา" /></label>
+                            <label><span>ชื่อการค้า</span><input @bind="_brand" placeholder="ค้นหาชื่อการค้า" /></label>
+                            <fieldset class="drug-allergy-source"><legend>แหล่งข้อมูลบัตรแพ้ยา</legend>
+                                <label><input type="radio" name="allergy-source" checked="@(_source == "โรงพยาบาล")" @onchange="() => SetSource(0)" /> โรงพยาบาล</label>
+                                <label><input type="radio" name="allergy-source" checked="@(_source == "โรงพยาบาลอื่น")" @onchange="() => SetSource(1)" /> รพ. อื่น</label>
+                                @if (_source == "โรงพยาบาลอื่น")
+                                {
+                                    <label class="drug-allergy-other-hospital"><span>ชื่อโรงพยาบาล</span><input @bind="_otherHospital" placeholder="ระบุชื่อโรงพยาบาล" /></label>
+                                }
+                            </fieldset>
+                            <label><span>วันที่ออกบัตร</span><input type="date" @bind="_cardDate" /></label>
+                            <label><span>ระดับการแพ้</span><select @bind="_severity"><option value="">เลือกระดับ</option><option>เล็กน้อย</option><option>ปานกลาง</option><option>รุนแรง</option></select></label>
+                            <label><span>ประเภทการแพ้</span><select @bind="_reactionType"><option value="">เลือกประเภท</option><option>แพ้ยา</option><option>อาการไม่พึงประสงค์จากยา</option></select></label>
+                            @for (var i = 0; i < _symptoms.Length; i++)
+                            {
+                                var index = i;
+                                <label><span>อาการแพ้ @(index + 1)</span><input @bind="_symptoms[index]" /></label>
+                            }
+                            <label class="drug-allergy-detail-wide"><span>รายละเอียดการแพ้</span><textarea rows="4" @bind="_allergyDetail"></textarea></label>
+                        </div>
+                        <div class="drug-allergy-record-meta">
+                            <label><span>หน่วยงานที่ซัก</span><strong>หอผู้ป่วย</strong></label>
+                            <label><span>ผู้บันทึก</span><strong>ผู้ใช้งานปัจจุบัน</strong></label>
+                            <label><span>วันที่บันทึก</span><strong>—</strong></label>
                         </div>
                     </section>
-                    <section class="allergy-history-fields">
-                        <div class="allergy-section-heading"><strong>ข้อมูลประวัติการแพ้ยา</strong></div>
-                        <div class="allergy-history-grid">
-                            <label>ชื่อสามัญ<input @bind="GenericName" placeholder="ค้นหาหรือระบุชื่อสามัญ" /></label>
-                            <label>ยา<input @bind="DrugName" placeholder="ระบุชื่อยาที่แพ้" /></label>                            <div class="allergy-source-field">
-    <span class="allergy-source-label">แหล่งของบัตรแพ้ยา</span>
-    <div class="allergy-source-options">
-        <label><input type="radio" name="allergy-source" @onchange='() => Source = "Hospital"' checked='@(Source == "Hospital")' /> โรงพยาบาล</label>
-        <label><input type="radio" name="allergy-source" @onchange='() => Source = "Other"' checked='@(Source == "Other")' /> รพ. อื่น</label>
-    </div>
-    @if (Source == "Other")
-    {
-        <input class="allergy-source-other-input" @bind="OtherHospital" placeholder="ระบุชื่อโรงพยาบาลที่ออกบัตร" />
-    }
-</div>
-                            <label>วันที่ออกบัตร<input type="date" @bind="CardDate" /></label>
-                            <label>ระดับการแพ้<select @bind="Severity"><option value="">เลือกระดับการแพ้</option><option value="เล็กน้อย">เล็กน้อย</option><option value="ปานกลาง">ปานกลาง</option><option value="รุนแรง">รุนแรง</option></select></label>
-                            <label>ประเภทการแพ้<select @bind="AllergyType"><option value="">เลือกประเภทการแพ้</option><option value="แพ้ยา">แพ้ยา</option><option value="ไม่พึงประสงค์จากยา">ไม่พึงประสงค์จากยา</option></select></label>
-                            <label>อาการแพ้ 1<input @bind="Symptom1" placeholder="ระบุอาการแพ้รายการที่ 1" /></label>
-                            <label>อาการแพ้ 2<input @bind="Symptom2" placeholder="ระบุอาการแพ้รายการที่ 2" /></label>
-                            <label>อาการแพ้ 3<input @bind="Symptom3" placeholder="ระบุอาการแพ้รายการที่ 3" /></label>
-                            <label>อาการแพ้ 4<input @bind="Symptom4" placeholder="ระบุอาการแพ้รายการที่ 4" /></label>
-                            <label class="allergy-details-field">รายละเอียดการแพ้<textarea @bind="Details" rows="3" placeholder="ระบุรายละเอียดอาการ ลักษณะการแพ้ และข้อมูลที่เกี่ยวข้อง"></textarea></label>
-                            <label>หน่วยงานที่ซัก<input @bind="Department" placeholder="ระบุหน่วยงานที่บันทึกข้อมูล" /></label>
-                            <label>ผู้บันทึก<input @bind="Recorder" placeholder="ระบุชื่อผู้บันทึกข้อมูล" /></label>
-                            <label>วันที่บันทึก<input type="date" @bind="RecordDate" /></label>
+
+                    <section class="drug-allergy-panel drug-allergy-naranjo">
+                        <div class="drug-allergy-section-head"><h3>Naranjo's Score Algorithm</h3></div>
+                        <div class="drug-allergy-naranjo-note">
+                            <textarea rows="8" @bind="_naranjoNote" placeholder="บันทึกรายละเอียดการประเมิน..."></textarea>
                         </div>
                     </section>
-                    <section class="allergy-blank-section">
-                        <div class="allergy-section-heading"><strong>การประเมินโดย Naranjo’s Score Algorithm</strong></div>
-                        <textarea class="allergy-notes-area" @bind="NaranjoAssessment" rows="4" aria-label="Naranjo assessment"></textarea>
+
+                    <section class="drug-allergy-panel drug-allergy-approval">
+                        <div class="drug-allergy-section-head"><h3>การพิจารณา / อนุมัติแพ้ยา</h3><span>สำหรับผู้มีสิทธิ์อนุมัติ</span></div>
+                        <label class="drug-allergy-approval-note"><span>ความเห็นผู้อนุมัติ</span><textarea rows="4" @bind="_approvalNote"></textarea></label>
+                        <div class="drug-allergy-approval-choice">
+                            <label><input type="radio" name="allergy-approval" checked="@(_approval == "อนุมัติ")" @onchange="() => SetApproval(0)" /> อนุมัติ</label>
+                            <label><input type="radio" name="allergy-approval" checked="@(_approval == "ไม่อนุมัติ")" @onchange="() => SetApproval(1)" /> ไม่อนุมัติ</label>
+                            <span>@(_approval.Length == 0 ? "ยังไม่พิจารณา" : _approval)</span>
+                        </div>
+                        <div class="drug-allergy-approval-actions">
+                            <button type="button" @onclick="ConfirmApprovalAsync">ยืนยันการพิจารณา</button>
+                            <button type="button" @onclick="CloseAsync">ปิดหน้าต่าง</button>
+                        </div>
                     </section>
-                    <section class="allergy-blank-section">
-                        <div class="allergy-section-heading"><strong>การอนุมัติแพ้ยา</strong></div>
-                        <textarea class="allergy-notes-area" @bind="AllergyApprovalNote" rows="4" aria-label="Allergy approval"></textarea>
-                    </section>
-                    </div>
-                    <footer class="allergy-footer">
-                        <button type="button" class="allergy-button allergy-danger-outline" @onclick="DeleteRecord" disabled="@(SelectedId is null)">ลบรายการ</button>
-                        <span class="allergy-footer-spacer"></span>
-                        <button type="button" class="allergy-button allergy-primary" @onclick="SaveRecord" disabled="@string.IsNullOrWhiteSpace(DrugName)">บันทึกข้อมูล</button>
-                    </footer>
-                </main>
-            </div>
-        </section>
+                </div>
+            </main>
+        </div>
     </div>
-}
+</dialog>
 
 @code {
-    [Parameter] public bool IsOpen { get; set; }
-    [Parameter] public EventCallback OnClose { get; set; }
-
-    private sealed class AllergyRecord
-    {
-        public int Id { get; set; }
-        public string Drug { get; set; } = "";
-        public string Generic { get; set; } = "";
-        public string Severity { get; set; } = "";
-        public bool Approved { get; set; }
-        public DateTime RecordDate { get; set; } = DateTime.Today;
-        public DateTime InterviewAt { get; set; } = DateTime.Now;
-        public string InterviewNote { get; set; } = "";
-        public string InterviewDepartment { get; set; } = "";
-        public string Interviewer { get; set; } = "";
-        public string[] InterviewAnswers { get; set; } = new string[6];
-        public string[] InterviewDetails { get; set; } = new string[6];
-        public string Source { get; set; } = "Hospital";
-        public string OtherHospital { get; set; } = "";
-        public DateTime? CardDate { get; set; }
-        public string AllergyType { get; set; } = "";
-        public string Symptom1 { get; set; } = "";
-        public string Symptom2 { get; set; } = "";
-        public string Symptom3 { get; set; } = "";
-        public string Symptom4 { get; set; } = "";
-        public string Details { get; set; } = "";
-        public string Department { get; set; } = "";
-        public string Recorder { get; set; } = "";
-        public string DoctorComment { get; set; } = "";
-        public string NaranjoAssessment { get; set; } = "";
-        public string AllergyApprovalNote { get; set; } = "";
-    }
-
-    private readonly List<AllergyRecord> Records = [];
-    private int? SelectedId;
-    private int nextId = 1;
-    private string SearchText = "", GenericName = "", DrugName = "", Source = "Hospital", OtherHospital = "", Severity = "", AllergyType = "";
-    private string Symptom1 = "", Symptom2 = "", Symptom3 = "", Symptom4 = "", Details = "", Department = "", Recorder = "", DoctorComment = "";
-    private string NaranjoAssessment = "", AllergyApprovalNote = "";
-    private DateTime? CardDate = DateTime.Today;
-    private DateTime RecordDate = DateTime.Today;
-    private DateTime InterviewAt = DateTime.Now;
-    private string InterviewNote = "";
-    private string InterviewDepartment = "", Interviewer = "";
-    private readonly string[] InterviewAnswers = new string[6];
-    private readonly string[] InterviewDetails = new string[6];
-    private static readonly string[] InterviewQuestions =
+    private ElementReference _dialog;
+    private bool _openPending;
+    private int _selectedHistory = -1;
+    private DateTime _interviewDate = DateTime.Now;
+    private string _interviewNote = "";
+    private string _doctorComment = "";
+    private string _generic = "";
+    private string _brand = "";
+    private string _source = "โรงพยาบาล";
+    private string _otherHospital = "";
+    private DateTime _cardDate = DateTime.Today;
+    private string _severity = "";
+    private string _reactionType = "";
+    private string[] _symptoms = new string[4];
+    private string _allergyDetail = "";
+    private string _approvalNote = "";
+    private string _naranjoNote = "";
+    private string _approval = "";
+    private bool _naranjoConfirmed;
+    private readonly List<HistoryRow> _history = [];
+    private readonly List<InterviewQuestion> InterviewQuestions =
     [
-        "คุณแพ้ยาหรือไม่ ถ้าแพ้คุณแพ้อะไร",
-        "ยาที่คุณแพ้นั้นอยู่ในรูปแบบใด",
-        "ลักษณะของปฏิกิริยาการแพ้ยาเป็นแบบใด / อย่างไร",
-        "การแพ้ยาเกิดหลังจากได้รับยานานเท่าใด",
-        "การแพ้ยาเกิดขึ้นมานานเท่าใด",
-        "ใครเป็นผู้บันทึกประวัติการแพ้ยา"
+        new("คุณแพ้ยาหรือไม่ ถ้าแพ้คุณแพ้อะไร", ""),
+        new("ยาที่คุณแพ้นั้นอยู่ในรูปแบบใด", ""),
+        new("ลักษณะของปฏิกิริยาการแพ้ยาเป็นแบบใด / อย่างไร", ""),
+        new("การแพ้ยาเกิดหลังจากได้รับยานานเท่าใด", ""),
+        new("การแพ้ยาเกิดขึ้นมานานเท่าใด", ""),
+        new("ใครบอกว่าคุณแพ้ยา", "")
     ];
-    private bool Approved;
-    private AllergyRecord? SelectedRecord => Records.FirstOrDefault(x => x.Id == SelectedId);
-    private List<AllergyRecord> FilteredRecords => Records.Where(x => $"{x.Drug} {x.Generic}".Contains(SearchText, StringComparison.OrdinalIgnoreCase)).ToList();
 
-    private void Close() => OnClose.InvokeAsync();
-    private void NewRecord()
+
+    private async Task OpenAsync()
     {
-        SelectedId = null; GenericName = DrugName = Severity = AllergyType = Symptom1 = Symptom2 = Symptom3 = Symptom4 = Details = Department = Recorder = DoctorComment = InterviewNote = InterviewDepartment = Interviewer = NaranjoAssessment = AllergyApprovalNote = "";
-        Array.Clear(InterviewAnswers); Array.Clear(InterviewDetails); InterviewAt = DateTime.Now;
-        Source = "Hospital"; OtherHospital = ""; CardDate = DateTime.Today; RecordDate = DateTime.Today; Approved = false;
+        _openPending = true;
+        await InvokeAsync(StateHasChanged);
     }
-    private void SelectRecord(AllergyRecord item)
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
     {
-        SelectedId = item.Id; GenericName = item.Generic; DrugName = item.Drug; Severity = item.Severity; RecordDate = item.RecordDate; InterviewAt = item.InterviewAt; InterviewNote = item.InterviewNote; InterviewDepartment = item.InterviewDepartment; Interviewer = item.Interviewer; Array.Copy(item.InterviewAnswers, InterviewAnswers, InterviewAnswers.Length); Array.Copy(item.InterviewDetails, InterviewDetails, InterviewDetails.Length); Approved = item.Approved; Source = item.Source; OtherHospital = item.OtherHospital; CardDate = item.CardDate; AllergyType = item.AllergyType; Symptom1 = item.Symptom1; Symptom2 = item.Symptom2; Symptom3 = item.Symptom3; Symptom4 = item.Symptom4; Details = item.Details; Department = item.Department; Recorder = item.Recorder; DoctorComment = item.DoctorComment; NaranjoAssessment = item.NaranjoAssessment; AllergyApprovalNote = item.AllergyApprovalNote;
+        if (_openPending)
+        {
+            _openPending = false;
+            await JS.InvokeVoidAsync("hisShell.showDialog", _dialog);
+        }
     }
-    private void SaveRecord()
+
+    private async Task CloseAsync() => await JS.InvokeVoidAsync("hisShell.closeDialog", _dialog);
+    private void SetSource(int value) => _source = value == 0 ? "โรงพยาบาล" : "โรงพยาบาลอื่น";
+    private void SetApproval(int value) => _approval = value == 0 ? "อนุมัติ" : "ไม่อนุมัติ";
+    private async Task PrintAsync() => await JS.InvokeVoidAsync("window.print");
+
+    private void AddHistory()
     {
-        if (string.IsNullOrWhiteSpace(DrugName)) return;
-        var record = SelectedRecord;
-        if (record is null) { record = new AllergyRecord { Id = nextId++ }; Records.Add(record); SelectedId = record.Id; }
-        record.Drug = DrugName.Trim(); record.Generic = GenericName.Trim(); record.Severity = Severity; record.RecordDate = RecordDate; record.InterviewAt = InterviewAt; record.InterviewNote = InterviewNote; record.InterviewDepartment = InterviewDepartment; record.Interviewer = Interviewer; record.InterviewAnswers = InterviewAnswers.ToArray(); record.InterviewDetails = InterviewDetails.ToArray(); record.Approved = Approved; record.Source = Source; record.OtherHospital = OtherHospital; record.CardDate = CardDate; record.AllergyType = AllergyType; record.Symptom1 = Symptom1; record.Symptom2 = Symptom2; record.Symptom3 = Symptom3; record.Symptom4 = Symptom4; record.Details = Details; record.Department = Department; record.Recorder = Recorder; record.DoctorComment = DoctorComment; record.NaranjoAssessment = NaranjoAssessment; record.AllergyApprovalNote = AllergyApprovalNote;
+        ResetForm();
+        _history.Add(new HistoryRow(DateTime.Now.ToString("dd/MM/yyyy HH:mm"), "", "", "", "\u0e22\u0e31\u0e07\u0e44\u0e21\u0e48\u0e1b\u0e23\u0e30\u0e40\u0e21\u0e34\u0e19", "\u0e23\u0e2d\u0e2d\u0e19\u0e38\u0e21\u0e31\u0e15\u0e34", "\u0e41\u0e1a\u0e1a\u0e23\u0e48\u0e32\u0e07"));
+        _selectedHistory = _history.Count - 1;
     }
-    private void DeleteRecord()
+
+    private void RemoveHistory()
     {
-        if (SelectedRecord is null) return;
-        Records.Remove(SelectedRecord); NewRecord();
+        if (_selectedHistory < 0 || _selectedHistory >= _history.Count) return;
+        _history.RemoveAt(_selectedHistory);
+        _selectedHistory = -1;
+        ResetForm();
     }
+
+    private void SelectHistory(int index)
+    {
+        if (index < 0 || index >= _history.Count) return;
+        _selectedHistory = index;
+        var row = _history[index];
+        _generic = row.Generic == "\u2014" ? "" : row.Generic;
+        _brand = row.Brand == "\u2014" ? "" : row.Brand;
+        _severity = row.Severity == "\u2014" ? "" : row.Severity;
+        _approval = row.Approval;
+    }
+
+    private Task SaveAsync()
+    {
+        if (_selectedHistory < 0 || _selectedHistory >= _history.Count)
+        {
+            _history.Add(new HistoryRow(DateTime.Now.ToString("dd/MM/yyyy HH:mm"), "", "", "", "\u0e22\u0e31\u0e07\u0e44\u0e21\u0e48\u0e1b\u0e23\u0e30\u0e40\u0e21\u0e34\u0e19", "\u0e23\u0e2d\u0e2d\u0e19\u0e38\u0e21\u0e31\u0e15\u0e34", "\u0e41\u0e1a\u0e1a\u0e23\u0e48\u0e32\u0e07"));
+            _selectedHistory = _history.Count - 1;
+        }
+        var row = _history[_selectedHistory];
+        row.Date = DateTime.Now.ToString("dd/MM/yyyy HH:mm");
+        row.Generic = string.IsNullOrWhiteSpace(_generic) ? "\u2014" : _generic.Trim();
+        row.Brand = string.IsNullOrWhiteSpace(_brand) ? "\u2014" : _brand.Trim();
+        row.Drug = row.Generic;
+        row.Severity = string.IsNullOrWhiteSpace(_severity) ? "\u2014" : _severity;
+        row.Score = _naranjoConfirmed ? "\u0e22\u0e37\u0e19\u0e22\u0e31\u0e19\u0e41\u0e25\u0e49\u0e27" : "\u0e22\u0e31\u0e07\u0e44\u0e21\u0e48\u0e1b\u0e23\u0e30\u0e40\u0e21\u0e34\u0e19";
+        row.Status = "\u0e1a\u0e31\u0e19\u0e17\u0e36\u0e01\u0e41\u0e25\u0e49\u0e27";
+        return InvokeAsync(StateHasChanged);
+    }
+
+    private Task SummarizeAsync()
+    {
+        if (string.IsNullOrWhiteSpace(_doctorComment))
+            _doctorComment = string.Join(Environment.NewLine, InterviewQuestions.Where(q => !string.IsNullOrWhiteSpace(q.Answer)).Select(q => $"{q.Question}: {q.Answer}"));
+        return InvokeAsync(StateHasChanged);
+    }
+
+    private Task ConfirmNaranjoAsync()
+    {
+        _naranjoConfirmed = true;
+        if (_selectedHistory >= 0 && _selectedHistory < _history.Count) _history[_selectedHistory].Score = "\u0e22\u0e37\u0e19\u0e22\u0e31\u0e19\u0e41\u0e25\u0e49\u0e27";
+        return InvokeAsync(StateHasChanged);
+    }
+
+    private Task CancelNaranjoAsync()
+    {
+        _naranjoConfirmed = false;
+        if (_selectedHistory >= 0 && _selectedHistory < _history.Count) _history[_selectedHistory].Score = "\u0e22\u0e31\u0e07\u0e44\u0e21\u0e48\u0e1b\u0e23\u0e30\u0e40\u0e21\u0e34\u0e19";
+        return InvokeAsync(StateHasChanged);
+    }
+
+    private Task AssessAsync()
+    {
+        if (_selectedHistory >= 0 && _selectedHistory < _history.Count) _history[_selectedHistory].Status = "\u0e1b\u0e23\u0e30\u0e40\u0e21\u0e34\u0e19\u0e41\u0e25\u0e49\u0e27";
+        return InvokeAsync(StateHasChanged);
+    }
+
+    private Task ApproveAsync()
+    {
+        _approval = "\u0e2d\u0e19\u0e38\u0e21\u0e31\u0e15\u0e34";
+        return ConfirmApprovalAsync();
+    }
+
+    private Task RevokeApprovalAsync()
+    {
+        _approval = "";
+        if (_selectedHistory >= 0 && _selectedHistory < _history.Count)
+        {
+            _history[_selectedHistory].Approval = "\u0e23\u0e2d\u0e2d\u0e19\u0e38\u0e21\u0e31\u0e15\u0e34";
+            _history[_selectedHistory].Status = "\u0e23\u0e2d\u0e2d\u0e19\u0e38\u0e21\u0e31\u0e15\u0e34";
+        }
+        return InvokeAsync(StateHasChanged);
+    }
+
+    private Task MarkNoAllergyAsync()
+    {
+        _approval = "\u0e44\u0e21\u0e48\u0e41\u0e1e\u0e49\u0e22\u0e32";
+        if (_selectedHistory >= 0 && _selectedHistory < _history.Count)
+        {
+            _history[_selectedHistory].Approval = "\u0e44\u0e21\u0e48\u0e41\u0e1e\u0e49\u0e22\u0e32";
+            _history[_selectedHistory].Status = "\u0e22\u0e01\u0e40\u0e25\u0e34\u0e01\u0e23\u0e32\u0e22\u0e01\u0e32\u0e23";
+        }
+        return InvokeAsync(StateHasChanged);
+    }
+
+    private Task ConfirmApprovalAsync()
+    {
+        if (_selectedHistory < 0 || _selectedHistory >= _history.Count)
+        {
+            _history.Add(new HistoryRow(DateTime.Now.ToString("dd/MM/yyyy HH:mm"), _generic, _brand, _severity, _naranjoConfirmed ? "\u0e22\u0e37\u0e19\u0e22\u0e31\u0e19\u0e41\u0e25\u0e49\u0e27" : "\u0e22\u0e31\u0e07\u0e44\u0e21\u0e48\u0e1b\u0e23\u0e30\u0e40\u0e21\u0e34\u0e19", _approval, "\u0e23\u0e2d\u0e2d\u0e19\u0e38\u0e21\u0e31\u0e15\u0e34"));
+            _selectedHistory = _history.Count - 1;
+        }
+        var row = _history[_selectedHistory];
+        row.Approval = string.IsNullOrWhiteSpace(_approval) ? "\u0e44\u0e21\u0e48\u0e2d\u0e19\u0e38\u0e21\u0e31\u0e15\u0e34" : _approval;
+        row.Status = row.Approval == "\u0e2d\u0e19\u0e38\u0e21\u0e31\u0e15\u0e34" ? "\u0e2d\u0e19\u0e38\u0e21\u0e31\u0e15\u0e34\u0e41\u0e25\u0e49\u0e27" : "\u0e44\u0e21\u0e48\u0e2d\u0e19\u0e38\u0e21\u0e31\u0e15\u0e34";
+        return InvokeAsync(StateHasChanged);
+    }
+
+    private void ResetForm()
+    {
+        _generic = _brand = _severity = _reactionType = _allergyDetail = _interviewNote = _doctorComment = _approvalNote = _naranjoNote = _approval = _otherHospital = "";
+        _source = "\u0e42\u0e23\u0e07\u0e1e\u0e22\u0e32\u0e1a\u0e32\u0e25";
+        _symptoms = new string[4];
+        _naranjoConfirmed = false;
+        foreach (var question in InterviewQuestions) question.Answer = "";
+    }
+
+    private sealed class HistoryRow(string date, string generic, string brand, string severity, string score, string approval, string status)
+    {
+        public string Date { get; set; } = date;
+        public string Drug { get; set; } = generic.Length == 0 ? "\u2014" : generic;
+        public string Generic { get; set; } = generic.Length == 0 ? "\u2014" : generic;
+        public string Brand { get; set; } = brand.Length == 0 ? "\u2014" : brand;
+        public string Severity { get; set; } = severity.Length == 0 ? "\u2014" : severity;
+        public string Score { get; set; } = score;
+        public string Approval { get; set; } = approval;
+        public string Status { get; set; } = status;
+    }
+
+    private sealed class InterviewQuestion(string question, string answer)
+    {
+        public string Question { get; } = question;
+        public string Answer { get; set; } = answer;
+    }
+
+
 }

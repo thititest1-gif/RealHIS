@@ -2,7 +2,7 @@
 
 <div class="doctor-station-actions-shell" aria-label="เครื่องมือผู้ป่วย">
     <div class="doctor-station-actions">
-        <button type="button" class="doctor-action-button" @onclick="() => _showAllergy = true"><NavIcon Icon="alert-triangle" />แพ้ยา</button>
+        <AllergyManagement />
         <button type="button" class="doctor-action-button"><NavIcon Icon="clipboard-list" />โรคประจำตัว</button>
         <button type="button" class="doctor-action-button"><NavIcon Icon="history" />ประวัติ</button>
         <span class="doctor-action-divider"></span>
@@ -59,10 +59,7 @@
     </div>
 </div>
 
-<AllergyManagement IsOpen="_showAllergy" OnClose="() => _showAllergy = false" />
-
 @code {
-    private bool _showAllergy;
     private bool _showPrintMenu;
     private bool _showMoreMenu;
 
