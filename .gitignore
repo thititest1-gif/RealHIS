@@ -13,3 +13,8 @@ _build-check/
 # Logs and temporary files
 *.log
 *.tmp
+
+# Local analysis and generated files
+artifacts/
+__pycache__/
+*.py[cod]
