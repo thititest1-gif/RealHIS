@@ -19,11 +19,65 @@
             </button>
         </header>
 
-        <div class="drug-allergy-patient">
-            <div class="drug-allergy-patient-name"><span>ผู้ป่วยปัจจุบัน</span><strong>—</strong></div>
-            <div class="drug-allergy-patient-ids"><span>HN <strong>—</strong></span><span>AN <strong>—</strong></span></div>
-            <div class="drug-allergy-patient-state"><span>สถานะการแพ้ยา</span><strong class="drug-allergy-status"><i></i>รอประเมิน</strong></div>
-        </div>
+        <section class="drug-allergy-patient-area">
+            <div class="drug-allergy-patient-search">
+                <label for="allergy-patient-search">ค้นหาผู้ป่วย</label>
+                <div class="drug-allergy-search-control">
+                    <NavIcon Icon="search" />
+                    <input id="allergy-patient-search" type="search" @bind="_patientSearch" @bind:event="oninput" placeholder="ค้นหาด้วย HN, AN หรือชื่อผู้ป่วย" autocomplete="off" />
+                    @if (!string.IsNullOrWhiteSpace(_patientSearch))
+                    {
+                        <button type="button" @onclick="() => _patientSearch = string.Empty" aria-label="ล้างคำค้น"><NavIcon Icon="x" /></button>
+                    }
+                </div>
+                @if (!string.IsNullOrWhiteSpace(_patientSearch))
+                {
+                    <div class="drug-allergy-search-results">
+                        @if (FilteredPatients.Count == 0)
+                        {
+                            <div class="drug-allergy-search-empty">ไม่พบผู้ป่วยจากรายการตัวอย่าง</div>
+                        }
+                        else
+                        {
+                            @foreach (var patient in FilteredPatients)
+                            {
+                                <button type="button" @onclick="() => SelectPatient(patient)">
+                                    <strong>@patient.Name</strong>
+                                    <span>HN @patient.Hn · AN @patient.An</span>
+                                    <small>@patient.Ward · เตียง @patient.Bed</small>
+                                </button>
+                            }
+                        }
+                    </div>
+                }
+
+            </div>
+            @if (_selectedPatient is not null)
+            {
+                <section class="allergy-patient-card" aria-label="ข้อมูลผู้ป่วยที่เลือก">
+                    <div class="allergy-patient-avatar" aria-hidden="true">
+                        <svg viewBox="0 0 48 48" focusable="false">
+                            <circle cx="24" cy="16" r="8" />
+                            <path d="M7 43c1-9.5 7-14.5 17-14.5S40 33.5 41 43" />
+                        </svg>
+                    </div>
+                    <div class="allergy-patient-main">
+                        <span class="allergy-patient-caption">ผู้ป่วยที่เลือก</span>
+                        <strong class="allergy-patient-name">@_selectedPatient.Name</strong>
+                    </div>
+                    <div class="allergy-patient-identifiers">
+                        <div><span>HN</span><strong>@_selectedPatient.Hn</strong></div>
+                        <div><span>AN</span><strong>@_selectedPatient.An</strong></div>
+                    </div>
+                </section>
+            }
+            else
+            {
+                <section class="allergy-patient-card allergy-patient-card-empty">
+                    <span>เลือกผู้ป่วยจากช่องค้นหา</span>
+                </section>
+            }
+        </section>
 
         <div class="drug-allergy-body">
             <aside class="drug-allergy-actions">
@@ -94,8 +148,36 @@
                                     @foreach (var question in InterviewQuestions)
                                     {
                                         <tr>
-                                            <td>@question.Question</td>
-                                            <td><input aria-label="@question.Question" @bind="question.Answer" placeholder="ระบุคำตอบ..." /></td>
+                                            <td>
+                                                @if (question == InterviewQuestions[6])
+                                                {
+                                                    <div>คุณรับประทานยาอื่นในกลุ่มเดียวกันหรือใกล้เคียงกัน</div>
+                                                    <div>หลังจากแพ้ยาแล้วหรือไม่</div>
+                                                }
+                                                else
+                                                {
+                                                    @question.Question
+                                                }
+                                            </td>
+                                            <td>
+@if (question == InterviewQuestions[0]) {
+<select aria-label="@question.Question" @bind="question.Answer"><option value="">เลือกยาที่แพ้</option>@foreach (var item in AllergyDrugOptions) { <option value="@item">@item</option> }</select>
+} else if (question == InterviewQuestions[1]) {
+<select aria-label="@question.Question" @bind="question.Answer"><option value="">เลือกรูปแบบยา</option>@foreach (var item in AllergyDrugForms) { <option value="@item">@item</option> }</select>
+} else if (question == InterviewQuestions[2]) {
+<select aria-label="@question.Question" @bind="question.Answer"><option value="">เลือกลักษณะอาการแพ้ยา</option>@foreach (var item in AllergyReactionOptions) { <option value="@item">@item</option> }</select>
+} else if (question == InterviewQuestions[3]) {
+<select aria-label="@question.Question" @bind="question.Answer"><option value="">เลือกระยะเวลาหลังได้รับยา</option>@foreach (var item in AllergyReactionTimingOptions) { <option value="@item">@item</option> }</select>
+} else if (question == InterviewQuestions[4]) {
+<select aria-label="@question.Question" @bind="question.Answer"><option value="">เลือกระยะเวลาที่มีอาการ</option>@foreach (var item in AllergyReactionDurationOptions) { <option value="@item">@item</option> }</select>
+} else if (question == InterviewQuestions[5]) {
+<select aria-label="@question.Question" @bind="question.Answer"><option value="">เลือกผู้ให้ข้อมูล</option>@foreach (var item in AllergyInformantOptions) { <option value="@item">@item</option> }</select>
+} else if (question == InterviewQuestions[6]) {
+<select aria-label="@question.Question" @bind="question.Answer"><option value="">เลือกคำตอบ</option>@foreach (var item in AllergySimilarDrugOptions) { <option value="@item">@item</option> }</select>
+} else {
+<input aria-label="@question.Question" @bind="question.Answer" placeholder="?????????..." />
+}
+</td>
                                         </tr>
                                     }
                                 </tbody>
@@ -181,6 +263,25 @@
     private string _naranjoNote = "";
     private string _approval = "";
     private bool _naranjoConfirmed;
+    private string _patientSearch = "";
+    private static readonly PatientOption[] PatientOptions =
+    [
+        new("690003621", "690006033", "จ้า ใจดี", "อายุรกรรมชาย", "A-12"),
+        new("690003622", "690006034", "สมชาย ทดสอบ", "อายุรกรรมหญิง", "B-04"),
+        new("690003623", "690006035", "สมหญิง ตัวอย่าง", "ศัลยกรรม", "C-08"),
+        new("690003624", "690006036", "วิชัย ทดสอบระบบ", "อายุรกรรมชาย", "A-16")
+    ];
+    private PatientOption? _selectedPatient = PatientOptions[0];
+    private List<PatientOption> FilteredPatients => PatientOptions
+        .Where(patient => $"{patient.Hn} {patient.An} {patient.Name}".Contains(_patientSearch.Trim(), StringComparison.OrdinalIgnoreCase))
+        .ToList();
+    private static readonly string[] AllergyDrugOptions = ["แพ้แต่ไม่ทราบชื่อยา", "Penicillins", "Amoxicillin", "Sulfa", "Tetracycline", "Paracetamol(Acetaminophen)", "ยาแก้ปวด", "ยาแก้อักเสบ", "TERRAMYCIN", "Ketoconazole", "Dilantin(Phynetoin Na)", "ceftriaxone", "Ondansetron(Onsia)", "ACEI", "Simvastatin", "Atorvastatin", "Cepharosporins", "Quinolones", "Macrolides", "Allopurinol", "Aminoglycosides", "Metronidazole", "Clindamycin", "Gemfibrozil", "Calcium Blocker", "รอการระบุจากเภสัชกร"];
+    private static readonly string[] AllergyDrugForms = ["เม็ด", "แคปซูล", "ยาน้ำ", "ยาฉีด", "ยาทา", "รอการระบุจากเภสัชกร"];
+    private static readonly string[] AllergyReactionOptions = ["คลื่นไส้ อาเจียน", "ผื่น", "ผื่นคัน", "แน่นหน้าอก", "หายใจไม่สะดวก", "หน้าบวม", "แผลในปาก", "รอการระบุจากเภสัชกร"];
+    private static readonly string[] AllergyReactionTimingOptions = ["ไม่แน่ใจ", "30 นาที", "1-3 ชั่วโมง", "3-6 ชั่วโมง", "6-24 ชั่วโมง", "1 วัน", "3 วัน", "มากกว่า 3 วัน", "รอการระบุจากเภสัชกร"];
+    private static readonly string[] AllergyReactionDurationOptions = ["ไม่แน่ใจ", "1 - 3 วัน", "3 - 6 วัน", "มากกว่า 6 วัน", "รอการระบุจากเภสัชกร"];
+    private static readonly string[] AllergyInformantOptions = ["\u0e15\u0e31\u0e27\u0e04\u0e38\u0e13\u0e40\u0e2d\u0e07", "\u0e1e\u0e22\u0e32\u0e1a\u0e32\u0e25", "\u0e40\u0e20\u0e2a\u0e31\u0e0a\u0e01\u0e23", "\u0e41\u0e1e\u0e17\u0e22\u0e4c", "\u0e1a\u0e34\u0e14\u0e32- \u0e21\u0e32\u0e23\u0e14\u0e32", "\u0e1c\u0e39\u0e49\u0e1b\u0e01\u0e04\u0e23\u0e2d\u0e07", "\u0e23\u0e2d\u0e01\u0e32\u0e23\u0e23\u0e30\u0e1a\u0e38\u0e08\u0e32\u0e01\u0e40\u0e20\u0e2a\u0e31\u0e0a\u0e01\u0e23"];
+    private static readonly string[] AllergySimilarDrugOptions = ["\u0e40\u0e04\u0e22", "\u0e44\u0e21\u0e48\u0e40\u0e04\u0e22", "\u0e44\u0e21\u0e48\u0e41\u0e19\u0e48\u0e43\u0e08", "\u0e23\u0e2d\u0e01\u0e32\u0e23\u0e23\u0e30\u0e1a\u0e38\u0e08\u0e32\u0e01\u0e40\u0e20\u0e2a\u0e31\u0e0a\u0e01\u0e23"];
     private readonly List<HistoryRow> _history = [];
     private readonly List<InterviewQuestion> InterviewQuestions =
     [
@@ -189,9 +290,19 @@
         new("ลักษณะของปฏิกิริยาการแพ้ยาเป็นแบบใด / อย่างไร", ""),
         new("การแพ้ยาเกิดหลังจากได้รับยานานเท่าใด", ""),
         new("การแพ้ยาเกิดขึ้นมานานเท่าใด", ""),
-        new("ใครบอกว่าคุณแพ้ยา", "")
+        new("ใครบอกว่าคุณแพ้ยา", ""),
+        new("\u0e04\u0e38\u0e13\u0e23\u0e31\u0e1a\u0e1b\u0e23\u0e30\u0e17\u0e32\u0e19\u0e22\u0e32\u0e2d\u0e37\u0e48\u0e19\u0e43\u0e19\u0e01\u0e25\u0e38\u0e48\u0e21\u0e40\u0e14\u0e35\u0e22\u0e27\u0e01\u0e31\u0e19\u0e2b\u0e23\u0e37\u0e2d\u0e43\u0e01\u0e25\u0e49\u0e40\u0e04\u0e35\u0e22\u0e07\u0e01\u0e31\u0e19 \u0e2b\u0e25\u0e31\u0e07\u0e08\u0e32\u0e01\u0e41\u0e1e\u0e49\u0e22\u0e32\u0e41\u0e25\u0e49\u0e27\u0e2b\u0e23\u0e37\u0e2d\u0e44\u0e21\u0e48", "")
     ];
 
+
+    private void SelectPatient(PatientOption patient)
+    {
+        _selectedPatient = patient;
+        _patientSearch = "";
+        _history.Clear();
+        _selectedHistory = -1;
+        ResetForm();
+    }
 
     private async Task OpenAsync()
     {
@@ -333,6 +444,8 @@
         _naranjoConfirmed = false;
         foreach (var question in InterviewQuestions) question.Answer = "";
     }
+
+    private sealed record PatientOption(string Hn, string An, string Name, string Ward, string Bed);
 
     private sealed class HistoryRow(string date, string generic, string brand, string severity, string score, string approval, string status)
     {

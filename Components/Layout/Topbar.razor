@@ -10,7 +10,7 @@
             <div class="topbar-title">@PageTitle @if (ShowDoctorActions) { <span>(Doctor Station)</span> }</div>
             <form class="topbar-search @(string.IsNullOrEmpty(searchValue) ? "" : "has-value")" role="search" @onsubmit="PreventSearch" @onsubmit:preventDefault="true">
                 <NavIcon Icon="search" />
-                <input type="text" placeholder="HN, AN, ชื่อ*, ~อายุ*..." aria-label="HN, AN, ชื่อ*, ~อายุ*" @bind="searchValue" @bind:event="oninput" />
+                <input type="text" placeholder="ค้นหาด้วย HN, AN หรือชื่อผู้ป่วย" aria-label="ค้นหาด้วย HN, AN หรือชื่อผู้ป่วย" @bind="searchValue" @bind:event="oninput" />
                 @if (!string.IsNullOrEmpty(searchValue))
                 {
                     <button class="search-clear" type="button" aria-label="ล้างข้อความ" @onclick="ClearSearch">×</button>

@@ -1,4 +1,46 @@
 /* SOFTCON HIS — drug allergy workspace */
+.drug-allergy-patient-area { display:grid; grid-template-columns:minmax(250px, .72fr) minmax(0, 2fr); align-items:center; gap:14px; padding:10px 20px; border-bottom:1px solid #dfe2e6; background:#fff; }
+.drug-allergy-patient-search { position:relative; display:flex; flex-direction:column; gap:5px; min-width:0; }
+.drug-allergy-patient-search > label { color:#454b52; font-size:11px; font-weight:700; }
+.drug-allergy-search-control { display:flex; align-items:center; gap:8px; min-height:37px; padding:0 10px; border:1px solid #cfd3d8; border-radius:4px; background:#fff; color:#626971; }
+.drug-allergy-search-control:focus-within { border-color:#11118b; box-shadow:0 0 0 2px rgba(17,17,139,.08); }
+.drug-allergy-search-control > .lucide-icon { width:16px; height:16px; flex:0 0 16px; }
+.drug-allergy-search-control input { width:100%; min-width:0; padding:7px 0; border:0; outline:0; background:transparent; color:#202328; font:inherit; font-size:11px; }
+.drug-allergy-search-control input:focus-visible { outline:0 !important; }
+.drug-allergy-search-control button { display:grid; place-items:center; width:25px; height:25px; border:0; background:transparent; color:#626971; cursor:pointer; }
+.drug-allergy-search-control button .lucide-icon { width:15px; height:15px; }
+.drug-allergy-search-hint { color:#858b92; font-size:9px; line-height:1.35; }
+.drug-allergy-search-results { position:absolute; z-index:20; top:100%; left:0; right:0; max-height:220px; margin-top:4px; overflow:auto; border:1px solid #cfd3d8; border-radius:4px; background:#fff; box-shadow:0 8px 22px rgba(0,0,0,.14); }
+.drug-allergy-search-results button { display:flex; flex-direction:column; align-items:flex-start; gap:2px; width:100%; padding:9px 11px; border:0; border-bottom:1px solid #eceef0; background:#fff; color:#24282d; text-align:left; cursor:pointer; }
+.drug-allergy-search-results button:hover { background:#f3f4f6; }
+.drug-allergy-search-results button strong { font-size:11px; }
+.drug-allergy-search-results button span, .drug-allergy-search-results button small { color:#656c74; font-size:10px; }
+.drug-allergy-search-empty, .drug-allergy-patient-empty { padding:12px; color:#656c74; font-size:11px; }
+.drug-allergy-patient-area .drug-allergy-patient { min-height:58px; grid-template-columns:minmax(130px,1fr) auto minmax(130px,1fr) auto; gap:14px; padding:7px 0; border:0; }
+.drug-allergy-patient-area .drug-allergy-patient-ids { position:static; transform:none; justify-content:center; gap:12px !important; padding:0 14px; border-left:1px solid #e1e4e8; border-right:1px solid #e1e4e8; }
+.drug-allergy-patient-area .drug-allergy-patient-ward { display:flex; flex-direction:column; align-items:flex-start; gap:2px; min-width:0; }
+.drug-allergy-patient-area .drug-allergy-patient-ward span { color:#626971; font-size:11px; }
+.drug-allergy-patient-area .drug-allergy-patient-ward strong { color:#17191c; font-size:12px; }
+.drug-allergy-patient-area .drug-allergy-patient-state { padding:6px 9px; }
+.drug-allergy-patient-profile { min-width:0; padding:8px 12px; border:1px solid #e1e4e8; background:#fff; }
+.drug-allergy-patient-profile ::deep .patient-profile { display:grid; grid-template-columns:64px minmax(110px,.5fr) minmax(160px,.8fr) minmax(280px,1.6fr); align-items:center; gap:6px 12px; margin:0; padding:0; }
+.drug-allergy-patient-profile ::deep .patient-photo { grid-column:1; grid-row:1 / span 2; width:60px; height:60px; }
+.drug-allergy-patient-profile ::deep .patient-photo svg { width:52px; height:52px; }
+.drug-allergy-patient-profile ::deep .patient-identity { grid-column:2; grid-row:1 / span 2; min-width:0; }
+.drug-allergy-patient-profile ::deep .patient-details { grid-column:3; grid-row:1 / span 2; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 8px; }
+.drug-allergy-patient-profile ::deep .patient-admit-summary { grid-column:4; grid-row:1 / span 2; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0 8px; align-content:center; }
+.drug-allergy-patient-profile ::deep .patient-details > div,
+.drug-allergy-patient-profile ::deep .patient-admit-summary > div { min-width:0; padding:4px 0; }
+.drug-allergy-patient-profile ::deep .patient-profile { grid-template-columns:64px minmax(150px,1fr) auto; grid-template-rows:1fr; gap:0 14px; }
+.drug-allergy-patient-profile ::deep .patient-photo { grid-column:1; grid-row:1; }
+.drug-allergy-patient-profile ::deep .patient-identity { grid-column:2; grid-row:1; }
+.drug-allergy-patient-profile ::deep .patient-details { display:none !important; }
+.drug-allergy-patient-profile ::deep .patient-admit-summary { display:flex !important; grid-column:3; grid-row:1; align-items:center; padding:0; }
+.drug-allergy-patient-profile ::deep .patient-admit-summary > div { display:none !important; }
+.drug-allergy-patient-profile ::deep .patient-admit-summary > div:first-child { display:flex !important; align-items:center; gap:8px; padding:0; border:0; }
+.drug-allergy-patient-profile ::deep .patient-admit-summary > div:first-child span { color:#626971; font-size:12px; font-weight:600; }
+.drug-allergy-patient-profile ::deep .patient-admit-summary > div:first-child strong { color:#17191c; font-size:15px; font-weight:700; font-variant-numeric:tabular-nums; }
+
 .drug-allergy-entry { display: contents; }
 .drug-allergy-dialog {
     width: min(1320px, calc(100vw - 64px));
@@ -20,15 +62,16 @@
 .drug-allergy-close { display:grid; place-items:center; width:36px; height:36px; border:1px solid #d9dde1; border-radius:4px; background:#fff; color:#202327; cursor:pointer; }
 .drug-allergy-close:hover { background:#f3f4f5; }
 .drug-allergy-close .lucide-icon { width:18px; height:18px; }
-.drug-allergy-patient { flex:0 0 auto; display:grid; grid-template-columns:minmax(220px,1.2fr) minmax(180px,1fr) auto; align-items:center; gap:22px; min-height:58px; padding:8px 20px; border-bottom:1px solid #dfe2e6; background:#fff; }
+.drug-allergy-patient { position:relative; flex:0 0 auto; display:grid; grid-template-columns:minmax(220px,1.2fr) minmax(220px,1fr) auto; align-items:center; gap:22px; min-height:64px; padding:8px 20px; border-bottom:1px solid #dfe2e6; background:#fff; }
 .drug-allergy-patient > div { display:flex; align-items:center; gap:10px; min-width:0; }
-.drug-allergy-patient span { color:#777d85; font-size:11px; }
-.drug-allergy-patient strong { color:#1b1d20; font-size:12px; font-weight:650; }
+.drug-allergy-patient span { color:#626971; font-size:12px; font-weight:600; }
+.drug-allergy-patient strong { color:#17191c; font-size:14px; font-weight:700; }
 .drug-allergy-patient-name { flex-direction:column; align-items:flex-start !important; gap:2px !important; }
-.drug-allergy-patient-name strong { font-size:14px; }
-.drug-allergy-patient-ids { gap:18px !important; }
-.drug-allergy-patient-ids > span { display:flex; align-items:center; gap:7px; }
-.drug-allergy-patient-ids strong { font-variant-numeric:tabular-nums; }
+.drug-allergy-patient-name > strong { font-size:15px; }
+.drug-allergy-patient-ids { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); justify-content:center; gap:12px !important; padding-left:0; border-left:0; }
+.drug-allergy-patient-ids > span { display:flex; align-items:center; gap:8px; white-space:nowrap; }
+.drug-allergy-patient-ids .drug-allergy-patient-id-separator { color:#a3a8af; font-size:15px; font-weight:400; }
+.drug-allergy-patient-ids strong { font-size:15px; font-weight:750; font-variant-numeric:tabular-nums; letter-spacing:.2px; }
 .drug-allergy-patient-state { justify-self:end; gap:12px !important; padding:7px 11px; border:1px solid #e6e1d3; border-radius:4px; background:#fcfaf5; }
 .drug-allergy-patient .drug-allergy-status { display:inline-flex; align-items:center; gap:7px; color:#8a5b00; }
 .drug-allergy-status i { width:7px; height:7px; border-radius:50%; background:#d49a22; }
@@ -80,7 +123,9 @@
 .drug-allergy-interview-table th { padding:8px; background:#f1f2f4; color:#51575e; text-align:left; font-size:10px; }
 .drug-allergy-interview-table td { padding:6px 8px; border-top:1px solid #e4e6e9; }
 .drug-allergy-interview-table td:first-child { width:48%; color:#282c31; }
-.drug-allergy-interview-table input, .drug-allergy-fields input, .drug-allergy-fields select, .drug-allergy-fields textarea, .drug-allergy-notes textarea, .drug-allergy-approval-note textarea { width:100%; min-width:0; min-height:36px; padding:7px 9px; border:1px solid #cfd3d8; border-radius:4px; background:#fff; color:#202328; font:inherit; font-size:11px; outline:none; }
+.drug-allergy-interview-table td:last-child { padding:6px 12px; }
+.drug-allergy-interview-table input, .drug-allergy-interview-table select, .drug-allergy-fields input, .drug-allergy-fields select, .drug-allergy-fields textarea, .drug-allergy-notes textarea, .drug-allergy-approval-note textarea { width:100%; min-width:0; min-height:36px; padding:7px 12px; border:1px solid #cfd3d8; border-radius:4px; background:#fff; color:#202328; font:inherit; font-size:11px; outline:none; }
+.drug-allergy-interview-table select { appearance:none; -webkit-appearance:none; padding-right:42px; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2317191c' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 10px center; background-size:15px 15px; }
 .drug-allergy-dialog input:focus-visible, .drug-allergy-dialog select:focus-visible, .drug-allergy-dialog textarea:focus-visible, .drug-allergy-dialog button:focus-visible { outline:2px solid #11118b; outline-offset:2px; border-color:#11118b; }
 .drug-allergy-notes { margin:9px 11px 0; }
 .drug-allergy-notes textarea { resize:vertical; }
@@ -93,7 +138,7 @@
 .drug-allergy-detail-wide { grid-column:1 / -1; }
 .drug-allergy-other-hospital { display:flex !important; flex-direction:column; align-items:stretch !important; gap:4px !important; width:min(220px, 100%); }
 .drug-allergy-fields textarea { resize:vertical; }
-.drug-allergy-record-meta { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px; margin-top:auto; padding:9px 12px 11px; }
+.drug-allergy-record-meta { position:relative; top:-14px; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px; margin-top:auto; padding:9px 12px 11px; }
 .drug-allergy-record-meta label { display:flex; flex-direction:column; gap:4px; min-width:0; padding:7px 8px; border:1px solid #e5e7ea; background:#fafafa; }
 .drug-allergy-record-meta span { color:#6a7078; font-size:10px; }
 .drug-allergy-record-meta strong { overflow:hidden; color:#25292e; font-size:11px; font-weight:600; text-overflow:ellipsis; }
@@ -112,6 +157,8 @@
 .drug-allergy-approval-actions button:last-child { border-color:#cfd3d8; background:#fff; color:#292d32; cursor:pointer; }
 .drug-allergy-approval-actions button:last-child:hover { border-color:#aeb5bd; background:#f3f4f5; }
 @media (max-width:1100px) {
+    .drug-allergy-patient-area { grid-template-columns:1fr; gap:8px; }
+    .drug-allergy-patient-area .drug-allergy-patient { grid-template-columns:repeat(2,minmax(0,1fr)); }
     .drug-allergy-dialog { width:calc(100vw - 40px); height:calc(100dvh - 48px); max-height:calc(100dvh - 48px); }
     .drug-allergy-content { padding:11px; }
     .drug-allergy-body { grid-template-columns:180px minmax(0,1fr); }
@@ -119,6 +166,11 @@
     .drug-allergy-content { overflow:auto; }
 }
 @media (max-width:700px) {
+    .drug-allergy-patient-profile ::deep .patient-profile { grid-template-columns:56px minmax(0,1fr); }
+    .drug-allergy-patient-profile ::deep .patient-photo { grid-column:1; grid-row:1; width:52px; height:52px; }
+    .drug-allergy-patient-profile ::deep .patient-identity { grid-column:2; grid-row:1; }
+    .drug-allergy-patient-profile ::deep .patient-details,
+    .drug-allergy-patient-profile ::deep .patient-admit-summary { grid-column:1 / -1; grid-row:auto; grid-template-columns:repeat(2,minmax(0,1fr)); }
     .drug-allergy-dialog { width:100vw; height:100dvh; max-height:100dvh; border:0; border-radius:0; }
     .drug-allergy-header { padding:11px 13px; }
     .drug-allergy-patient { grid-template-columns:1fr; gap:8px; padding:10px 13px; }
@@ -135,4 +187,339 @@
 }
 @media (prefers-reduced-motion:reduce) {
     .drug-allergy-dialog *, .drug-allergy-dialog *::before, .drug-allergy-dialog *::after { transition:none !important; animation:none !important; }
+}
+
+/* Allergy patient selector — compact clinical profile */
+.drug-allergy-patient-area {
+    grid-template-columns:minmax(270px, .78fr) minmax(0, 1.7fr);
+    align-items:stretch;
+    gap:16px;
+    padding:12px 20px;
+    background:#f7f8f9;
+    border-bottom:1px solid #dfe2e6;
+}
+.drug-allergy-patient-search {
+    justify-content:center;
+    gap:7px;
+    padding:2px 0;
+}
+.drug-allergy-patient-search > label {
+    color:#292d32;
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:.1px;
+}
+.drug-allergy-search-control {
+    min-height:42px;
+    gap:10px;
+    padding:0 12px;
+    border:1px solid #cbd0d6;
+    border-radius:5px;
+    background:#fff;
+    transition:border-color .18s ease, box-shadow .18s ease;
+}
+.drug-allergy-search-control:focus-within {
+    border-color:#11118b;
+    box-shadow:0 0 0 3px rgba(17,17,139,.09);
+}
+.drug-allergy-search-control input { font-size:12px; }
+.drug-allergy-search-hint {
+    color:#707780;
+    font-size:10px;
+    line-height:1.45;
+}
+.drug-allergy-search-results {
+    top:calc(100% - 18px);
+    margin-top:0;
+    border-color:#d8dce1;
+    border-radius:5px;
+    box-shadow:0 10px 24px rgba(20,25,32,.13);
+}
+.drug-allergy-search-results button { padding:10px 12px; gap:3px; }
+.drug-allergy-search-results button:hover { background:#f4f5f7; }
+.drug-allergy-patient-profile {
+    display:flex;
+    align-items:center;
+    min-height:82px;
+    padding:10px 16px;
+    border:1px solid #dfe3e7;
+    border-radius:5px;
+    background:#fff;
+    box-shadow:0 1px 2px rgba(20,25,32,.035);
+}
+.drug-allergy-patient-profile ::deep .patient-profile {
+    width:100%;
+    display:grid;
+    grid-template-columns:58px minmax(0,1fr) auto;
+    grid-template-rows:auto;
+    align-items:center;
+    gap:0 14px;
+    margin:0;
+    padding:0;
+}
+.drug-allergy-patient-profile ::deep .patient-photo {
+    grid-column:1;
+    grid-row:1;
+    display:grid;
+    place-items:center;
+    width:54px;
+    height:54px;
+    overflow:hidden;
+    border:1px solid #e2e5e9;
+    border-radius:50%;
+    background:#f0f2f4;
+}
+.drug-allergy-patient-profile ::deep .patient-photo svg {
+    width:44px;
+    height:44px;
+    fill:#9ba2aa;
+}
+.drug-allergy-patient-profile ::deep .patient-identity {
+    grid-column:2;
+    grid-row:1;
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+    justify-content:center;
+    gap:7px;
+    min-width:0;
+}
+.drug-allergy-patient-profile ::deep .patient-identity > strong {
+    display:flex;
+    align-items:center;
+    gap:7px;
+    color:#17191c;
+    font-size:15px;
+    font-weight:700;
+    line-height:1.35;
+}
+.drug-allergy-patient-profile ::deep .patient-gender-symbol {
+    width:14px;
+    height:14px;
+    stroke:#777f88;
+    fill:none;
+    stroke-width:1.8;
+}
+.drug-allergy-patient-profile ::deep .patient-tags {
+    display:flex;
+    flex-wrap:wrap;
+    gap:6px;
+}
+.drug-allergy-patient-profile ::deep .patient-tags > span {
+    display:inline-flex;
+    align-items:center;
+    min-height:23px;
+    padding:3px 8px;
+    border:1px solid #e0e4e8;
+    border-radius:3px;
+    background:#f5f6f7;
+    color:#343a40;
+    font-size:10px;
+    font-weight:700;
+    letter-spacing:.25px;
+}
+.drug-allergy-patient-profile ::deep .patient-details { display:none !important; }
+.drug-allergy-patient-profile ::deep .patient-admit-summary {
+    grid-column:3;
+    grid-row:1;
+    display:flex !important;
+    align-items:center;
+    justify-content:flex-end;
+    margin:0;
+    padding:0 0 0 18px;
+    border-left:1px solid #e6e8eb;
+}
+.drug-allergy-patient-profile ::deep .patient-admit-summary > div { display:none !important; }
+.drug-allergy-patient-profile ::deep .patient-admit-summary > div:first-child {
+    display:flex !important;
+    align-items:center;
+    gap:9px;
+    padding:0;
+    border:0;
+}
+.drug-allergy-patient-profile ::deep .patient-admit-summary > div:first-child span {
+    color:#6b727a;
+    font-size:11px;
+    font-weight:600;
+}
+.drug-allergy-patient-profile ::deep .patient-admit-summary > div:first-child strong {
+    color:#17191c;
+    font-size:14px;
+    font-weight:700;
+    font-variant-numeric:tabular-nums;
+    letter-spacing:.25px;
+}
+@media (max-width:1100px) {
+    .drug-allergy-patient-area { grid-template-columns:minmax(0,1fr); gap:10px; }
+    .drug-allergy-patient-profile { min-height:76px; }
+}
+@media (max-width:700px) {
+    .drug-allergy-patient-area { padding:10px 13px; }
+    .drug-allergy-patient-profile { padding:10px 12px; }
+    .drug-allergy-patient-profile ::deep .patient-profile { grid-template-columns:48px minmax(0,1fr); gap:0 10px; }
+    .drug-allergy-patient-profile ::deep .patient-photo { width:46px; height:46px; }
+    .drug-allergy-patient-profile ::deep .patient-photo svg { width:38px; height:38px; }
+    .drug-allergy-patient-profile ::deep .patient-identity { grid-column:2; }
+    .drug-allergy-patient-profile ::deep .patient-admit-summary {
+        grid-column:2;
+        grid-row:2;
+        justify-content:flex-start;
+        margin-top:8px;
+        padding:7px 0 0;
+        border-top:1px solid #eceef0;
+        border-left:0;
+    }
+}
+
+/* Patient card designed specifically for the allergy dialog */
+.drug-allergy-patient-area {
+    display:grid;
+    grid-template-columns:minmax(270px,.82fr) minmax(0,1.5fr);
+    align-items:center;
+    gap:18px;
+    padding:11px 20px;
+    border-bottom:1px solid #e1e4e8;
+    background:#f7f8f9;
+}
+.allergy-patient-card {
+    display:grid;
+    grid-template-columns:54px minmax(0,1fr) auto;
+    align-items:center;
+    gap:0 14px;
+    min-width:0;
+    min-height:78px;
+    padding:10px 16px;
+    border:1px solid #dfe3e7;
+    border-radius:4px;
+    background:#fff;
+}
+.allergy-patient-avatar {
+    display:grid;
+    place-items:center;
+    width:50px;
+    height:50px;
+    border:1px solid #e1e5e9;
+    border-radius:50%;
+    background:#f1f3f5;
+}
+.allergy-patient-avatar svg {
+    width:38px;
+    height:38px;
+    fill:#969da6;
+}
+.allergy-patient-main {
+    display:flex;
+    flex-direction:column;
+    gap:4px;
+    min-width:0;
+}
+.allergy-patient-caption {
+    color:#747b84;
+    font-size:10px;
+    font-weight:600;
+}
+.allergy-patient-name {
+    overflow:hidden;
+    color:#17191c;
+    font-size:15px;
+    font-weight:700;
+    line-height:1.4;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+}
+.allergy-patient-identifiers {
+    display:flex;
+    align-items:center;
+    gap:18px;
+    padding-left:18px;
+    border-left:1px solid #e5e8eb;
+}
+.allergy-patient-identifiers > div {
+    display:flex;
+    flex-direction:column;
+    gap:4px;
+    min-width:88px;
+}
+.allergy-patient-identifiers span {
+    color:#747b84;
+    font-size:10px;
+    font-weight:700;
+    letter-spacing:.5px;
+}
+.allergy-patient-identifiers strong {
+    color:#202328;
+    font-size:13px;
+    font-weight:700;
+    font-variant-numeric:tabular-nums;
+    letter-spacing:.2px;
+}
+.allergy-patient-card-empty {
+    display:flex;
+    justify-content:center;
+    color:#737a83;
+    font-size:12px;
+}
+@media (max-width:1100px) {
+    .drug-allergy-patient-area { grid-template-columns:minmax(0,1fr); gap:9px; }
+    .allergy-patient-card { min-height:72px; }
+}
+@media (max-width:700px) {
+    .drug-allergy-patient-area { padding:10px 13px; }
+    .allergy-patient-card {
+        grid-template-columns:44px minmax(0,1fr);
+        gap:0 10px;
+        padding:10px 12px;
+    }
+    .allergy-patient-avatar { width:42px; height:42px; }
+    .allergy-patient-avatar svg { width:33px; height:33px; }
+    .allergy-patient-identifiers {
+        grid-column:2;
+        margin-top:9px;
+        padding:8px 0 0;
+        border-top:1px solid #eceef0;
+        border-left:0;
+        gap:22px;
+    }
+    .allergy-patient-identifiers > div { min-width:76px; }
+}
+
+/* Compact patient lookup header to preserve space for the allergy form */
+.drug-allergy-patient-area {
+    grid-template-columns:minmax(220px,.72fr) minmax(0,1.5fr);
+    gap:12px;
+    padding:6px 16px;
+}
+.drug-allergy-patient-search { gap:3px; }
+.drug-allergy-patient-search > label { font-size:10px; }
+.drug-allergy-search-control { min-height:30px; padding:0 8px; gap:6px; }
+.drug-allergy-search-control > .lucide-icon { width:14px; height:14px; flex-basis:14px; }
+.drug-allergy-search-control input { padding:5px 0; font-size:10px; }
+.allergy-patient-card {
+    grid-template-columns:40px minmax(0,1fr) auto;
+    min-height:54px;
+    gap:0 10px;
+    padding:6px 11px;
+    border-radius:3px;
+}
+.allergy-patient-avatar { width:36px; height:36px; }
+.allergy-patient-avatar svg { width:28px; height:28px; }
+.allergy-patient-main { gap:1px; }
+.allergy-patient-caption { font-size:9px; }
+.allergy-patient-name { font-size:12px; line-height:1.25; }
+.allergy-patient-identifiers { gap:12px; padding-left:12px; }
+.allergy-patient-identifiers > div { min-width:70px; gap:2px; }
+.allergy-patient-identifiers span { font-size:9px; }
+.allergy-patient-identifiers strong { font-size:11px; letter-spacing:0; }
+@media (max-width:1100px) {
+    .drug-allergy-patient-area { gap:7px; padding:6px 12px; }
+    .allergy-patient-card { min-height:50px; }
+}
+@media (max-width:700px) {
+    .drug-allergy-patient-area { padding:7px 10px; }
+    .allergy-patient-card { grid-template-columns:36px minmax(0,1fr); gap:0 8px; padding:7px 9px; }
+    .allergy-patient-avatar { width:33px; height:33px; }
+    .allergy-patient-avatar svg { width:26px; height:26px; }
+    .allergy-patient-identifiers { margin-top:6px; padding-top:5px; gap:16px; }
+    .allergy-patient-identifiers > div { min-width:66px; }
+}
 }
