@@ -1,0 +1,3440 @@
+/* Apple Music-inspired visual layer for the isolated HIS clone.
+   Scope: shared application chrome and Dashboard only. */
+:root {
+  --am-bg: #000000;
+  --am-panel: #1d1d1f;
+  --am-panel-raised: #2a2a2c;
+  --am-border: rgba(255,255,255,.09);
+  --am-border-soft: rgba(255,255,255,.06);
+  --am-text: #ffffff;
+  --am-text-soft: rgba(255,255,255,.74);
+  --am-text-muted: rgba(255,255,255,.52);
+  --am-brand: #fa233b;
+  --am-brand-hover: #e51e34;
+  --am-brand-soft: rgba(250,35,59,.15);
+  --am-gradient: linear-gradient(135deg,#fa233b 0%,#ff7b00 100%);
+  --am-ease: cubic-bezier(.32,.72,0,1);
+}
+html, body {
+  background: var(--am-bg);
+}
+body {
+  color: var(--am-text);
+  font-family: "SF Pro Text", "Sarabun", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* Shared top navigation */
+.topbar-mount .topbar {
+  background: rgba(18,18,20,.88) !important;
+  color: var(--am-text) !important;
+  border-bottom: 1px solid var(--am-border-soft) !important;
+  box-shadow: 0 8px 28px rgba(0,0,0,.22) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(160%);
+  backdrop-filter: blur(28px) saturate(160%);
+}
+.topbar .hamburger {
+  color: rgba(255,255,255,.76) !important;
+  border-radius: 9px !important;
+  transition: background .18s var(--am-ease), color .18s var(--am-ease);
+}
+.topbar .hamburger:hover,
+.topbar .hamburger:focus-visible {
+  color: #fff !important;
+  background: rgba(255,255,255,.09) !important;
+}
+.topbar .topbar-title {
+  color: #fff !important;
+  font-weight: 600 !important;
+  letter-spacing: -.015em;
+}
+.topbar .topbar-title span {
+  color: var(--am-text-muted) !important;
+}
+.topbar .topbar-search {
+  border: 1px solid rgba(255,255,255,.06) !important;
+  border-radius: 999px !important;
+  background: rgba(255,255,255,.075) !important;
+  box-shadow: none !important;
+  transition: background .18s var(--am-ease), border-color .18s var(--am-ease), box-shadow .18s var(--am-ease);
+}
+.topbar .topbar-search:focus-within {
+  border-color: rgba(250,35,59,.68) !important;
+  background: rgba(255,255,255,.105) !important;
+  box-shadow: 0 0 0 3px rgba(250,35,59,.16) !important;
+}
+.topbar .topbar-search,
+.topbar .topbar-search .lucide-icon,
+.topbar .topbar-search svg {
+  color: rgba(255,255,255,.68) !important;
+}
+.topbar .topbar-search input {
+  color: #fff !important;
+  caret-color: var(--am-brand);
+}
+.topbar .topbar-search input::placeholder {
+  color: rgba(255,255,255,.48) !important;
+}
+.topbar .topbar-search .search-clear {
+  color: rgba(255,255,255,.75) !important;
+}
+.topbar .topbar-search .search-clear:hover {
+  color: #fff !important;
+  background: rgba(255,255,255,.1) !important;
+}
+.topbar .topbar-notification {
+  color: rgba(255,255,255,.78) !important;
+}
+.topbar .topbar-notification:hover {
+  color: #fff !important;
+  background: rgba(255,255,255,.09) !important;
+}
+.topbar .topbar-notification .notification-dot {
+  fill: var(--am-brand) !important;
+  stroke: #1d1d1f !important;
+}
+.topbar .topbar-user-menu .topbar-user {
+  color: rgba(255,255,255,.88) !important;
+  border-radius: 999px !important;
+}
+.topbar .topbar-user-menu .topbar-user:hover,
+.topbar .topbar-user-menu .topbar-user[aria-expanded="true"] {
+  color: #fff !important;
+  background: rgba(255,255,255,.09) !important;
+}
+.topbar .user-icon {
+  background: rgba(255,255,255,.12) !important;
+  color: #fff !important;
+}
+.topbar .user-menu-chevron {
+  stroke: rgba(255,255,255,.62) !important;
+}
+.topbar .topbar-user-menu .user-menu-dropdown {
+  border: 1px solid rgba(255,255,255,.1) !important;
+  border-radius: 12px !important;
+  background: rgba(29,29,31,.96) !important;
+  box-shadow: 0 16px 40px rgba(0,0,0,.55) !important;
+  -webkit-backdrop-filter: blur(24px);
+  backdrop-filter: blur(24px);
+}
+.topbar .topbar-user-menu .user-menu-logout {
+  color: rgba(255,255,255,.86) !important;
+}
+.topbar .topbar-user-menu .user-menu-logout:hover,
+.topbar .topbar-user-menu .user-menu-logout:focus-visible {
+  color: #fff !important;
+  background: rgba(255,255,255,.09) !important;
+}
+
+/* Sidebar: dark media-app chrome, retaining HIS information architecture */
+.sidebar.module-sidebar {
+  background: #080809 !important;
+  border-right: 1px solid rgba(255,255,255,.075) !important;
+  box-shadow: 8px 0 28px rgba(0,0,0,.18) !important;
+  scrollbar-width: none !important;
+}
+.sidebar.module-sidebar::-webkit-scrollbar,
+.module-sidebar .module-nav-list::-webkit-scrollbar {
+  display: none !important;
+}
+.module-sidebar .brand {
+  border-bottom: 1px solid rgba(255,255,255,.075) !important;
+}
+.module-sidebar .brand-logo {
+  filter: brightness(0) invert(1);
+  opacity: .94;
+}
+.module-sidebar .module-nav-heading {
+  color: rgba(255,255,255,.34) !important;
+}
+.module-sidebar .module-nav-item {
+  color: rgba(255,255,255,.68) !important;
+}
+.module-sidebar .module-nav-link {
+  border-radius: 9px !important;
+  transition: background .18s var(--am-ease), color .18s var(--am-ease);
+}
+.module-sidebar .module-nav-icon {
+  background: rgba(255,255,255,.075) !important;
+  color: rgba(255,255,255,.62) !important;
+}
+.module-sidebar .module-nav-chevron {
+  color: rgba(255,255,255,.38) !important;
+}
+.module-sidebar .module-nav-item:hover > .module-nav-link,
+.module-sidebar .module-nav-item:focus-within > .module-nav-link,
+.module-sidebar .ward-module.hover-open > .module-nav-link,
+.module-sidebar .ward-module:hover > .module-nav-link,
+.module-sidebar .ward-module:focus-within > .module-nav-link {
+  color: #fff !important;
+  background: rgba(255,255,255,.075) !important;
+}
+.module-sidebar .module-nav-item:hover .module-nav-icon,
+.module-sidebar .ward-module.hover-open > .module-nav-link .module-nav-icon,
+.module-sidebar .ward-module:hover > .module-nav-link .module-nav-icon {
+  color: #fff !important;
+  background: rgba(255,255,255,.12) !important;
+}
+.module-sidebar .module-nav-item.active > .module-nav-link,
+.module-sidebar .module-nav-item.active > .module-nav-link:hover,
+.module-sidebar .ward-module.active > .module-nav-link {
+  color: #fff !important;
+  background: var(--am-brand-soft) !important;
+}
+.module-sidebar .module-nav-item.active .module-nav-icon,
+.module-sidebar .ward-module.active > .module-nav-link .module-nav-icon {
+  color: var(--am-brand) !important;
+  background: rgba(250,35,59,.13) !important;
+}
+.module-sidebar .ward-submenu {
+  border-left-color: rgba(255,255,255,.12) !important;
+  background: rgba(255,255,255,.025) !important;
+}
+.module-sidebar .ward-submenu-link {
+  color: rgba(255,255,255,.58) !important;
+}
+.module-sidebar .ward-submenu-link:hover,
+.module-sidebar .ward-submenu-link:focus-visible {
+  color: #fff !important;
+  background: rgba(255,255,255,.075) !important;
+}
+.module-sidebar .ward-submenu-link.active {
+  color: #fff !important;
+  background: rgba(250,35,59,.15) !important;
+}
+.module-sidebar .ward-submenu-link.active i {
+  color: var(--am-brand) !important;
+  background: rgba(250,35,59,.16) !important;
+}
+.module-sidebar .ward-submenu-link i {
+  color: rgba(255,255,255,.55) !important;
+  background: rgba(255,255,255,.07) !important;
+}
+.module-sidebar .ward-submenu-link::after {
+  background: #2a2a2c !important;
+  color: #fff !important;
+  border: 1px solid rgba(255,255,255,.1) !important;
+  box-shadow: 0 8px 24px rgba(0,0,0,.45) !important;
+}
+.module-sidebar .sidebar-foot {
+  border-top-color: rgba(255,255,255,.08) !important;
+  color: rgba(255,255,255,.52) !important;
+}
+.module-sidebar .sidebar-foot small {
+  color: rgba(255,255,255,.35) !important;
+}
+.module-sidebar .sidebar-foot .online {
+  box-shadow: 0 0 0 3px rgba(53,183,121,.13) !important;
+}
+
+/* Doctor Station's secondary action rail follows the same glass material */
+.topbar.topbar-with-doctor-actions {
+  background: rgba(18,18,20,.94) !important;
+}
+.topbar-with-doctor-actions .doctor-station-actions-shell {
+  background: rgba(255,255,255,.025) !important;
+  border-top: 1px solid rgba(255,255,255,.055) !important;
+}
+.topbar-with-doctor-actions .doctor-station-actions {
+  scrollbar-color: rgba(255,255,255,.2) transparent !important;
+}
+.topbar-with-doctor-actions .doctor-action-button {
+  color: rgba(255,255,255,.72) !important;
+  border-color: transparent !important;
+  background: transparent !important;
+}
+.topbar-with-doctor-actions .doctor-action-button:hover,
+.topbar-with-doctor-actions .doctor-action-button:focus-visible {
+  color: #fff !important;
+  background: rgba(255,255,255,.085) !important;
+}
+.topbar-with-doctor-actions .doctor-action-divider {
+  background: rgba(255,255,255,.14) !important;
+}
+.topbar-with-doctor-actions .doctor-action-count {
+  color: #fff !important;
+  background: rgba(250,35,59,.18) !important;
+}
+.topbar-with-doctor-actions .doctor-print-dropdown,
+.topbar-with-doctor-actions .doctor-more-dropdown {
+  color: #fff !important;
+  background: rgba(29,29,31,.98) !important;
+  border-color: rgba(255,255,255,.1) !important;
+  box-shadow: 0 16px 40px rgba(0,0,0,.55) !important;
+}
+.topbar-with-doctor-actions .doctor-print-group h4,
+.topbar-with-doctor-actions .doctor-print-item,
+.topbar-with-doctor-actions .doctor-more-item {
+  color: rgba(255,255,255,.78) !important;
+}
+.topbar-with-doctor-actions .doctor-print-item:hover,
+.topbar-with-doctor-actions .doctor-more-item:hover {
+  color: #fff !important;
+  background: rgba(255,255,255,.08) !important;
+}
+
+/* Dashboard: black canvas, charcoal surfaces, pink-red highlights */
+.his-main-content:has(.dashboard-page) {
+  background: var(--am-bg) !important;
+}
+.dashboard-page.dashboard-reference-layout {
+  background:
+    radial-gradient(ellipse at 82% 0%, rgba(250,35,59,.10), transparent 34%),
+    #000 !important;
+  color: var(--am-text) !important;
+  padding: 22px 22px 44px !important;
+  font-family: "SF Pro Text", "Sarabun", -apple-system, BlinkMacSystemFont, sans-serif !important;
+}
+.dashboard-page .dashboard-welcome,
+.dashboard-page .dashboard-metric,
+.dashboard-page .dashboard-panel {
+  color: #fff !important;
+  background: var(--am-panel) !important;
+  border: 1px solid var(--am-border) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 8px 24px rgba(0,0,0,.28) !important;
+}
+.dashboard-page .dashboard-welcome {
+  background: linear-gradient(120deg, rgba(250,35,59,.16), transparent 58%), #1d1d1f !important;
+}
+.dashboard-page .dashboard-welcome .welcome-image {
+  width: 48% !important;
+  opacity: .7;
+}
+.dashboard-page .dashboard-welcome .welcome-image::before {
+  background: linear-gradient(90deg,#1d1d1f 0%,rgba(29,29,31,.72) 22%,rgba(29,29,31,.05) 100%) !important;
+}
+.dashboard-page .dashboard-eyebrow {
+  color: #ff6a7a !important;
+  letter-spacing: .11em !important;
+}
+.dashboard-page .dashboard-welcome h1 {
+  color: #fff !important;
+  font-size: clamp(23px,2.1vw,30px) !important;
+  font-weight: 650 !important;
+  letter-spacing: -.035em !important;
+}
+.dashboard-page .dashboard-welcome p {
+  color: var(--am-text-soft) !important;
+}
+.dashboard-page .dashboard-metric {
+  border-radius: 13px !important;
+  transition: transform .2s var(--am-ease), border-color .2s var(--am-ease), background .2s var(--am-ease);
+}
+.dashboard-page .dashboard-metric:hover {
+  transform: translateY(-2px);
+  border-color: rgba(250,35,59,.34) !important;
+  background: #222224 !important;
+}
+.dashboard-page .metric-icon {
+  border: 1px solid rgba(250,35,59,.2) !important;
+  border-radius: 10px !important;
+  background: rgba(250,35,59,.11) !important;
+  color: #ff6576 !important;
+}
+.dashboard-page .metric-copy span {
+  color: var(--am-text-soft) !important;
+}
+.dashboard-page .metric-copy strong {
+  color: #fff !important;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.035em;
+}
+.dashboard-page .metric-copy small {
+  color: var(--am-text-muted) !important;
+}
+.dashboard-page .panel-heading {
+  background: transparent !important;
+  border-bottom: 1px solid var(--am-border-soft) !important;
+}
+.dashboard-page .panel-heading h2 {
+  color: #fff !important;
+  font-weight: 600 !important;
+  letter-spacing: -.01em;
+}
+.dashboard-page .panel-heading p {
+  color: var(--am-text-muted) !important;
+}
+.dashboard-page .dash-panel-icon {
+  color: #ff6576 !important;
+}
+.dashboard-page .text-action {
+  color: #ff7180 !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: rgba(250,35,59,.12) !important;
+  transition: background .18s var(--am-ease), color .18s var(--am-ease);
+}
+.dashboard-page .text-action:hover {
+  color: #fff !important;
+  background: rgba(250,35,59,.26) !important;
+}
+.dashboard-page .schedule-date-strip {
+  border-bottom-color: var(--am-border-soft) !important;
+}
+.dashboard-page .schedule-date-strip div {
+  border: 1px solid var(--am-border) !important;
+  border-radius: 9px !important;
+  background: rgba(255,255,255,.035) !important;
+  color: rgba(255,255,255,.78) !important;
+}
+.dashboard-page .schedule-date-strip div.selected {
+  border-color: rgba(250,35,59,.48) !important;
+  background: var(--am-brand-soft) !important;
+  color: #fff !important;
+}
+.dashboard-page .schedule-date-strip b {
+  color: inherit !important;
+}
+.dashboard-page .schedule-date-strip span {
+  color: var(--am-text-muted) !important;
+}
+.dashboard-page .dashboard-table th {
+  color: rgba(255,255,255,.58) !important;
+  background: rgba(255,255,255,.035) !important;
+  border-bottom-color: var(--am-border) !important;
+}
+.dashboard-page .dashboard-table td {
+  color: rgba(255,255,255,.78) !important;
+  border-bottom-color: var(--am-border-soft) !important;
+}
+.dashboard-page .dashboard-table td strong {
+  color: #fff !important;
+}
+.dashboard-page .dashboard-table td small {
+  color: var(--am-text-muted) !important;
+}
+.dashboard-page .dashboard-table tbody tr:hover {
+  background: rgba(255,255,255,.045) !important;
+}
+.dashboard-page .patient-status {
+  border: 1px solid rgba(255,255,255,.12) !important;
+  border-radius: 999px !important;
+  background: rgba(255,255,255,.07) !important;
+  color: rgba(255,255,255,.82) !important;
+}
+.dashboard-page .patient-status.blue {
+  border-color: rgba(250,35,59,.26) !important;
+  background: rgba(250,35,59,.15) !important;
+  color: #ff8290 !important;
+}
+.dashboard-page .patient-status.orange {
+  border-color: rgba(255,159,10,.24) !important;
+  background: rgba(255,159,10,.12) !important;
+  color: #ffc46a !important;
+}
+.dashboard-page .patient-status.green {
+  border-color: rgba(58,170,80,.24) !important;
+  background: rgba(58,170,80,.12) !important;
+  color: #7cdb91 !important;
+}
+.dashboard-page .row-open {
+  color: #ff7180 !important;
+  border: 1px solid rgba(250,35,59,.25) !important;
+  border-radius: 999px !important;
+  background: rgba(250,35,59,.09) !important;
+}
+.dashboard-page .row-open:hover {
+  color: #fff !important;
+  background: rgba(250,35,59,.24) !important;
+}
+.dashboard-page .status-plain-list div,
+.dashboard-page .daily-work-list div {
+  color: var(--am-text-soft) !important;
+  border-bottom-color: var(--am-border-soft) !important;
+}
+.dashboard-page .status-plain-list strong,
+.dashboard-page .daily-work-list strong {
+  color: #fff !important;
+}
+.dashboard-page .status-foot {
+  color: var(--am-text-soft) !important;
+  border-top-color: var(--am-border-soft) !important;
+}
+.dashboard-page .status-foot b {
+  color: #ff7180 !important;
+}
+.dashboard-page .quick-grid button {
+  color: #fff !important;
+  border: 1px solid var(--am-border) !important;
+  border-radius: 12px !important;
+  background: rgba(255,255,255,.035) !important;
+  transition: transform .2s var(--am-ease), background .2s var(--am-ease), border-color .2s var(--am-ease);
+}
+.dashboard-page .quick-grid button:hover {
+  transform: translateY(-2px);
+  border-color: rgba(250,35,59,.35) !important;
+  background: rgba(250,35,59,.09) !important;
+}
+.dashboard-page .quick-grid button span {
+  color: #ff6576 !important;
+  border: 1px solid rgba(250,35,59,.2) !important;
+  border-radius: 10px !important;
+  background: rgba(250,35,59,.1) !important;
+}
+.dashboard-page .latest-row {
+  color: #fff !important;
+  border-bottom-color: var(--am-border-soft) !important;
+}
+.dashboard-page .latest-row:hover {
+  background: rgba(255,255,255,.045) !important;
+}
+.dashboard-page .patient-avatar {
+  color: #fff !important;
+  background: linear-gradient(135deg,#fa233b,#ff7b00) !important;
+}
+.dashboard-page .latest-name b {
+  color: #fff !important;
+}
+.dashboard-page .latest-name small {
+  color: var(--am-text-muted) !important;
+}
+.dashboard-page .alert-list > div {
+  border-bottom-color: var(--am-border-soft) !important;
+}
+.dashboard-page .alert-list > div > span b {
+  color: #fff !important;
+}
+.dashboard-page .alert-list > div > span small {
+  color: var(--am-text-muted) !important;
+}
+.dashboard-page .alert-list i {
+  color: #ff7180 !important;
+  border: 1px solid rgba(250,35,59,.2) !important;
+  border-radius: 10px !important;
+  background: rgba(250,35,59,.1) !important;
+}
+.dashboard-page .alert-list i.orange {
+  color: #ffc46a !important;
+  border-color: rgba(255,159,10,.22) !important;
+  background: rgba(255,159,10,.1) !important;
+}
+.dashboard-page .alert-list i.green {
+  color: #7cdb91 !important;
+  border-color: rgba(58,170,80,.22) !important;
+  background: rgba(58,170,80,.1) !important;
+}
+.dashboard-page .dashboard-panel a,
+.dashboard-page .dashboard-panel button:focus-visible {
+  outline-color: var(--am-brand) !important;
+}
+.dashboard-page .dashboard-panel button:active {
+  transform: scale(.985);
+}
+
+/* System queue strip: quiet dark glass footer */
+.system-status-bar {
+  color: rgba(255,255,255,.76) !important;
+  background: rgba(18,18,20,.94) !important;
+  border-top-color: rgba(255,255,255,.08) !important;
+  box-shadow: 0 -8px 24px rgba(0,0,0,.24) !important;
+  -webkit-backdrop-filter: blur(24px);
+  backdrop-filter: blur(24px);
+}
+.system-status-item,
+.system-status-count {
+  border-right-color: rgba(255,255,255,.09) !important;
+}
+.system-status-label,
+.system-status-muted {
+  color: rgba(255,255,255,.48) !important;
+}
+.system-status-item strong,
+.system-status-count strong,
+.system-status-count span {
+  color: rgba(255,255,255,.9) !important;
+}
+.system-status-count {
+  border: 1px solid rgba(255,255,255,.1) !important;
+  border-radius: 999px !important;
+  background: rgba(255,255,255,.06) !important;
+}
+.system-status-queues .system-status-count:nth-child(n) {
+  border-color: rgba(255,255,255,.1) !important;
+  background: rgba(255,255,255,.06) !important;
+}
+.system-status-queues .system-status-count:nth-child(n) strong,
+.system-status-queues .system-status-count:nth-child(n) span {
+  color: rgba(255,255,255,.88) !important;
+}
+
+/* Keep existing responsive geometry; adjust only dashboard spacing on small screens. */
+@media (max-width: 900px) {
+  .dashboard-page.dashboard-reference-layout {
+    padding: 16px 14px 42px !important;
+  }
+}
+@media (max-width: 620px) {
+  .dashboard-page.dashboard-reference-layout {
+    padding: 13px 10px 40px !important;
+  }
+  .topbar-mount .topbar {
+    background: rgba(18,18,20,.96) !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dashboard-page .dashboard-metric,
+  .dashboard-page .quick-grid button,
+  .topbar .hamburger,
+  .topbar .topbar-search {
+    transition-duration: .01ms !important;
+  }
+}
+
+/* Apple Light appearance — overrides the dark Apple Music experiment */
+:root {
+  color-scheme: light;
+  --am-bg: #f5f5f7;
+  --am-panel: #ffffff;
+  --am-panel-raised: #f5f5f7;
+  --am-border: rgba(0,0,0,.09);
+  --am-border-soft: rgba(0,0,0,.065);
+  --am-text: #1d1d1f;
+  --am-text-soft: rgba(29,29,31,.72);
+  --am-text-muted: rgba(29,29,31,.52);
+  --am-brand: #fa233b;
+  --am-brand-hover: #e51e34;
+  --am-brand-soft: rgba(250,35,59,.09);
+  --am-gradient: linear-gradient(135deg,#fa233b 0%,#ff7b00 100%);
+}
+html, body {
+  background: #f5f5f7 !important;
+  color: #1d1d1f !important;
+}
+body {
+  color-scheme: light;
+  font-family: "SF Pro Text", "Sarabun", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* Topbar */
+.topbar-mount .topbar,
+.topbar.topbar-with-doctor-actions {
+  background: rgba(255,255,255,.88) !important;
+  color: #1d1d1f !important;
+  border-bottom: 1px solid rgba(0,0,0,.075) !important;
+  box-shadow: 0 1px 8px rgba(0,0,0,.035) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: blur(24px) saturate(180%);
+}
+.topbar .hamburger {
+  color: #424245 !important;
+}
+.topbar .hamburger:hover,
+.topbar .hamburger:focus-visible {
+  color: #1d1d1f !important;
+  background: rgba(0,0,0,.055) !important;
+}
+.topbar .topbar-title { color: #1d1d1f !important; }
+.topbar .topbar-title span { color: #86868b !important; }
+.topbar .topbar-search {
+  border: 1px solid rgba(0,0,0,.055) !important;
+  background: rgba(0,0,0,.045) !important;
+  box-shadow: none !important;
+}
+.topbar .topbar-search:focus-within {
+  border-color: rgba(250,35,59,.48) !important;
+  background: #fff !important;
+  box-shadow: 0 0 0 3px rgba(250,35,59,.09) !important;
+}
+.topbar .topbar-search,
+.topbar .topbar-search .lucide-icon,
+.topbar .topbar-search svg { color: #6e6e73 !important; }
+.topbar .topbar-search input {
+  color: #1d1d1f !important;
+  caret-color: #fa233b;
+}
+.topbar .topbar-search input::placeholder { color: #86868b !important; }
+.topbar .topbar-search .search-clear { color: #6e6e73 !important; }
+.topbar .topbar-search .search-clear:hover {
+  color: #1d1d1f !important;
+  background: rgba(0,0,0,.06) !important;
+}
+.topbar .topbar-notification { color: #424245 !important; }
+.topbar .topbar-notification:hover {
+  color: #1d1d1f !important;
+  background: rgba(0,0,0,.055) !important;
+}
+.topbar .topbar-notification .notification-dot {
+  fill: #fa233b !important;
+  stroke: #fff !important;
+}
+.topbar .topbar-user-menu .topbar-user {
+  color: #424245 !important;
+}
+.topbar .topbar-user-menu .topbar-user:hover,
+.topbar .topbar-user-menu .topbar-user[aria-expanded="true"] {
+  color: #1d1d1f !important;
+  background: rgba(0,0,0,.05) !important;
+}
+.topbar .user-icon {
+  background: #f2f2f7 !important;
+  color: #424245 !important;
+}
+.topbar .user-menu-chevron { stroke: #86868b !important; }
+.topbar .topbar-user-menu .user-menu-dropdown {
+  color: #1d1d1f !important;
+  border: 1px solid rgba(0,0,0,.08) !important;
+  background: rgba(255,255,255,.96) !important;
+  box-shadow: 0 12px 36px rgba(0,0,0,.12) !important;
+}
+.topbar .topbar-user-menu .user-menu-logout { color: #424245 !important; }
+.topbar .topbar-user-menu .user-menu-logout:hover,
+.topbar .topbar-user-menu .user-menu-logout:focus-visible {
+  color: #1d1d1f !important;
+  background: rgba(0,0,0,.045) !important;
+}
+
+/* Sidebar */
+.sidebar.module-sidebar {
+  background: rgba(255,255,255,.96) !important;
+  border-right: 1px solid rgba(0,0,0,.075) !important;
+  box-shadow: 3px 0 18px rgba(0,0,0,.025) !important;
+}
+.module-sidebar .brand { border-bottom-color: rgba(0,0,0,.07) !important; }
+.module-sidebar .brand-logo {
+  filter: none !important;
+  opacity: 1 !important;
+}
+.module-sidebar .module-nav-heading { color: #86868b !important; }
+.module-sidebar .module-nav-item { color: #424245 !important; }
+.module-sidebar .module-nav-icon {
+  background: #f5f5f7 !important;
+  color: #6e6e73 !important;
+}
+.module-sidebar .module-nav-chevron { color: #a1a1a6 !important; }
+.module-sidebar .module-nav-item:hover > .module-nav-link,
+.module-sidebar .module-nav-item:focus-within > .module-nav-link,
+.module-sidebar .ward-module.hover-open > .module-nav-link,
+.module-sidebar .ward-module:hover > .module-nav-link,
+.module-sidebar .ward-module:focus-within > .module-nav-link {
+  color: #1d1d1f !important;
+  background: #f5f5f7 !important;
+}
+.module-sidebar .module-nav-item:hover .module-nav-icon,
+.module-sidebar .ward-module.hover-open > .module-nav-link .module-nav-icon,
+.module-sidebar .ward-module:hover > .module-nav-link .module-nav-icon {
+  color: #1d1d1f !important;
+  background: #ebebed !important;
+}
+.module-sidebar .module-nav-item.active > .module-nav-link,
+.module-sidebar .module-nav-item.active > .module-nav-link:hover,
+.module-sidebar .ward-module.active > .module-nav-link {
+  color: #fa233b !important;
+  background: rgba(250,35,59,.075) !important;
+}
+.module-sidebar .module-nav-item.active .module-nav-icon,
+.module-sidebar .ward-module.active > .module-nav-link .module-nav-icon {
+  color: #fa233b !important;
+  background: rgba(250,35,59,.09) !important;
+}
+.module-sidebar .ward-submenu {
+  border-left-color: rgba(0,0,0,.11) !important;
+  background: rgba(0,0,0,.018) !important;
+}
+.module-sidebar .ward-submenu-link { color: #6e6e73 !important; }
+.module-sidebar .ward-submenu-link:hover,
+.module-sidebar .ward-submenu-link:focus-visible {
+  color: #1d1d1f !important;
+  background: rgba(0,0,0,.045) !important;
+}
+.module-sidebar .ward-submenu-link.active {
+  color: #fa233b !important;
+  background: rgba(250,35,59,.075) !important;
+}
+.module-sidebar .ward-submenu-link.active i {
+  color: #fa233b !important;
+  background: rgba(250,35,59,.09) !important;
+}
+.module-sidebar .ward-submenu-link i {
+  color: #6e6e73 !important;
+  background: #f0f0f2 !important;
+}
+.module-sidebar .ward-submenu-link::after {
+  color: #1d1d1f !important;
+  background: #fff !important;
+  border: 1px solid rgba(0,0,0,.08) !important;
+  box-shadow: 0 8px 24px rgba(0,0,0,.12) !important;
+}
+.module-sidebar .sidebar-foot {
+  border-top-color: rgba(0,0,0,.07) !important;
+  color: #6e6e73 !important;
+}
+.module-sidebar .sidebar-foot small { color: #86868b !important; }
+
+/* Doctor Station action rail */
+.topbar-with-doctor-actions .doctor-station-actions-shell {
+  background: rgba(255,255,255,.92) !important;
+  border-top: 1px solid rgba(0,0,0,.055) !important;
+}
+.topbar-with-doctor-actions .doctor-station-actions {
+  scrollbar-color: rgba(0,0,0,.2) transparent !important;
+}
+.topbar-with-doctor-actions .doctor-action-button {
+  color: #424245 !important;
+  border-color: transparent !important;
+  background: transparent !important;
+}
+.topbar-with-doctor-actions .doctor-action-button:hover,
+.topbar-with-doctor-actions .doctor-action-button:focus-visible {
+  color: #1d1d1f !important;
+  background: rgba(0,0,0,.045) !important;
+}
+.topbar-with-doctor-actions .doctor-action-divider {
+  background: rgba(0,0,0,.12) !important;
+}
+.topbar-with-doctor-actions .doctor-action-count {
+  color: #fa233b !important;
+  background: rgba(250,35,59,.09) !important;
+}
+.topbar-with-doctor-actions .doctor-print-dropdown,
+.topbar-with-doctor-actions .doctor-more-dropdown {
+  color: #1d1d1f !important;
+  background: rgba(255,255,255,.98) !important;
+  border-color: rgba(0,0,0,.08) !important;
+  box-shadow: 0 14px 36px rgba(0,0,0,.14) !important;
+}
+.topbar-with-doctor-actions .doctor-print-group h4,
+.topbar-with-doctor-actions .doctor-print-item,
+.topbar-with-doctor-actions .doctor-more-item { color: #424245 !important; }
+.topbar-with-doctor-actions .doctor-print-item:hover,
+.topbar-with-doctor-actions .doctor-more-item:hover {
+  color: #1d1d1f !important;
+  background: #f5f5f7 !important;
+}
+
+/* Dashboard */
+.his-main-content:has(.dashboard-page) { background: #f5f5f7 !important; }
+.dashboard-page.dashboard-reference-layout {
+  background: #f5f5f7 !important;
+  color: #1d1d1f !important;
+}
+.dashboard-page .dashboard-welcome,
+.dashboard-page .dashboard-metric,
+.dashboard-page .dashboard-panel {
+  color: #1d1d1f !important;
+  background: #fff !important;
+  border: 1px solid rgba(0,0,0,.065) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 2px 12px rgba(0,0,0,.035) !important;
+}
+.dashboard-page .dashboard-welcome {
+  background: linear-gradient(115deg,rgba(250,35,59,.055),transparent 56%),#fff !important;
+}
+.dashboard-page .dashboard-welcome .welcome-image { opacity: .9 !important; }
+.dashboard-page .dashboard-welcome .welcome-image::before {
+  background: linear-gradient(90deg,#fff 0%,rgba(255,255,255,.8) 20%,rgba(255,255,255,.04) 100%) !important;
+}
+.dashboard-page .dashboard-eyebrow { color: #fa233b !important; }
+.dashboard-page .dashboard-welcome h1,
+.dashboard-page .panel-heading h2 { color: #1d1d1f !important; }
+.dashboard-page .dashboard-welcome p,
+.dashboard-page .panel-heading p { color: #6e6e73 !important; }
+.dashboard-page .dashboard-metric:hover {
+  border-color: rgba(250,35,59,.2) !important;
+  background: #fff !important;
+}
+.dashboard-page .metric-icon {
+  border: 1px solid rgba(250,35,59,.1) !important;
+  background: rgba(250,35,59,.065) !important;
+  color: #fa233b !important;
+}
+.dashboard-page .metric-copy span { color: #6e6e73 !important; }
+.dashboard-page .metric-copy strong { color: #1d1d1f !important; }
+.dashboard-page .metric-copy small { color: #86868b !important; }
+.dashboard-page .panel-heading { border-bottom: 1px solid rgba(0,0,0,.065) !important; }
+.dashboard-page .dash-panel-icon { color: #fa233b !important; }
+.dashboard-page .text-action {
+  color: #fa233b !important;
+  background: rgba(250,35,59,.065) !important;
+}
+.dashboard-page .text-action:hover {
+  color: #e51e34 !important;
+  background: rgba(250,35,59,.11) !important;
+}
+.dashboard-page .schedule-date-strip { border-bottom-color: rgba(0,0,0,.065) !important; }
+.dashboard-page .schedule-date-strip div {
+  border: 1px solid rgba(0,0,0,.07) !important;
+  background: #f5f5f7 !important;
+  color: #424245 !important;
+}
+.dashboard-page .schedule-date-strip div.selected {
+  border-color: rgba(250,35,59,.3) !important;
+  background: rgba(250,35,59,.07) !important;
+  color: #fa233b !important;
+}
+.dashboard-page .schedule-date-strip span { color: #86868b !important; }
+.dashboard-page .dashboard-table th {
+  color: #6e6e73 !important;
+  background: #f5f5f7 !important;
+  border-bottom-color: rgba(0,0,0,.075) !important;
+}
+.dashboard-page .dashboard-table td {
+  color: #424245 !important;
+  border-bottom-color: rgba(0,0,0,.055) !important;
+}
+.dashboard-page .dashboard-table td strong { color: #1d1d1f !important; }
+.dashboard-page .dashboard-table td small { color: #86868b !important; }
+.dashboard-page .dashboard-table tbody tr:hover { background: rgba(0,0,0,.018) !important; }
+.dashboard-page .patient-status {
+  border: 1px solid rgba(0,0,0,.07) !important;
+  background: #f5f5f7 !important;
+  color: #424245 !important;
+}
+.dashboard-page .patient-status.blue {
+  border-color: rgba(250,35,59,.16) !important;
+  background: rgba(250,35,59,.07) !important;
+  color: #d91f35 !important;
+}
+.dashboard-page .patient-status.orange {
+  border-color: rgba(191,117,0,.16) !important;
+  background: rgba(255,159,10,.09) !important;
+  color: #9a5a00 !important;
+}
+.dashboard-page .patient-status.green {
+  border-color: rgba(35,140,65,.16) !important;
+  background: rgba(58,170,80,.08) !important;
+  color: #237a3b !important;
+}
+.dashboard-page .row-open {
+  color: #fa233b !important;
+  border: 1px solid rgba(250,35,59,.17) !important;
+  background: rgba(250,35,59,.055) !important;
+}
+.dashboard-page .row-open:hover {
+  color: #e51e34 !important;
+  background: rgba(250,35,59,.1) !important;
+}
+.dashboard-page .status-plain-list div,
+.dashboard-page .daily-work-list div {
+  color: #6e6e73 !important;
+  border-bottom-color: rgba(0,0,0,.055) !important;
+}
+.dashboard-page .status-plain-list strong,
+.dashboard-page .daily-work-list strong { color: #1d1d1f !important; }
+.dashboard-page .status-foot {
+  color: #6e6e73 !important;
+  border-top-color: rgba(0,0,0,.06) !important;
+}
+.dashboard-page .status-foot b { color: #fa233b !important; }
+.dashboard-page .quick-grid button {
+  color: #1d1d1f !important;
+  border: 1px solid rgba(0,0,0,.07) !important;
+  background: #fff !important;
+}
+.dashboard-page .quick-grid button:hover {
+  border-color: rgba(250,35,59,.2) !important;
+  background: #fffafa !important;
+}
+.dashboard-page .quick-grid button span {
+  color: #fa233b !important;
+  border: 1px solid rgba(250,35,59,.1) !important;
+  background: rgba(250,35,59,.06) !important;
+}
+.dashboard-page .latest-row {
+  color: #1d1d1f !important;
+  border-bottom-color: rgba(0,0,0,.055) !important;
+}
+.dashboard-page .latest-row:hover { background: rgba(0,0,0,.018) !important; }
+.dashboard-page .patient-avatar {
+  color: #fff !important;
+  background: linear-gradient(135deg,#fa233b,#ff7b00) !important;
+}
+.dashboard-page .latest-name b { color: #1d1d1f !important; }
+.dashboard-page .latest-name small { color: #86868b !important; }
+.dashboard-page .alert-list > div { border-bottom-color: rgba(0,0,0,.055) !important; }
+.dashboard-page .alert-list > div > span b { color: #1d1d1f !important; }
+.dashboard-page .alert-list > div > span small { color: #86868b !important; }
+.dashboard-page .alert-list i {
+  color: #fa233b !important;
+  border: 1px solid rgba(250,35,59,.1) !important;
+  background: rgba(250,35,59,.06) !important;
+}
+.dashboard-page .alert-list i.orange {
+  color: #9a5a00 !important;
+  border-color: rgba(191,117,0,.15) !important;
+  background: rgba(255,159,10,.09) !important;
+}
+.dashboard-page .alert-list i.green {
+  color: #237a3b !important;
+  border-color: rgba(35,140,65,.15) !important;
+  background: rgba(58,170,80,.08) !important;
+}
+
+/* Bottom status strip */
+.system-status-bar {
+  color: #424245 !important;
+  background: rgba(255,255,255,.94) !important;
+  border-top-color: rgba(0,0,0,.07) !important;
+  box-shadow: 0 -3px 14px rgba(0,0,0,.025) !important;
+}
+.system-status-item,
+.system-status-count { border-right-color: rgba(0,0,0,.075) !important; }
+.system-status-label,
+.system-status-muted { color: #86868b !important; }
+.system-status-item strong,
+.system-status-count strong,
+.system-status-count span { color: #424245 !important; }
+.system-status-count {
+  border: 1px solid rgba(0,0,0,.07) !important;
+  background: #f5f5f7 !important;
+}
+.system-status-queues .system-status-count:nth-child(n) {
+  border-color: rgba(0,0,0,.07) !important;
+  background: #f5f5f7 !important;
+}
+.system-status-queues .system-status-count:nth-child(n) strong,
+.system-status-queues .system-status-count:nth-child(n) span { color: #424245 !important; }
+
+@media (max-width: 620px) {
+  .topbar-mount .topbar { background: rgba(255,255,255,.96) !important; }
+}
+
+
+/* ==========================================================
+   APPLE LIGHT — system-wide page layer
+   Applied after every existing HIS stylesheet and component style.
+   ========================================================== */
+:root {
+  color-scheme: light;
+  --apple-canvas: #f5f5f7;
+  --apple-surface: #ffffff;
+  --apple-surface-soft: #fafafa;
+  --apple-surface-muted: #f2f2f7;
+  --apple-line: rgba(0,0,0,.085);
+  --apple-line-soft: rgba(0,0,0,.055);
+  --apple-ink: #1d1d1f;
+  --apple-secondary: #424245;
+  --apple-muted: #86868b;
+  --apple-accent: #fa233b;
+  --apple-accent-hover: #e51e34;
+  --apple-accent-wash: rgba(250,35,59,.075);
+  --apple-shadow: 0 2px 12px rgba(0,0,0,.035);
+  --apple-shadow-popover: 0 12px 36px rgba(0,0,0,.13);
+}
+html, body, #root {
+  background: var(--apple-canvas) !important;
+  color: var(--apple-ink);
+}
+body, button, input, select, textarea {
+  font-family: "SF Pro Text", "Sarabun", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+}
+::selection {
+  color: #1d1d1f;
+  background: rgba(250,35,59,.18);
+}
+a { color: #d91f35; }
+a:hover { color: #b8192d; }
+
+/* Main page canvases */
+.his-main-content,
+.his-main-content:has(.patient-workspace),
+.his-main-content:has(.assessment-page),
+.his-main-content:has(.patient-documents),
+.his-main-content:has(.health-assessment-workspace),
+.his-main-content:has(.notification-center),
+.his-main-content:has(.nursing-care-page) {
+  background: var(--apple-canvas) !important;
+}
+.dashboard-page,
+.patient-workspace,
+.doctor-station-page,
+.nursing-workspace-page,
+.nursing-care-page,
+.assessment-page,
+.patient-documents,
+.health-assessment-workspace,
+.health-assessment-page,
+.notification-center,
+.workspace-preview-page,
+.workspace-setup-page {
+  color: var(--apple-ink);
+  font-family: "SF Pro Text", "Sarabun", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+.patient-workspace,
+.doctor-station-page,
+.nursing-workspace-page,
+.nursing-care-page,
+.assessment-page,
+.patient-documents,
+.health-assessment-workspace,
+.health-assessment-page {
+  background: var(--apple-canvas) !important;
+}
+
+/* Patient workspace and Doctor Station */
+.patient-workspace .patient-profile,
+.nursing-workspace-page .patient-profile,
+.doctor-station-page .patient-profile,
+.patient-workspace .data-card,
+.patient-workspace .patient-column,
+.patient-workspace .patient-panel,
+.patient-workspace .workspace-panel,
+.nursing-workspace-page .nursing-panel,
+.nursing-workspace-page .nursing-card,
+.nursing-care-page .nursing-care-panel,
+.nursing-care-page .nursing-care-card,
+.doctor-station-page .doctor-panel,
+.doctor-station-page .doctor-card {
+  color: var(--apple-ink) !important;
+  background: var(--apple-surface) !important;
+  border-color: var(--apple-line) !important;
+  box-shadow: var(--apple-shadow) !important;
+}
+.patient-workspace .patient-heading h1,
+.patient-workspace .card-heading h2,
+.patient-workspace .patient-profile h2,
+.nursing-workspace-page h1,
+.nursing-workspace-page h2,
+.nursing-care-page h1,
+.nursing-care-page h2,
+.doctor-station-page h1,
+.doctor-station-page h2 {
+  color: var(--apple-ink) !important;
+}
+.patient-workspace .patient-heading p,
+.patient-workspace .card-heading p,
+.patient-workspace .patient-profile small,
+.nursing-workspace-page .section-description,
+.nursing-care-page .section-description,
+.doctor-station-page .section-description {
+  color: var(--apple-muted) !important;
+}
+.patient-workspace .data-card,
+.nursing-workspace-page .nursing-card,
+.nursing-care-page .nursing-care-card,
+.doctor-station-page .doctor-card {
+  border-radius: 12px !important;
+}
+.patient-workspace .card-heading,
+.nursing-workspace-page .section-heading,
+.nursing-care-page .section-heading,
+.doctor-station-page .section-heading {
+  border-bottom-color: var(--apple-line-soft) !important;
+}
+.patient-workspace .mini-icon,
+.patient-workspace .card-heading .icon,
+.nursing-workspace-page .section-icon,
+.nursing-care-page .section-icon {
+  color: var(--apple-secondary) !important;
+  background: var(--apple-surface-muted) !important;
+  border-color: var(--apple-line-soft) !important;
+}
+.patient-workspace .history-row,
+.patient-workspace .patient-details > div,
+.patient-workspace .patient-admit-summary > div,
+.nursing-workspace-page .patient-details > div,
+.nursing-workspace-page .patient-admit-summary > div {
+  border-color: var(--apple-line-soft) !important;
+}
+.patient-workspace .patient-details dt,
+.patient-workspace .patient-admit-summary span,
+.nursing-workspace-page .patient-details dt,
+.nursing-workspace-page .patient-admit-summary span {
+  color: var(--apple-muted) !important;
+}
+.patient-workspace .patient-details dd,
+.patient-workspace .patient-admit-summary strong,
+.nursing-workspace-page .patient-details dd,
+.nursing-workspace-page .patient-admit-summary strong {
+  color: var(--apple-ink) !important;
+}
+
+/* Health Assessment — preserve scoring and clinical status colors */
+.health-assessment-workspace,
+.health-assessment-page,
+.doctor-station-page:has(.health-assessment-workspace) {
+  color: var(--apple-ink) !important;
+  background: var(--apple-canvas) !important;
+}
+.health-assessment-workspace {
+  --ha-navy: #fa233b;
+  --ha-primary: #fa233b;
+  --ha-primary-dark: #e51e34;
+  --ha-ink: #1d1d1f;
+  --ha-line: #e5e5ea;
+  --ha-paper: #fff;
+  --ha-panel: #fff;
+  --ha-muted: #86868b;
+}
+.health-assessment-workspace .ha-section,
+.health-assessment-workspace .ha-card,
+.health-assessment-workspace .ha-panel,
+.health-assessment-workspace .ha-document,
+.health-assessment-workspace .ha-form-section,
+.health-assessment-workspace .ha-assessment-card,
+.health-assessment-workspace .ha-part-card {
+  color: var(--apple-ink) !important;
+  background: #fff !important;
+  border-color: var(--apple-line) !important;
+  box-shadow: var(--apple-shadow) !important;
+}
+.health-assessment-workspace .ha-section-title,
+.health-assessment-workspace .ha-card-title,
+.health-assessment-workspace .ha-document-title,
+.health-assessment-workspace .ha-part-title {
+  color: var(--apple-ink) !important;
+}
+.health-assessment-workspace .ha-page-tabs button,
+.health-assessment-workspace .ha-tabs button {
+  color: var(--apple-secondary) !important;
+  border-color: transparent !important;
+  background: transparent !important;
+}
+.health-assessment-workspace .ha-page-tabs button.active,
+.health-assessment-workspace .ha-tabs button.active,
+.health-assessment-workspace .ha-page-tabs button[aria-selected="true"],
+.health-assessment-workspace .ha-tabs button[aria-selected="true"] {
+  color: var(--apple-accent) !important;
+  border-color: transparent !important;
+  background: var(--apple-accent-wash) !important;
+}
+.health-assessment-workspace input:not([type="checkbox"]):not([type="radio"]),
+.health-assessment-workspace select,
+.health-assessment-workspace textarea {
+  color: var(--apple-ink);
+  border-color: #d2d2d7;
+  background-color: #fff;
+}
+.health-assessment-workspace input:focus,
+.health-assessment-workspace select:focus,
+.health-assessment-workspace textarea:focus {
+  border-color: rgba(250,35,59,.55) !important;
+  box-shadow: 0 0 0 3px rgba(250,35,59,.09) !important;
+  outline: 0;
+}
+.health-assessment-workspace .ha-field-label,
+.health-assessment-workspace label {
+  color: var(--apple-secondary);
+}
+.health-assessment-workspace .ha-muted,
+.health-assessment-workspace .ha-help,
+.health-assessment-workspace .ha-hint {
+  color: var(--apple-muted) !important;
+}
+
+/* Assessment forms and printed-document style workspaces */
+.assessment-page {
+  color: var(--apple-ink) !important;
+  background: var(--apple-canvas) !important;
+}
+.assessment-page .assessment-list-panel,
+.assessment-page .assessment-workspace,
+.assessment-page .assessment-paper,
+.assessment-page .assessment-toolbar,
+.assessment-page .assessment-form-picker,
+.assessment-page .assessment-confirm-modal {
+  color: var(--apple-ink) !important;
+  background: #fff !important;
+  border-color: var(--apple-line) !important;
+  box-shadow: var(--apple-shadow) !important;
+}
+.assessment-page .assessment-paper {
+  border-radius: 8px !important;
+}
+.assessment-page h1,
+.assessment-page h2,
+.assessment-page h3,
+.assessment-page .assessment-title {
+  color: var(--apple-ink) !important;
+}
+.assessment-page .assessment-table th,
+.assessment-page .assessment-table td {
+  border-color: #d2d2d7 !important;
+}
+.assessment-page .assessment-table th {
+  color: var(--apple-secondary) !important;
+  background: #f5f5f7 !important;
+}
+.assessment-page .assessment-table td { color: var(--apple-ink) !important; }
+.assessment-page .assessment-tabs button {
+  color: var(--apple-secondary) !important;
+  border-color: transparent !important;
+  background: transparent !important;
+}
+.assessment-page .assessment-tabs button.active {
+  color: var(--apple-accent) !important;
+  background: var(--apple-accent-wash) !important;
+  border-color: rgba(250,35,59,.12) !important;
+}
+.assessment-page .assessment-document-scroll { background: var(--apple-canvas) !important; }
+.assessment-page .assessment-list-panel button,
+.assessment-page .assessment-form-option {
+  border-color: var(--apple-line) !important;
+}
+.assessment-page .assessment-form-option:has(input:checked) {
+  border-color: rgba(250,35,59,.35) !important;
+  background: var(--apple-accent-wash) !important;
+}
+
+/* Patient documents */
+.patient-documents {
+  color: var(--apple-ink) !important;
+  background: var(--apple-canvas) !important;
+}
+.patient-documents .documents-gallery-panel,
+.patient-documents .documents-category-panel,
+.patient-documents .documents-preview-panel,
+.patient-documents .documents-toolbar,
+.patient-documents .document-card,
+.patient-documents .document-preview,
+.patient-documents .documents-empty-state {
+  color: var(--apple-ink) !important;
+  background: #fff !important;
+  border-color: var(--apple-line) !important;
+  box-shadow: var(--apple-shadow) !important;
+}
+.patient-documents h1,
+.patient-documents h2,
+.patient-documents h3,
+.patient-documents .document-title {
+  color: var(--apple-ink) !important;
+}
+.patient-documents .document-card:hover,
+.patient-documents .document-card.selected {
+  border-color: rgba(250,35,59,.3) !important;
+  background: #fffafa !important;
+}
+.patient-documents .document-meta,
+.patient-documents .document-subtitle,
+.patient-documents .document-date {
+  color: var(--apple-muted) !important;
+}
+
+/* Notifications (Razor isolated styles) */
+.notification-center {
+  color: var(--apple-ink) !important;
+  background: var(--apple-canvas) !important;
+}
+.notification-heading-copy h1,
+.notification-panel-header h2,
+.notification-section-heading h2 {
+  color: var(--apple-ink) !important;
+}
+.notification-summary-card,
+.notification-panel,
+.notification-alert-card {
+  border-color: var(--apple-line) !important;
+  border-radius: 12px !important;
+  background: #fff !important;
+  box-shadow: var(--apple-shadow) !important;
+}
+.notification-summary-card.is-followup::before { background: var(--apple-accent) !important; }
+.notification-summary-card.is-followup .notification-summary-icon {
+  color: var(--apple-accent) !important;
+  border-color: rgba(250,35,59,.12) !important;
+  background: var(--apple-accent-wash) !important;
+}
+.notification-filterbar,
+.notification-expiry-table thead,
+.notification-expiry-table thead th {
+  color: var(--apple-secondary) !important;
+  background: #f5f5f7 !important;
+  border-color: var(--apple-line) !important;
+}
+.notification-filter-field select,
+.notification-filter-search {
+  color: var(--apple-ink) !important;
+  border-color: #d2d2d7 !important;
+  border-radius: 8px !important;
+  background: #fff !important;
+}
+.notification-filter-field select:focus-visible,
+.notification-filter-search:focus-within {
+  border-color: rgba(250,35,59,.5) !important;
+  box-shadow: 0 0 0 3px rgba(250,35,59,.08) !important;
+}
+.notification-filter-search input { color: var(--apple-ink) !important; }
+.notification-expiry-table th { color: var(--apple-secondary) !important; }
+.notification-expiry-table td { color: var(--apple-ink) !important; }
+.notification-expiry-table th,
+.notification-expiry-table td { border-bottom-color: var(--apple-line-soft) !important; }
+
+/* Drug Allergy dialog and all allergy subcomponents */
+.drug-allergy-dialog,
+.drug-allergy-window {
+  color: var(--apple-ink) !important;
+  border-color: var(--apple-line) !important;
+  border-radius: 14px !important;
+  background: #fff !important;
+  box-shadow: 0 18px 54px rgba(0,0,0,.18) !important;
+}
+.drug-allergy-dialog::backdrop { background: rgba(20,20,24,.38) !important; }
+.drug-allergy-header,
+.drug-allergy-patient,
+.drug-allergy-patient-area {
+  color: var(--apple-ink) !important;
+  border-color: var(--apple-line-soft) !important;
+  background: #fff !important;
+}
+.drug-allergy-header h2,
+.drug-allergy-patient strong,
+.drug-allergy-patient-ward strong {
+  color: var(--apple-ink) !important;
+}
+.drug-allergy-patient span,
+.drug-allergy-patient-ward span,
+.drug-allergy-patient-search > label {
+  color: var(--apple-muted) !important;
+}
+.drug-allergy-patient-profile,
+.allergy-patient-card {
+  border-color: var(--apple-line) !important;
+  border-radius: 10px !important;
+  background: #fff !important;
+}
+.drug-allergy-search-control,
+.drug-allergy-search-results,
+.drug-allergy-search-results button {
+  color: var(--apple-ink) !important;
+  border-color: #d2d2d7 !important;
+  background: #fff !important;
+}
+.drug-allergy-search-control:focus-within {
+  border-color: rgba(250,35,59,.5) !important;
+  box-shadow: 0 0 0 3px rgba(250,35,59,.08) !important;
+}
+.drug-allergy-search-control input { color: var(--apple-ink) !important; }
+.drug-allergy-search-results button:hover { background: #f5f5f7 !important; }
+.drug-allergy-close {
+  border-color: var(--apple-line) !important;
+  border-radius: 9px !important;
+  color: var(--apple-secondary) !important;
+  background: #f5f5f7 !important;
+}
+.drug-allergy-close:hover { color: var(--apple-ink) !important; background: #ebebed !important; }
+
+/* Universal inputs, selects and textareas — consistent across all HIS pages */
+.his-main-content input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+.his-main-content select,
+.his-main-content textarea,
+.drug-allergy-dialog input:not([type="checkbox"]):not([type="radio"]),
+.drug-allergy-dialog select,
+.drug-allergy-dialog textarea {
+  color: var(--apple-ink);
+  border-color: #d2d2d7;
+  border-radius: 8px;
+  background-color: #fff;
+}
+.his-main-content input::placeholder,
+.his-main-content textarea::placeholder,
+.drug-allergy-dialog input::placeholder,
+.drug-allergy-dialog textarea::placeholder {
+  color: #a1a1a6;
+  opacity: 1;
+}
+.his-main-content input:focus,
+.his-main-content select:focus,
+.his-main-content textarea:focus,
+.drug-allergy-dialog input:focus,
+.drug-allergy-dialog select:focus,
+.drug-allergy-dialog textarea:focus {
+  border-color: rgba(250,35,59,.55) !important;
+  box-shadow: 0 0 0 3px rgba(250,35,59,.085) !important;
+  outline: none;
+}
+.his-main-content input:disabled,
+.his-main-content select:disabled,
+.his-main-content textarea:disabled {
+  color: #86868b !important;
+  background: #f5f5f7 !important;
+  cursor: not-allowed;
+}
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: var(--apple-accent);
+}
+
+/* Neutral buttons; preserve danger/success/warning semantics and existing primary colors */
+.his-main-content button,
+.drug-allergy-dialog button,
+.notification-center button {
+  font-family: inherit;
+  transition: background-color .16s ease, border-color .16s ease, color .16s ease, box-shadow .16s ease, transform .16s ease;
+}
+.his-main-content button:not(.btn-primary):not(.primary):not([class*="danger"]):not([class*="success"]):not([class*="warning"]):not([class*="emergency"]):not([class*="level-"]),
+.drug-allergy-dialog button:not(.btn-primary):not(.primary):not([class*="danger"]):not([class*="success"]):not([class*="warning"]) {
+  border-radius: 8px;
+}
+.his-main-content button:focus-visible,
+.drug-allergy-dialog button:focus-visible,
+.notification-center button:focus-visible {
+  outline: 3px solid rgba(250,35,59,.18);
+  outline-offset: 2px;
+}
+
+/* Tables throughout the system */
+.his-main-content table:not(.assessment-table):not(.dashboard-table):not(.notification-expiry-table) {
+  border-color: var(--apple-line) !important;
+}
+.his-main-content table:not(.assessment-table):not(.dashboard-table):not(.notification-expiry-table) thead th {
+  color: var(--apple-secondary);
+  background: #f5f5f7;
+  border-color: var(--apple-line) !important;
+}
+.his-main-content table:not(.assessment-table):not(.dashboard-table):not(.notification-expiry-table) tbody td {
+  color: var(--apple-ink);
+  border-color: var(--apple-line-soft) !important;
+}
+.his-main-content table:not(.assessment-table):not(.dashboard-table):not(.notification-expiry-table) tbody tr:hover {
+  background: rgba(0,0,0,.018);
+}
+
+/* Menus, dropdowns, tooltips and autocomplete layers */
+.his-main-content [role="menu"],
+.his-main-content [role="listbox"],
+.his-main-content .dropdown-menu,
+.his-main-content .autocomplete-list,
+.his-main-content .search-results,
+.his-main-content .popover,
+.drug-allergy-dialog [role="listbox"],
+.drug-allergy-dialog .dropdown-menu {
+  color: var(--apple-ink) !important;
+  border: 1px solid var(--apple-line) !important;
+  border-radius: 10px !important;
+  background: rgba(255,255,255,.98) !important;
+  box-shadow: var(--apple-shadow-popover) !important;
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+}
+.his-main-content [role="menu"] button:hover,
+.his-main-content [role="option"]:hover,
+.his-main-content .dropdown-menu button:hover,
+.his-main-content .autocomplete-list button:hover {
+  background: #f5f5f7 !important;
+}
+
+/* Modals, dialogs, drawers and overlays */
+.his-main-content dialog,
+.his-main-content .modal-content,
+.his-main-content .modal-dialog > div,
+.his-main-content [role="dialog"],
+.his-main-content .workspace-modal,
+.his-main-content .confirm-modal,
+.his-main-content .drawer-panel {
+  color: var(--apple-ink);
+  border-color: var(--apple-line);
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 18px 54px rgba(0,0,0,.16);
+}
+.his-main-content dialog::backdrop,
+.his-main-content .modal-backdrop,
+.his-main-content .overlay-backdrop {
+  background: rgba(20,20,24,.38);
+}
+.his-main-content .modal-header,
+.his-main-content .modal-footer,
+.his-main-content .dialog-header,
+.his-main-content .dialog-footer {
+  border-color: var(--apple-line-soft) !important;
+  background: #fff !important;
+}
+.his-main-content .modal-title,
+.his-main-content [role="dialog"] h1,
+.his-main-content [role="dialog"] h2,
+.his-main-content [role="dialog"] h3 {
+  color: var(--apple-ink) !important;
+}
+
+/* Section separators, tabs and subtle metadata */
+.his-main-content hr,
+.his-main-content .section-divider,
+.his-main-content .form-divider {
+  border-color: var(--apple-line-soft) !important;
+}
+.his-main-content .text-muted,
+.his-main-content .muted,
+.his-main-content .field-hint,
+.his-main-content .form-hint,
+.his-main-content .helper-text {
+  color: var(--apple-muted);
+}
+.his-main-content .nav-tabs,
+.his-main-content .page-tabs,
+.his-main-content .workspace-tabs {
+  border-bottom-color: var(--apple-line) !important;
+}
+.his-main-content .nav-tabs .nav-link,
+.his-main-content .page-tabs button,
+.his-main-content .workspace-tabs button {
+  color: var(--apple-secondary);
+}
+.his-main-content .nav-tabs .nav-link.active,
+.his-main-content .page-tabs button.active,
+.his-main-content .workspace-tabs button.active {
+  color: var(--apple-accent) !important;
+  border-color: transparent transparent var(--apple-accent) !important;
+  background: transparent !important;
+}
+
+/* Loading skeletons should not retain the previous blue/gray theme */
+.page-skeleton,
+.page-skeleton-dashboard,
+.page-skeleton-patient,
+.page-skeleton-content {
+  color: var(--apple-secondary) !important;
+}
+.page-skeleton .skeleton-block,
+.page-skeleton [class*="skeleton"],
+.page-skeleton-dashboard [class*="skeleton"],
+.page-skeleton-patient [class*="skeleton"],
+.page-skeleton-content [class*="skeleton"] {
+  background-color: #e9e9ed !important;
+  background-image: linear-gradient(90deg,#e9e9ed 0%,#f5f5f7 48%,#e9e9ed 100%) !important;
+}
+
+/* Login and setup pages use the same light Apple surfaces; retain branding */
+.auth-app-shell,
+.auth-login-page,
+.login-v2-page,
+.setup-page {
+  color: var(--apple-ink) !important;
+  background: var(--apple-canvas) !important;
+}
+.auth-form-panel,
+.login-v2-form-side,
+.setup-header,
+.setup-section,
+.login-v2-card {
+  color: var(--apple-ink) !important;
+  background: #fff !important;
+  border-color: var(--apple-line) !important;
+}
+.auth-form-content h2,
+.login-v2-form-content h2,
+.setup-heading h1,
+.setup-section-heading h2 {
+  color: var(--apple-ink) !important;
+}
+.auth-input-wrap,
+.login-v2-input,
+.setup-field input,
+.setup-field select {
+  border-color: #d2d2d7 !important;
+  background: #fff !important;
+}
+.auth-input-wrap input,
+.login-v2-input input,
+.setup-field input,
+.setup-field select {
+  color: var(--apple-ink) !important;
+}
+.auth-submit-button,
+.setup-primary-button {
+  border-color: var(--apple-accent) !important;
+  background: var(--apple-accent) !important;
+}
+.auth-submit-button:hover,
+.setup-primary-button:hover {
+  border-color: var(--apple-accent-hover) !important;
+  background: var(--apple-accent-hover) !important;
+}
+
+/* Keep status and clinical severity colors intact. Avoid recoloring:
+   .patient-status.*, .emergency-*, .allergy-level-*, validation and alert states. */
+@media (max-width: 900px) {
+  .notification-center { padding-left: 18px; padding-right: 18px; }
+}
+@media (max-width: 620px) {
+  .his-main-content { background: var(--apple-canvas) !important; }
+  .patient-workspace,
+  .doctor-station-page,
+  .nursing-workspace-page,
+  .nursing-care-page,
+  .assessment-page,
+  .patient-documents,
+  .health-assessment-workspace,
+  .health-assessment-page {
+    border-radius: 0 !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .his-main-content button,
+  .drug-allergy-dialog button,
+  .notification-center button {
+    transition-duration: .01ms !important;
+  }
+}
+
+
+/* APPLE MONOCHROME — replace decorative red accents with black/white.
+   Clinical severity, validation errors and destructive actions keep their semantic colors. */
+:root {
+  --apple-accent: #1d1d1f;
+  --apple-accent-hover: #000000;
+  --apple-accent-wash: rgba(0,0,0,.055);
+}
+a, a:hover { color: #1d1d1f; }
+::selection { color: #fff; background: rgba(0,0,0,.22); }
+
+/* Active navigation, tabs and selected non-clinical controls */
+.health-assessment-workspace {
+  --ha-navy: #1d1d1f;
+  --ha-primary: #1d1d1f;
+  --ha-primary-dark: #000;
+}
+.health-assessment-workspace .ha-page-tabs button.active,
+.health-assessment-workspace .ha-tabs button.active,
+.health-assessment-workspace .ha-page-tabs button[aria-selected="true"],
+.health-assessment-workspace .ha-tabs button[aria-selected="true"],
+.assessment-page .assessment-tabs button.active,
+.his-main-content .nav-tabs .nav-link.active,
+.his-main-content .page-tabs button.active,
+.his-main-content .workspace-tabs button.active {
+  color: #1d1d1f !important;
+  border-color: transparent !important;
+  background: #eeeeef !important;
+}
+.patient-documents .document-card:hover,
+.patient-documents .document-card.selected {
+  border-color: #a1a1a6 !important;
+  background: #fafafa !important;
+}
+.notification-summary-card.is-followup::before { background: #1d1d1f !important; }
+.notification-summary-card.is-followup .notification-summary-icon {
+  color: #1d1d1f !important;
+  border-color: var(--apple-line) !important;
+  background: #f2f2f7 !important;
+}
+
+/* Focus and selection affordances */
+.health-assessment-workspace input:focus,
+.health-assessment-workspace select:focus,
+.health-assessment-workspace textarea:focus,
+.assessment-page input:focus,
+.assessment-page select:focus,
+.assessment-page textarea:focus,
+.his-main-content input:focus,
+.his-main-content select:focus,
+.his-main-content textarea:focus,
+.drug-allergy-dialog input:focus,
+.drug-allergy-dialog select:focus,
+.drug-allergy-dialog textarea:focus {
+  border-color: #8e8e93 !important;
+  box-shadow: 0 0 0 3px rgba(0,0,0,.07) !important;
+}
+.his-main-content button:focus-visible,
+.drug-allergy-dialog button:focus-visible,
+.notification-center button:focus-visible {
+  outline-color: rgba(0,0,0,.2);
+}
+
+/* Primary actions: black surface, white text; hover becomes charcoal */
+.auth-submit-button,
+.setup-primary-button {
+  border-color: #1d1d1f !important;
+  color: #fff !important;
+  background: #1d1d1f !important;
+}
+.auth-submit-button:hover,
+.setup-primary-button:hover {
+  border-color: #000 !important;
+  color: #fff !important;
+  background: #000 !important;
+}
+
+/* Remove decorative red from common HIS primary-action classes only.
+   Explicit danger, allergy severity, emergency and validation styles are excluded. */
+.his-main-content .btn-primary:not([class*="danger"]),
+.his-main-content button.primary:not([class*="danger"]),
+.his-main-content .primary-button:not([class*="danger"]),
+.drug-allergy-dialog .btn-primary:not([class*="danger"]),
+.drug-allergy-dialog button.primary:not([class*="danger"]) {
+  color: #fff;
+  border-color: #1d1d1f;
+  background: #1d1d1f;
+}
+.his-main-content .btn-primary:not([class*="danger"]):hover,
+.his-main-content button.primary:not([class*="danger"]):hover,
+.his-main-content .primary-button:not([class*="danger"]):hover,
+.drug-allergy-dialog .btn-primary:not([class*="danger"]):hover,
+.drug-allergy-dialog button.primary:not([class*="danger"]):hover {
+  color: #fff;
+  border-color: #000;
+  background: #000;
+}
+
+
+
+/* ==========================================================
+   APPLE MONOCHROME — complete system-wide pass
+   Decorative brand color becomes black/white/gray on every page.
+   Clinical severity, validation, emergency and destructive states
+   intentionally retain their semantic colors.
+   ========================================================== */
+:root {
+  color-scheme: light;
+  --apple-canvas: #f5f5f7;
+  --apple-surface: #fff;
+  --apple-surface-soft: #fafafa;
+  --apple-surface-muted: #f2f2f7;
+  --apple-line: rgba(0,0,0,.085);
+  --apple-line-soft: rgba(0,0,0,.055);
+  --apple-ink: #1d1d1f;
+  --apple-secondary: #424245;
+  --apple-muted: #86868b;
+  --apple-accent: #1d1d1f;
+  --apple-accent-hover: #000;
+  --apple-accent-wash: rgba(0,0,0,.055);
+  --ha-navy: #1d1d1f;
+  --ha-primary: #1d1d1f;
+  --ha-primary-dark: #000;
+  --bs-primary: #1d1d1f;
+  --bs-primary-rgb: 29,29,31;
+  --bs-link-color: #1d1d1f;
+  --bs-link-hover-color: #000;
+  --bs-focus-ring-color: rgba(0,0,0,.12);
+}
+html, body, #root {
+  color: var(--apple-ink) !important;
+  background: var(--apple-canvas) !important;
+}
+a, a:hover, a:focus { color: #1d1d1f !important; }
+button, input, select, textarea { accent-color: #1d1d1f; }
+
+/* Shared shell: all states remain monochrome */
+.topbar .topbar-search:focus-within,
+.his-main-content input:focus,
+.his-main-content select:focus,
+.his-main-content textarea:focus,
+.drug-allergy-dialog input:focus,
+.drug-allergy-dialog select:focus,
+.drug-allergy-dialog textarea:focus,
+.notification-filter-field select:focus-visible,
+.notification-filter-search:focus-within {
+  border-color: #8e8e93 !important;
+  box-shadow: 0 0 0 3px rgba(0,0,0,.07) !important;
+}
+.topbar .topbar-search input { caret-color: #1d1d1f !important; }
+.topbar .topbar-notification .notification-dot {
+  fill: #1d1d1f !important;
+  stroke: #fff !important;
+}
+.module-sidebar .module-nav-item.active > .module-nav-link,
+.module-sidebar .module-nav-item.active > .module-nav-link:hover,
+.module-sidebar .ward-module.active > .module-nav-link,
+.module-sidebar .module-nav-item.active .module-nav-icon,
+.module-sidebar .ward-module.active > .module-nav-link .module-nav-icon,
+.module-sidebar .ward-submenu-link.active,
+.module-sidebar .ward-submenu-link.active i {
+  color: #1d1d1f !important;
+  background: #eeeeef !important;
+}
+.topbar-with-doctor-actions .doctor-action-count {
+  color: #1d1d1f !important;
+  background: #eeeeef !important;
+}
+
+/* Dashboard accents, metrics, links and selected dates */
+.dashboard-page .dashboard-eyebrow,
+.dashboard-page .metric-icon,
+.dashboard-page .dash-panel-icon,
+.dashboard-page .text-action,
+.dashboard-page .row-open,
+.dashboard-page .status-foot b,
+.dashboard-page .quick-grid button span,
+.dashboard-page .alert-list i:not(.orange):not(.green) {
+  color: #1d1d1f !important;
+}
+.dashboard-page .dashboard-welcome,
+.dashboard-page .dashboard-welcome:hover {
+  background: #fff !important;
+}
+.dashboard-page .dashboard-welcome .welcome-image::before {
+  background: linear-gradient(90deg,#fff 0%,rgba(255,255,255,.82) 25%,rgba(255,255,255,.05) 100%) !important;
+}
+.dashboard-page .metric-icon,
+.dashboard-page .text-action,
+.dashboard-page .row-open,
+.dashboard-page .quick-grid button span,
+.dashboard-page .alert-list i:not(.orange):not(.green) {
+  border-color: rgba(0,0,0,.09) !important;
+  background: #f2f2f7 !important;
+}
+.dashboard-page .dashboard-metric:hover,
+.dashboard-page .quick-grid button:hover,
+.dashboard-page .document-card:hover {
+  border-color: #c7c7cc !important;
+  background: #fafafa !important;
+}
+.dashboard-page .schedule-date-strip div.selected {
+  color: #1d1d1f !important;
+  border-color: #a1a1a6 !important;
+  background: #eeeeef !important;
+}
+.dashboard-page .patient-avatar {
+  color: #fff !important;
+  background: linear-gradient(135deg,#424245,#86868b) !important;
+}
+
+/* Every page's active tab, selected card and selected option */
+.his-main-content .nav-tabs .nav-link.active,
+.his-main-content .page-tabs button.active,
+.his-main-content .workspace-tabs button.active,
+.health-assessment-workspace .ha-page-tabs button.active,
+.health-assessment-workspace .ha-tabs button.active,
+.health-assessment-workspace .ha-page-tabs button[aria-selected="true"],
+.health-assessment-workspace .ha-tabs button[aria-selected="true"],
+.assessment-page .assessment-tabs button.active {
+  color: #1d1d1f !important;
+  border-color: #c7c7cc !important;
+  background: #eeeeef !important;
+}
+.health-assessment-workspace .ha-page-tabs button,
+.health-assessment-workspace .ha-tabs button,
+.assessment-page .assessment-tabs button {
+  color: #424245 !important;
+}
+.assessment-page .assessment-form-option:has(input:checked),
+.patient-documents .document-card.selected,
+.patient-documents .document-card:hover {
+  color: #1d1d1f !important;
+  border-color: #a1a1a6 !important;
+  background: #fafafa !important;
+}
+
+/* Nursing / Doctor Station: primary actions become black with white labels */
+.his-main-content .btn-primary:not([class*="danger"]):not([class*="emergency"]):not([class*="level-"]),
+.his-main-content button.primary:not([class*="danger"]):not([class*="emergency"]):not([class*="level-"]),
+.his-main-content .primary-button:not([class*="danger"]):not([class*="emergency"]):not([class*="level-"]),
+.his-main-content [class~="btn"][class*="primary"]:not([class*="danger"]):not([class*="emergency"]):not([class*="level-"]),
+.drug-allergy-dialog .btn-primary:not([class*="danger"]),
+.drug-allergy-dialog button.primary:not([class*="danger"]) {
+  color: #fff !important;
+  border-color: #1d1d1f !important;
+  background: #1d1d1f !important;
+}
+.his-main-content .btn-primary:not([class*="danger"]):not([class*="emergency"]):not([class*="level-"]):hover,
+.his-main-content button.primary:not([class*="danger"]):not([class*="emergency"]):not([class*="level-"]):hover,
+.his-main-content .primary-button:not([class*="danger"]):not([class*="emergency"]):not([class*="level-"]):hover,
+.his-main-content [class~="btn"][class*="primary"]:not([class*="danger"]):not([class*="emergency"]):not([class*="level-"]):hover,
+.drug-allergy-dialog .btn-primary:not([class*="danger"]):hover,
+.drug-allergy-dialog button.primary:not([class*="danger"]):hover {
+  color: #fff !important;
+  border-color: #000 !important;
+  background: #000 !important;
+}
+
+/* Notification center, allergy modal and other neutral status UI */
+.notification-summary-card.is-followup::before { background: #1d1d1f !important; }
+.notification-summary-card.is-followup .notification-summary-icon {
+  color: #1d1d1f !important;
+  border-color: var(--apple-line) !important;
+  background: #f2f2f7 !important;
+}
+.drug-allergy-dialog,
+.drug-allergy-window,
+.drug-allergy-header,
+.drug-allergy-patient,
+.drug-allergy-patient-area {
+  color: #1d1d1f !important;
+  background-color: #fff !important;
+}
+.drug-allergy-dialog .btn-primary,
+.drug-allergy-dialog button.primary {
+  color: #fff !important;
+  border-color: #1d1d1f !important;
+  background: #1d1d1f !important;
+}
+.drug-allergy-dialog .btn-primary:hover,
+.drug-allergy-dialog button.primary:hover {
+  color: #fff !important;
+  border-color: #000 !important;
+  background: #000 !important;
+}
+
+/* Remove common decorative brand-color utility classes without touching
+   explicitly named clinical status, danger, success, warning or emergency UI. */
+.his-main-content [class*="text-primary"]:not([class*="danger"]):not([class*="success"]):not([class*="warning"]),
+.his-main-content [class*="link-primary"],
+.his-main-content [class*="border-primary"]:not([class*="danger"]),
+.his-main-content [class*="bg-primary"]:not([class*="danger"]),
+.his-main-content [class*="icon-primary"]:not([class*="danger"]),
+.notification-center [class*="text-primary"],
+.drug-allergy-dialog [class*="text-primary"] {
+  color: #1d1d1f !important;
+  border-color: #c7c7cc !important;
+}
+.his-main-content [class*="bg-primary"]:not([class*="danger"]),
+.his-main-content [class*="icon-primary"]:not([class*="danger"]) {
+  background-color: #eeeeef !important;
+}
+
+/* Common badges and pills are neutral unless their class communicates risk */
+.his-main-content .badge:not(.bg-danger):not(.bg-success):not(.bg-warning):not([class*="emergency"]):not([class*="severity"]),
+.his-main-content .chip:not([class*="danger"]):not([class*="success"]):not([class*="warning"]),
+.his-main-content .tag:not([class*="danger"]):not([class*="success"]):not([class*="warning"]) {
+  color: #424245 !important;
+  border-color: #e5e5ea !important;
+  background: #f2f2f7 !important;
+}
+
+/* Keep clinical color meaning intact */
+.patient-status.orange, .patient-status.green,
+[class*="emergency-"], [class*="level-"],
+[class*="allergy-level-"], [class*="severity-"],
+[class*="validation-error"], [class*="field-error"],
+[class*="text-danger"], .text-danger,
+.bg-danger, .btn-danger, [role="alert"] {
+  /* Semantic colors intentionally inherited from the HIS components. */
+}
+
+/* ==========================================================
+   AUTH PAGES — APPLE MONOCHROME FINISH
+   Login and workspace selection share the same white/black system.
+   ========================================================== */
+.login-v2-page,
+.setup-page {
+  min-height: 100vh;
+  color: #1d1d1f !important;
+  background: #f5f5f7 !important;
+  font-family: "SF Pro Text", "Sarabun", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif !important;
+}
+.login-v2-page {
+  padding: clamp(16px, 3vw, 34px) !important;
+  background: radial-gradient(ellipse at 50% 0%, #fff 0%, #f5f5f7 68%) !important;
+}
+.login-v2-card {
+  width: min(1080px, 100%) !important;
+  min-height: min(680px, calc(100vh - 68px)) !important;
+  border: 1px solid #e5e5ea !important;
+  border-radius: 14px !important;
+  background: #fff !important;
+  box-shadow: 0 18px 54px rgba(0,0,0,.07) !important;
+}
+.login-v2-brand {
+  color: #1d1d1f !important;
+  background: linear-gradient(155deg,#fff 0%,#f5f5f7 100%) !important;
+  border-right: 1px solid #e5e5ea !important;
+}
+.login-v2-brand::before {
+  display: block !important;
+  border-color: rgba(0,0,0,.08) !important;
+  box-shadow: 0 0 0 38px rgba(0,0,0,.018), 0 0 0 78px rgba(0,0,0,.012) !important;
+}
+.login-v2-brand-head img {
+  filter: none !important;
+}
+.login-v2-brand-head > span {
+  background: #d2d2d7 !important;
+}
+.login-v2-brand-head b,
+.login-v2-brand-copy h1 {
+  color: #1d1d1f !important;
+}
+.login-v2-brand-head small,
+.login-v2-brand-copy p,
+.login-v2-brand-foot {
+  color: #6e6e73 !important;
+}
+.login-v2-brand-foot {
+  border-top-color: #e5e5ea !important;
+}
+.login-v2-form-side {
+  color: #1d1d1f !important;
+  background: #fff !important;
+}
+.login-v2-form-content h2 {
+  color: #1d1d1f !important;
+}
+.login-v2-fields > label {
+  color: #424245 !important;
+}
+.login-v2-fields em {
+  color: #b42318 !important;
+}
+.login-v2-input {
+  min-height: 48px !important;
+  border: 1px solid #d2d2d7 !important;
+  border-radius: 8px !important;
+  background: #fff !important;
+  box-shadow: none !important;
+}
+.login-v2-input:focus-within {
+  border-color: #6e6e73 !important;
+  box-shadow: 0 0 0 3px rgba(0,0,0,.07) !important;
+}
+.login-v2-input input {
+  color: #1d1d1f !important;
+  caret-color: #1d1d1f !important;
+}
+.login-v2-input input::placeholder {
+  color: #a1a1a6 !important;
+}
+.login-v2-submit {
+  min-height: 48px !important;
+  color: #fff !important;
+  border: 1px solid #1d1d1f !important;
+  border-radius: 8px !important;
+  background: #1d1d1f !important;
+}
+.login-v2-submit:hover,
+.login-v2-submit:focus-visible {
+  color: #fff !important;
+  border-color: #000 !important;
+  background: #000 !important;
+}
+.login-v2-divider {
+  color: #86868b !important;
+}
+.login-v2-divider span {
+  background: #e5e5ea !important;
+}
+.login-v2-providers button {
+  border: 1px solid #e5e5ea !important;
+  border-radius: 8px !important;
+  color: #1d1d1f !important;
+  background: #fff !important;
+}
+.login-v2-providers button:hover {
+  border-color: #a1a1a6 !important;
+  background: #f5f5f7 !important;
+}
+.login-v2-providers strong {
+  color: #1d1d1f !important;
+}
+.login-v2-providers small,
+.login-v2-footer {
+  color: #86868b !important;
+}
+.login-v2-mobile-brand span {
+  color: #6e6e73 !important;
+  border-left-color: #d2d2d7 !important;
+}
+
+/* Workspace / unit selection */
+.setup-page {
+  background: #f5f5f7 !important;
+}
+.setup-header {
+  min-height: 72px !important;
+  padding: 0 clamp(20px, 4vw, 56px) !important;
+  color: #1d1d1f !important;
+  border-bottom: 1px solid #e5e5ea !important;
+  background: rgba(255,255,255,.92) !important;
+  box-shadow: 0 1px 8px rgba(0,0,0,.025) !important;
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+}
+.setup-brand {
+  color: #1d1d1f !important;
+}
+.setup-brand img {
+  filter: none !important;
+}
+.setup-brand > span {
+  background: #d2d2d7 !important;
+}
+.setup-brand b {
+  color: #1d1d1f !important;
+}
+.setup-brand small {
+  color: #86868b !important;
+}
+.setup-user {
+  color: #424245 !important;
+}
+.setup-user-avatar {
+  color: #424245 !important;
+  border: 1px solid #e5e5ea !important;
+  background: #f5f5f7 !important;
+}
+.setup-user small {
+  color: #86868b !important;
+}
+.setup-main {
+  width: min(100% - 48px, 920px) !important;
+  padding-top: clamp(32px, 5vh, 54px) !important;
+  padding-bottom: 48px !important;
+}
+.setup-heading {
+  margin-bottom: 26px !important;
+}
+.setup-heading h1 {
+  color: #1d1d1f !important;
+  font-size: clamp(24px, 3vw, 30px) !important;
+  font-weight: 650 !important;
+  letter-spacing: -.025em !important;
+}
+.setup-section {
+  padding: clamp(20px, 3vw, 30px) !important;
+  border: 1px solid #e5e5ea !important;
+  border-radius: 12px !important;
+  background: #fff !important;
+  box-shadow: 0 2px 12px rgba(0,0,0,.025) !important;
+}
+.setup-section-heading {
+  margin-bottom: 22px !important;
+  padding-bottom: 15px !important;
+  border-bottom: 1px solid #f0f0f2 !important;
+}
+.setup-section-heading h2 {
+  color: #1d1d1f !important;
+  font-size: 16px !important;
+  font-weight: 650 !important;
+}
+.setup-field > span,
+.setup-room-heading > span {
+  color: #424245 !important;
+}
+.setup-field em {
+  color: #b42318 !important;
+}
+.setup-field input,
+.setup-field select,
+.setup-room-field select {
+  min-height: 44px !important;
+  color: #1d1d1f !important;
+  border: 1px solid #d2d2d7 !important;
+  border-radius: 8px !important;
+  background-color: #fff !important;
+  box-shadow: none !important;
+}
+.setup-field input:focus,
+.setup-field select:focus,
+.setup-room-field select:focus {
+  border-color: #6e6e73 !important;
+  outline: none !important;
+  box-shadow: 0 0 0 3px rgba(0,0,0,.07) !important;
+}
+.setup-field select:disabled {
+  color: #a1a1a6 !important;
+  background: #f5f5f7 !important;
+}
+.setup-room-enable,
+.setup-default-check {
+  color: #6e6e73 !important;
+}
+.setup-room-enable input,
+.setup-default-check input {
+  accent-color: #1d1d1f !important;
+}
+.setup-actions {
+  margin-top: 24px !important;
+}
+.setup-secondary-button {
+  min-height: 44px !important;
+  color: #424245 !important;
+  border: 1px solid #d2d2d7 !important;
+  border-radius: 8px !important;
+  background: #fff !important;
+}
+.setup-secondary-button:hover {
+  color: #1d1d1f !important;
+  border-color: #a1a1a6 !important;
+  background: #f5f5f7 !important;
+}
+.setup-primary-button {
+  min-height: 44px !important;
+  color: #fff !important;
+  border: 1px solid #1d1d1f !important;
+  border-radius: 8px !important;
+  background: #1d1d1f !important;
+}
+.setup-primary-button:hover {
+  color: #fff !important;
+  border-color: #000 !important;
+  background: #000 !important;
+}
+.setup-primary-button svg {
+  stroke: currentColor !important;
+}
+.setup-footer {
+  color: #86868b !important;
+  border-top-color: #e5e5ea !important;
+}
+.login-v2-page button:focus-visible,
+.setup-page button:focus-visible,
+.setup-page a:focus-visible {
+  outline: 3px solid rgba(0,0,0,.16) !important;
+  outline-offset: 2px !important;
+}
+
+@media (max-width: 680px) {
+  .login-v2-page {
+    padding: 0 !important;
+    background: #fff !important;
+  }
+  .login-v2-card {
+    min-height: 100vh !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+  .login-v2-form-side {
+    padding: 24px clamp(20px, 6vw, 30px) !important;
+  }
+  .login-v2-mobile-brand {
+    margin-bottom: 30px !important;
+  }
+  .setup-header {
+    min-height: 62px !important;
+    padding: 0 16px !important;
+  }
+  .setup-main {
+    width: calc(100% - 28px) !important;
+    padding-top: 26px !important;
+  }
+  .setup-section {
+    padding: 18px !important;
+  }
+  .setup-actions {
+    align-items: stretch !important;
+    flex-direction: column !important;
+  }
+  .setup-actions > div {
+    width: 100% !important;
+  }
+  .setup-actions > div button {
+    flex: 1 1 0 !important;
+  }
+}
+
+/* ==========================================================
+   APPLE MONOCHROME — Patient Documents
+   Scoped to the patient documents page; keeps document data and
+   interactions unchanged.
+   ========================================================== */
+.documents-page {
+  background: #f5f5f7 !important;
+  color: #1d1d1f !important;
+}
+.documents-page .patient-documents {
+  grid-template-columns: 218px minmax(0, 1fr) !important;
+  align-items: stretch !important;
+  gap: 16px !important;
+  min-height: calc(100vh - 132px) !important;
+  padding: 18px 20px 48px !important;
+  background: #f5f5f7 !important;
+  color: #1d1d1f !important;
+}
+.documents-page .documents-category-panel {
+  position: sticky !important;
+  top: 154px !important;
+  align-self: start !important;
+  padding: 10px !important;
+  border: 1px solid rgba(0,0,0,.055) !important;
+  border-radius: 12px !important;
+  background: rgba(255,255,255,.82) !important;
+  box-shadow: 0 1px 4px rgba(0,0,0,.025) !important;
+}
+.documents-page .documents-category-heading {
+  justify-content: flex-start !important;
+  height: auto !important;
+  margin: 0 0 8px !important;
+  padding: 8px 9px !important;
+  border: 0 !important;
+  border-radius: 7px !important;
+  background: transparent !important;
+  color: #86868b !important;
+  text-align: left !important;
+  font-size: 11px !important;
+  font-weight: 650 !important;
+  letter-spacing: .025em !important;
+}
+.documents-page .documents-category-list {
+  gap: 2px !important;
+}
+.documents-page .documents-category-list button {
+  min-height: 34px !important;
+  padding: 6px 9px !important;
+  border: 0 !important;
+  border-radius: 7px !important;
+  background: transparent !important;
+  color: #424245 !important;
+  font-size: 12px !important;
+  font-weight: 450 !important;
+  transition: background .16s ease, color .16s ease !important;
+}
+.documents-page .documents-category-list button:hover {
+  background: #f2f2f5 !important;
+  color: #1d1d1f !important;
+}
+.documents-page .documents-category-list button.active {
+  background: #e8e8ed !important;
+  color: #1d1d1f !important;
+  font-weight: 650 !important;
+}
+.documents-page .documents-category-list button b,
+.documents-page .documents-category-list button.active b {
+  flex: 0 0 24px !important;
+  color: #86868b !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+}
+.documents-page .documents-category-list button.active b {
+  color: #424245 !important;
+}
+.documents-page .documents-gallery-panel {
+  min-height: 560px !important;
+  padding: 20px 22px !important;
+  border: 1px solid rgba(0,0,0,.055) !important;
+  border-radius: 12px !important;
+  background: #fff !important;
+  box-shadow: 0 1px 4px rgba(0,0,0,.025) !important;
+}
+.documents-page .documents-gallery-toolbar {
+  min-height: 42px !important;
+  margin: 0 0 18px !important;
+  padding: 0 0 14px !important;
+  border-bottom: 1px solid #ededf0 !important;
+}
+.documents-page .documents-gallery-toolbar h1 {
+  color: #1d1d1f !important;
+  font-size: 20px !important;
+  font-weight: 650 !important;
+  letter-spacing: -.025em !important;
+}
+.documents-page .documents-gallery-toolbar h1 span {
+  display: inline !important;
+  margin-left: 5px !important;
+  color: #86868b !important;
+  font-size: 12px !important;
+  font-weight: 450 !important;
+  letter-spacing: 0 !important;
+}
+.documents-page .documents-gallery-actions {
+  gap: 8px !important;
+}
+.documents-page .documents-date-filter select,
+.documents-page .documents-search input {
+  height: 36px !important;
+  border: 1px solid #e5e5ea !important;
+  border-radius: 8px !important;
+  background: #f5f5f7 !important;
+  color: #1d1d1f !important;
+  font: 12px "Sarabun", sans-serif !important;
+  box-shadow: none !important;
+  transition: border-color .16s ease, background .16s ease, box-shadow .16s ease !important;
+}
+.documents-page .documents-date-filter select {
+  width: 210px !important;
+  padding: 0 11px !important;
+}
+.documents-page .documents-search input {
+  width: 190px !important;
+  padding: 0 11px !important;
+}
+.documents-page .documents-date-filter select:focus,
+.documents-page .documents-search input:focus {
+  border-color: #a1a1a6 !important;
+  background: #fff !important;
+  box-shadow: 0 0 0 3px rgba(0,0,0,.055) !important;
+  outline: 0 !important;
+}
+.documents-page .documents-gallery {
+  grid-template-columns: repeat(auto-fill, minmax(150px, 168px)) !important;
+  justify-content: start !important;
+  align-content: start !important;
+  gap: 16px !important;
+}
+.documents-page .document-item {
+  min-height: 218px !important;
+  padding: 8px !important;
+  border: 1px solid #e5e5ea !important;
+  border-radius: 10px !important;
+  background: #fff !important;
+  color: #1d1d1f !important;
+  box-shadow: 0 1px 3px rgba(0,0,0,.025) !important;
+  transition: border-color .16s ease, box-shadow .16s ease, transform .16s ease !important;
+}
+.documents-page .document-item:hover {
+  border-color: #c7c7cc !important;
+  background: #fff !important;
+  box-shadow: 0 5px 16px rgba(0,0,0,.065) !important;
+  transform: translateY(-2px) !important;
+}
+.documents-page .document-item.selected {
+  border-color: #1d1d1f !important;
+  background: #fff !important;
+  box-shadow: 0 0 0 1px #1d1d1f !important;
+  transform: none !important;
+}
+.documents-page .document-type-consent,
+.documents-page .document-type-report,
+.documents-page .document-type-result,
+.documents-page .document-type-patient {
+  border-top: 1px solid #e5e5ea !important;
+}
+.documents-page .document-preview {
+  height: 142px !important;
+  margin: 0 0 10px !important;
+  border: 1px solid #ededf0 !important;
+  border-radius: 6px !important;
+  background: #f5f5f7 !important;
+  overflow: hidden !important;
+}
+.documents-page .preview-paper {
+  width: 78% !important;
+  height: calc(100% - 14px) !important;
+  padding: 10px 9px !important;
+  gap: 6px !important;
+  border: 1px solid #e5e5ea !important;
+  border-radius: 2px !important;
+  background: #fff !important;
+  box-shadow: 0 2px 5px rgba(0,0,0,.07) !important;
+}
+.documents-page .preview-paper strong,
+.documents-page .document-type-consent .preview-paper strong,
+.documents-page .document-type-report .preview-paper strong,
+.documents-page .document-type-result .preview-paper strong {
+  color: #424245 !important;
+  font-size: 9px !important;
+  font-weight: 650 !important;
+}
+.documents-page .preview-line {
+  height: 3px !important;
+  flex-basis: 3px !important;
+  background: #d8d8dc !important;
+}
+.documents-page .preview-signature {
+  background: #86868b !important;
+}
+.documents-page .preview-highlight,
+.documents-page .preview-result-block {
+  background: #e8e8ed !important;
+}
+.documents-page .document-item-title {
+  margin-top: auto !important;
+  color: #1d1d1f !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  line-height: 1.4 !important;
+}
+.documents-page .document-item-date {
+  margin-top: 3px !important;
+  color: #86868b !important;
+  font-size: 10px !important;
+}
+.documents-page .documents-empty {
+  min-height: 260px !important;
+  color: #86868b !important;
+  font-size: 13px !important;
+}
+.documents-page .documents-skeleton .documents-category-panel,
+.documents-page .documents-skeleton .documents-gallery-panel {
+  border-color: #e5e5ea !important;
+  border-radius: 12px !important;
+}
+.documents-page .documents-skeleton .documents-category-heading,
+.documents-page .documents-skeleton i,
+.documents-page .documents-skeleton .skeleton-category-row b {
+  border-radius: 5px !important;
+}
+@media (max-width: 1250px) {
+  .documents-page .patient-documents {
+    grid-template-columns: 205px minmax(0,1fr) !important;
+    gap: 12px !important;
+    padding: 14px !important;
+  }
+  .documents-page .documents-gallery {
+    grid-template-columns: repeat(auto-fill, minmax(140px, 160px)) !important;
+    gap: 12px !important;
+  }
+}
+@media (max-width: 900px) {
+  .documents-page .patient-documents {
+    grid-template-columns: 185px minmax(0,1fr) !important;
+    gap: 10px !important;
+    padding: 10px !important;
+  }
+  .documents-page .documents-gallery-panel {
+    padding: 16px !important;
+  }
+  .documents-page .documents-gallery-toolbar {
+    align-items: flex-start !important;
+    flex-direction: column !important;
+  }
+  .documents-page .documents-gallery-actions {
+    width: 100% !important;
+  }
+  .documents-page .documents-date-filter select,
+  .documents-page .documents-search input {
+    width: 100% !important;
+  }
+}
+@media (max-width: 620px) {
+  .documents-page .patient-documents {
+    grid-template-columns: minmax(0,1fr) !important;
+    gap: 10px !important;
+    padding: 8px !important;
+  }
+  .documents-page .documents-category-panel {
+    position: static !important;
+    padding: 8px !important;
+  }
+  .documents-page .documents-category-list {
+    grid-template-columns: repeat(2,minmax(0,1fr)) !important;
+    gap: 2px !important;
+  }
+  .documents-page .documents-gallery-panel {
+    min-height: 0 !important;
+    padding: 13px !important;
+  }
+  .documents-page .documents-gallery-toolbar {
+    gap: 12px !important;
+  }
+  .documents-page .documents-gallery-actions {
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+  .documents-page .documents-date-filter,
+  .documents-page .documents-search {
+    width: 100% !important;
+  }
+  .documents-page .documents-gallery {
+    grid-template-columns: repeat(2,minmax(0,1fr)) !important;
+    gap: 10px !important;
+  }
+  .documents-page .document-item {
+    min-height: 192px !important;
+  }
+  .documents-page .document-preview {
+    height: 118px !important;
+  }
+}
+
+
+/* ==========================================================
+   APPLE MONOCHROME — Health Assessment
+   Visual-only overrides. Assessment fields, scores and handlers stay unchanged.
+   ========================================================== */
+.health-assessment-workspace {
+  --ha-navy: #1d1d1f !important;
+  --ha-text: #1d1d1f !important;
+  --ha-line: #e5e5ea !important;
+  --ha-line-soft: #ededf0 !important;
+  --ha-head: #f5f5f7 !important;
+  --ha-focus: #86868b !important;
+  --ha-note: #fafafa !important;
+  color: #1d1d1f !important;
+  background: #f5f5f7 !important;
+  font-family: "Sarabun", -apple-system, BlinkMacSystemFont, sans-serif !important;
+}
+.health-assessment-workspace .health-assessment-panel {
+  gap: 14px !important;
+}
+.health-assessment-workspace .ha-page-tabs,
+.health-assessment-workspace .ha-tabs {
+  gap: 22px !important;
+  border-bottom: 1px solid #e5e5ea !important;
+  background: transparent !important;
+}
+.health-assessment-workspace .ha-page-tabs button,
+.health-assessment-workspace .ha-tabs button {
+  color: #6e6e73 !important;
+  font-weight: 500 !important;
+}
+.health-assessment-workspace .ha-page-tabs button:hover,
+.health-assessment-workspace .ha-tabs button:hover {
+  color: #1d1d1f !important;
+}
+.health-assessment-workspace .ha-page-tabs button.active,
+.health-assessment-workspace .ha-tabs button.active,
+.health-assessment-workspace .ha-page-tabs button.active:hover,
+.health-assessment-workspace .ha-tabs button.active:hover {
+  color: #1d1d1f !important;
+  font-weight: 650 !important;
+}
+.health-assessment-workspace .ha-page-tabs button.active::after,
+.health-assessment-workspace .ha-tabs button.active::after {
+  height: 2px !important;
+  background: #1d1d1f !important;
+}
+.health-assessment-workspace .ha-document-area,
+.health-assessment-workspace .ha-pain-section,
+.health-assessment-workspace .ha-score-list,
+.health-assessment-workspace .ha-assessment-sheet,
+.health-assessment-workspace .ha-fall-toolbar,
+.health-assessment-workspace .ha-record-header,
+.health-assessment-workspace .ha-fall-table-wrap,
+.health-assessment-workspace .ha-fall-interpretation {
+  border: 1px solid #e5e5ea !important;
+  border-radius: 9px !important;
+  background: #fff !important;
+  box-shadow: 0 1px 3px rgba(0,0,0,.025) !important;
+}
+.health-assessment-workspace .ha-document-toolbar,
+.health-assessment-workspace .ha-pain-heading,
+.health-assessment-workspace .ha-record-history th,
+.health-assessment-workspace .ha-fall-table thead th,
+.health-assessment-workspace .ha-fall-table tfoot th,
+.health-assessment-workspace .ha-fall-interpretation > strong {
+  background: #f5f5f7 !important;
+  border-color: #e5e5ea !important;
+  color: #1d1d1f !important;
+}
+.health-assessment-workspace .ha-document-toolbar > strong {
+  background: #1d1d1f !important;
+  color: #fff !important;
+  border: 0 !important;
+}
+.health-assessment-workspace .ha-document-toolbar input,
+.health-assessment-workspace .ha-field input:not([type="radio"]):not([type="checkbox"]),
+.health-assessment-workspace .ha-field select,
+.health-assessment-workspace .ha-field textarea,
+.health-assessment-workspace .ha-pain-fields input,
+.health-assessment-workspace .ha-pain-fields select,
+.health-assessment-workspace .ha-record-fields input,
+.health-assessment-workspace .ha-record-fields textarea,
+.health-assessment-workspace .ha-fall-input input,
+.health-assessment-workspace .ha-part2-row input:not([type="radio"]):not([type="checkbox"]),
+.health-assessment-workspace .ha-part2-choice-field > input,
+.health-assessment-workspace .ha-part3-layout input:not([type="radio"]):not([type="checkbox"]),
+.health-assessment-workspace .ha-part3-note,
+.health-assessment-workspace .ha-part3-detail,
+.health-assessment-workspace .ha-gcs-input {
+  border: 1px solid #e5e5ea !important;
+  border-radius: 7px !important;
+  background: #fff !important;
+  color: #1d1d1f !important;
+  box-shadow: none !important;
+}
+.health-assessment-workspace :is(input,select,textarea):focus {
+  outline: 0 !important;
+  border-color: #a1a1a6 !important;
+  box-shadow: 0 0 0 3px rgba(0,0,0,.055) !important;
+}
+.health-assessment-workspace :is(input,select,textarea)::placeholder {
+  color: #86868b !important;
+  opacity: 1 !important;
+}
+.health-assessment-workspace .ha-document-list {
+  background: #fafafa !important;
+  border-right-color: #ededf0 !important;
+}
+.health-assessment-workspace .ha-document-item,
+.health-assessment-workspace .ha-pain-entry,
+.health-assessment-workspace .ha-field + .ha-field,
+.health-assessment-workspace .ha-part2-row,
+.health-assessment-workspace .ha-part3-row {
+  border-color: #ededf0 !important;
+}
+.health-assessment-workspace .ha-document-item:hover,
+.health-assessment-workspace .ha-score-list button:hover {
+  background: #f5f5f7 !important;
+}
+.health-assessment-workspace .ha-document-item.selected,
+.health-assessment-workspace .ha-pain-entry.selected {
+  background: #f0f0f2 !important;
+  border-color: #d1d1d6 !important;
+  box-shadow: none !important;
+}
+.health-assessment-workspace .ha-document-item.selected input,
+.health-assessment-workspace .ha-pain-entry.selected {
+  color: #1d1d1f !important;
+  font-weight: 650 !important;
+}
+.health-assessment-workspace .ha-document-content > textarea {
+  background: #fff !important;
+  color: #1d1d1f !important;
+}
+.health-assessment-workspace .ha-score-list button {
+  background: #fff !important;
+  color: #424245 !important;
+  border-color: #ededf0 !important;
+}
+.health-assessment-workspace .ha-icon-tools button,
+.health-assessment-workspace .ha-pain-tools button,
+.health-assessment-workspace .ha-fall-toolbar-actions button {
+  border: 1px solid transparent !important;
+  border-radius: 7px !important;
+  background: transparent !important;
+  color: #424245 !important;
+}
+.health-assessment-workspace .ha-icon-tools button:hover,
+.health-assessment-workspace .ha-pain-tools button:hover,
+.health-assessment-workspace .ha-fall-toolbar-actions button:hover {
+  background: #f0f0f2 !important;
+  border-color: #e5e5ea !important;
+  color: #1d1d1f !important;
+}
+.health-assessment-workspace .ha-icon-tools button.ha-document-delete,
+.health-assessment-workspace .ha-icon-tools button.ha-document-delete:hover {
+  background: transparent !important;
+  border: 0 !important;
+  color: #1d1d1f !important;
+}
+.health-assessment-workspace .ha-icon-tools button.ha-document-delete > svg.ha-document-trash-icon {
+  stroke: #1d1d1f !important;
+}
+.health-assessment-workspace .ha-pain-delete,
+.health-assessment-workspace .ha-pain-delete:hover {
+  background: #dc3545 !important;
+  border-color: #dc3545 !important;
+  border-radius: 7px !important;
+}
+.health-assessment-workspace .ha-pain-title strong {
+  color: #1d1d1f !important;
+}
+.health-assessment-workspace .ha-pain-labels {
+  color: #6e6e73 !important;
+  border-bottom-color: #ededf0 !important;
+}
+.health-assessment-workspace .ha-assessment-sheet {
+  padding: 14px !important;
+}
+.health-assessment-workspace .ha-assessment-group,
+.health-assessment-workspace .ha-part2-group,
+.health-assessment-workspace .ha-part3-group,
+.health-assessment-workspace .ha-part3-side-group,
+.health-assessment-workspace .ha-cognition-box {
+  border: 1px solid #e5e5ea !important;
+  border-radius: 8px !important;
+  background: #fff !important;
+  box-shadow: none !important;
+}
+.health-assessment-workspace .ha-assessment-group h3,
+.health-assessment-workspace .ha-cognition-group h3,
+.health-assessment-workspace .ha-part2-group h3,
+.health-assessment-workspace .ha-part3-group h3,
+.health-assessment-workspace .ha-part3-side-group h3 {
+  padding: 9px 12px !important;
+  border: 0 !important;
+  border-bottom: 1px solid #ededf0 !important;
+  border-radius: 8px 8px 0 0 !important;
+  background: #f5f5f7 !important;
+  color: #1d1d1f !important;
+  font-size: 12px !important;
+  font-weight: 650 !important;
+}
+.health-assessment-workspace .ha-field,
+.health-assessment-workspace .ha-part2-row,
+.health-assessment-workspace .ha-part3-row {
+  color: #1d1d1f !important;
+}
+.health-assessment-workspace .ha-field > label:first-child,
+.health-assessment-workspace .ha-part2-row > label:first-child,
+.health-assessment-workspace .ha-part3-row > label:first-child {
+  color: #424245 !important;
+  font-weight: 550 !important;
+}
+.health-assessment-workspace .ha-options label,
+.health-assessment-workspace .ha-part2-inline,
+.health-assessment-workspace .ha-part2-choice-field,
+.health-assessment-workspace .ha-part2-checks > label {
+  color: #424245 !important;
+}
+.health-assessment-workspace .ha-options input,
+.health-assessment-workspace .ha-check-row input,
+.health-assessment-workspace .ha-part2-row input[type="radio"],
+.health-assessment-workspace .ha-part2-row input[type="checkbox"],
+.health-assessment-workspace .ha-part3-layout input[type="radio"],
+.health-assessment-workspace .ha-part3-layout input[type="checkbox"] {
+  accent-color: #1d1d1f !important;
+}
+.health-assessment-workspace .ha-fall-table th,
+.health-assessment-workspace .ha-fall-table td,
+.health-assessment-workspace .ha-fall-interpretation th,
+.health-assessment-workspace .ha-fall-interpretation td {
+  border-color: #e5e5ea !important;
+}
+.health-assessment-workspace .ha-fall-table tbody tr:nth-child(even),
+.health-assessment-workspace .ha-fall-table tbody tr:hover {
+  background: #fafafa !important;
+}
+.health-assessment-workspace .ha-fall-score-cell,
+.health-assessment-workspace .ha-fall-score-options label,
+.health-assessment-workspace .ha-fall-muscle-option .ha-fall-muscle-score {
+  border: 1px solid #d8d8dc !important;
+  border-radius: 6px !important;
+  background: #fff !important;
+  color: #1d1d1f !important;
+  box-shadow: none !important;
+}
+.health-assessment-workspace .ha-fall-score-cell.selected,
+.health-assessment-workspace .ha-fall-score-options label.selected,
+.health-assessment-workspace .ha-fall-muscle-option .ha-fall-muscle-score.selected,
+.health-assessment-workspace .ha-fall-score-cell.selected *,
+.health-assessment-workspace .ha-fall-score-options label.selected *,
+.health-assessment-workspace .ha-fall-muscle-option .ha-fall-muscle-score.selected * {
+  border-color: #1d1d1f !important;
+  background: #1d1d1f !important;
+  color: #fff !important;
+}
+.health-assessment-workspace .ha-fall-interpretation tr.current {
+  background: #f0f0f2 !important;
+  box-shadow: inset 2px 0 0 #1d1d1f !important;
+}
+.health-assessment-workspace .ha-fall-toolbar-actions,
+.health-assessment-workspace .ha-record-history,
+.health-assessment-workspace .ha-record-fields,
+.health-assessment-workspace .ha-record-cancel {
+  background: #fff !important;
+  color: #1d1d1f !important;
+}
+.health-assessment-workspace .ha-fall-toolbar-actions button:first-child,
+.health-assessment-workspace .ha-fall-alert-footer button {
+  border: 1px solid #1d1d1f !important;
+  border-radius: 7px !important;
+  background: #1d1d1f !important;
+  color: #fff !important;
+}
+.health-assessment-workspace .ha-fall-toolbar-actions button:first-child:hover,
+.health-assessment-workspace .ha-fall-alert-footer button:hover {
+  background: #000 !important;
+  border-color: #000 !important;
+}
+.health-assessment-workspace .ha-fall-alert-modal {
+  border: 1px solid #e5e5ea !important;
+  border-radius: 12px !important;
+  color: #1d1d1f !important;
+}
+.health-assessment-workspace .ha-fall-alert-heading,
+.health-assessment-workspace .ha-fall-alert-footer {
+  background: #fff !important;
+  border-color: #ededf0 !important;
+}
+.health-assessment-workspace .ha-fall-alert-title-group strong,
+.health-assessment-workspace .ha-fall-alert-body {
+  color: #1d1d1f !important;
+}
+.health-assessment-workspace .ha-fall-alert-title-group small {
+  color: #86868b !important;
+}
+.health-assessment-workspace .ha-fall-alert-footer button,
+.health-assessment-workspace .ha-fall-alert-footer button:hover {
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+}
+.health-assessment-workspace .ha-pain-modal {
+  border: 1px solid #e5e5ea !important;
+  border-radius: 12px !important;
+  background: #fff !important;
+  box-shadow: 0 18px 48px rgba(0,0,0,.16) !important;
+}
+.health-assessment-workspace .ha-pain-modal-titlebar {
+  background: #1d1d1f !important;
+  color: #fff !important;
+}
+.health-assessment-workspace .ha-pain-modal-titlebar *,
+.health-assessment-workspace .ha-pain-modal-titlebar > button {
+  color: #fff !important;
+}
+.health-assessment-workspace .ha-pain-modal .ha-pain-modal-footer button {
+  border-radius: 7px !important;
+}
+.health-assessment-workspace .ha-pain-modal .ha-pain-modal-footer button.ha-pain-modal-save {
+  border-color: #1d1d1f !important;
+  background: #1d1d1f !important;
+  color: #fff !important;
+}
+.health-assessment-workspace .ha-pain-modal .ha-pain-modal-footer button.ha-pain-modal-cancel {
+  border-color: #e5e5ea !important;
+  background: #fff !important;
+  color: #424245 !important;
+}
+@media (max-width: 900px) {
+  .health-assessment-workspace .ha-assessment-sheet { padding: 10px !important; }
+}
+@media (max-width: 620px) {
+  .health-assessment-workspace .ha-assessment-sheet { padding: 8px !important; }
+  .health-assessment-workspace .ha-assessment-group,
+  .health-assessment-workspace .ha-part2-group,
+  .health-assessment-workspace .ha-part3-group,
+  .health-assessment-workspace .ha-part3-side-group { border-radius: 7px !important; }
+}
+
+
+/* ==========================================================
+   APPLE MONOCHROME — Assessment (/assessment)
+   Scoped to the Assessment page; no changes to Health Assessment.
+   ========================================================== */
+.doctor-station-page > .assessment-page {
+  color: #1d1d1f !important;
+  background: #f5f5f7 !important;
+  font-family: "Sarabun", -apple-system, BlinkMacSystemFont, sans-serif !important;
+  gap: 14px !important;
+}
+.doctor-station-page > .assessment-page .assessment-list-panel,
+.doctor-station-page > .assessment-page .assessment-workspace {
+  background: #fff !important;
+  border: 1px solid #e5e5ea !important;
+  border-radius: 10px !important;
+  box-shadow: 0 1px 3px rgba(0,0,0,.035) !important;
+}
+.doctor-station-page > .assessment-page .assessment-list-title {
+  background: #f5f5f7 !important;
+  color: #1d1d1f !important;
+  border-bottom: 1px solid #e5e5ea !important;
+  font-weight: 650 !important;
+}
+.doctor-station-page > .assessment-page .assessment-list-columns {
+  color: #6e6e73 !important;
+  border-color: #ededf0 !important;
+  background: #fff !important;
+}
+.doctor-station-page > .assessment-page .assessment-record {
+  color: #424245 !important;
+  background: #fff !important;
+  border-bottom: 1px solid #ededf0 !important;
+}
+.doctor-station-page > .assessment-page .assessment-record:hover {
+  background: #f5f5f7 !important;
+}
+.doctor-station-page > .assessment-page .assessment-record.active:not(.cancelled) {
+  color: #1d1d1f !important;
+  background: #f0f0f2 !important;
+  box-shadow: inset 2px 0 0 #1d1d1f !important;
+}
+.doctor-station-page > .assessment-page .assessment-record.active:not(.cancelled) span,
+.doctor-station-page > .assessment-page .assessment-record.active:not(.cancelled) strong {
+  color: #1d1d1f !important;
+}
+.doctor-station-page > .assessment-page .assessment-toolbar {
+  border-bottom-color: #e5e5ea !important;
+  background: #fff !important;
+}
+.doctor-station-page > .assessment-page .assessment-tool-group button {
+  color: #424245 !important;
+  border-radius: 7px !important;
+}
+.doctor-station-page > .assessment-page .assessment-tool-group button:hover {
+  color: #1d1d1f !important;
+  background: #f0f0f2 !important;
+  border-color: #e5e5ea !important;
+}
+.doctor-station-page > .assessment-page .assessment-tool-divider {
+  border-color: #e5e5ea !important;
+}
+.doctor-station-page > .assessment-page .assessment-save-state {
+  color: #6e6e73 !important;
+}
+.doctor-station-page > .assessment-page .assessment-save-state.saved {
+  color: #424245 !important;
+}
+.doctor-station-page > .assessment-page .assessment-tabs {
+  gap: 4px !important;
+  padding: 0 12px !important;
+  border-bottom-color: #e5e5ea !important;
+  background: #fff !important;
+}
+.doctor-station-page > .assessment-page .assessment-tabs button {
+  padding: 9px 12px !important;
+  color: #6e6e73 !important;
+  border: 0 !important;
+  border-bottom: 2px solid transparent !important;
+  background: transparent !important;
+}
+.doctor-station-page > .assessment-page .assessment-tabs button:hover {
+  color: #1d1d1f !important;
+}
+.doctor-station-page > .assessment-page .assessment-tabs button.active {
+  color: #1d1d1f !important;
+  font-weight: 650 !important;
+  border-bottom-color: #1d1d1f !important;
+  background: transparent !important;
+}
+.doctor-station-page > .assessment-page .assessment-document-scroll {
+  background: #f5f5f7 !important;
+  padding: 20px !important;
+}
+.doctor-station-page > .assessment-page .assessment-paper {
+  border: 1px solid #e5e5ea !important;
+  border-radius: 3px !important;
+  background: #fff !important;
+  color: #1d1d1f !important;
+  box-shadow: 0 2px 8px rgba(0,0,0,.045) !important;
+}
+.doctor-station-page > .assessment-page .assessment-paper-heading {
+  color: #1d1d1f !important;
+}
+.doctor-station-page > .assessment-page .assessment-paper-heading small {
+  color: #6e6e73 !important;
+}
+.doctor-station-page > .assessment-page .assessment-table th,
+.doctor-station-page > .assessment-page .assessment-table td {
+  border-color: #d1d1d6 !important;
+}
+.doctor-station-page > .assessment-page .assessment-table th {
+  background: #f5f5f7 !important;
+  color: #1d1d1f !important;
+}
+.doctor-station-page > .assessment-page .assessment-radio input {
+  accent-color: #1d1d1f !important;
+}
+.doctor-station-page > .assessment-page .assessment-total {
+  background: #f5f5f7 !important;
+  color: #1d1d1f !important;
+  border: 1px solid #e5e5ea !important;
+}
+.doctor-station-page > .assessment-page .assessment-total strong {
+  color: #1d1d1f !important;
+}
+.doctor-station-page > .assessment-page .assessment-result-section {
+  border: 1px solid #e5e5ea !important;
+  border-radius: 8px !important;
+}
+.doctor-station-page > .assessment-page .assessment-result-section .assessment-total {
+  border: 0 !important;
+  border-bottom: 1px solid #e5e5ea !important;
+}
+.doctor-station-page > .assessment-page .assessment-risk-summary {
+  background: #fff !important;
+}
+.doctor-station-page > .assessment-page .assessment-risk-score,
+.doctor-station-page > .assessment-page .assessment-va-warning {
+  border: 1px solid #e5e5ea !important;
+  border-radius: 7px !important;
+  background: #fff !important;
+  color: #424245 !important;
+}
+.doctor-station-page > .assessment-page .assessment-risk-score h3,
+.doctor-station-page > .assessment-page .assessment-va-warning h3,
+.doctor-station-page > .assessment-page .assessment-risk-score > strong {
+  color: #1d1d1f !important;
+}
+.doctor-station-page > .assessment-page .assessment-risk-levels span,
+.doctor-station-page > .assessment-page .assessment-risk-levels span.current,
+.doctor-station-page > .assessment-page .assessment-risk-levels span.current.high {
+  border: 1px solid #e5e5ea !important;
+  border-radius: 6px !important;
+  background: #fff !important;
+  color: #424245 !important;
+  box-shadow: none !important;
+}
+.doctor-station-page > .assessment-page .assessment-risk-levels span.current {
+  border-color: #1d1d1f !important;
+  background: #f0f0f2 !important;
+  color: #1d1d1f !important;
+  box-shadow: inset 2px 0 0 #1d1d1f !important;
+}
+.doctor-station-page > .assessment-page .assessment-risk-levels span.current.high {
+  border-color: #1d1d1f !important;
+  background: #1d1d1f !important;
+  color: #fff !important;
+  box-shadow: inset 2px 0 0 #000 !important;
+}
+.doctor-station-page > .assessment-page .assessment-note,
+.doctor-station-page > .assessment-page .assessment-list-empty {
+  color: #86868b !important;
+}
+.doctor-station-page > .assessment-page .assessment-detail-layout,
+.doctor-station-page > .assessment-page .assessment-detail-left,
+.doctor-station-page > .assessment-page .assessment-detail-middle,
+.doctor-station-page > .assessment-page .assessment-detail-cancel {
+  color: #1d1d1f !important;
+  background: #fff !important;
+}
+.doctor-station-page > .assessment-page .assessment-detail-middle h3,
+.doctor-station-page > .assessment-page .assessment-detail-cancel-title {
+  color: #1d1d1f !important;
+  background: #f5f5f7 !important;
+  border-bottom: 1px solid #e5e5ea !important;
+}
+.doctor-station-page > .assessment-page .assessment-detail-field label {
+  color: #424245 !important;
+}
+.doctor-station-page > .assessment-page .assessment-detail-field input,
+.doctor-station-page > .assessment-page .assessment-detail-field textarea {
+  border: 1px solid #e5e5ea !important;
+  border-radius: 7px !important;
+  color: #1d1d1f !important;
+  background: #fff !important;
+  box-shadow: none !important;
+}
+.doctor-station-page > .assessment-page .assessment-detail-field :is(input,textarea):focus {
+  outline: 0 !important;
+  border-color: #a1a1a6 !important;
+  box-shadow: 0 0 0 3px rgba(0,0,0,.055) !important;
+}
+.assessment-confirm-overlay {
+  background: rgba(0,0,0,.32) !important;
+  backdrop-filter: blur(8px) !important;
+}
+.assessment-confirm-overlay .assessment-form-picker,
+.assessment-confirm-overlay .assessment-confirm-modal {
+  border: 1px solid #e5e5ea !important;
+  border-radius: 12px !important;
+  background: #fff !important;
+  color: #1d1d1f !important;
+  box-shadow: 0 18px 48px rgba(0,0,0,.16) !important;
+}
+.assessment-confirm-overlay :is(h3,p) {
+  color: #1d1d1f !important;
+}
+.assessment-confirm-overlay .assessment-form-option {
+  border-color: #e5e5ea !important;
+  border-radius: 7px !important;
+  background: #fff !important;
+  color: #424245 !important;
+}
+.assessment-confirm-overlay .assessment-form-option:has(input:checked) {
+  border-color: #1d1d1f !important;
+  background: #f5f5f7 !important;
+  color: #1d1d1f !important;
+}
+.assessment-confirm-overlay input[type="radio"] {
+  accent-color: #1d1d1f !important;
+}
+.assessment-confirm-overlay .assessment-confirm-back {
+  border: 1px solid #e5e5ea !important;
+  border-radius: 7px !important;
+  background: #fff !important;
+  color: #424245 !important;
+}
+.assessment-confirm-overlay .assessment-picker-submit,
+.assessment-confirm-overlay .assessment-confirm-submit {
+  border: 1px solid #1d1d1f !important;
+  border-radius: 7px !important;
+  background: #1d1d1f !important;
+  color: #fff !important;
+}
+.assessment-confirm-overlay .assessment-picker-submit:hover,
+.assessment-confirm-overlay .assessment-confirm-submit:hover {
+  border-color: #000 !important;
+  background: #000 !important;
+  color: #fff !important;
+}
+@media (max-width: 900px) {
+  .doctor-station-page > .assessment-page .assessment-document-scroll { padding: 14px !important; }
+}
+
+
+/* APPLE MONOCHROME — Assessment tab switcher and tab panels */
+.doctor-station-page > .assessment-page .assessment-workspace {
+  display: flex !important;
+  flex-direction: column !important;
+  min-width: 0 !important;
+  min-height: 520px !important;
+  overflow: hidden !important;
+  background: #fff !important;
+  border: 1px solid #e5e5ea !important;
+  border-radius: 10px !important;
+  box-shadow: 0 2px 8px rgba(0,0,0,.035) !important;
+  transform: none !important;
+}
+.doctor-station-page > .assessment-page .assessment-tabs {
+  display: flex !important;
+  flex: 0 0 42px !important;
+  align-items: stretch !important;
+  gap: 4px !important;
+  padding: 0 16px !important;
+  border-bottom: 1px solid #e5e5ea !important;
+  background: #fff !important;
+}
+.doctor-station-page > .assessment-page .assessment-tabs button {
+  position: relative !important;
+  min-width: 96px !important;
+  height: 42px !important;
+  margin: 0 !important;
+  padding: 0 14px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: #6e6e73 !important;
+  font: 500 13px "Sarabun", sans-serif !important;
+  white-space: nowrap !important;
+  cursor: pointer !important;
+  transition: color .16s ease, background .16s ease !important;
+}
+.doctor-station-page > .assessment-page .assessment-tabs button:hover {
+  background: #f5f5f7 !important;
+  color: #1d1d1f !important;
+}
+.doctor-station-page > .assessment-page .assessment-tabs button.active {
+  border: 0 !important;
+  background: #fff !important;
+  color: #1d1d1f !important;
+  font-weight: 600 !important;
+}
+.doctor-station-page > .assessment-page .assessment-tabs button.active::after {
+  position: absolute !important;
+  right: 12px !important;
+  bottom: 0 !important;
+  left: 12px !important;
+  height: 2px !important;
+  border-radius: 2px 2px 0 0 !important;
+  background: #1d1d1f !important;
+  content: "" !important;
+}
+.doctor-station-page > .assessment-page .assessment-document-scroll {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  overflow: auto !important;
+  padding: 18px !important;
+  background: #f5f5f7 !important;
+  overscroll-behavior: contain !important;
+}
+.doctor-station-page > .assessment-page .assessment-document-scroll:has(.assessment-paper) {
+  background: #f5f5f7 !important;
+  padding: 18px !important;
+}
+.doctor-station-page > .assessment-page .assessment-document-scroll .assessment-paper {
+  width: min(100%, 900px) !important;
+  min-height: 680px !important;
+  margin: 0 auto !important;
+  padding: 30px 34px !important;
+  transform: none !important;
+  border: 1px solid #e5e5ea !important;
+  border-radius: 4px !important;
+  background: #fff !important;
+  box-shadow: 0 1px 4px rgba(0,0,0,.045) !important;
+}
+.doctor-station-page > .assessment-page .assessment-document-scroll:has(.assessment-detail-layout) {
+  padding: 18px !important;
+  background: #f5f5f7 !important;
+}
+.doctor-station-page > .assessment-page .assessment-detail-layout {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 18px !important;
+  display: grid !important;
+  grid-template-columns: minmax(220px, 1fr) minmax(260px, 1.1fr) minmax(190px, .8fr) !important;
+  align-items: start !important;
+  gap: 22px !important;
+  border: 1px solid #e5e5ea !important;
+  border-radius: 8px !important;
+  background: #fff !important;
+  box-shadow: 0 1px 3px rgba(0,0,0,.025) !important;
+}
+.doctor-station-page > .assessment-page .assessment-detail-layout .assessment-detail-field {
+  grid-template-columns: 88px minmax(0, 1fr) !important;
+  gap: 10px !important;
+}
+.doctor-station-page > .assessment-page .assessment-detail-layout .assessment-detail-field label {
+  color: #424245 !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+}
+.doctor-station-page > .assessment-page .assessment-detail-layout .assessment-detail-field input,
+.doctor-station-page > .assessment-page .assessment-detail-layout .assessment-detail-field textarea {
+  border: 1px solid #d2d2d7 !important;
+  border-radius: 5px !important;
+  background: #fff !important;
+  color: #1d1d1f !important;
+  box-shadow: none !important;
+  font: 12px "Sarabun", sans-serif !important;
+}
+.doctor-station-page > .assessment-page .assessment-detail-layout .assessment-detail-field input:focus,
+.doctor-station-page > .assessment-page .assessment-detail-layout .assessment-detail-field textarea:focus {
+  border-color: #86868b !important;
+  outline: none !important;
+  box-shadow: 0 0 0 2px rgba(29,29,31,.08) !important;
+}
+.doctor-station-page > .assessment-page .assessment-detail-layout > .assessment-detail-cancel {
+  grid-column: auto !important;
+  grid-row: auto !important;
+  border: 1px solid #e5e5ea !important;
+  border-radius: 6px !important;
+  background: #fff !important;
+}
+.doctor-station-page > .assessment-page .assessment-detail-layout .assessment-detail-cancel-title {
+  min-height: 32px !important;
+  height: 32px !important;
+  padding: 0 10px !important;
+  background: #f5f5f7 !important;
+  color: #1d1d1f !important;
+  font: 600 12px "Sarabun", sans-serif !important;
+}
+.doctor-station-page > .assessment-page .assessment-detail-layout .assessment-detail-cancel-body {
+  min-height: 76px !important;
+  background: #fff !important;
+}
+@media (max-width: 900px) {
+  .doctor-station-page > .assessment-page .assessment-detail-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+  }
+  .doctor-station-page > .assessment-page .assessment-detail-layout > .assessment-detail-cancel {
+    grid-column: 1 / -1 !important;
+  }
+}
+@media (max-width: 620px) {
+  .doctor-station-page > .assessment-page .assessment-tabs {
+    padding: 0 8px !important;
+  }
+  .doctor-station-page > .assessment-page .assessment-document-scroll {
+    padding: 10px !important;
+  }
+  .doctor-station-page > .assessment-page .assessment-detail-layout {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 14px !important;
+    padding: 12px !important;
+  }
+  .doctor-station-page > .assessment-page .assessment-detail-layout > .assessment-detail-cancel {
+    grid-column: 1 !important;
+  }
+}
+
+
+/* Patient Documents — show all documents action */
+.documents-page .documents-show-all {
+  min-height: 34px;
+  padding: 0 14px;
+  border: 1px solid #d2d2d7;
+  border-radius: 7px;
+  background: #fff;
+  color: #424245;
+  font: 500 12px "Sarabun", sans-serif;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background .16s ease, color .16s ease, border-color .16s ease;
+}
+.documents-page .documents-show-all:hover {
+  border-color: #1d1d1f;
+  background: #f5f5f7;
+  color: #1d1d1f;
+}
+.documents-page .documents-show-all.active {
+  border-color: #1d1d1f;
+  background: #1d1d1f;
+  color: #fff;
+}
+@media (max-width: 620px) {
+  .documents-page .documents-show-all {
+    min-height: 32px;
+    padding: 0 11px;
+  }
+}
+
+
+/* Assessment — align the workspace top edge with the form list */
+.doctor-station-page > .assessment-page {
+  display: grid !important;
+  grid-template-columns: 270px minmax(0, 1fr) !important;
+  align-items: start !important;
+  padding-top: 1px !important;
+  position: relative !important;
+  left: -10px !important;
+}
+.doctor-station-page > .assessment-page .assessment-list-panel {
+  position: relative !important;
+  top: auto !important;
+  right: auto !important;
+  bottom: auto !important;
+  left: auto !important;
+  grid-column: 1 !important;
+  grid-row: 1 !important;
+  align-self: stretch !important;
+  width: auto !important;
+  height: auto !important;
+  min-height: 520px !important;
+  max-height: none !important;
+  margin: 0 !important;
+  overflow: auto !important;
+}
+.doctor-station-page > .assessment-page .assessment-workspace {
+  grid-column: 2 !important;
+  grid-row: 1 !important;
+  align-self: start !important;
+  margin: 0 !important;
+  transform: none !important;
+}
+@media (max-width: 620px) {
+  .doctor-station-page > .assessment-page {
+    align-items: stretch !important;
+  }
+  .doctor-station-page > .assessment-page .assessment-list-panel {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    min-height: 0 !important;
+    max-height: 155px !important;
+  }
+  .doctor-station-page > .assessment-page .assessment-workspace {
+    grid-column: 1 !important;
+    grid-row: 2 !important;
+  }
+}

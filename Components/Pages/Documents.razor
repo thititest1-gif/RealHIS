@@ -51,6 +51,12 @@
             <header class="documents-gallery-toolbar">
                 <h1>เอกสารผู้ป่วย <span>· @Filtered.Count รายการ</span></h1>
                 <div class="documents-gallery-actions">
+                    <button type="button"
+                            class="documents-show-all @(category == "ทั้งหมด" ? "active" : "")"
+                            aria-pressed="@(category == "ทั้งหมด")"
+                            @onclick="ShowAllDocuments">
+                        ดูทั้งหมด
+                    </button>
                     <label class="documents-date-filter">
                         <span class="sr-only">ตรวจเมื่อ</span>
                         <select @bind="dateRange" aria-label="ตรวจเมื่อ">
@@ -121,7 +127,7 @@
 
 @code {
     private sealed record Category(string Name);
-    private sealed record Document(string Date, string Time, string Title, string Type, string PreviewHeading);
+    private sealed record Document(string Date, string Time, string Title, string Type, string Category, string PreviewHeading);
 
     private readonly Category[] Categories =
     {
@@ -146,15 +152,65 @@
 
     private readonly Document[] DocumentItems =
     {
-        new("31/07/2569", "09:10", "ใบยินยอม", "consent", "ใบยินยอม"),
-        new("22/11/2565", "19:59", "เอกสารผู้ป่วย", "patient", "เอกสารผู้ป่วย"),
-        new("22/11/2565", "19:56", "ใบรายงานผล", "report", "ใบรายงานผล"),
-        new("22/11/2565", "19:48", "ผลตรวจ", "result", "ผลตรวจ"),
-        new("22/11/2565", "19:34", "เอกสารการรักษา", "patient", "เอกสารการรักษา"),
-        new("22/11/2565", "19:22", "บันทึกการรักษา", "patient", "บันทึกการรักษา"),
-        new("22/11/2565", "19:05", "ผลตรวจทางห้องปฏิบัติการ", "result", "ผลตรวจทางห้องปฏิบัติการ"),
-        new("21/11/2565", "12:42", "เอกสารประกอบการ...", "patient", "เอกสารประกอบการรักษา"),
-        new("21/11/2565", "12:18", "เอกสารผู้ป่วย", "patient", "เอกสารผู้ป่วย")
+        // เอกสารผู้ป่วย
+        new("22/11/2569", "09:15", "สำเนาบัตรประชาชน", "patient", "ผู้ป่วย", "สำเนาบัตรประชาชน"),
+        new("22/11/2569", "09:12", "สำเนาทะเบียนบ้าน", "patient", "ผู้ป่วย", "สำเนาทะเบียนบ้าน"),
+
+        // เอกสารสิทธิ
+        new("22/11/2569", "09:08", "สำเนาบัตรประกันสุขภาพ", "patient", "เอกสารสิทธิ", "เอกสารสิทธิ"),
+        new("22/11/2569", "09:02", "หนังสือรับรองสิทธิการรักษา", "patient", "เอกสารสิทธิ", "หนังสือรับรองสิทธิ"),
+
+        // ใบยินยอมผู้ป่วย
+        new("22/11/2569", "08:55", "ใบยินยอมเข้ารับการรักษา", "consent", "ใบยินยอมผู้ป่วย", "ใบยินยอมผู้ป่วย"),
+        new("21/11/2569", "16:30", "ใบยินยอมเปิดเผยข้อมูลการรักษา", "consent", "ใบยินยอมผู้ป่วย", "ใบยินยอมเปิดเผยข้อมูล"),
+
+        // ใบยินยอม Visit
+        new("22/11/2569", "08:50", "ใบยินยอมรับบริการ Visit", "consent", "ใบยินยอม Visit", "ใบยินยอม Visit"),
+        new("21/11/2569", "15:45", "ใบยินยอมตรวจรักษาประจำ Visit", "consent", "ใบยินยอม Visit", "ใบยินยอม Visit"),
+
+        // OPD
+        new("22/11/2569", "08:42", "บันทึกการตรวจผู้ป่วยนอก", "patient", "OPD", "บันทึกการตรวจ OPD"),
+        new("21/11/2569", "14:20", "ใบบันทึกอาการผู้ป่วยนอก", "patient", "OPD", "บันทึกอาการ OPD"),
+
+        // หัตถการ OPD
+        new("22/11/2569", "08:35", "ใบขอทำหัตถการผู้ป่วยนอก", "consent", "หัตถการ OPD", "หัตถการ OPD"),
+        new("20/11/2569", "11:10", "บันทึกการทำแผลผู้ป่วยนอก", "patient", "หัตถการ OPD", "บันทึกหัตถการ OPD"),
+
+        // IPD
+        new("22/11/2569", "08:25", "ใบรับไว้รักษาในโรงพยาบาล", "patient", "IPD", "เอกสารรับผู้ป่วย IPD"),
+        new("21/11/2569", "13:40", "บันทึกการรักษาผู้ป่วยใน", "patient", "IPD", "บันทึกการรักษา IPD"),
+
+        // หัตถการ IPD
+        new("22/11/2569", "08:18", "ใบขอทำหัตถการผู้ป่วยใน", "consent", "หัตถการ IPD", "หัตถการ IPD"),
+        new("20/11/2569", "10:25", "บันทึกการทำหัตถการผู้ป่วยใน", "patient", "หัตถการ IPD", "บันทึกหัตถการ IPD"),
+
+        // ผลแล็บนอก และผลรายการแล็บนอก แยกกัน
+        new("22/11/2569", "08:10", "ผลตรวจเลือดจากห้องปฏิบัติการภายนอก", "result", "ผลแล็บนอก", "ผลแล็บนอก"),
+        new("21/11/2569", "12:15", "ผลตรวจปัสสาวะจากภายนอก", "result", "ผลแล็บนอก", "ผลแล็บนอก"),
+        new("22/11/2569", "08:05", "ใบรายการส่งตรวจแล็บนอก", "report", "ผลรายการแล็บนอก", "ผลรายการแล็บนอก"),
+        new("20/11/2569", "09:35", "รายการตรวจทางห้องปฏิบัติการ", "report", "ผลรายการแล็บนอก", "รายการตรวจแล็บ"),
+
+        // เอกสารยา
+        new("22/11/2569", "07:55", "ใบสั่งยาผู้ป่วย", "patient", "เอกสารยา", "ใบสั่งยา"),
+        new("21/11/2569", "17:20", "รายการยาที่ได้รับ", "patient", "เอกสารยา", "รายการยา"),
+
+        // เอกสารจากหน่วยงานภายนอก
+        new("22/11/2569", "07:45", "รายงานผลแล็บจากโรงพยาบาลภายนอก", "result", "เอกสาร Lab นอก รพ.", "เอกสาร Lab นอก รพ."),
+        new("19/11/2569", "15:10", "ใบรับรองผลตรวจทางห้องปฏิบัติการ", "result", "เอกสาร Lab นอก รพ.", "ใบรับรองผลแล็บ"),
+        new("22/11/2569", "07:35", "รายงานผลตรวจชิ้นเนื้อ", "result", "เอกสาร Patho นอก รพ.", "เอกสาร Patho"),
+        new("18/11/2569", "14:05", "ผลวิเคราะห์พยาธิวิทยา", "result", "เอกสาร Patho นอก รพ.", "ผลพยาธิวิทยา"),
+        new("22/11/2569", "07:25", "รายงานผลเอกซเรย์จากภายนอก", "result", "เอกสาร X-Ray นอก รพ.", "เอกสาร X-Ray"),
+        new("17/11/2569", "10:50", "ภาพถ่ายรังสีทรวงอก", "result", "เอกสาร X-Ray นอก รพ.", "ผลเอกซเรย์"),
+
+        // ผ่าตัด และวิสัญญี
+        new("22/11/2569", "07:15", "ใบขอผ่าตัด", "consent", "ผ่าตัด", "เอกสารผ่าตัด"),
+        new("16/11/2569", "09:30", "บันทึกการผ่าตัด", "patient", "ผ่าตัด", "บันทึกการผ่าตัด"),
+        new("22/11/2569", "07:05", "แบบประเมินก่อนให้ยาระงับความรู้สึก", "patient", "วิสัญญี", "เอกสารวิสัญญี"),
+        new("16/11/2569", "08:45", "บันทึกการให้ยาระงับความรู้สึก", "patient", "วิสัญญี", "บันทึกวิสัญญี"),
+
+        // Refer Out
+        new("22/11/2569", "06:55", "ใบส่งตัวผู้ป่วย", "patient", "Refer Out", "เอกสาร Refer Out"),
+        new("15/11/2569", "13:25", "สรุปข้อมูลเพื่อส่งต่อผู้ป่วย", "patient", "Refer Out", "สรุปการส่งต่อ")
     };
 
     private bool isLoading = true;
@@ -176,22 +232,19 @@
 
     private IEnumerable<Document> GetDocumentsForCategory(string selected) =>
         DocumentItems
-            .Where(d => selected == "ผู้ป่วย" || selected == "ทั้งหมด" || MatchesCategory(d, selected))
+            .Where(d => selected == "ทั้งหมด" || d.Category == selected)
             .Where(d => string.IsNullOrWhiteSpace(query) ||
                         (d.Date + " " + d.Time + " " + d.Title).Contains(query, StringComparison.OrdinalIgnoreCase));
-
-    private static bool MatchesCategory(Document doc, string selected) =>
-        selected switch
-        {
-            "ใบยินยอมผู้ป่วย" or "ใบยินยอม Visit" => doc.Type == "consent",
-            "ผลแล็บนอก" or "ผลรายการแล็บนอก" or "เอกสาร Lab นอก รพ." => doc.Type == "result",
-            "OPD" or "IPD" or "เอกสารสิทธิ" or "หัตถการ OPD" or "หัตถการ IPD" or "เอกสารยา" or "เอกสาร Patho นอก รพ." or "เอกสาร X-Ray นอก รพ." or "ผ่าตัด" or "วิสัญญี" or "Refer Out" => doc.Type == "patient",
-            _ => false
-        };
 
     private void SelectCategory(string value)
     {
         category = value;
+        selectedDocument = null;
+    }
+
+    private void ShowAllDocuments()
+    {
+        category = "ทั้งหมด";
         selectedDocument = null;
     }
 
