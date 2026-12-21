@@ -8474,3 +8474,164 @@
     padding-top: 24px !important;
   }
 }
+
+/* Health Assessment page tabs — minimal clinical navigation */
+.health-assessment-workspace .ha-page-tabs {
+  display: flex;
+  align-items: stretch;
+  flex-wrap: nowrap;
+  gap: 24px;
+  min-height: 44px;
+  padding: 0 4px;
+  border: 0;
+  border-bottom: 1px solid #d9dfe5;
+  background: #fff;
+  box-shadow: none;
+}
+
+.health-assessment-workspace .ha-page-tabs button {
+  position: relative;
+  flex: 0 0 auto;
+  min-height: 44px;
+  padding: 0 2px;
+  border: 0;
+  border-radius: 0;
+  background: transparent !important;
+  color: #59636d !important;
+  font: 500 13px 'Sarabun', sans-serif;
+  white-space: nowrap;
+  box-shadow: none !important;
+  transition: color 140ms ease;
+}
+
+.health-assessment-workspace .ha-page-tabs button:hover {
+  background: transparent !important;
+  color: #172d91 !important;
+}
+
+.health-assessment-workspace .ha-page-tabs button.active,
+.health-assessment-workspace .ha-page-tabs button.active:hover {
+  border: 0;
+  background: transparent !important;
+  color: #172d91 !important;
+  font-weight: 700;
+  box-shadow: none !important;
+}
+
+.health-assessment-workspace .ha-page-tabs button.active::after {
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 3px;
+  border-radius: 2px 2px 0 0;
+  background: #172d91;
+  content: '';
+}
+
+@media (max-width: 760px) {
+  .health-assessment-workspace .ha-page-tabs {
+    gap: 18px;
+  }
+  .health-assessment-workspace .ha-page-tabs button {
+    font-size: 12px;
+  }
+}
+
+
+/* Gordon's Functional Part tabs — match the minimal page navigation */
+.health-assessment-workspace .ha-tabs {
+  display: flex;
+  align-items: stretch;
+  flex-wrap: nowrap;
+  gap: 24px;
+  min-height: 44px;
+  margin-bottom: -12px;
+  border: 0;
+  border-bottom: 1px solid #d9dfe5;
+  background: #fff;
+  box-shadow: none;
+}
+
+.health-assessment-workspace .ha-tabs button {
+  position: relative;
+  flex: 0 0 auto;
+  min-width: 0;
+  min-height: 44px;
+  margin: 0;
+  padding: 0 2px;
+  border: 0;
+  border-radius: 0;
+  background: transparent !important;
+  color: #59636d !important;
+  font: 500 13px 'Sarabun', sans-serif;
+  box-shadow: none !important;
+  transition: color 140ms ease;
+}
+
+.health-assessment-workspace .ha-tabs button:hover {
+  background: transparent !important;
+  color: #172d91 !important;
+}
+
+.health-assessment-workspace .ha-tabs button.active,
+.health-assessment-workspace .ha-tabs button.active:hover {
+  border: 0;
+  border-top: 0;
+  border-bottom: 0;
+  background: transparent !important;
+  color: #172d91 !important;
+  font-weight: 700;
+  box-shadow: none !important;
+}
+
+.health-assessment-workspace .ha-tabs button.active::after {
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 3px;
+  border-radius: 2px 2px 0 0;
+  background: #172d91;
+  content: '';
+}
+
+@media (max-width: 760px) {
+  .health-assessment-workspace .ha-tabs {
+    gap: 18px;
+  }
+  .health-assessment-workspace .ha-tabs button {
+    font-size: 12px;
+  }
+}
+
+
+/* Add breathing room before the Part 1 / Part 2 / Part 3 tabs */
+.health-assessment-workspace .ha-tabs {
+  padding-inline: 12px;
+}
+
+@media (max-width: 620px) {
+  .health-assessment-workspace .ha-tabs {
+    padding-inline: 8px;
+  }
+}
+
+
+/* Pain score modal: keep the cancel label readable on its white button */
+.health-assessment-workspace .ha-pain-modal .ha-pain-modal-footer button.ha-pain-modal-cancel,
+.health-assessment-workspace .ha-pain-modal .ha-pain-modal-footer button.ha-pain-modal-cancel:hover,
+.health-assessment-workspace .ha-pain-modal .ha-pain-modal-footer button.ha-pain-modal-cancel:focus {
+  background: #fff !important;
+  color: #20272d !important;
+  border: 1px solid #c5c5c5 !important;
+}
+
+
+/* Pain score modal close (X) button: white icon/text */
+.health-assessment-workspace .ha-pain-modal .ha-pain-modal-titlebar > button,
+.health-assessment-workspace .ha-pain-modal .ha-pain-modal-titlebar > button:hover,
+.health-assessment-workspace .ha-pain-modal .ha-pain-modal-titlebar > button:focus {
+  color: #fff !important;
+  background: #d9534f !important;
+}

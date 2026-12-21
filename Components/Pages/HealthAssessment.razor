@@ -72,7 +72,6 @@
                         <div class="ha-pain-tools">
                             <button type="button" title="เพิ่ม" @onclick="AddPain"><NavIcon Icon="plus" /></button>
                             <button type="button" title="แก้ไข" @onclick="TouchPain"><NavIcon Icon="pencil" /></button>
-                            <button type="button" title="ยกเลิก" @onclick="ResetPain"><NavIcon Icon="x" /></button>
                         </div>
                     </div>
                     <div class="ha-pain-table">
@@ -730,7 +729,6 @@
         if (painManagementRows.Count == 0) painManagementRows.Add(new PainManagementItem());
         showPainScoreModal = true;
     }
-    private void ResetPain() { painRows = new() { new() { Id=1, Shift="เช้า", Date="21/10/2569 14:00", Score=3, Care="Reposition" }, new() { Id=2, Shift="บ่าย", Date="22/10/2569 16:21", Score=2, Care="Rest/Sleep" }, new() { Id=3, Shift="เช้า", Date="24/10/2569 11:01", Score=2, Care="Rest/Sleep" } }; saved = false; }
     private void AddDocument() { var item = new DocumentItem { Id=nextDocumentId++ }; documents.Add(item); selectedDocument = item.Id; }
     private void DeleteDocument() { if (documents.Count <= 1) return; documents.RemoveAll(x => x.Id == selectedDocument); selectedDocument = documents[0].Id; }
     private void UpdateDocument(int id, ChangeEventArgs e) { var item = documents.FirstOrDefault(x => x.Id == id); if (item is not null) item.Text = e.Value?.ToString() ?? ""; }
