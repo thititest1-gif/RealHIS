@@ -5,45 +5,62 @@
     <DoctorStationTabs Active="documents" />
 
     <section class="patient-documents">
-        <aside class="documents-category-panel">
-            <div class="documents-date-label">วันที่ลงทะเบียนตรวจ</div>
-            <select class="documents-date-select" @bind="dateRange" aria-label="วันที่ลงทะเบียนตรวจ">
-                <option value="21/10/2569 06:28">21/10/2569 06:28</option>
-                <option value="16/11/2569 08:13">16/11/2569 08:13</option>
-                <option value="17/11/2569 08:40">17/11/2569 08:40</option>
-            </select>
-
-            <div class="documents-category-title">ประเภทเอกสาร</div>
-            <nav class="documents-category-list" aria-label="ประเภทเอกสาร">
+        @if (isLoading)
+        {
+            <aside class="documents-category-panel documents-skeleton" aria-label="กำลังโหลดประเภทเอกสาร">
+                <div class="documents-category-heading"></div>
+                <div class="skeleton-category-list">
+                    @foreach (var item in Categories)
+                    {
+                        <div class="skeleton-category-row"><i></i><b></b></div>
+                    }
+                </div>
+            </aside>
+            <section class="documents-gallery-panel documents-skeleton" aria-label="กำลังโหลดเอกสารผู้ป่วย">
+                <header class="documents-gallery-toolbar">
+                    <div class="skeleton-title"><i></i><i></i></div>
+                    <div class="documents-gallery-actions"><i class="skeleton-control"></i><i class="skeleton-control"></i></div>
+                </header>
+                <div class="documents-gallery">
+                    @for (var i = 0; i < 9; i++)
+                    {
+                        <div class="skeleton-document"><i class="skeleton-preview"></i><i class="skeleton-document-line"></i><i class="skeleton-document-date"></i></div>
+                    }
+                </div>
+            </section>
+        }
+        else
+        {
+        <aside class="documents-category-panel" aria-label="หมวดหมู่เอกสาร">
+            <h2 class="documents-category-heading">ประเภทเอกสาร</h2>
+            <nav class="documents-category-list">
                 @foreach (var item in Categories)
                 {
-                    <button type="button" class="@(category == item.Name ? "active" : "")"
+                    <button type="button"
+                            class="@(category == item.Name ? "active" : "")"
                             aria-pressed="@(category == item.Name)"
                             @onclick="() => SelectCategory(item.Name)">
-                        <span>@item.Name</span><b>@item.Count</b>
+                        <span>@item.Name</span>
+                        <b>@GetCategoryCount(item.Name)</b>
                     </button>
                 }
             </nav>
-            <div class="documents-category-title documents-all-title">ดูทั้งหมด</div>
-            <button type="button" class="documents-all-row @(category == "ทั้งหมด" ? "active" : "")"
-                    @onclick="SelectAll">
-                <span>OPD</span><b>28</b>
-            </button>
         </aside>
 
         <section class="documents-gallery-panel">
             <header class="documents-gallery-toolbar">
-                <div class="documents-gallery-heading">
-                    <h1>เอกสารผู้ป่วย</h1>
-                    <span>@(category == "ทั้งหมด" ? "OPD" : category) · @Filtered.Count รายการ</span>
-                </div>
+                <h1>เอกสารผู้ป่วย <span>· @Filtered.Count รายการ</span></h1>
                 <div class="documents-gallery-actions">
-                    <button type="button" class="documents-sort-button" @onclick="ToggleSort">
-                        <span class="documents-sort-symbol" aria-hidden="true">↕</span>
-                        @(sortOrder == "newest" ? "วันที่ล่าสุด" : "วันที่เก่าสุด")
-                    </button>
+                    <label class="documents-date-filter">
+                        <span class="sr-only">ตรวจเมื่อ</span>
+                        <select @bind="dateRange" aria-label="ตรวจเมื่อ">
+                            <option value="21/10/2569 06:28">ตรวจเมื่อ 21/10/2569 06:28</option>
+                            <option value="16/11/2569 08:13">ตรวจเมื่อ 16/11/2569 08:13</option>
+                            <option value="17/11/2569 08:40">ตรวจเมื่อ 17/11/2569 08:40</option>
+                        </select>
+                    </label>
                     <label class="documents-search">
-                        <NavIcon Icon="search" />
+                        <span class="sr-only">ค้นหาเอกสาร</span>
                         <input type="search" value="@query" @oninput="UpdateQuery" placeholder="ค้นหาเอกสาร" />
                     </label>
                 </div>
@@ -55,174 +72,126 @@
                     @foreach (var doc in Filtered)
                     {
                         <button type="button"
-                                class="document-item @(selectedDocument == doc ? "selected" : "")"
+                                class="document-item document-type-@doc.Type @(selectedDocument == doc ? "selected" : "")"
                                 aria-pressed="@(selectedDocument == doc)"
                                 @onclick="() => SelectDocument(doc)">
-                            <span class="document-preview preview-@doc.Type">
+                            <span class="document-preview">
                                 <span class="preview-paper">
-                                    <i class="preview-paper-heading"></i>
-                                    <i></i><i></i><i></i><i></i><i></i><i></i>
-                                    @if (doc.Type == "lab")
+                                    <strong>@doc.PreviewHeading</strong>
+                                    @if (doc.Type == "consent")
                                     {
-                                        <span class="preview-chart"><i></i><i></i><i></i><i></i></span>
+                                        <i class="preview-line short"></i>
+                                        <i class="preview-line"></i>
+                                        <i class="preview-line medium"></i>
+                                        <i class="preview-signature"></i>
                                     }
-                                    else if (doc.Type == "image")
+                                    else if (doc.Type == "result")
                                     {
-                                        <span class="preview-photo"></span>
+                                        <i class="preview-highlight"></i>
+                                        <i class="preview-line"></i>
+                                        <i class="preview-line"></i>
+                                        <i class="preview-line"></i>
+                                        <i class="preview-result-block"></i>
                                     }
-                                    <i></i><i></i><i></i>
+                                    else
+                                    {
+                                        <i class="preview-line short"></i>
+                                        <i class="preview-line"></i>
+                                        <i class="preview-line"></i>
+                                        <i class="preview-line medium"></i>
+                                        <i class="preview-line"></i>
+                                        <i class="preview-line medium"></i>
+                                    }
                                 </span>
                             </span>
-                            <span class="document-item-date">@doc.Date · @doc.Time</span>
                             <span class="document-item-title">@doc.Title</span>
+                            <span class="document-item-date">@doc.Date · @doc.Time</span>
                         </button>
                     }
                 </div>
             }
             else
             {
-                <div class="documents-empty">
-                    <NavIcon Icon="file-text" />
-                    <span>ไม่พบเอกสาร</span>
-                </div>
-            }
-
-            @if (selectedDocument is not null)
-            {
-                <section class="document-detail" aria-live="polite">
-                    <div class="document-detail-heading">
-                        <div class="document-selection-info">
-                            <NavIcon Icon="file-text" />
-                            <strong>@selectedDocument.Title</strong>
-                        </div>
-                        <button type="button" class="document-detail-close" @onclick="CloseSelection" aria-label="ปิดรายละเอียด">×</button>
-                    </div>
-                    <div class="document-detail-content">
-                        <div class="document-detail-preview">
-                            <span class="document-detail-paper">
-                                <NavIcon Icon="file-text" />
-                                <strong>@selectedDocument.Title</strong>
-                                <small>ตัวอย่างเอกสาร</small>
-                                <i></i><i></i><i></i><i></i>
-                            </span>
-                        </div>
-                        <div class="document-detail-meta">
-                            <div><span>วันที่เอกสาร</span><strong>@selectedDocument.Date</strong></div>
-                            <div><span>เวลา</span><strong>@selectedDocument.Time</strong></div>
-                            <div><span>ประเภท</span><strong>@CategoryFor(selectedDocument)</strong></div>
-                            <p>รายการนี้เป็นข้อมูลตัวอย่าง ยังไม่มีไฟล์เอกสารต้นฉบับให้เปิดหรือดาวน์โหลด</p>
-                        </div>
-                    </div>
-                </section>
+                <div class="documents-empty">ไม่พบเอกสาร</div>
             }
         </section>
+        }
     </section>
 </main>
 
 @code {
-    private sealed record Category(string Name, int Count);
-    private sealed record Document(string Date, string Time, string Title, string Type);
+    private sealed record Category(string Name);
+    private sealed record Document(string Date, string Time, string Title, string Type, string PreviewHeading);
 
     private readonly Category[] Categories =
     {
-        new("ผู้ป่วย", 8), new("เอกสารสิทธิ", 1), new("ใบยินยอมผู้ป่วย", 2), new("ใบยินยอม Visit", 1),
-        new("OPD", 5), new("หัตถการ OPD", 2), new("IPD", 3), new("หัตถการ IPD", 1),
-        new("ผลแล็บนอก", 1), new("ผลรายการแล็บนอก", 0), new("เอกสารยา", 1), new("เอกสาร Lab นอก รพ.", 0),
-        new("เอกสาร Patho นอก รพ.", 0), new("เอกสาร X-Ray นอก รพ.", 0), new("ผ่าตัด", 1), new("วิสัญญี", 1),
-        new("Refer Out", 0), new("เอกสาร X-Ray", 0), new("Rehab", 1), new("ผลรังสีรักษาจาก RIS", 0)
+        new("ผู้ป่วย"),
+        new("เอกสารสิทธิ"),
+        new("ใบยินยอมผู้ป่วย"),
+        new("ใบยินยอม Visit"),
+        new("OPD"),
+        new("หัตถการ OPD"),
+        new("IPD"),
+        new("หัตถการ IPD"),
+        new("ผลแล็บนอก"),
+        new("ผลรายการแล็บนอก"),
+        new("เอกสารยา"),
+        new("เอกสาร Lab นอก รพ."),
+        new("เอกสาร Patho นอก รพ."),
+        new("เอกสาร X-Ray นอก รพ."),
+        new("ผ่าตัด"),
+        new("วิสัญญี"),
+        new("Refer Out")
     };
 
     private readonly Document[] DocumentItems =
     {
-        new("21/11/2565", "12:18", "เอกสารผู้ป่วย", "form"),
-        new("21/11/2565", "12:42", "เอกสารประกอบการรักษา", "scan"),
-        new("22/11/2565", "19:05", "ผลตรวจทางห้องปฏิบัติการ", "lab"),
-        new("22/11/2565", "19:22", "บันทึกการรักษา", "form"),
-        new("22/11/2565", "19:34", "เอกสารการรักษา", "scan"),
-        new("22/11/2565", "19:48", "ผลตรวจ", "lab"),
-        new("22/11/2565", "19:56", "ใบรายงานผล", "form"),
-        new("22/11/2565", "19:59", "เอกสารผู้ป่วย", "scan"),
-        new("23/11/2565", "18:20", "เอกสาร OPD", "form"),
-        new("11/02/2566", "11:10", "ใบยินยอม", "scan"),
-        new("23/02/2566", "10:35", "ผลตรวจคลื่นไฟฟ้าหัวใจ", "lab"),
-        new("23/03/2566", "11:20", "ผลตรวจคลื่นไฟฟ้าหัวใจ", "lab"),
-        new("12/06/2566", "08:45", "ผลตรวจคลื่นไฟฟ้าหัวใจ", "lab"),
-        new("27/06/2566", "10:30", "ผลตรวจคลื่นไฟฟ้าหัวใจ", "lab"),
-        new("29/06/2566", "08:12", "เอกสารผู้ป่วย", "form"),
-        new("30/11/2566", "07:15", "บันทึกการรักษา", "scan"),
-        new("20/03/2567", "11:40", "เอกสารการตรวจ", "form"),
-        new("26/03/2567", "13:05", "เอกสารผู้ป่วย", "scan"),
-        new("06/09/2567", "09:00", "ผลตรวจคลื่นไฟฟ้าหัวใจ", "lab"),
-        new("19/02/2568", "12:10", "ใบยินยอม", "form"),
-        new("25/03/2568", "14:20", "เอกสารการรักษา", "scan"),
-        new("11/06/2568", "11:30", "เอกสารภาพถ่าย", "image"),
-        new("23/06/2568", "09:15", "ผลตรวจ", "form"),
-        new("03/09/2568", "16:20", "ภาพประกอบการรักษา", "image"),
-        new("28/11/2568", "10:45", "เอกสารทางการแพทย์", "form"),
-        new("12/12/2568", "13:30", "เอกสารผู้ป่วย", "scan"),
-        new("24/03/2569", "12:20", "เอกสารการรักษา", "form"),
-        new("31/07/2569", "09:10", "ใบยินยอม", "scan")
+        new("31/07/2569", "09:10", "ใบยินยอม", "consent", "ใบยินยอม"),
+        new("22/11/2565", "19:59", "เอกสารผู้ป่วย", "patient", "เอกสารผู้ป่วย"),
+        new("22/11/2565", "19:56", "ใบรายงานผล", "report", "ใบรายงานผล"),
+        new("22/11/2565", "19:48", "ผลตรวจ", "result", "ผลตรวจ"),
+        new("22/11/2565", "19:34", "เอกสารการรักษา", "patient", "เอกสารการรักษา"),
+        new("22/11/2565", "19:22", "บันทึกการรักษา", "patient", "บันทึกการรักษา"),
+        new("22/11/2565", "19:05", "ผลตรวจทางห้องปฏิบัติการ", "result", "ผลตรวจทางห้องปฏิบัติการ"),
+        new("21/11/2565", "12:42", "เอกสารประกอบการ...", "patient", "เอกสารประกอบการรักษา"),
+        new("21/11/2565", "12:18", "เอกสารผู้ป่วย", "patient", "เอกสารผู้ป่วย")
     };
 
+    private bool isLoading = true;
     private string category = "ผู้ป่วย";
     private string dateRange = "21/10/2569 06:28";
     private string query = "";
-    private string sortOrder = "newest";
     private Document? selectedDocument;
 
-    private static readonly string[] DocumentCategoryMap =
+    protected override async Task OnInitializedAsync()
     {
-        "ผู้ป่วย", "ผู้ป่วย", "ผู้ป่วย", "ผู้ป่วย", "ผู้ป่วย", "ผู้ป่วย", "ผู้ป่วย", "ผู้ป่วย",
-        "เอกสารสิทธิ",
-        "ใบยินยอมผู้ป่วย", "ใบยินยอมผู้ป่วย",
-        "ใบยินยอม Visit",
-        "OPD", "OPD", "OPD", "OPD",
-        "หัตถการ OPD", "หัตถการ OPD",
-        "IPD", "IPD", "IPD",
-        "หัตถการ IPD",
-        "ผลแล็บนอก",
-        "เอกสารยา",
-        "ผ่าตัด",
-        "วิสัญญี",
-        "Rehab"
-    };
-
-    private List<Document> Filtered => (sortOrder == "newest"
-        ? DocumentItems.OrderByDescending(SortDate)
-        : DocumentItems.OrderBy(SortDate))
-        .Where(d => category == "ทั้งหมด" || CategoryFor(d) == category)
-        .Where(d => string.IsNullOrWhiteSpace(query) ||
-                    (d.Date + " " + d.Time + " " + d.Title).Contains(query, StringComparison.OrdinalIgnoreCase))
-        .ToList();
-
-    private string CategoryFor(Document document)
-    {
-        var index = Array.IndexOf(DocumentItems, document);
-        return index >= 0 && index < DocumentCategoryMap.Length ? DocumentCategoryMap[index] : "ผู้ป่วย";
+        await Task.Delay(650);
+        isLoading = false;
     }
 
-    private static DateTime SortDate(Document document)
-    {
-        var date = document.Date.Split('/').Select(int.Parse).ToArray();
-        var time = document.Time.Split(':').Select(int.Parse).ToArray();
-        return new DateTime(date[2] - 543, date[1], date[0], time[0], time[1], 0);
-    }
+    private List<Document> Filtered => GetDocumentsForCategory(category).ToList();
+
+    private int GetCategoryCount(string selected) =>
+        GetDocumentsForCategory(selected).Count();
+
+    private IEnumerable<Document> GetDocumentsForCategory(string selected) =>
+        DocumentItems
+            .Where(d => selected == "ผู้ป่วย" || selected == "ทั้งหมด" || MatchesCategory(d, selected))
+            .Where(d => string.IsNullOrWhiteSpace(query) ||
+                        (d.Date + " " + d.Time + " " + d.Title).Contains(query, StringComparison.OrdinalIgnoreCase));
+
+    private static bool MatchesCategory(Document doc, string selected) =>
+        selected switch
+        {
+            "ใบยินยอมผู้ป่วย" or "ใบยินยอม Visit" => doc.Type == "consent",
+            "ผลแล็บนอก" or "ผลรายการแล็บนอก" or "เอกสาร Lab นอก รพ." => doc.Type == "result",
+            "OPD" or "IPD" or "เอกสารสิทธิ" or "หัตถการ OPD" or "หัตถการ IPD" or "เอกสารยา" or "เอกสาร Patho นอก รพ." or "เอกสาร X-Ray นอก รพ." or "ผ่าตัด" or "วิสัญญี" or "Refer Out" => doc.Type == "patient",
+            _ => false
+        };
 
     private void SelectCategory(string value)
     {
         category = value;
-        selectedDocument = null;
-    }
-
-    private void SelectAll()
-    {
-        category = "ทั้งหมด";
-        selectedDocument = null;
-    }
-
-    private void ToggleSort()
-    {
-        sortOrder = sortOrder == "newest" ? "oldest" : "newest";
         selectedDocument = null;
     }
 
@@ -232,6 +201,6 @@
         selectedDocument = null;
     }
 
-    private void SelectDocument(Document document) => selectedDocument = document;
-    private void CloseSelection() => selectedDocument = null;
+    private void SelectDocument(Document document) =>
+        selectedDocument = selectedDocument == document ? null : document;
 }
