@@ -1,12 +1,4 @@
-[Reading 678 lines from start (total: 678 lines, 0 remaining)]
-
-[Reading 678 lines from start (total: 678 lines, 0 remaining)]
-
-[Reading 668 lines from start (total: 668 lines, 0 remaining)]
-
-[Reading 664 lines from start (total: 664 lines, 0 remaining)]
-
-[Reading 659 lines from start (total: 659 lines, 0 remaining)]
+﻿
 
 @page "/health-assessment"
 @inject IJSRuntime JS
@@ -176,7 +168,9 @@
                                             }
                                             else if (field.Type == "check")
                                             {
-                                                <input type="checkbox" checked="@GetBool(key)" @onchange="e => SetCheck(key, e)" aria-label="@field.Label" />
+                                                <div class="ha-check-control">
+                                                    <input type="checkbox" checked="@GetBool(key)" @onchange="e => SetCheck(key, e)" aria-label="@field.Label" />
+                                                </div>
                                             }
                                             else if (field.Type == "frequency")
                                             {
