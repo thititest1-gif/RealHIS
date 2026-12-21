@@ -428,47 +428,6 @@
     }
 }
 
-@media(max-width:900px) {
-    .patient-workspace {
-        margin-left: 70px;
-        grid-template-columns: 190px minmax(0, 1fr)
-    }
-
-    .patient-columns {
-        grid-template-columns: 1fr
-    }
-
-    .patient-heading {
-        flex-wrap: wrap
-    }
-}
-
-@media(max-width:620px) {
-
-    .patient-workspace,
-    #nav-toggle:checked ~ .patient-workspace-mount .patient-workspace {
-        margin-left: 0;
-        padding: 12px 10px 90px;
-        grid-template-columns: 1fr
-    }
-
-    .patient-columns {
-        grid-template-columns: 1fr
-    }
-
-    .patient-heading {
-        display: block
-    }
-
-    .vital-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr))
-    }
-
-    .history-row>label {
-        width: 85px;
-        flex-basis: 85px
-    }
-}
 .patient-workspace {
     padding: 10px 12px 72px;
     gap: 11px;

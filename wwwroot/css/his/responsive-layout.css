@@ -1,8 +1,8 @@
-﻿/* 90 - Responsive Layout: tablet and mobile behavior across pages */
+/* 90 - Responsive Layout: tablet and mobile behavior across pages */
 
 /* ==========================================================
    HIS responsive layout
-   Breakpoints: desktop >1100, tablet 621-1100, mobile <=620
+   Shell breakpoints: desktop >=1251, tablet 621-1250, mobile <=620
    Keep desktop geometry intact; reflow content on smaller screens.
    ========================================================== */
 
@@ -1149,33 +1149,6 @@ html, body, .his-main-content,
     }
 }
 
-
-/* Wide desktop: constrain page width on large monitors */
-@media (min-width: 1600px) {
-    .his-main-content > .dashboard-page,
-    .his-main-content > .doctor-station-page,
-    .his-main-content > .patient-documents,
-    .his-main-content > .assessment-page {
-        width: 100% !important;
-        max-width: 1640px !important;
-        margin-left: auto !important;
-        margin-right: auto !important;
-        box-sizing: border-box !important;
-    }
-}
-
-/* Revert wide desktop width cap: preserve the same page geometry as laptop */
-@media (min-width: 1600px) {
-    .his-main-content > .dashboard-page,
-    .his-main-content > .doctor-station-page,
-    .his-main-content > .patient-documents,
-    .his-main-content > .assessment-page {
-        max-width: none !important;
-        margin-left: 0 !important;
-        margin-right: 0 !important;
-    }
-}
-
 /* iPad mini: tablet sidebar is 70px, not the expanded desktop width. */
 @media (min-width: 621px) and (max-width: 1250px) {
   .system-status-bar {
@@ -1200,13 +1173,12 @@ html, body, .his-main-content,
   .doctor-station-actions-shell > * {
     flex-shrink: 0;
   }
-}
-@media (min-width: 621px) and (max-width: 1250px) {
   .doctor-station-actions-shell {
     width: calc(100vw - 84px) !important;
     max-width: calc(100vw - 84px) !important;
   }
 }
+
 /* Tablet shell: reserve a real viewport lane for the fixed system status bar. */
 @media (min-width: 621px) and (max-width: 1250px) {
   body {

@@ -42,3 +42,12 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
     }
     .ws-admit-bed-line { grid-template-columns: minmax(0, 1fr) 88px !important; }
 }
+
+/* Health Assessment selected tab: black background with white label. */
+.doctor-station-tab[href="/health-assessment"].active,
+.doctor-station-tab[href="/health-assessment"].active:hover,
+.doctor-station-tab[href="/health-assessment"].active:focus-visible {
+    color: #fff !important;
+    background: #000 !important;
+    border-color: #000 !important;
+}

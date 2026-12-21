@@ -1,4 +1,4 @@
-﻿/* 00 - App Shell: global imports, sidebar offset and shared page frame */
+/* 00 - App Shell: global imports, sidebar offset and shared page frame */
 
 @import url('https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap');
 @import url('/css/his/base.css');
@@ -44,25 +44,6 @@
 .nursing-note-tools button svg { width: 15px; height: 15px; }
 
 .his-main-content .page-skeleton, .his-main-content .page-skeleton-dashboard, .his-main-content .page-skeleton-patient, .his-main-content .page-skeleton-content { margin-left: 0; }
-
-@media (max-width: 900px) {
-  .his-main-content:has(.dashboard-page),
-  .his-main-content:has(.assessment-page) { margin-left: 70px; }
-}
-@media (min-width: 621px) and (max-width: 1100px) {
-  .his-main-content:has(.patient-workspace),
-  .his-main-content:has(.patient-documents) { margin-left: 70px; }
-  .his-main-content .patient-workspace { margin-left: 0 !important; }
-}
-
-@media (max-width: 900px) {
-  .his-main-content:has(.page-skeleton-dashboard),
-  .his-main-content:has(.page-skeleton-assessment) { margin-left: 70px; }
-}
-@media (min-width: 621px) and (max-width: 1100px) {
-  .his-main-content:has(.page-skeleton-patient),
-  .his-main-content:has(.page-skeleton-documents) { margin-left: 70px; }
-}
 
 .lucide-icon {
   display: inline-block;

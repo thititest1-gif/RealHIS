@@ -1,4 +1,4 @@
-﻿[Reading 4146 lines from start (total: 4146 lines, 0 remaining)]
+[Reading 4146 lines from start (total: 4146 lines, 0 remaining)]
 
 /* ==========================================================================
    Health Assessment page
@@ -8397,12 +8397,13 @@
   color: #fff !important;
   -webkit-text-fill-color: #fff !important;
 }
-/* iPad mini portrait: place the patient card above the assessment form. */
+/* Tablet portrait: stack patient context and assessment content without narrowing the form. */
 @media (min-width: 621px) and (max-width: 820px) {
   .health-assessment-workspace {
     display: block !important;
-    min-width: 0;
     width: 100% !important;
+    min-width: 0;
+    padding-top: 16px !important;
     box-sizing: border-box;
   }
   .health-assessment-workspace .ha-workspace-content {
@@ -8428,31 +8429,8 @@
     min-width: 0;
   }
   .health-assessment-workspace .ha-workspace-content > :not(.nursing-patient-only) {
-    min-width: 0;
     width: 100% !important;
-  }
-}
-
-/* iPad mini portrait: remove excess space and retain the assessment's two-column groups. */
-@media (min-width: 621px) and (max-width: 820px) {
-  .health-assessment-workspace {
-    padding-top: 44px !important;
-  }
-  .health-assessment-workspace .ha-assessment-sheet {
-    display: grid !important;
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    align-items: start;
-    gap: 8px;
-  }
-  .health-assessment-workspace .ha-assessment-sheet .ha-assessment-group {
-    width: 100%;
     min-width: 0;
-    box-sizing: border-box;
-  }
-}
-@media (min-width: 621px) and (max-width: 820px) {
-  .health-assessment-workspace {
-    padding-top: 16px !important;
   }
   .health-assessment-workspace .ha-assessment-sheet {
     display: block !important;
@@ -8463,8 +8441,6 @@
     min-width: 0;
     box-sizing: border-box;
   }
-}
-@media (min-width: 621px) and (max-width: 820px) {
   body:has(.health-assessment-workspace) .doctor-station-tabs-shell {
     left: 70px !important;
     width: calc(100vw - 70px) !important;
@@ -8474,7 +8450,6 @@
     padding-top: 24px !important;
   }
 }
-
 /* Health Assessment page tabs — minimal clinical navigation */
 .health-assessment-workspace .ha-page-tabs {
   display: flex;
