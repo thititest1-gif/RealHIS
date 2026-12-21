@@ -1,65 +1,70 @@
-﻿@page "/workspace-setup"
+@page "/workspace-setup"
 @layout AuthLayout
 @inject NavigationManager Navigation
 
-<PageTitle>เลือกการเข้าใช้งาน · SOFTCON HIS</PageTitle>
+<PageTitle>เลือกหน่วยงานและจุดปฏิบัติงาน · SOFTCON HIS</PageTitle>
 
-<div class="setup-page">
-    <header class="setup-header">
-        <a class="setup-brand" href="/login">
+<div class="workspace-setup-page">
+    <header class="workspace-setup-header">
+        <a class="workspace-setup-brand" href="/login" aria-label="กลับหน้าเข้าสู่ระบบ">
             <img src="/images/softcon-logo.png" alt="SOFTCON" />
-            <span></span>
-            <b>PHOENIX <small>DMS HIS</small></b>
+            <span class="workspace-setup-brand-divider"></span>
+            <span class="workspace-setup-product">
+                <strong>PHOENIX</strong>
+                <small>DMS HIS</small>
+            </span>
         </a>
-        <div class="setup-user">
-            <span class="setup-user-avatar">AD</span>
-            <span><b>ผู้ใช้งานระบบ</b><small>@(string.IsNullOrWhiteSpace(UsernameDisplay) ? "Administrator" : UsernameDisplay)</small></span>
+        <div class="workspace-setup-user">
+            <span class="workspace-setup-user-avatar">AD</span>
+            <span class="workspace-setup-user-details">
+                <strong>ผู้ใช้งานระบบ</strong>
+                <small>Administrator</small>
+            </span>
         </div>
     </header>
 
-    <main class="setup-main">
-        <div class="setup-heading">
-            <div>
-                <h1>เลือกหน่วยงานและจุดปฏิบัติงาน</h1>
-            </div>
-        </div>
+    <main class="workspace-setup-main">
+        <h1>เลือกหน่วยงานและจุดปฏิบัติงาน</h1>
 
-        <section class="setup-section">
-            <div class="setup-section-heading">
-                <div><h2>ข้อมูลการปฏิบัติงาน</h2></div>
-            </div>
-            <div class="setup-fields-grid">
-                <label class="setup-field setup-field-wide">
+        <section class="workspace-setup-card" aria-label="เลือกข้อมูลการปฏิบัติงาน">
+            <div class="workspace-setup-fields">
+                <label class="workspace-setup-field workspace-setup-field-full">
                     <span>หน่วยบริการ <em>*</em></span>
                     <select @bind="ServiceUnit">
-                        <option value="00002">00002　|　ห้องบัตร (เวชระเบียน)</option>
-                        <option value="10110">10110　|　ห้องตรวจทันตกรรมชั้น 2</option>
-                        <option value="10070">10070　|　ห้องตรวจจักษุ</option>
-                        <option value="20330">20330　|　ห้องตรวจศัลยกรรมทั่วไป</option>
-                        <option value="10030">10030　|　ห้องตรวจอายุรกรรมทั่วไป</option>
-                        <option value="10060">10060　|　ห้องตรวจโสต ศอ นาสิก</option>
-                        <option value="10040">10040　|　ห้องฉุกเฉิน</option>
-                        <option value="10180">10180　|　ห้องตรวจเวชกรรมฟื้นฟู(กายภาพ)</option>
-                        <option value="20270">20270　|　ห้องตรวจเวชกรรมฟื้นฟู (ฝังเข็ม)</option>
-                        <option value="20310">20310　|　พยาธิวิทยาคลินิกและเทคนิคการแพทย์</option>
-                        <option value="20320">20320　|　ห้องรังสี</option>
-                        <option value="10430">10430　|　หน่วยคัดกรองตรวจสุขภาพนอก รพ.</option>
-                        <option value="20050">20050　|　หอฟื้นฟูสมรรถภาพพระอาพาธ</option>
-                        <option value="20100">20100　|　หน่วยไตเทียม</option>
-                        <option value="10010">10010　|　ห้องผ่าตัด</option>
-                        <option value="10280">10280　|　ห้องตรวจจุดคัดกรอง</option>
+                        <option value="00002">00002 | ห้องบัตร (เวชระเบียน)</option>
+                        <option value="10110">10110 | ห้องตรวจทันตกรรมชั้น 2</option>
+                        <option value="10070">10070 | ห้องตรวจจักษุ</option>
+                        <option value="20330">20330 | ห้องตรวจศัลยกรรมทั่วไป</option>
+                        <option value="10030">10030 | ห้องตรวจอายุรกรรมทั่วไป</option>
+                        <option value="10060">10060 | ห้องตรวจโสต ศอ นาสิก</option>
+                        <option value="10040">10040 | ห้องฉุกเฉิน</option>
+                        <option value="10180">10180 | ห้องตรวจเวชกรรมฟื้นฟู (กายภาพ)</option>
+                        <option value="20270">20270 | ห้องตรวจเวชกรรมฟื้นฟู (ฝังเข็ม)</option>
+                        <option value="20310">20310 | พยาธิวิทยาคลินิกและเทคนิคการแพทย์</option>
+                        <option value="20320">20320 | ห้องรังสี</option>
+                        <option value="10430">10430 | หน่วยคัดกรองตรวจสุขภาพนอก รพ.</option>
+                        <option value="20050">20050 | หอฟื้นฟูสมรรถภาพพระอาพาธ</option>
+                        <option value="20100">20100 | หน่วยไตเทียม</option>
+                        <option value="10010">10010 | ห้องผ่าตัด</option>
+                        <option value="10280">10280 | ห้องตรวจจุดคัดกรอง</option>
                     </select>
                 </label>
-                <label class="setup-field">
+
+                <label class="workspace-setup-field">
                     <span>ช่วงเวลาทำงาน <em>*</em></span>
                     <select @bind="WorkPeriod">
                         <option value="เวลาราชการ">เวลาราชการ</option>
                         <option value="นอกเวลาราชการ">นอกเวลาราชการ</option>
                     </select>
                 </label>
-                <div class="setup-field setup-room-field">
-                    <div class="setup-room-heading"><span>ห้องตรวจ</span>
-                        <label class="setup-room-enable"><input type="checkbox" @bind="EnableExaminationRoom" /><span>เข้าตรวจ</span></label>
+
+                <div class="workspace-setup-field">
+                    <div class="workspace-setup-field-heading">
+                        <span>ห้องตรวจ</span>
+                        <label class="workspace-setup-room-check">
+                            <input type="checkbox" @bind="EnableExaminationRoom" />
+                            <span>เข้าตรวจ</span>
+                        </label>
                     </div>
                     <select @bind="ExaminationRoom" disabled="@(!EnableExaminationRoom)">
                         <option value="">ไม่ระบุห้องตรวจ</option>
@@ -68,7 +73,8 @@
                         <option value="ห้องตรวจ 3">ห้องตรวจ 3</option>
                     </select>
                 </div>
-                <label class="setup-field">
+
+                <label class="workspace-setup-field">
                     <span>ห้องรับชำระเงิน</span>
                     <select @bind="PaymentRoom">
                         <option value="">ไม่ระบุห้องรับชำระเงิน</option>
@@ -76,7 +82,8 @@
                         <option value="ห้องรับชำระเงิน 2">ห้องรับชำระเงิน 2</option>
                     </select>
                 </label>
-                <label class="setup-field">
+
+                <label class="workspace-setup-field">
                     <span>คลัง</span>
                     <select @bind="Warehouse">
                         <option value="คลังย่อย ห้องจ่ายยาผู้ป่วยนอก">คลังย่อย ห้องจ่ายยาผู้ป่วยนอก</option>
@@ -85,23 +92,22 @@
                     </select>
                 </label>
             </div>
-        </section>
 
-        <div class="setup-actions">
-            <label class="setup-default-check"><input type="checkbox" @bind="RememberSelection" /><span>ตั้งค่าการเลือกนี้เป็นค่าเริ่มต้น</span></label>
-            <div>
-                <button type="button" class="setup-secondary-button" @onclick="BackToLogin">ย้อนกลับ</button>
-                <button type="button" class="setup-primary-button" @onclick="EnterSystem">
-                    <span>เข้าสู่ระบบ</span>
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" /></svg>
-                </button>
-            </div>
-        </div>
+            <footer class="workspace-setup-footer">
+                <label class="workspace-setup-remember">
+                    <input type="checkbox" @bind="RememberSelection" />
+                    <span>ตั้งค่าการเลือกนี้เป็นค่าเริ่มต้น</span>
+                </label>
+                <div class="workspace-setup-actions">
+                    <button type="button" class="workspace-setup-back" @onclick="BackToLogin">ย้อนกลับ</button>
+                    <button type="button" class="workspace-setup-enter" @onclick="EnterSystem">เข้าสู่ระบบ</button>
+                </div>
+            </footer>
+        </section>
     </main>
 </div>
 
 @code {
-    private string UsernameDisplay { get; set; } = "";
     private string ServiceUnit { get; set; } = "00002";
     private string WorkPeriod { get; set; } = "เวลาราชการ";
     private string ExaminationRoom { get; set; } = "";

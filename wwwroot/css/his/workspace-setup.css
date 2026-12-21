@@ -1,0 +1,352 @@
+/* Workspace setup page */
+.workspace-setup-page {
+    min-height: 100vh;
+    color: #1d1d1f;
+    background: #f5f5f7;
+    font-family: "SF Pro Text", "Sarabun", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* Header */
+.workspace-setup-header {
+    height: 83px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 4%;
+    border-bottom: 1px solid #e6e6e8;
+    background: #fff;
+}
+
+.workspace-setup-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 17px;
+    color: #202127;
+    text-decoration: none;
+}
+
+.workspace-setup-brand img {
+    display: block;
+    width: 147px;
+    max-height: 46px;
+    object-fit: contain;
+}
+
+.workspace-setup-brand-divider {
+    width: 1px;
+    height: 39px;
+    background: #d4d4d8;
+}
+
+.workspace-setup-product,
+.workspace-setup-user-details {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    line-height: 1.25;
+}
+
+.workspace-setup-product strong {
+    color: #202127;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: .045em;
+}
+
+.workspace-setup-product small {
+    color: #85858c;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: .09em;
+}
+
+.workspace-setup-user {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #24252b;
+}
+
+.workspace-setup-user-avatar {
+    width: 45px;
+    height: 45px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 45px;
+    border: 1px solid #e2e2e6;
+    border-radius: 6px;
+    color: #55565d;
+    background: #f5f5f7;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.workspace-setup-user-details strong {
+    color: #33343a;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.workspace-setup-user-details small {
+    color: #92929a;
+    font-size: 12px;
+    font-weight: 400;
+}
+
+/* Main content */
+.workspace-setup-main {
+    width: min(calc(100% - 40px), 780px);
+    min-height: calc(100vh - 83px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    margin: 0 auto;
+    padding: 16px 0 56px;
+}
+
+.workspace-setup-main h1 {
+    margin: 0 0 16px;
+    color: #1d1d1f;
+    font-size: 24px;
+    line-height: 1.35;
+    font-weight: 650;
+    letter-spacing: -.025em;
+}
+
+.workspace-setup-card {
+    padding: 24px 26px 22px;
+    border: 1px solid rgba(0,0,0,.055);
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 4px 18px rgba(0,0,0,.035);
+}
+
+.workspace-setup-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 18px;
+    row-gap: 16px;
+}
+
+.workspace-setup-field {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 6px;
+    color: #424245;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.workspace-setup-field-full {
+    grid-column: 1 / -1;
+}
+
+.workspace-setup-field > span,
+.workspace-setup-field-heading {
+    min-height: 22px;
+    display: flex;
+    align-items: center;
+}
+
+.workspace-setup-field em {
+    margin-left: 4px;
+    color: #b42318;
+    font-style: normal;
+}
+
+.workspace-setup-field select {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 100%;
+    min-width: 0;
+    height: 42px;
+    padding: 0 38px 0 12px;
+    border: 1px solid #d2d2d7;
+    border-radius: 8px;
+    outline: none;
+    color: #1d1d1f;
+    background-color: #f9f9fb;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%236e6e73' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 15px center;
+    font: 400 13px "Sarabun", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.workspace-setup-field select:focus {
+    border-color: #77777d;
+    background-color: #fff;
+    box-shadow: 0 0 0 3px rgba(0,0,0,.065);
+}
+
+.workspace-setup-field select:disabled {
+    border-color: #e5e5e7;
+    color: #a1a1a6;
+    background-color: #f5f5f7;
+}
+
+.workspace-setup-field-heading {
+    width: 100%;
+    justify-content: space-between;
+    gap: 14px;
+}
+
+.workspace-setup-room-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0 0 0 auto;
+    color: #6e6e73;
+    font-size: 12px;
+    font-weight: 400;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.workspace-setup-room-check input,
+.workspace-setup-remember input {
+    width: 16px;
+    height: 16px;
+    flex: 0 0 16px;
+    margin: 0;
+    accent-color: #1d1d1f;
+}
+
+/* Footer actions */
+.workspace-setup-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(0,0,0,.065);
+}
+
+.workspace-setup-remember {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #6e6e73;
+    font-size: 12px;
+    font-weight: 400;
+    cursor: pointer;
+}
+
+.workspace-setup-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.workspace-setup-actions button {
+    height: 38px;
+    padding: 0 17px;
+    border: 1px solid #d2d2d7;
+    border-radius: 8px;
+    font: 600 12.5px "Sarabun", -apple-system, BlinkMacSystemFont, sans-serif;
+    cursor: pointer;
+}
+
+.workspace-setup-back {
+    min-width: 96px;
+    color: #1d1d1f;
+    background: #fff;
+}
+
+.workspace-setup-enter {
+    min-width: 120px;
+    border-color: #17187a;
+    color: #fff;
+    background: #17187a;
+}
+
+/* This page intentionally has no hover animation or movement. */
+.workspace-setup-page *,
+.workspace-setup-page *::before,
+.workspace-setup-page *::after {
+    transition: none !important;
+    animation: none !important;
+}
+
+.workspace-setup-actions button:hover,
+.workspace-setup-actions button:active,
+.workspace-setup-field select:hover {
+    transform: none !important;
+}
+
+/* Responsive */
+@media (max-width: 760px) {
+    .workspace-setup-header {
+        height: 68px;
+        padding: 0 16px;
+    }
+
+    .workspace-setup-brand {
+        gap: 10px;
+    }
+
+    .workspace-setup-brand img {
+        width: 100px;
+        max-height: 36px;
+    }
+
+    .workspace-setup-brand-divider {
+        height: 30px;
+    }
+
+    .workspace-setup-product strong { font-size: 12px; }
+    .workspace-setup-product small { font-size: 9px; }
+    .workspace-setup-user { gap: 8px; }
+
+    .workspace-setup-user-avatar {
+        width: 36px;
+        height: 36px;
+        flex-basis: 36px;
+        font-size: 11px;
+    }
+
+    .workspace-setup-user-details strong { font-size: 11px; }
+    .workspace-setup-user-details small { font-size: 10px; }
+
+    .workspace-setup-main {
+        width: min(calc(100% - 32px), 560px);
+        min-height: calc(100vh - 68px);
+        padding: 16px 0 40px;
+    }
+
+    .workspace-setup-main h1 { font-size: 22px; }
+
+    .workspace-setup-card {
+        padding: 20px 16px;
+        border-radius: 12px;
+    }
+
+    .workspace-setup-fields {
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 14px;
+    }
+
+    .workspace-setup-field-full { grid-column: auto; }
+
+    .workspace-setup-footer {
+        align-items: stretch;
+        flex-direction: column;
+        margin-top: 19px;
+        padding-top: 16px;
+    }
+
+    .workspace-setup-actions { justify-content: flex-end; }
+}
+
+@media (max-width: 420px) {
+    .workspace-setup-header { padding: 0 10px; }
+    .workspace-setup-brand img { width: 78px; }
+    .workspace-setup-brand { gap: 7px; }
+    .workspace-setup-user-details { display: none; }
+    .workspace-setup-main h1 { font-size: 20px; }
+    .workspace-setup-card { padding: 18px 13px; }
+    .workspace-setup-actions button { min-width: 0; flex: 1; }
+}

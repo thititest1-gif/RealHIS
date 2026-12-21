@@ -4396,3 +4396,331 @@ button, input, select, textarea { accent-color: #1d1d1f; }
 .health-assessment-workspace .ha-page-tabs {
   margin-top: 34px !important;
 }
+
+
+
+/* ==========================================================
+   NURSING CARE — Apple Light / monochrome visual redesign
+   Visual layer only; keeps existing record and form behavior.
+   ========================================================== */
+.his-main-content:has(.nursing-care-page) {
+  background: #f5f5f7 !important;
+}
+.nursing-care-page {
+  color: #1d1d1f !important;
+  background: #f5f5f7 !important;
+  font-family: "SF Pro Text", "Sarabun", -apple-system, BlinkMacSystemFont, sans-serif !important;
+}
+.nursing-care-content {
+  background: #f5f5f7 !important;
+  gap: 12px !important;
+}
+.nursing-care-patient {
+  min-width: 0 !important;
+}
+.nursing-care-center-block,
+.nursing-care-detail {
+  overflow: hidden !important;
+  border: 1px solid rgba(0,0,0,.075) !important;
+  border-radius: 7px !important;
+  background: #fff !important;
+  box-shadow: 0 2px 8px rgba(0,0,0,.025) !important;
+}
+.nursing-care-toolbar {
+  min-height: 44px !important;
+  height: 44px !important;
+  flex-basis: 44px !important;
+  padding: 0 12px !important;
+  border-bottom: 1px solid rgba(0,0,0,.065) !important;
+  background: #fff !important;
+}
+.nursing-care-toolbar-actions {
+  gap: 4px !important;
+}
+.nursing-care-toolbar-actions button {
+  width: 30px !important;
+  height: 30px !important;
+  border: 0 !important;
+  border-radius: 5px !important;
+  background: transparent !important;
+  color: #6e6e73 !important;
+  transition: background .15s ease, color .15s ease !important;
+}
+.nursing-care-toolbar-actions button:nth-child(3) {
+  color: #1d1d1f !important;
+}
+.nursing-care-toolbar-actions button:hover:not(:disabled) {
+  border: 0 !important;
+  background: #f2f2f4 !important;
+  color: #1d1d1f !important;
+}
+.nursing-care-toolbar-actions button:disabled {
+  opacity: .3 !important;
+  cursor: not-allowed !important;
+}
+.nursing-care-toolbar-divider {
+  height: 18px !important;
+  margin: 0 5px !important;
+  border-left-color: rgba(0,0,0,.1) !important;
+}
+.nursing-care-save-status {
+  padding: 3px 7px !important;
+  border-radius: 4px !important;
+  background: #f5f5f7 !important;
+  color: #6e6e73 !important;
+  font-size: 10px !important;
+}
+.nursing-care-records {
+  background: #fff !important;
+  scrollbar-color: #c7c7cc transparent;
+  scrollbar-width: thin;
+}
+.nursing-care-record-table th {
+  height: 38px !important;
+  padding: 7px 10px !important;
+  border-bottom: 1px solid rgba(0,0,0,.075) !important;
+  background: #fafafa !important;
+  color: #6e6e73 !important;
+  font-size: 10.5px !important;
+  font-weight: 600 !important;
+  letter-spacing: .1px !important;
+}
+.nursing-care-record-table td {
+  height: 40px !important;
+  padding: 7px 10px !important;
+  border-bottom: 1px solid rgba(0,0,0,.055) !important;
+  background: #fff !important;
+  color: #424245 !important;
+  font-size: 11px !important;
+  transition: background .12s ease !important;
+}
+.nursing-care-record-table tbody tr:not(.selected):hover td {
+  background: #f8f8fa !important;
+}
+.nursing-care-record-table tbody tr.selected td {
+  background: #f0f0f2 !important;
+  color: #1d1d1f !important;
+}
+.nursing-care-record-table tbody tr.selected td:first-child {
+  box-shadow: inset 3px 0 #1d1d1f !important;
+}
+.nursing-care-detail {
+  scrollbar-color: #c7c7cc transparent;
+  scrollbar-width: thin;
+}
+.nursing-care-form {
+  gap: 13px !important;
+  padding: 14px !important;
+}
+.nursing-care-entry-row,
+.nursing-care-note-row {
+  grid-template-columns: 82px minmax(0,1fr) !important;
+  align-items: center !important;
+  column-gap: 10px !important;
+}
+.nursing-care-entry-row > label,
+.nursing-care-note-actions > span {
+  color: #6e6e73 !important;
+  font-size: 11px !important;
+  font-weight: 500 !important;
+}
+.nursing-care-entry-row input,
+.nursing-care-entry-row select,
+.nursing-care-note-row textarea,
+.nursing-care-staff-table input,
+.nursing-activity-input-wrap input {
+  border: 1px solid #d2d2d7 !important;
+  border-radius: 5px !important;
+  background: #fff !important;
+  color: #1d1d1f !important;
+  font-family: "Sarabun", -apple-system, BlinkMacSystemFont, sans-serif !important;
+  box-shadow: none !important;
+}
+.nursing-care-entry-row input,
+.nursing-care-entry-row select,
+.nursing-activity-input-wrap input {
+  height: 34px !important;
+  min-height: 34px !important;
+  padding: 6px 9px !important;
+  font-size: 11.5px !important;
+}
+.nursing-care-entry-row input:hover,
+.nursing-care-entry-row select:hover,
+.nursing-care-note-row textarea:hover,
+.nursing-care-staff-table input:hover,
+.nursing-activity-input-wrap input:hover {
+  border-color: #a1a1a6 !important;
+}
+.nursing-care-entry-row input:focus,
+.nursing-care-entry-row select:focus,
+.nursing-care-note-row textarea:focus,
+.nursing-care-staff-table input:focus,
+.nursing-activity-input-wrap input:focus {
+  border-color: #1d1d1f !important;
+  outline: 0 !important;
+  box-shadow: 0 0 0 3px rgba(0,0,0,.07) !important;
+}
+.nursing-care-note-row {
+  align-items: start !important;
+}
+.nursing-care-note-actions {
+  gap: 8px !important;
+}
+.nursing-care-note-actions > span {
+  padding-top: 5px !important;
+}
+.nursing-care-note-row textarea {
+  min-height: 116px !important;
+  height: 116px !important;
+  padding: 9px 10px !important;
+  font-size: 11.5px !important;
+  line-height: 1.6 !important;
+  resize: vertical !important;
+}
+.nursing-care-voice-button {
+  min-height: 29px !important;
+  padding: 4px 8px !important;
+  border: 1px solid #d2d2d7 !important;
+  border-radius: 5px !important;
+  background: #fff !important;
+  color: #424245 !important;
+  font-size: 10.5px !important;
+}
+.nursing-care-voice-button:hover {
+  border-color: #a1a1a6 !important;
+  background: #f5f5f7 !important;
+  color: #1d1d1f !important;
+}
+.nursing-care-staff-section {
+  overflow: hidden !important;
+  border: 1px solid rgba(0,0,0,.075) !important;
+  border-radius: 6px !important;
+  background: #fff !important;
+}
+.nursing-care-staff-heading {
+  min-height: 36px !important;
+  padding: 0 10px !important;
+  border-bottom: 1px solid rgba(0,0,0,.065) !important;
+  background: #fafafa !important;
+}
+.nursing-care-staff-heading strong {
+  color: #424245 !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+}
+.nursing-care-staff-actions {
+  gap: 6px !important;
+}
+.nursing-care-staff-actions button {
+  width: 26px !important;
+  min-width: 26px !important;
+  height: 26px !important;
+  border-radius: 4px !important;
+  color: #6e6e73 !important;
+}
+.nursing-care-staff-actions button:hover:not(:disabled) {
+  background: #f0f0f2 !important;
+  color: #1d1d1f !important;
+}
+.nursing-care-staff-actions .nursing-care-staff-add,
+.nursing-care-staff-actions .nursing-care-staff-remove {
+  color: #6e6e73 !important;
+}
+.nursing-care-staff-actions .nursing-care-staff-remove:hover:not(:disabled) {
+  color: #c62828 !important;
+}
+.nursing-care-staff-table {
+  background: #fff !important;
+}
+.nursing-care-staff-table thead th {
+  height: 31px !important;
+  padding: 5px 9px !important;
+  border-bottom: 1px solid rgba(0,0,0,.06) !important;
+  background: #fff !important;
+  color: #86868b !important;
+  font-size: 10px !important;
+  font-weight: 500 !important;
+}
+.nursing-care-staff-table th:first-child,
+.nursing-care-staff-table td:first-child {
+  border-right: 1px solid rgba(0,0,0,.055) !important;
+}
+.nursing-care-staff-table tbody tr td {
+  height: 32px !important;
+  padding: 0 9px !important;
+  border-bottom: 1px solid rgba(0,0,0,.05) !important;
+  background: #fff !important;
+}
+.nursing-care-staff-table input {
+  height: 30px !important;
+  min-height: 30px !important;
+  padding: 4px 2px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  font-size: 11px !important;
+  box-shadow: none !important;
+}
+.nursing-care-staff-table input:focus {
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: #fafafa !important;
+  box-shadow: inset 0 -2px #1d1d1f !important;
+}
+.nursing-activity-table-wrap {
+  border: 1px solid rgba(0,0,0,.1) !important;
+  border-radius: 6px !important;
+  background: #fff !important;
+  box-shadow: 0 8px 24px rgba(0,0,0,.12) !important;
+}
+.nursing-activity-table {
+  color: #1d1d1f !important;
+}
+.nursing-activity-table th {
+  background: #f5f5f7 !important;
+  color: #6e6e73 !important;
+  border-bottom: 1px solid rgba(0,0,0,.075) !important;
+}
+.nursing-activity-table td {
+  border-bottom: 1px solid rgba(0,0,0,.05) !important;
+  color: #424245 !important;
+}
+.nursing-activity-table tbody tr:hover {
+  background: #f2f2f4 !important;
+}
+.nursing-activity-empty {
+  color: #86868b !important;
+}
+.nursing-care-page :focus-visible {
+  outline: 2px solid rgba(0,0,0,.55) !important;
+  outline-offset: 2px !important;
+}
+
+@media (max-width: 1100px) {
+  .nursing-care-content { gap: 10px !important; }
+  .nursing-care-center-block,
+  .nursing-care-detail { border-radius: 6px !important; }
+}
+@media (max-width: 680px) {
+  .nursing-care-form { padding: 12px !important; }
+  .nursing-care-entry-row,
+  .nursing-care-note-row {
+    grid-template-columns: minmax(0,1fr) !important;
+    gap: 5px !important;
+  }
+  .nursing-care-entry-row > label { font-size: 11px !important; }
+  .nursing-care-note-actions {
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+  }
+  .nursing-care-note-actions > span { padding-top: 0 !important; }
+  .nursing-care-entry-row input,
+  .nursing-care-entry-row select,
+  .nursing-activity-input-wrap input {
+    height: 38px !important;
+    min-height: 38px !important;
+    font-size: 12px !important;
+  }
+  .nursing-care-staff-heading { min-height: 38px !important; }
+}

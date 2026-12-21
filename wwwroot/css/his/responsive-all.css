@@ -1,0 +1,44 @@
+/* Responsive safety layer: loaded last */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+/* Wide tables scroll inside their own box */
+.assessment-table-wrap, .dashboard-table-wrap, .drug-allergy-table-wrap,
+.drug-allergy-interview-table-wrap, .ha-fall-table-wrap, .nursing-activity-table-wrap,
+.notification-table-wrap, .ws-cc-table-wrap, .wpx-table-scroll, .ha-record-history {
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* Popups stay within the screen (phones, folded devices, short displays) */
+.assessment-confirm-modal, .drug-allergy-dialog, .ha-fall-alert-modal, .ha-pain-modal,
+.ws-admit-modal, .ws-confirm-modal, .ws-move-modal, .ws-opd-modal, .ws-validation-modal {
+    box-sizing: border-box;
+    max-width: calc(100vw - 24px) !important;
+    max-height: calc(100vh - 24px) !important;
+    max-height: calc(100dvh - 24px) !important;
+    overflow-y: auto !important;
+}
+
+@media (max-width: 620px) {
+    /* Prevents iOS zooming in on focus */
+    .his-main-content :is(input:not([type="checkbox"], [type="radio"]), select, textarea) {
+        font-size: 16px !important;
+    }
+    .his-main-content { overflow-wrap: anywhere; }
+    .his-main-content table { overflow-wrap: normal; }
+    .his-main-content { padding-bottom: env(safe-area-inset-bottom, 0px); }
+}
+
+/* Multi-column rows that had no small-screen rule */
+@media (max-width: 900px) {
+    .wpx-panel-admit { grid-template-columns: minmax(0, 1fr) !important; }
+}
+@media (max-width: 620px) {
+    .ws-doctor-head, .ws-doctor-inputs, .doctor-row, .equipment-row,
+    .drug-allergy-action-row, .assessment-list-columns, .ha-pain-labels {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+    .ws-admit-bed-line { grid-template-columns: minmax(0, 1fr) 88px !important; }
+}
