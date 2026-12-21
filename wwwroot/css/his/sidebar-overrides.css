@@ -286,3 +286,15 @@
 .sidebar.module-sidebar > .system-nav-list > .module-nav-item.ward-module > .ward-submenu {
     margin-bottom: 11px !important;
 }
+
+/* Slightly enlarge only the Dentistry tooth icon */
+.sidebar.module-sidebar .dentistry-module > .dentistry-module-heading .module-nav-icon {
+    width: 26px !important;
+    height: 26px !important;
+    flex: 0 0 26px !important;
+}
+
+.sidebar.module-sidebar .dentistry-module > .dentistry-module-heading .module-nav-icon .lucide-icon {
+    width: 24px !important;
+    height: 24px !important;
+}
