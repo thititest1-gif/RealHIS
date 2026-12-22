@@ -40,7 +40,7 @@
     {
         "/" => "login", "/dashboard" => "dashboard", "/assessment" => "assessment", "/documents" => "documents",
         "/health-assessment" => "health-assessment", "/workspace" => "workspace",
-        "/workspace-preview" => "workspace", "/nursing-care" => "nursing-care", "/notifications" => "notifications", _ => "content"
+"/nursing-care" => "nursing-care", "/notifications" => "notifications", _ => "content"
     };
     private bool IsDoctorStationPage => CurrentPage is "workspace" or "assessment" or "documents" or "health-assessment" or "nursing-care";
     private string PageTitle => CurrentPage switch

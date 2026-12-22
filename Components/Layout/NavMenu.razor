@@ -1,4 +1,4 @@
-﻿@inject NavigationManager Navigation
+@inject NavigationManager Navigation
 <aside class="sidebar module-sidebar">
     <a class="brand" href="/dashboard" aria-label="SOFTCON">
         <img class="brand-logo" src="/images/softcon-logo.png" alt="SOFTCON" />
@@ -170,10 +170,10 @@
             }
             else if (module == "Help")
             {
-                <a class="module-nav-item module-nav-link" href="/workspace-preview">
+                <div class="module-nav-item module-nav-link" aria-disabled="true">
                     <i class="module-nav-icon"><NavIcon Icon="@GetModuleIcon(module)" /></i>
                     <span class="module-nav-label">@module</span>
-                </a>
+                </div>
             }
             else
             {

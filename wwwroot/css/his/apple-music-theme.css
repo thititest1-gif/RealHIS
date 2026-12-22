@@ -1044,7 +1044,6 @@ a:hover { color: #b8192d; }
 .health-assessment-workspace,
 .health-assessment-page,
 .notification-center,
-.workspace-preview-page,
 .workspace-setup-page {
   color: var(--apple-ink);
   font-family: "SF Pro Text", "Sarabun", -apple-system, BlinkMacSystemFont, sans-serif;
