@@ -67,6 +67,8 @@
     background: transparent;
 }
 .doctor-order-view-page .doctor-order-filters {
+    position: relative;
+    top: 4px;
     display: flex;
     align-items: center;
     justify-content: flex-end;
