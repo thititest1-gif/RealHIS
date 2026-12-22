@@ -1,0 +1,155 @@
+@page "/focus-note"
+<PageTitle>Focus Note</PageTitle>
+<main class="doctor-station-page focus-note-page">
+    <DoctorStationTabs Active="focus-note" />
+    <div class="focus-note-content">
+        <aside class="nursing-patient-only focus-note-patient"><PatientProfile /></aside>
+        <section class="focus-note-workspace" aria-label="Focus Note">
+            <div class="focus-note-toolbar">
+                <button type="button" class="focus-note-refresh"><img class="focus-note-icon" src="/icons/lucide/refresh-cw.svg" alt="" /> รีเฟรช</button>
+                <label><img class="focus-note-icon muted" src="/icons/lucide/calendar-days.svg" alt="" /> วันที่มาตรวจ <input type="date" /></label>
+                <label><img class="focus-note-icon muted" src="/icons/lucide/files.svg" alt="" /> รายการ <select><option>ทั้งหมด</option><option>เฉพาะ Visit นี้</option></select></label>
+                <label><img class="focus-note-icon muted" src="/icons/lucide/settings.svg" alt="" /> ตัวกรอง <select><option>ระหว่างดำเนินการ</option><option>ทั้งหมด</option><option>ปิดแล้ว</option></select></label>
+                <button type="button" class="focus-note-print"><img class="focus-note-icon" src="/icons/lucide/printer.svg" alt="" /> พิมพ์</button>
+            </div>
+            <div class="focus-note-main-grid">
+                <section class="focus-list-panel">
+                    <header class="focus-panel-heading">
+                        <h1><img class="focus-note-icon heading-icon" src="/icons/lucide/clipboard-list.svg" alt="" />Focus List</h1>
+                        <div class="focus-list-options">
+                            <label><input type="radio" name="focus-scope" checked /> ทั้งหมด</label>
+                            <label><input type="radio" name="focus-scope" /> เฉพาะ Visit นี้</label>
+                        </div>
+                    </header>
+                    <div class="focus-list-table-wrap">
+                        <table class="focus-list-table">
+                            <thead><tr><th>วันที่บันทึก</th><th>Focus Name</th><th>วันที่ปิด</th><th>ผู้ปิด</th></tr></thead>
+                            <tbody>
+                                <tr class="selected"><td>5/9/69</td><td>เฝ้าระวัง CAUTI</td><td>—</td><td>—</td></tr>
+                                <tr><td>5/9/69</td><td>ส่งเสริมการหายของแผล</td><td>—</td><td>—</td></tr>
+                                <tr><td>5/9/69</td><td>Blood sugar uncontrolled</td><td>—</td><td>—</td></tr>
+                                <tr><td>5/9/69</td><td>Risk for dyspnea</td><td>—</td><td>—</td></tr>
+                                <tr><td>5/9/69</td><td>Infection</td><td>—</td><td>—</td></tr>
+                                <tr><td>5/9/69</td><td>Respiratory failure</td><td>—</td><td>—</td></tr>
+                                <tr><td>5/9/69</td><td>DKA</td><td>—</td><td>—</td></tr>
+                                <tr><td>5/9/69</td><td>Sinus tachycardia</td><td>—</td><td>—</td></tr>
+                                <tr><td>5/9/69</td><td>Dyspnea</td><td>—</td><td>—</td></tr>
+                                <tr><td>5/9/69</td><td>BP สูง</td><td>—</td><td>—</td></tr>
+                                <tr><td>5/9/69</td><td>เฝ้าระวังอุบัติเหตุ</td><td>—</td><td>—</td></tr>
+                                <tr><td>5/9/69</td><td>เฝ้าระวังภาวะแทรกซ้อน</td><td>—</td><td>—</td></tr>
+                                <tr><td>5/9/69</td><td>มีผื่นตามตัว</td><td>—</td><td>—</td></tr>
+                                <tr><td>5/9/69</td><td>แผลที่ขาขวา</td><td>—</td><td>—</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+                <div class="focus-detail-column">
+                    <section class="focus-detail-panel">
+                        <header class="focus-detail-heading"><span class="focus-status">● สถานะ: ระหว่างดำเนินการ</span></header>
+                        <div class="focus-detail-grid">
+                            <div class="focus-detail-fields">
+                                <div class="focus-detail-row">
+                                    <label>Focus Name</label>
+                                    <select class="focus-detail-select" aria-label="Focus Name">
+                                        <option selected>เฝ้าระวัง CAUTI</option><option>ส่งเสริมการหายของแผล</option><option>Blood sugar uncontrolled</option><option>Risk for dyspnea</option><option>Infection</option><option>Respiratory failure</option><option>DKA</option><option>Sinus tachycardia</option><option>Dyspnea</option><option>BP สูง</option><option>เฝ้าระวังอุบัติเหตุ</option><option>เฝ้าระวังภาวะแทรกซ้อน</option><option>มีผื่นตามตัว</option><option>แผลที่ขาขวา</option>
+                                    </select>
+                                </div>
+                                <div class="focus-detail-row">
+                                    <label>Goal</label>
+                                    <select class="focus-detail-select" aria-label="Goal"><option selected>ไม่เกิด</option><option>ลดลง</option><option>บรรเทาอาการ</option><option>คงสภาพ</option><option>ดีขึ้น</option><option>ไม่เกิดภาวะแทรกซ้อน</option></select>
+                                </div>
+                                <div class="focus-detail-row focus-note-row"><label>หมายเหตุ</label><textarea rows="3"></textarea></div>
+                            </div>
+                            <dl class="focus-document-meta">
+                                <div><dt>เลขที่เอกสาร</dt><dd>11799/69</dd></div>
+                                <div><dt>วันเวลาเอกสาร</dt><dd>5/9/2569 05:45 <span class="focus-date-control">C</span></dd></div>
+                                <div><dt>วันที่บันทึก</dt><dd>5/9/2569 05:45 <span class="focus-date-control">C</span></dd></div>
+                                <div><dt>ผู้บันทึก</dt><dd>นางสาว บุษXX บุษXX</dd></div>
+                                <div><dt>แผนก</dt><dd>หอสงฆ์อาพาธศัลยกรรม</dd></div>
+                            </dl>
+                        </div>
+                        <footer class="focus-detail-actions"><button type="button" class="focus-action-secondary">Close</button><button type="button" class="focus-action-secondary">ยกเลิก</button></footer>
+                    </section>
+                    <section class="focus-nursing-panel">
+                        <header class="focus-nursing-heading">
+                            <h2><img class="focus-note-icon heading-icon" src="/icons/lucide/notebook-pen.svg" alt="" />การให้การพยาบาล</h2>
+                            <button type="button" class="focus-add-nursing" @onclick="OpenNursingForm"><img class="focus-note-icon light" src="/icons/lucide/plus.svg" alt="" />บันทึกการพยาบาล</button>
+                        </header>
+                        @if (showNursingForm)
+                        {
+                            <form class="focus-nursing-form" @onsubmit="AddNursingRecord" @onsubmit:preventDefault>
+                                <div class="focus-nursing-form-heading"><strong>เพิ่มบันทึกการพยาบาล</strong><button type="button" class="focus-nursing-close" @onclick="CloseNursingForm" aria-label="ปิด">×</button></div>
+                                <div class="focus-nursing-form-grid">
+                                    <label>A = Assessment<textarea @bind="assessment" rows="3" required placeholder="บันทึกการประเมินผู้ป่วย"></textarea></label>
+                                    <label>I = Intervention<textarea @bind="intervention" rows="3" required placeholder="บันทึกกิจกรรมการพยาบาล"></textarea></label>
+                                    <label>E = Evaluation<textarea @bind="evaluation" rows="3" required placeholder="บันทึกผลการประเมินหลังให้การพยาบาล"></textarea></label>
+                                </div>
+                                <div class="focus-nursing-form-actions"><button type="button" class="focus-nursing-cancel" @onclick="CloseNursingForm">ยกเลิก</button><button type="submit" class="focus-nursing-save"><img class="focus-note-icon light" src="/icons/lucide/save.svg" alt="" />บันทึก</button></div>
+                            </form>
+                        }
+                        <div class="focus-nursing-table-wrap">
+                            <table class="focus-nursing-table">
+                                <thead><tr><th>วันที่</th><th>A = Assessment</th><th>I = Intervention</th><th>E = Evaluation</th><th>ผู้บันทึก</th><th>แผนก</th></tr></thead>
+                                <tbody>
+                                    @if (nursingRecords.Count == 0)
+                                    {
+                                        <tr><td colspan="6" class="focus-empty">ยังไม่มีบันทึกการพยาบาลของ Focus นี้</td></tr>
+                                    }
+                                    else
+                                    {
+                                        @foreach (var record in nursingRecords)
+                                        {
+                                            <tr><td>@record.CreatedAt.ToString("d/M/yyyy HH:mm")</td><td class="focus-nursing-cell">@record.Assessment</td><td class="focus-nursing-cell">@record.Intervention</td><td class="focus-nursing-cell">@record.Evaluation</td><td>@record.Recorder</td><td>@record.Department</td></tr>
+                                        }
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </section>
+    </div>
+</main>
+
+@code {
+    private bool showNursingForm;
+    private string assessment = string.Empty;
+    private string intervention = string.Empty;
+    private string evaluation = string.Empty;
+    private readonly List<NursingRecord> nursingRecords = new();
+
+    private void OpenNursingForm() => showNursingForm = true;
+
+    private void CloseNursingForm()
+    {
+        showNursingForm = false;
+        assessment = string.Empty;
+        intervention = string.Empty;
+        evaluation = string.Empty;
+    }
+
+    private void AddNursingRecord()
+    {
+        nursingRecords.Insert(0, new NursingRecord
+        {
+            CreatedAt = DateTime.Now,
+            Assessment = assessment.Trim(),
+            Intervention = intervention.Trim(),
+            Evaluation = evaluation.Trim(),
+            Recorder = "ผู้ใช้งานปัจจุบัน",
+            Department = "หอผู้ป่วย"
+        });
+        CloseNursingForm();
+    }
+
+    private sealed class NursingRecord
+    {
+        public DateTime CreatedAt { get; set; }
+        public string Assessment { get; set; } = string.Empty;
+        public string Intervention { get; set; } = string.Empty;
+        public string Evaluation { get; set; } = string.Empty;
+        public string Recorder { get; set; } = string.Empty;
+        public string Department { get; set; } = string.Empty;
+    }
+}

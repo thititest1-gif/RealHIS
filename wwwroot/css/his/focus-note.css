@@ -1,0 +1,978 @@
+/* Focus Note — Apple Music-inspired Apple Light for HIS */
+.his-main-content:has(.focus-note-page) {
+    min-width: 0;
+    min-height: calc(100vh - 54px);
+    padding: 0 !important;
+    overflow-x: clip;
+    background: #f5f5f7;
+}
+.focus-note-page {
+    width: 100%;
+    min-width: 0;
+    min-height: calc(100vh - 54px);
+    margin: 0;
+    padding: 0;
+    color: #1d1d1f;
+    font-family: "Sarabun", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+}
+.focus-note-content {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr);
+    align-items: start;
+    gap: 16px;
+    width: 100%;
+    min-width: 0;
+    margin: -103px 0 0;
+    align-items: start;
+    padding: 2px 14px 32px 12px;
+    box-sizing: border-box;
+}
+.focus-note-patient { position: sticky; top: 142px; align-self: start; height: max-content; min-width: 0; z-index: 5; }
+.focus-note-workspace { min-width: 0; }
+.focus-note-toolbar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    min-height: 48px;
+    margin-top: 56px;
+    margin-bottom: 14px;
+    padding: 8px 12px;
+    background: rgba(255,255,255,.82);
+    border: 1px solid rgba(29,29,31,.06);
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,.035);
+    backdrop-filter: blur(18px) saturate(160%);
+}
+.focus-note-toolbar label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #6e6e73;
+    font-size: 12px;
+    white-space: nowrap;
+}
+.focus-note-toolbar input, .focus-note-toolbar select {
+    height: 34px;
+    min-width: 120px;
+    padding: 0 12px;
+    border: 1px solid #e5e5ea;
+    border-radius: 9px;
+    outline: none;
+    background: #f5f5f7;
+    color: #1d1d1f;
+    font: 13px "Sarabun", sans-serif;
+    transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
+}
+.focus-note-toolbar input:focus, .focus-note-toolbar select:focus,
+.focus-detail-fields input:focus, .focus-detail-fields textarea:focus {
+    border-color: #8e8e93;
+    box-shadow: 0 0 0 3px rgba(29,29,31,.08);
+    background: #fff;
+}
+.focus-note-toolbar button, .focus-detail-actions button, .focus-add-nursing {
+    min-height: 34px;
+    padding: 6px 15px;
+    border: 0;
+    border-radius: 999px;
+    background: #e9e9eb;
+    color: #1d1d1f;
+    font: 600 12px "Sarabun", sans-serif;
+    cursor: pointer;
+    transition: background .18s ease, transform .18s ease;
+}
+.focus-note-toolbar button:hover, .focus-detail-actions button:hover { background: #dedee2; }
+.focus-note-toolbar button:active, .focus-detail-actions button:active, .focus-add-nursing:active { transform: scale(.97); }
+.focus-note-print { margin-left: auto; }
+.focus-note-main-grid {
+    display: grid;
+    grid-template-columns: minmax(340px, .92fr) minmax(480px, 1.35fr);
+    align-items: start;
+    gap: 14px;
+}
+.focus-list-panel, .focus-detail-panel, .focus-nursing-panel {
+    min-width: 0;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid rgba(29,29,31,.055);
+    border-radius: 12px;
+    box-shadow: 0 3px 14px rgba(0,0,0,.035);
+}
+.focus-panel-heading, .focus-nursing-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    min-height: 52px;
+    padding: 0 16px;
+    border-bottom: 1px solid #f0f0f2;
+}
+.focus-panel-heading h1, .focus-nursing-heading h2, .focus-detail-heading h2 {
+    margin: 0;
+    color: #1d1d1f;
+    font: 600 15px "Sarabun", sans-serif;
+    letter-spacing: -.01em;
+}
+.focus-panel-heading span { color: #8e8e93; font-size: 12px; }
+.focus-list-options {
+    display: flex;
+    gap: 6px;
+    padding: 10px 14px;
+    border-bottom: 1px solid #f0f0f2;
+}
+.focus-list-options label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: #f5f5f7;
+    color: #6e6e73;
+    font-size: 12px;
+    cursor: pointer;
+}
+.focus-list-options input { accent-color: #1d1d1f; }
+.focus-list-table-wrap, .focus-nursing-table-wrap { width: 100%; overflow: auto; }
+.focus-list-table, .focus-nursing-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 12px;
+    white-space: nowrap;
+}
+.focus-list-table th, .focus-nursing-table th {
+    padding: 11px 10px;
+    background: #fafafc;
+    color: #8e8e93;
+    text-align: left;
+    font-size: 11px;
+    font-weight: 600;
+    border-bottom: 1px solid #f0f0f2;
+}
+.focus-list-table td { padding: 11px 10px; color: #424245; border-bottom: 1px solid #f4f4f6; }
+.focus-list-table tbody tr { cursor: pointer; transition: background .16s ease; }
+.focus-list-table tbody tr:hover { background: #f7f7f9; }
+.focus-list-table tbody tr.selected { background: #ededf0; }
+.focus-list-table tbody tr.selected td { color: #1d1d1f; font-weight: 600; border-bottom-color: #ededf0; }
+.focus-detail-column { display: grid; gap: 14px; min-width: 0; }
+.focus-detail-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 15px 16px;
+    border-bottom: 1px solid #f0f0f2;
+}
+.focus-status {
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: #f1f1f3;
+    color: #636366;
+    font-size: 11px;
+    white-space: nowrap;
+}
+.focus-detail-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(190px, .85fr);
+    gap: 20px;
+    padding: 16px;
+}
+.focus-detail-fields { display: grid; gap: 12px; }
+.focus-detail-fields label {
+    display: grid;
+    gap: 6px;
+    color: #6e6e73;
+    font-size: 12px;
+}
+.focus-detail-fields input, .focus-detail-fields textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 9px 11px;
+    border: 1px solid #e5e5ea;
+    border-radius: 9px;
+    outline: none;
+    background: #f8f8fa;
+    color: #1d1d1f;
+    font: 13px "Sarabun", sans-serif;
+    transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
+}
+.focus-detail-fields textarea { resize: vertical; }
+.focus-document-meta { display: grid; align-content: start; gap: 13px; margin: 0; padding: 2px 0; }
+.focus-document-meta div { display: grid; grid-template-columns: 105px minmax(0, 1fr); gap: 8px; font-size: 12px; }
+.focus-document-meta dt { color: #8e8e93; }
+.focus-document-meta dd { margin: 0; color: #424245; }
+.focus-detail-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    padding: 12px 16px;
+    border-top: 1px solid #f0f0f2;
+}
+.focus-add-nursing { background: #1d1d1f; color: #fff; }
+.focus-add-nursing:hover { background: #3a3a3c; }
+.focus-nursing-heading { min-height: 54px; }
+.focus-nursing-table th { text-align: center; }
+.focus-empty { padding: 32px 12px !important; color: #8e8e93; text-align: center; }
+@media (max-width: 1100px) {
+    .focus-note-main-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 680px) {
+    .focus-note-content { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 10px; margin-top: 0; }
+    .focus-note-patient { position: static; }
+    .focus-detail-grid { grid-template-columns: minmax(0, 1fr); }
+    .focus-note-print { margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .focus-note-page * { transition-duration: .01ms !important; }
+}
+
+/* Apple Music-inspired Lucide icon treatment, scoped to Focus Note */
+.focus-note-icon {
+    display: inline-block;
+    flex: 0 0 auto;
+    width: 15px;
+    height: 15px;
+    object-fit: contain;
+    opacity: .82;
+    vertical-align: -3px;
+    filter: invert(8%) sepia(5%) saturate(500%) hue-rotate(180deg);
+}
+.focus-note-icon.muted { opacity: .48; }
+.focus-note-icon.light {
+    opacity: 1;
+    filter: brightness(0) invert(1);
+}
+.focus-note-icon.heading-icon {
+    width: 17px;
+    height: 17px;
+    margin-right: 8px;
+    opacity: .66;
+}
+.focus-note-toolbar button,
+.focus-detail-actions button,
+.focus-add-nursing {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+}
+.focus-note-toolbar label > .focus-note-icon,
+.focus-document-meta dt > .focus-note-icon {
+    margin-right: 1px;
+}
+.focus-document-meta dt {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+.focus-note-toolbar button:hover .focus-note-icon,
+.focus-detail-actions button:hover .focus-note-icon { opacity: 1; }
+.focus-panel-heading h1,
+.focus-nursing-heading h2,
+.focus-detail-heading h2 {
+    display: inline-flex;
+    align-items: center;
+}
+
+/* Document metadata editable fields */
+.focus-document-meta {
+    display: grid;
+    align-content: start;
+    gap: 10px;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+}
+.focus-document-meta label {
+    display: grid;
+    gap: 5px;
+    min-width: 0;
+    color: #6e6e73;
+    font-size: 12px;
+}
+.focus-document-meta label > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+.focus-document-meta input {
+    width: 100%;
+    min-width: 0;
+    height: 35px;
+    box-sizing: border-box;
+    padding: 7px 10px;
+    border: 1px solid #e5e5ea;
+    border-radius: 9px;
+    outline: none;
+    background: #f8f8fa;
+    color: #1d1d1f;
+    font: 13px "Sarabun", sans-serif;
+    transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
+}
+.focus-document-meta input:focus {
+    border-color: #8e8e93;
+    box-shadow: 0 0 0 3px rgba(29,29,31,.08);
+    background: #fff;
+}
+.focus-document-meta input::placeholder { color: #a1a1a6; }
+
+/* Refined Focus detail form layout */
+.focus-detail-grid {
+    grid-template-columns: minmax(0, 1.08fr) minmax(250px, .92fr);
+    gap: 18px;
+    padding: 18px;
+}
+.focus-detail-fields {
+    align-content: start;
+    gap: 13px;
+}
+.focus-detail-fields h3,
+.focus-document-meta h3 {
+    margin: 0 0 2px;
+    color: #29292d;
+    font: 600 13px "Sarabun", sans-serif;
+    letter-spacing: .01em;
+}
+.focus-detail-fields label {
+    gap: 7px;
+    color: #55555b;
+    font-size: 12px;
+    font-weight: 600;
+}
+.focus-detail-fields input,
+.focus-detail-fields textarea {
+    min-height: 39px;
+    padding: 9px 12px;
+    border: 1px solid #e6e6eb;
+    border-radius: 10px;
+    background: #fbfbfc;
+    font-size: 13px;
+    font-weight: 400;
+}
+.focus-detail-fields textarea {
+    min-height: 88px;
+    line-height: 1.55;
+}
+.focus-detail-fields input:hover,
+.focus-detail-fields textarea:hover,
+.focus-document-meta input:hover {
+    border-color: #d2d2d7;
+    background: #fff;
+}
+.focus-document-meta {
+    align-content: start;
+    gap: 12px;
+    padding: 14px;
+    border: 1px solid #ededf0;
+    border-radius: 12px;
+    background: #f8f8fa;
+}
+.focus-document-meta h3 {
+    padding-bottom: 9px;
+    border-bottom: 1px solid #e9e9ed;
+}
+.focus-document-meta-fields {
+    display: grid;
+    gap: 11px;
+    min-width: 0;
+}
+.focus-document-meta label {
+    gap: 6px;
+    color: #55555b;
+    font-size: 11px;
+    font-weight: 600;
+}
+.focus-document-meta label > span {
+    gap: 7px;
+    line-height: 1.35;
+}
+.focus-document-meta label .focus-note-icon {
+    width: 14px;
+    height: 14px;
+}
+.focus-document-meta input {
+    height: 36px;
+    padding: 7px 10px;
+    border-color: #e5e5ea;
+    border-radius: 9px;
+    background: #fff;
+    font-size: 12px;
+}
+@media (max-width: 760px) {
+    .focus-detail-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .focus-document-meta-fields {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+}
+@media (max-width: 480px) {
+    .focus-document-meta-fields {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* Focus detail panel — match Main.png reference */
+.focus-detail-panel {
+    border-radius: 20px;
+    box-shadow: none;
+    border: 1px solid #f0f0f2;
+    background: #fff;
+}
+.focus-detail-heading {
+    min-height: 70px;
+    padding: 12px 22px;
+    border-bottom: 0;
+}
+.focus-detail-heading h2 {
+    font-size: 23px;
+    font-weight: 700;
+    color: #171719;
+}
+.focus-status {
+    padding: 9px 17px;
+    border-radius: 999px;
+    background: #19191c;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+}
+.focus-detail-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 12px;
+    padding: 8px 22px 20px;
+    min-height: 245px;
+}
+.focus-detail-fields {
+    gap: 0;
+    align-content: start;
+    padding-top: 2px;
+}
+.focus-detail-fields h3,
+.focus-document-meta h3 { display: none; }
+.focus-detail-row {
+    display: grid;
+    grid-template-columns: 118px minmax(0, 1fr);
+    align-items: center;
+    gap: 12px;
+    min-height: 46px;
+}
+.focus-detail-row label {
+    display: block;
+    color: #85858d;
+    font-size: 14px;
+    font-weight: 400;
+}
+.focus-detail-row strong {
+    color: #171719;
+    font-size: 15px;
+    font-weight: 650;
+}
+.focus-detail-row textarea {
+    min-height: 67px;
+    padding: 9px 11px;
+    border: 1px solid #e4e4e9;
+    border-radius: 15px;
+    background: #fff;
+}
+.focus-note-row { align-items: start; padding-top: 5px; }
+.focus-note-row label { padding-top: 7px; }
+.focus-document-meta {
+    display: grid;
+    align-content: start;
+    gap: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+}
+.focus-document-meta > div {
+    display: grid;
+    grid-template-columns: 128px minmax(0, 1fr);
+    align-items: center;
+    gap: 12px;
+    min-height: 46px;
+    font-size: 14px;
+}
+.focus-document-meta dt {
+    color: #85858d;
+    font-weight: 400;
+}
+.focus-document-meta dd {
+    color: #171719;
+    font-size: 14px;
+    font-weight: 650;
+}
+.focus-date-control {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 25px;
+    height: 25px;
+    margin-left: 5px;
+    border: 1px solid #77777d;
+    border-radius: 4px;
+    color: #29292d;
+    font-size: 12px;
+    font-weight: 500;
+    vertical-align: middle;
+}
+.focus-detail-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+    padding: 10px;
+    border-top: 1px solid #ededf0;
+}
+.focus-detail-actions button {
+    min-height: 90px;
+    justify-content: flex-start;
+    align-items: flex-start;
+    padding: 12px 17px;
+    border: 0;
+    border-radius: 16px;
+    background: #f3f3f5;
+    color: #171719;
+    font-size: 14px;
+    font-weight: 700;
+    text-align: left;
+}
+.focus-detail-actions button:hover { background: #eaeaec; }
+@media (max-width: 760px) {
+    .focus-detail-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Focus detail — Apple Music visual language */
+.focus-detail-panel {
+    overflow: hidden;
+    border: 1px solid rgba(60,60,67,.08);
+    border-radius: 18px;
+    background: rgba(255,255,255,.92);
+    box-shadow: 0 4px 18px rgba(0,0,0,.045);
+    backdrop-filter: blur(20px) saturate(150%);
+}
+.focus-detail-heading {
+    min-height: 64px;
+    padding: 12px 20px;
+    border-bottom: 1px solid rgba(60,60,67,.07);
+}
+.focus-detail-heading h2 {
+    color: #1d1d1f;
+    font-size: 19px;
+    font-weight: 650;
+    letter-spacing: -.35px;
+}
+.focus-status {
+    padding: 7px 13px;
+    border: 1px solid rgba(60,60,67,.07);
+    border-radius: 999px;
+    background: #f2f2f7;
+    color: #48484a;
+    font-size: 11px;
+    font-weight: 600;
+}
+.focus-detail-grid {
+    gap: 22px;
+    padding: 16px 20px 18px;
+    min-height: 0;
+}
+.focus-detail-row {
+    grid-template-columns: 104px minmax(0, 1fr);
+    gap: 12px;
+    min-height: 43px;
+}
+.focus-detail-row label,
+.focus-document-meta dt {
+    color: #86868b;
+    font-size: 12px;
+    font-weight: 500;
+}
+.focus-detail-row strong,
+.focus-document-meta dd {
+    color: #1d1d1f;
+    font-size: 13px;
+    font-weight: 600;
+}
+.focus-note-row { padding-top: 7px; }
+.focus-note-row label { padding-top: 9px; }
+.focus-note-row textarea {
+    min-height: 68px;
+    border: 1px solid #e5e5ea;
+    border-radius: 11px;
+    background: #f8f8fa;
+    color: #1d1d1f;
+    font: 13px "Sarabun", sans-serif;
+    transition: background .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+.focus-note-row textarea:focus {
+    outline: none;
+    border-color: #a1a1a6;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(29,29,31,.07);
+}
+.focus-document-meta {
+    gap: 0;
+    padding: 10px 14px;
+    border: 1px solid rgba(60,60,67,.06);
+    border-radius: 13px;
+    background: #f8f8fa;
+}
+.focus-document-meta > div {
+    grid-template-columns: 112px minmax(0, 1fr);
+    min-height: 39px;
+    gap: 10px;
+    border-bottom: 1px solid rgba(60,60,67,.055);
+}
+.focus-document-meta > div:last-child { border-bottom: 0; }
+.focus-date-control {
+    width: 22px;
+    height: 22px;
+    border-color: #d1d1d6;
+    border-radius: 6px;
+    background: #fff;
+    color: #636366;
+    font-size: 11px;
+}
+.focus-detail-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    padding: 11px 18px;
+    border-top: 1px solid rgba(60,60,67,.07);
+    background: rgba(250,250,252,.8);
+}
+.focus-detail-actions button {
+    min-height: 34px;
+    min-width: 104px;
+    justify-content: center;
+    align-items: center;
+    padding: 7px 17px;
+    border: 1px solid rgba(60,60,67,.08);
+    border-radius: 999px;
+    background: #f1f1f4;
+    color: #1d1d1f;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: center;
+    transition: background .18s ease, transform .18s ease;
+}
+.focus-detail-actions button:hover { background: #e5e5ea; }
+.focus-detail-actions button:active { transform: scale(.97); }
+@media (max-width: 760px) {
+    .focus-detail-grid { gap: 14px; padding: 14px; }
+    .focus-document-meta { padding: 8px 11px; }
+}
+
+/* Close / Cancel action fields */
+.focus-detail-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 10px;
+    padding: 10px;
+    border-top: 1px solid rgba(60,60,67,.07);
+    background: #fff;
+}
+.focus-detail-actions button {
+    display: flex;
+    min-width: 0;
+    min-height: 76px;
+    justify-content: flex-start;
+    align-items: flex-start;
+    padding: 12px 15px;
+    border: 1px solid rgba(60,60,67,.06);
+    border-radius: 13px;
+    background: #f5f5f7;
+    color: #1d1d1f;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: left;
+    transition: background .18s ease, border-color .18s ease;
+}
+.focus-detail-actions button:hover {
+    background: #ededf0;
+    border-color: rgba(60,60,67,.12);
+}
+.focus-detail-actions button:active { transform: none; }
+
+/* Apple-style dropdowns for Focus Name and Goal */
+.focus-detail-select {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    height: 37px;
+    padding: 0 34px 0 11px;
+    appearance: none;
+    border: 1px solid #e5e5ea;
+    border-radius: 10px;
+    background-color: #f8f8fa;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none' stroke='%2386868b' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m2 4 4 4 4-4'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    color: #1d1d1f;
+    font: 600 13px "Sarabun", sans-serif;
+    cursor: pointer;
+    transition: border-color .18s ease, background-color .18s ease, box-shadow .18s ease;
+}
+.focus-detail-select:hover {
+    border-color: #d1d1d6;
+    background-color: #fff;
+}
+.focus-detail-select:focus {
+    outline: none;
+    border-color: #a1a1a6;
+    background-color: #fff;
+    box-shadow: 0 0 0 3px rgba(29,29,31,.07);
+}
+
+/* Keep the Focus status aligned to the right after removing the title */
+.focus-detail-heading {
+    justify-content: flex-end;
+}
+
+/* Compact status header */
+.focus-detail-heading {
+    min-height: 44px;
+    padding: 6px 16px;
+}
+
+
+/* Give Focus Name, Goal and note fields more horizontal room */
+.focus-detail-grid {
+    grid-template-columns: minmax(0, 1.4fr) minmax(220px, .8fr);
+    gap: 16px;
+}
+.focus-detail-row {
+    grid-template-columns: 92px minmax(0, 1fr);
+    gap: 10px;
+}
+.focus-detail-row .focus-detail-select,
+.focus-detail-row textarea {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+@media (max-width: 760px) {
+    .focus-detail-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+
+/* Bring the input controls closer to their field labels */
+.focus-detail-row {
+    grid-template-columns: 78px minmax(0, 1fr);
+    column-gap: 6px;
+}
+.focus-note-row {
+    column-gap: 6px;
+}
+
+
+/* Slightly reduce the rightward reach of the Focus form column */
+.focus-detail-grid {
+    grid-template-columns: minmax(0, 1.15fr) minmax(220px, .85fr);
+}
+
+
+/* Keep document metadata labels and values on one line */
+.focus-detail-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(340px, 1.15fr);
+}
+.focus-document-meta > div {
+    grid-template-columns: 104px minmax(0, 1fr);
+    gap: 8px;
+}
+.focus-document-meta dt,
+.focus-document-meta dd {
+    white-space: nowrap;
+}
+.focus-document-meta dd {
+    min-width: 0;
+    font-size: 12px;
+}
+@media (max-width: 900px) {
+    .focus-detail-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .focus-document-meta > div {
+        grid-template-columns: 112px minmax(0, 1fr);
+    }
+}
+
+
+/* Slightly narrow the document metadata column */
+.focus-detail-grid {
+    grid-template-columns: minmax(0, 1.05fr) minmax(300px, 1fr);
+}
+
+/* Keep Focus List scope choices on the same line as its heading */
+.focus-panel-heading {
+    justify-content: flex-start;
+    gap: 18px;
+}
+.focus-list-options {
+    align-items: center;
+    padding: 0;
+    border-bottom: 0;
+    margin-left: auto;
+}
+
+/* Add nursing entry form */
+.focus-nursing-form {
+    padding: 16px;
+    border-bottom: 1px solid #ededf0;
+    background: #fafafc;
+}
+.focus-nursing-form-heading,
+.focus-nursing-form-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+.focus-nursing-form-heading {
+    margin-bottom: 13px;
+    color: #1d1d1f;
+    font-size: 14px;
+}
+.focus-nursing-close {
+    width: 30px;
+    height: 30px;
+    border: 0;
+    border-radius: 50%;
+    background: #ededf0;
+    color: #55555b;
+    font-size: 20px;
+    cursor: pointer;
+}
+.focus-nursing-form-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+.focus-nursing-form-grid label {
+    display: grid;
+    gap: 7px;
+    color: #55555b;
+    font-size: 12px;
+    font-weight: 600;
+}
+.focus-nursing-form-grid textarea {
+    width: 100%;
+    min-height: 92px;
+    box-sizing: border-box;
+    padding: 10px 11px;
+    resize: vertical;
+    border: 1px solid #e5e5ea;
+    border-radius: 10px;
+    outline: none;
+    background: #fff;
+    color: #1d1d1f;
+    font: 13px/1.5 "Sarabun", sans-serif;
+}
+.focus-nursing-form-grid textarea:focus {
+    border-color: #a1a1a6;
+    box-shadow: 0 0 0 3px rgba(29,29,31,.07);
+}
+.focus-nursing-form-actions {
+    justify-content: flex-end;
+    margin-top: 13px;
+}
+.focus-nursing-form-actions button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 34px;
+    padding: 7px 16px;
+    border: 0;
+    border-radius: 999px;
+    font: 600 12px "Sarabun", sans-serif;
+    cursor: pointer;
+}
+.focus-nursing-cancel { background: #ededf0; color: #1d1d1f; }
+.focus-nursing-save { background: #1d1d1f; color: #fff; }
+.focus-nursing-save:hover { background: #3a3a3c; }
+.focus-nursing-cell {
+    min-width: 150px;
+    max-width: 260px;
+    white-space: normal;
+    text-align: left;
+    line-height: 1.5;
+}
+@media (max-width: 900px) {
+    .focus-nursing-form-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+
+/* Saved nursing records — readable clinical table */
+.focus-nursing-table-wrap {
+    padding: 0 14px 14px;
+    overflow-x: auto;
+    border-radius: 0 0 12px 12px;
+}
+.focus-nursing-table {
+    width: 100%;
+    min-width: 760px;
+    table-layout: fixed;
+    border-collapse: separate;
+    border-spacing: 0;
+    white-space: normal;
+    font-size: 12px;
+}
+.focus-nursing-table thead th {
+    padding: 11px 12px;
+    background: #f7f7f9;
+    color: #77777d;
+    text-align: left;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: normal;
+}
+.focus-nursing-table thead th:first-child { border-radius: 8px 0 0 8px; }
+.focus-nursing-table thead th:last-child { border-radius: 0 8px 8px 0; }
+.focus-nursing-table th:nth-child(1),
+.focus-nursing-table td:nth-child(1) { width: 118px; }
+.focus-nursing-table th:nth-child(2),
+.focus-nursing-table td:nth-child(2),
+.focus-nursing-table th:nth-child(3),
+.focus-nursing-table td:nth-child(3),
+.focus-nursing-table th:nth-child(4),
+.focus-nursing-table td:nth-child(4) { width: 22%; }
+.focus-nursing-table th:nth-child(5),
+.focus-nursing-table td:nth-child(5) { width: 128px; }
+.focus-nursing-table th:nth-child(6),
+.focus-nursing-table td:nth-child(6) { width: 140px; }
+.focus-nursing-table tbody td {
+    padding: 13px 12px;
+    vertical-align: top;
+    border-bottom: 1px solid #eeeeF1;
+    color: #424245;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+.focus-nursing-table tbody tr:last-child td { border-bottom: 0; }
+.focus-nursing-table tbody tr:not(:has(.focus-empty)):hover { background: #fafafc; }
+.focus-nursing-table td:first-child,
+.focus-nursing-table td:nth-child(5),
+.focus-nursing-table td:nth-child(6) {
+    color: #6e6e73;
+    font-size: 11px;
+    white-space: normal;
+}
+.focus-nursing-table .focus-nursing-cell {
+    min-width: 0;
+    max-width: none;
+    white-space: pre-wrap;
+    text-align: left;
+    line-height: 1.65;
+}
+.focus-nursing-table .focus-empty {
+    padding: 30px 12px !important;
+    color: #8e8e93;
+    text-align: center;
+}
+@media (max-width: 900px) {
+    .focus-nursing-table-wrap { padding: 0 10px 10px; }
+}
+
+
