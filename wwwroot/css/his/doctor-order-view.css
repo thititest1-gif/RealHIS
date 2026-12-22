@@ -328,6 +328,12 @@
     background: #fff5dc;
     color: #8a5b08;
 }
+
+.doctor-order-view-page .doctor-order-card footer .doctor-order-status-completed {
+    border-color: #cfe7d8;
+    background: #edf8f1;
+    color: #287448;
+}
 .doctor-order-view-page .doctor-station-tabs .doctor-station-tab.active,
 .doctor-order-view-page .doctor-station-tabs .doctor-station-tab.active:hover,
 .doctor-order-view-page .doctor-station-tabs .doctor-station-tab.active:focus {
