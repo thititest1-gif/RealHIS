@@ -1,0 +1,411 @@
+/* Doctor Order View — consolidated styles */
+.doctor-order-view-page {
+    --do-ink: #1d1d1f;
+    --do-secondary: #6e6e73;
+    --do-muted: #8e8e93;
+    --do-line: rgba(60, 60, 67, .10);
+    color: var(--do-ink);
+    font-family: "SF Pro Text", "Sarabun", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+}
+
+.doctor-order-view-page .doctor-order-view-content {
+    position: relative !important;
+    top: 0 !important;
+    display: grid !important;
+    grid-template-columns: 200px minmax(0, 1fr) !important;
+    align-items: start !important;
+    gap: 24px !important;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 0 14px 32px 0 !important;
+    box-sizing: border-box;
+    overflow: visible !important;
+    background: transparent !important;
+}
+
+.doctor-order-view-page .nursing-patient-only {
+    position: sticky !important;
+    top: 142px !important;
+    align-self: start !important;
+    min-width: 0;
+    margin-top: -68px !important;
+    z-index: auto !important;
+}
+
+.doctor-order-view-page .nursing-patient-only > .patient-profile {
+    display: block !important;
+    position: static !important;
+    width: 200px !important;
+    max-width: 200px !important;
+    margin: 0 !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+    color: #111 !important;
+    background: #fff !important;
+    border: 1px solid #d7e0e7 !important;
+    border-radius: 12px !important;
+    box-shadow: 0 2px 8px rgba(24, 39, 52, .06) !important;
+}
+
+.doctor-order-view-page .doctor-order-board {
+    min-width: 0;
+    margin: -72px 0 0 !important;
+    color: var(--do-ink);
+    font-family: "Sarabun", sans-serif;
+}
+
+.doctor-order-view-page .doctor-order-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end !important;
+    gap: 16px;
+    min-height: 58px;
+    margin: 0 0 16px;
+    padding: 0 2px 13px;
+    border-bottom: 1px solid var(--do-line);
+    background: transparent;
+}
+.doctor-order-view-page .doctor-order-filters {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 9px;
+    min-width: 0;
+    margin-left: auto !important;
+}
+
+.doctor-order-view-page .doctor-order-filters label {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--do-secondary);
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.doctor-order-view-page .doctor-order-filters select {
+    height: 36px;
+    min-width: 96px;
+    padding: 0 30px 0 12px;
+    border: 1px solid rgba(60, 60, 67, .10);
+    border-radius: 10px;
+    background: #fff;
+    color: var(--do-ink);
+    font: 500 12px "Sarabun", sans-serif;
+    box-shadow: 0 1px 2px rgba(0,0,0,.025);
+    transition: border-color .18s ease, box-shadow .18s ease;
+}
+
+.doctor-order-view-page .doctor-order-filters label:nth-child(2) select {
+    min-width: 142px;
+}
+
+.doctor-order-view-page .doctor-order-filters select:hover {
+    border-color: rgba(60, 60, 67, .22);
+}
+
+.doctor-order-view-page .doctor-order-filters select:focus {
+    outline: none;
+    border-color: #a1a1a6;
+    box-shadow: 0 0 0 3px rgba(29,29,31,.07);
+}
+
+.doctor-order-view-page .doctor-order-receive {
+    height: 36px;
+    padding: 0 15px;
+    border: 1px solid #1d1d1f;
+    border-radius: 999px;
+    background: #1d1d1f;
+    color: #fff !important;
+    -webkit-text-fill-color: #fff !important;
+    font: 600 12px "Sarabun", sans-serif;
+    white-space: nowrap;
+    cursor: pointer;
+    box-shadow: 0 2px 5px rgba(0,0,0,.10);
+    transition: background .18s ease, transform .18s ease, box-shadow .18s ease;
+}
+
+.doctor-order-view-page .doctor-order-receive:hover {
+    background: #3a3a3c;
+    color: #fff !important;
+}
+
+.doctor-order-view-page .doctor-order-receive:active {
+    transform: scale(.97);
+}
+
+.doctor-order-view-page .doctor-order-columns {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 14px;
+}
+.doctor-order-view-page .doctor-order-group {
+    min-width: 0;
+    padding: 17px 16px 16px;
+    border: 1px solid #e3e6eb;
+    border-radius: 15px;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(28, 30, 35, .035);
+}
+
+.doctor-order-view-page .doctor-order-group h2 {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 0 0 4px;
+    padding: 0 0 12px;
+    border-bottom: 1px solid rgba(60,60,67,.10);
+    color: var(--do-ink);
+    font-size: 16px;
+    line-height: 1.25;
+    font-weight: 700;
+    letter-spacing: -.2px;
+}
+
+.doctor-order-view-page .doctor-order-count {
+    padding: 4px 9px;
+    border: 1px solid #e2e5e9;
+    border-radius: 999px;
+    background: #f5f6f8;
+    color: #62666d;
+    font-size: 10px;
+    line-height: 1.2;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.doctor-order-view-page .doctor-order-card {
+    position: relative;
+    min-width: 0;
+    margin: 13px 0 0;
+    padding: 15px 15px 13px;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 2px 7px rgba(28, 30, 35, .035);
+    transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+
+.doctor-order-view-page .doctor-order-card:hover {
+    border-color: #d2d5da;
+    box-shadow: 0 5px 14px rgba(28, 30, 35, .065);
+    transform: translateY(-1px);
+}
+
+.doctor-order-view-page .doctor-order-card + .doctor-order-card {
+    margin-top: 12px;
+}
+
+.doctor-order-view-page .doctor-order-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    min-height: 25px;
+    margin-bottom: 9px;
+}
+
+.doctor-order-view-page .doctor-order-card-head > div:first-child {
+    display: flex;
+    align-items: baseline;
+    gap: 9px;
+    min-width: 0;
+}
+
+.doctor-order-view-page .doctor-order-card-head strong {
+    color: var(--do-ink);
+    font-size: 18px;
+    line-height: 1;
+    font-weight: 700;
+    letter-spacing: -.35px;
+    white-space: nowrap;
+}
+
+.doctor-order-view-page .doctor-order-card-head time {
+    color: var(--do-muted);
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.doctor-order-view-page .doctor-order-tags {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+.doctor-order-view-page .doctor-order-type,
+.doctor-order-view-page .doctor-order-signed {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 23px;
+    padding: 2px 10px;
+    border: 1px solid #e3e5e8;
+    border-radius: 7px;
+    background: #f5f6f7;
+    color: #4b4f56;
+    font-size: 10px;
+    line-height: 1.2;
+    font-weight: 650;
+    white-space: nowrap;
+}
+
+.doctor-order-view-page .doctor-order-signed {
+    border-color: #cfe7d8;
+    background: #edf8f1;
+    color: #287448;
+}
+
+.doctor-order-view-page .doctor-order-card ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.doctor-order-view-page .doctor-order-card li {
+    position: relative;
+    padding: 4px 0 4px 13px;
+    color: #34363a;
+    font-size: 13px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.doctor-order-view-page .doctor-order-card li::before {
+    content: "";
+    position: absolute;
+    top: 11px;
+    left: 1px;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #a5a8ae;
+}
+
+.doctor-order-view-page .doctor-order-card li:first-child {
+    padding-top: 3px;
+}
+
+.doctor-order-view-page .doctor-order-card li:first-child::before {
+    top: 10px;
+}
+
+.doctor-order-view-page .doctor-order-card footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid #f0f1f3;
+    color: #777b83;
+    font-size: 11px;
+    line-height: 1.45;
+}
+
+.doctor-order-view-page .doctor-order-card footer span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.doctor-order-view-page .doctor-order-card footer b {
+    flex: 0 0 auto;
+    padding: 5px 10px;
+    border: 1px solid rgba(60,60,67,.09);
+    border-radius: 999px;
+    background: #f2f2f7;
+    color: #48484a;
+    font-size: 10px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.doctor-order-view-page .doctor-order-card footer .doctor-order-status-pending {
+    border-color: #f0d28a;
+    background: #fff5dc;
+    color: #8a5b08;
+}
+.doctor-order-view-page .doctor-station-tabs .doctor-station-tab.active,
+.doctor-order-view-page .doctor-station-tabs .doctor-station-tab.active:hover,
+.doctor-order-view-page .doctor-station-tabs .doctor-station-tab.active:focus {
+    background: #1d1d1f !important;
+    border-color: #1d1d1f !important;
+    color: #fff !important;
+    -webkit-text-fill-color: #fff !important;
+}
+
+@media (max-width: 1100px) {
+    .doctor-order-view-page .doctor-order-columns {
+        gap: 12px;
+    }
+
+    .doctor-order-view-page .doctor-order-group {
+        padding: 16px 15px 7px;
+    }
+
+    .doctor-order-view-page .doctor-order-card footer {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 900px) {
+    .doctor-order-view-page .doctor-order-view-content {
+        top: 0 !important;
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 12px !important;
+        padding: 8px 10px 32px !important;
+    }
+
+    .doctor-order-view-page .nursing-patient-only {
+        position: static !important;
+        margin-top: 0 !important;
+    }
+
+    .doctor-order-view-page .nursing-patient-only > .patient-profile {
+        position: static !important;
+        width: 100% !important;
+        max-width: none !important;
+    }
+
+    .doctor-order-view-page .doctor-order-board {
+        margin-top: 0 !important;
+    }
+
+    .doctor-order-view-page .doctor-order-toolbar {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 10px;
+        padding-bottom: 12px;
+    }
+
+    .doctor-order-view-page .doctor-order-filters {
+        width: 100%;
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        margin-left: 0 !important;
+    }
+
+    .doctor-order-view-page .doctor-order-columns {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+@media (max-width: 620px) {
+    .doctor-order-view-page .doctor-order-filters label {
+        flex-wrap: wrap;
+    }
+
+    .doctor-order-view-page .doctor-order-card footer {
+        gap: 8px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .doctor-order-view-page .doctor-order-receive {
+        transition: none;
+    }
+}
+

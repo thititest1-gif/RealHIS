@@ -1,0 +1,120 @@
+[Reading 118 lines from start (total: 118 lines, 0 remaining)]
+
+@page "/doctor-order-view"
+
+<PageTitle>Doctor Order View</PageTitle>
+
+<main class="doctor-station-page health-assessment-workspace doctor-order-view-page">
+    <DoctorStationTabs Active="doctor-order-view" />
+
+    <div class="doctor-order-view-content">
+        <aside class="nursing-patient-only" aria-label="ข้อมูลผู้ป่วย">
+            <PatientProfile />
+        </aside>
+        <section class="doctor-order-board">
+            <header class="doctor-order-toolbar">
+                <div class="doctor-order-filters">
+                    <label>
+                        <span>Filter</span>
+                        <select aria-label="Filter orders">
+                            <option>Active</option>
+                            <option>All</option>
+                            <option>Completed</option>
+                        </select>
+                    </label>
+                    <label>
+                        <span>Order</span>
+                        <select aria-label="Order date range">
+                            <option>อดีต -&gt; ปัจจุบัน</option>
+                            <option>ปัจจุบัน -&gt; อดีต</option>
+                        </select>
+                    </label>
+                    <button type="button" class="doctor-order-receive">● รับ รสต.</button>
+                </div>
+            </header>
+
+            <div class="doctor-order-columns">
+                <section class="doctor-order-group">
+                    <h2><span>One Day</span><small class="doctor-order-count">2 รายการ</small></h2>
+                    <article class="doctor-order-card">
+                        <div class="doctor-order-card-head">
+                            <div><strong>15:11</strong><time>22/5/2569</time></div>
+                            <span class="doctor-order-type">MED</span>
+                        </div>
+                        <ul>
+                            <li>observe อาการ</li>
+                            <li>CBC, Elyte, BUN, Cr, BS</li>
+                            <li>on hep lock</li>
+                            <li>tramal 50 mg v + prn q 6 hr</li>
+                        </ul>
+                        <footer>
+                            <span>แพทย์ผู้สั่ง: นายแพทย์ ประXXXXX ตันXXXXXXXXXXXX</span>
+                            <b class="doctor-order-status doctor-order-status-pending">สถานะ: รอดำเนินการ</b>
+                        </footer>
+                    </article>
+
+                    <article class="doctor-order-card">
+                        <div class="doctor-order-card-head">
+                            <div><strong>18:51</strong><time>22/5/2569</time></div>
+                            <div class="doctor-order-tags">
+                                <span class="doctor-order-type">MED</span>
+                                <span class="doctor-order-signed">รสต. (ยืนยันแล้ว)</span>
+                            </div>
+                        </div>
+                        <ul>
+                            <li>Ekcl 30cc เย็น กับ พรุ่งนี้เช้าครับ</li>
+                            <li>รสต. นพ.ประวิทย์</li>
+                            <li>ธีรนาถRN/บุญญาภรณ์RN</li>
+                        </ul>
+                        <footer>
+                            <span>แพทย์ผู้สั่ง: นายแพทย์ ประXXXXX ตันXXXXXXXXXXXX</span>
+                            <b class="doctor-order-status doctor-order-status-pending">สถานะ: รอดำเนินการ</b>
+                        </footer>
+                    </article>
+                </section>
+
+                <section class="doctor-order-group">
+                    <h2><span>Continuous</span><small class="doctor-order-count">2 รายการ</small></h2>
+                    <article class="doctor-order-card">
+                        <div class="doctor-order-card-head">
+                            <div><strong>15:11</strong><time>22/5/2569</time></div>
+                            <span class="doctor-order-type">MED</span>
+                        </div>
+                        <ul>
+                            <li>regular diet</li>
+                            <li>dressing OD</li>
+                            <li>paracetamol (500) 1 tab oral prn q 4-6 hr</li>
+                            <li>tramal 1*3 oral pc , 1 tab oral prn q 6hr</li>
+                            <li>clindamycin (300) 1*3 pc</li>
+                            <li>amitrip (10) 1* hs</li>
+                            <li>B 1-6-12 1*2 pc</li>
+                        </ul>
+                        <footer>
+                            <span>แพทย์ผู้สั่ง: นายแพทย์ ประXXXXX ตันXXXXXXXXXXXX</span>
+                            <b class="doctor-order-status doctor-order-status-pending">สถานะ: รอดำเนินการ</b>
+                        </footer>
+                    </article>
+
+                    <article class="doctor-order-card">
+                        <div class="doctor-order-card-head">
+                            <div><strong>12:14</strong><time>23/5/2569</time></div>
+                            <div class="doctor-order-tags">
+                                <span class="doctor-order-type">MED</span>
+                                <span class="doctor-order-signed">รสต. (ยืนยันแล้ว)</span>
+                            </div>
+                        </div>
+                        <ul>
+                            <li>เพิ่มยาตาม Med Reconcile</li>
+                            <li>รสต.นพ.ประวิทย์</li>
+                            <li>วิรัตน์เนตรRN/บุญธร RN</li>
+                        </ul>
+                        <footer>
+                            <span>แพทย์ผู้สั่ง: นายแพทย์ ประXXXXX ตันXXXXXXXXXXXX</span>
+                        </footer>
+                    </article>
+                </section>
+            </div>
+        </section>
+    </div>
+</main>
+
