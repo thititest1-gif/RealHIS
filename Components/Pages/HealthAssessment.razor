@@ -383,9 +383,6 @@
     {
         <div class="ha-pain-modal-backdrop" @onclick="ClosePainScoreModal">
             <section class="ha-pain-modal" role="dialog" aria-modal="true" aria-labelledby="ha-pain-modal-title" @onclick:stopPropagation="true">
-                <div class="ha-pain-modal-titlebar">
-                    <button type="button" title="ปิด" @onclick="ClosePainScoreModal">×</button>
-                </div>
                 <header class="ha-pain-modal-heading" id="ha-pain-modal-title">@(isEditingPain ? "แก้ไขบันทึกความเจ็บปวด" : "ระดับความเจ็บปวด")</header>
 
                 <div class="ha-pain-modal-body">

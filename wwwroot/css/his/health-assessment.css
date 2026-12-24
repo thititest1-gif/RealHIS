@@ -1134,6 +1134,7 @@
   background: rgba(0, 0, 0, .38);
 }
 .ha-pain-modal {
+  position: relative;
   display: flex;
   flex-direction: column;
   width: min(920px, 96vw);
@@ -1145,26 +1146,6 @@
   box-shadow: 0 8px 28px rgba(0,0,0,.28);
   color: #111;
   font: 13px 'Sarabun', sans-serif;
-}
-.ha-pain-modal-titlebar {
-  display: flex;
-  flex: 0 0 33px;
-  align-items: center;
-  justify-content: space-between;
-  padding-left: 8px;
-  background: #f1f1f1;
-  border-bottom: 1px solid #c9c9c9;
-}
-.ha-pain-modal-titlebar button {
-  width: 22px;
-  height: 25px;
-  margin-right: 2px;
-  border: 0;
-  border-radius: 0;
-  background: #d9534f;
-  color: #fff;
-  font-weight: 700;
-  cursor: pointer;
 }
 .ha-pain-modal-heading {
   flex: 0 0 52px;
@@ -8600,13 +8581,4 @@
   background: #fff !important;
   color: #20272d !important;
   border: 1px solid #c5c5c5 !important;
-}
-
-
-/* Pain score modal close (X) button: white icon/text */
-.health-assessment-workspace .ha-pain-modal .ha-pain-modal-titlebar > button,
-.health-assessment-workspace .ha-pain-modal .ha-pain-modal-titlebar > button:hover,
-.health-assessment-workspace .ha-pain-modal .ha-pain-modal-titlebar > button:focus {
-  color: #fff !important;
-  background: #d9534f !important;
 }
