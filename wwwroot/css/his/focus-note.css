@@ -27,8 +27,8 @@
     padding: 2px 14px 32px 12px;
     box-sizing: border-box;
 }
-.focus-note-patient { position: sticky; top: 142px; align-self: start; height: max-content; min-width: 0; z-index: 5; }
-.focus-note-workspace { min-width: 0; }
+.focus-note-patient { position: sticky; top: 142px; align-self: start; height: max-content; min-width: 0; z-index: 5; transform: translateY(8px); }
+.focus-note-workspace { min-width: 0; transform: translateY(3px); }
 .focus-note-toolbar {
     display: flex;
     align-items: center;
@@ -710,7 +710,7 @@
     background-repeat: no-repeat;
     background-position: right 12px center;
     color: #1d1d1f;
-    font: 600 13px "Sarabun", sans-serif;
+    font: 400 13px "Sarabun", sans-serif;
     cursor: pointer;
     transition: border-color .18s ease, background-color .18s ease, box-shadow .18s ease;
 }
@@ -976,3 +976,43 @@
 }
 
 
+
+
+
+
+/* Focus status: in progress */
+.focus-status {
+    background: #e8f5ec;
+    border-color: rgba(31, 122, 63, .18);
+    color: #1f7a3f;
+}
+
+
+/* Focus Name and Goal labels: match Nursing page patient-type label */
+.focus-detail-fields > .focus-detail-row:nth-child(-n+2) > label {
+    color: #293640;
+    font-size: 10px;
+    font-weight: 400;
+    line-height: normal;
+}
+
+
+/* Toolbar dropdowns: consistent chevron with breathing room from the right edge */
+.focus-note-toolbar select {
+    appearance: none;
+    -webkit-appearance: none;
+    padding-right: 38px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none' stroke='%236e6e73' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m2 4.5 4 4 4-4'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    cursor: pointer;
+}
+
+
+/* Preserve the custom dropdown chevron while the select is focused/open */
+.focus-note-toolbar select:focus {
+    background-color: #fff;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none' stroke='%236e6e73' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m2 4.5 4 4 4-4'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+}
