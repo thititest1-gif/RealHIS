@@ -17,7 +17,6 @@
 }
 .nursing-care-content{
   position:relative;
-  top:-50px;
   display:grid;
   grid-template-columns:200px minmax(420px,1fr) minmax(350px,390px);
   align-items:start;
@@ -841,5 +840,29 @@
     grid-row: 3 !important;
     width: 100%;
     min-width: 0;
+  }
+}
+
+
+
+/* Keep the patient card fixed in the viewport while the nursing page scrolls. */
+@media (min-width: 901px) {
+  .nursing-care-page .nursing-care-patient {
+    position: fixed;
+    top: 195px;
+    left: 232px;
+    z-index: 20;
+    width: 200px;
+    align-self: start;
+  }
+  #nav-toggle:checked ~ .his-main-content .nursing-care-page .nursing-care-patient {
+    left: 82px;
+  }
+  .nursing-care-page .nursing-care-patient .patient-profile {
+    transform: translateY(-40px);
+  }
+  .nursing-care-page .nursing-care-center-block,
+  .nursing-care-page .nursing-care-detail {
+    transform: translateY(-40px);
   }
 }
